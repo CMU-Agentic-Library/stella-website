@@ -1,0 +1,39 @@
+# Observation-limited benchmark (benchmark/README.md): the planner sees what the head
+# camera saw, every call passes the permission gate, no automatic recovery.
+execution:
+  gate: true
+  nested_repair: false
+  auto_recovery: false
+  slide_to_edge: false         # no automatic slide-to-edge inside pick: the planner pushes it (benchmark/observation.py)
+  advisory: [grasp_clearance, edge_overhang]
+  mask_feedback: true
+  occlusion: true
+  static_explore: true
+  preconditions: record        # requires only recorded: the robot tries (docs/feedback/PLAN.md D11)
+  verify: robot                # judged by what the robot measures, not the world's state
+  disabled_skills: [roll, search,   # profile.PAUSED_SKILLS, in its four groups -- broken (BROKEN_SKILLS): roll's drag skids (12-09); search picks the instance to find by its GT kind (12-08)
+                    fetch, collect, sort, clear, arrange, empty, hide, swap, restore,   # composite (profile.COMPOSITE_SKILLS, 12-01)
+                    identify, measure, count, inspect,   # perception (profile.PERCEPTION_SKILLS, 12-10): the planner sees for itself
+                    face, sidestep, point, wave, knock, center, sweep, tip, flip, shake, handover, dip, pour]   # no route uses them (profile.UNUSED_SKILLS, 12-10)
+observation:
+  cameras: [head]
+  image_size: [720, 1280]       # the real H1 head camera (12-09): one eye of its 2560 x 720 side-by-side stereo,
+  focal_length_mm: 7.727        # fx 472 px (calib/stereo.yaml on the robot: 472 / 474 px, 107 x 74 deg); 7.727 mm on
+                                # Isaac's 20.955 mm aperture = fx 472 at 1280 px, 106.5 x 74.3 deg; no lens distortion
+  gt_objects: false
+  visible_objects: true
+  observation_cache: false       # what was seen is the harness's to remember (12-01); initial_task "observation_cache": true asks for it
+  known_places: true
+  coordinates: false            # names and relations only, no positions of objects or places (12-01)
+  robot: {base_pose: true, held: true, room: true, temperatures: observed}   # kept (user 12-01): heating tasks are sim-only, a real robot would not run them
+  task_status: false
+  last_result: true
+  object_names: planner        # no name, no kind: unnamed objects in view come as crops (GT instance segmentation),
+                                # the planner names them with the free `name` call (user 12-07/12-08, episode/names.py)
+  room_names: true              # rooms by what they hold, not the layout's labels (user 12-02, episode/names.py RoomNames)
+feedback:
+  robot_only: true             # no GT of objects in a result (PLAN.md D11)
+evaluation:
+  drops_fail: false            # 12-11 (user): success = any scored tier; a drop is recorded, not failed
+limits:
+  max_calls: task

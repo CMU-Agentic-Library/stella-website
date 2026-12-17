@@ -1,0 +1,75 @@
+#tasks, #dataset-switch, #task-browser {scroll-margin-top: 76px}
+.catalog-heading, .browse-bar, .variant-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+}
+.catalog-heading {margin: 0 0 22px}
+.catalog-heading h2, .catalog-heading .catalog-dataset-switch {margin: 0}
+.browse-bar {border-block: 1px solid var(--border); padding: 12px 0; margin-bottom: 22px}
+.browse-path {gap: 0; align-items: center}
+.browse-path a, .browse-path span {font-size: 16px; font-weight: 650; line-height: 1.8}
+.browse-path a {color: var(--green)}
+.browse-path a:hover {text-decoration: underline; text-underline-offset: 4px}
+.browse-path > * + *::before {content: '/'; margin-inline: 12px; color: #ad9db8; font-weight: 400}
+.browse-path span:focus {outline: none}
+.browse-bar .catalog-tools {align-items: center; margin: 0; color: var(--muted); font-size: 14px}
+.catalog-tools #category {
+  appearance: none;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 7px 38px 7px 13px;
+  background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23574664' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center no-repeat;
+}
+.browse-prompt {color: var(--muted); margin: 0 0 12px; font-size: 15px}
+#task-browser .task-index, .variant-menu {display: grid; gap: 12px; margin: 0}
+#task-browser .task-index {grid-template-columns: repeat(10,minmax(0,1fr))}
+#task-browser .task-index a, .variant-menu a {
+  display: grid;
+  align-items: center;
+  color: var(--ink);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.45;
+  font-weight: 600;
+  text-decoration: none;
+}
+#task-browser .task-index a {justify-items: center; min-height: 56px; padding: 8px 0; font-variant-numeric: tabular-nums}
+#task-browser .task-index a:hover, .variant-menu a:hover {background: #f5effa; border-color: #a580bf; color: var(--green)}
+#task-browser :is(a,select,summary):focus-visible {outline: 3px solid #9868b8; outline-offset: 2px}
+.variant-heading {margin: 0 0 18px; gap: 8px 22px}
+.variant-heading h3 {font-size: clamp(20px,2vw,24px); line-height: 1.35; margin: 0; flex: 1 1 260px}
+.variant-heading > span {font-size: 14px; color: var(--muted)}
+.variant-menu {grid-template-columns: repeat(2,minmax(0,1fr))}
+.variant-menu a {grid-template-columns: auto minmax(0,1fr) auto; padding: 18px; gap: 12px; overflow-wrap: anywhere}
+.variant-number {display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; color: var(--green); background: var(--pale); font-size: 14px}
+.variant-group {color: #633887; background: #f6f0fb; padding: 4px 9px; border-radius: 6px; font-size: 13px; font-weight: 500}
+.variant-group[data-category="Control"] {color: #30615c; background: #eaf5f1}
+.variant-group[data-category="Action + Task"] {color: #825122; background: #fdf3e5}
+.catalog-guide, .task-notes {margin-top: 24px; border-top: 1px solid var(--border)}
+.catalog-guide > summary, .task-notes > summary {padding: 16px 0; font-size: 15px; cursor: pointer; color: var(--green)}
+@media (max-width: 960px) {
+  #task-browser .task-index {grid-template-columns: repeat(5,minmax(0,1fr))}
+  .variant-menu {grid-template-columns: 1fr}
+}
+@media (max-width: 640px) {
+  #tasks, #dataset-switch, #task-browser {scroll-margin-top: 84px}
+  #task-browser .task-index, .variant-menu {gap: 8px}
+  #task-browser .task-index a {min-height: 46px; font-size: 15px}
+  .browse-bar {margin-bottom: 16px}
+  .catalog-heading {margin-bottom: 16px}
+  .browse-path > * + *::before {margin-inline: 8px}
+  .browse-bar .catalog-tools {width: 100%; justify-content: space-between}
+  .variant-menu a {grid-template-columns: auto minmax(0,1fr); padding: 14px; gap: 8px 12px; align-items: start}
+  .variant-number {grid-row: span 2}
+  .variant-group {justify-self: start; padding: 2px 7px}
+}
+/* Leave the return links visible on direct variant URLs, including wrapped filters. */
+#task-selection .t01-variant {scroll-margin-top: 166px}
+@media (max-width: 720px) {
+  #task-selection .t01-variant {scroll-margin-top: 214px}
+}
