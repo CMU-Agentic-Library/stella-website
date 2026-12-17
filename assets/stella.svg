@@ -1,0 +1,22 @@
+<svg viewBox="0 0 246 273" xmlns="http://www.w3.org/2000/svg" fill="#fffdfa" stroke="#655048" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round">
+  <title>STELLA</title>
+  <path d="M33 78Q40-8 79 54M159 55Q203-8 208 81" />
+  <path stroke="none" fill="#ffdbd4" d="M38 67Q42 5 74 54M180 55Q194 25 199 62"/>
+  <path d="M96 222C82 249 90 264 102 264Q117 265 119 246Q120 266 136 264Q155 263 145 223Z"/>
+  <path fill="#ffe0da" d="M121 247Q124 265 136 264Q154 262 145 229H121Z"/>
+  <path fill="#ffdbd4" d="M99 195Q51 201 73 224Q84 231 99 218Z"/>
+  <path d="M142 194Q189 202 168 224Q155 231 142 218Z"/>
+  <path d="M93 187C81 205 77 244 119 244C163 244 153 202 143 187Z"/>
+  <path fill="#ffddd3" stroke="none" d="M116 206q3-5 6 0l4 4q9 0 5 6l-3 4q2 9-5 6l-5-2-4 2q-8 3-5-6l-3-4q-4-6 5-6Z"/>
+  <path fill="#fff2a6" d="M109 14C117 5 133 4 143 18L167 51C175 61 218 60 232 77C247 96 218 117 208 136C203 146 220 188 201 202C184 215 150 191 122 191C95 191 57 215 43 201C29 190 41 147 36 138C28 122-2 97 11 78C23 59 66 62 79 51Z"/>
+  <defs><clipPath id="face"><path d="M49 137C49 93 79 74 121 74C172 74 195 99 195 135C195 169 164 187 122 187C81 187 49 171 49 137Z"/></clipPath></defs>
+  <g clip-path="url(#face)" stroke="none">
+    <rect x="42" y="70" width="158" height="120" fill="white"/>
+    <path fill="#ffe0d9" d="M38 129Q106 120 114 65H38ZM145 190Q149 145 207 143V190Z"/>
+  </g>
+  <path fill="none" d="M49 137C49 93 79 74 121 74C172 74 195 99 195 135C195 169 164 187 122 187C81 187 49 171 49 137Z"/>
+  <path fill="#655048" stroke="none" d="M87 134a10 10 0 1 1-20 0 10 10 0 1 1 20 0m84 0a10 10 0 1 1-20 0 10 10 0 1 1 20 0m-1 22a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/>
+  <ellipse cx="119" cy="141" rx="6.5" ry="5.3" fill="#f9d8d0" stroke="none"/>
+  <path stroke="#a5d8e8" stroke-width="4" d="M61 138l-15-5m15 15-15 7m131-17 16-5m-16 15 16 7"/>
+  <path fill="#9dddf4" stroke-width="4.5" d="M67 82L65 68Q64 64 69 62L89 54Q94 52 95 59L97 83C98 94 84 100 81 89Q80 83 88 79L87 68L75 73L76 90C76 101 59 106 59 94Q59 86 67 82Z"/>
+</svg>

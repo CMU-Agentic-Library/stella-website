@@ -5,6 +5,15 @@
   const slot = browser.querySelector('#task-selection');
   const trail = browser.querySelector('.browse-path');
   const filter = browser.querySelector('#category');
+  const query = browser.querySelector('#find-task');
+  const names = (location.pathname.includes('/training/') ?
+    '床上早餐|漱口杯|书桌垃圾桶|整理房间|收纳积木|调色盘|送橘子|电影零食|寄包裹|小熊床|接漏水|压住作业本|洗澡玩具|收纳铅笔|准备野餐|擀饺子皮|垫锅|手工盒|装书搬家|玩具茶会|热奶瓶|补充洗手液|洗碗海绵|归还发卡|给花找阳光|水果沙拉|收冬衣|拆快递|归还调料|上学准备' :
+    document.documentElement.lang.startsWith('zh') ?
+    '早餐读物|搭积木|收好厨具|准备饮品|文具准备|展示积木|加热早餐|擦拭台面|番茄料理|物品归位|收纳安排|整理物品|摆餐具|收好图书|盖汤锅|准备零食|藏物品|晚餐餐具|垃圾回收|归还瓶子|寻找用品|整理采购|捡起物品|送餐|招待客人|儿童物品|冷藏食品|床边水杯|清理餐桌|准备餐具' :
+    'Breakfast reading|Toy tower|Kitchen tools|Drink station|Desk supplies|Block display|Heat breakfast|Wipe surfaces|Tomato dish|Put things away|Storage choices|Tidy up|Set the table|Store books|Cover the pot|Pack a snack|Hide objects|Dinner settings|Recycling|Return a bottle|Find supplies|Store groceries|Dropped items|Deliver food|Serve a guest|Kids’ things|Chill food|Bedside cup|Clear the table|Meal preparation').split('|');
+  const empty = document.createElement('p');
+  empty.className = 'empty';
+  list.append(empty);
   const guide = document.querySelector('.catalog-guide');
   const dialog = document.querySelector('.t01-lightbox');
   const zh = document.documentElement.lang.startsWith('zh');
@@ -25,6 +34,9 @@
     const source = library.getElementById(id);
     const title = source.querySelector('.t01-intro h3').textContent.trim();
     const task = {id, link, source, title, number: link.textContent.trim(), variants: []};
+    const name = names[Number(task.number.slice(1))-1] || title;
+    link.append(el('span', name));
+    task.keywords = [task.number, name, title].join(' ').toLowerCase();
     link.title = title;
     link.setAttribute('aria-label', task.number + ' · ' + title);
     tasks.set(id, task);
@@ -34,6 +46,7 @@
       const number = jump.querySelector('span').textContent;
       const label = jump.textContent.slice(number.length).trim();
       const variant = {id: key, task, card, number, label, category: card.dataset.category};
+      task.keywords += ' ' + label.toLowerCase();
       task.variants.push(variant);
       variants.set(key, variant);
     }
@@ -58,7 +71,15 @@
       link.href = '#' + v.id;
       const category = el('span', categories.get(v.category), 'variant-group');
       category.dataset.category = v.category;
-      link.append(el('span', v.number, 'variant-number'), el('span', v.label), category);
+      const preview = el('div', '', 'preview');
+      const photo = v.card.querySelector('img[src*="_find_"]') || v.card.querySelector('img');
+      if (photo) {
+        const image = photo.cloneNode();
+        image.alt = '';
+        preview.append(image);
+      }
+      preview.append(el('span', v.number, 'variant-number'));
+      link.append(preview, el('span', v.label), category);
       menu.append(link);
     }
     slot.append(heading, menu);
@@ -81,7 +102,14 @@
     if (task && !task.variants.some(matches)) filter.value = '';
     activeTask = task;
     activeVariant = variant;
-    for (const t of tasks.values()) t.link.hidden = !t.variants.some(matches);
+    const term = query.value.trim().toLowerCase();
+    let shown = 0;
+    for (const t of tasks.values()) {
+      t.link.hidden = !t.variants.some(matches) || !t.keywords.includes(term);
+      if (!t.link.hidden) shown++;
+    }
+    empty.hidden = !!shown;
+    empty.textContent = text('No matching tasks. Try another name or category.', '没有匹配的任务，请更换关键词或类别。');
     list.hidden = !!task;
     slot.hidden = !task;
     slot.replaceChildren();
@@ -119,10 +147,14 @@
   }
   browser.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
-    if (!link || event.button || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+    if (!link || !link.matches('.task-index a,.variant-menu a,.browse-path a,[href^="#t"],[href^="#n"]') || event.button || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
     event.preventDefault();
     if (location.hash !== link.hash) history.pushState(null, '', link.hash);
     navigate(link.hash.slice(1), true);
+  });
+  query.addEventListener('input', () => {
+    history.replaceState(null,'','#tasks');
+    render();
   });
   filter.addEventListener('change', () => {
     const accepts = v => !filter.value || filter.value === v.category;
@@ -151,7 +183,7 @@
     if (zoom) {
       const img = dialog.querySelector('img');
       img.src = zoom.dataset.image;
-      img.alt = zoom.querySelector('img').alt;
+      img.alt = (zoom.querySelector('img') || zoom.parentElement.querySelector('img')).alt;
       dialog.showModal();
     }
     if (event.target === dialog) dialog.close();
