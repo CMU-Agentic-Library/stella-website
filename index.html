@@ -84,7 +84,7 @@ html[lang] .hero .hero-copy h1.stella-title .title-domain{font-size:clamp(1.25re
 </head><body id="top">
 <header class="mast"><div class="mast-inner">
 <a class="word" href="#top"><img alt="" src="./assets/stella.svg" width="32" height="36">STELLA</a>
-<nav aria-label="Main"><a href="#top">Overview</a><a href="#tasks">Tasks</a><a href="#contracts">Skills</a></nav>
+<nav aria-label="Main"><a href="#overview">Overview</a><a href="#tasks">Tasks</a><a href="#contracts">Skills</a></nav>
 <a class="language" href="./zh/"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6h12M8 3v3M5 9q2 5 6 7M12 6Q10 15 3 18m10 3 4-11 5 11m-7-4h5"/></svg>中文</a>
 </div></header>
 <main>
@@ -94,14 +94,23 @@ html[lang] .hero .hero-copy h1.stella-title .title-domain{font-size:clamp(1.25re
 <div class="releases"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6l-6 6 6 6M17 6l6 6-6 6M14 3l-4 18"/></svg>Code <small>Coming soon</small></span><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v14H5V2h1M14 2v6h5M9 12h6M9 16h4"/></svg>Paper <small>Coming soon</small></span></div>
 </div>
 <figure class="demo" aria-label="Kitchen simulation with linked skills">
- <div class="scene"><img src="./assets/hero/kitchen-robot.webp" width="1920" height="1080" fetchpriority="high" alt="A mobile manipulator beside a kitchen island in Isaac Sim">
+ <div class="scene"><img src="./assets/hero/kitchen-island.webp" width="1920" height="1080" fetchpriority="high" alt="Zeno Malo EDU reaching across a kitchen island in Isaac Sim">
  <a class="spot navigate" href="#contract_009" aria-label="Explore skill navigate"><i></i><span>navigate</span></a><a class="spot open" href="#contract_048" aria-label="Explore skill open"><i></i><span>open</span></a><a class="spot pick" href="#contract_025" aria-label="Explore skill pick"><i></i><span>pick</span></a>
- <button type="button" class="t01-zoom" aria-label="Enlarge scene" data-image="./assets/hero/kitchen-robot.webp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+ <button type="button" class="t01-zoom" aria-label="Enlarge scene" data-image="./assets/hero/kitchen-island.webp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
  <figcaption><b>Isaac Sim</b> <span>Zeno Malo EDU</span></figcaption>
  </div>
  <div class="stats"><a href="#tasks"><b>30</b>Tasks</a><a href="#tasks"><b>248</b>Variants</a><a href="#tasks"><b>2,480</b>Episodes</a><a href="#contracts"><b>43</b>Skills</a></div>
 </figure>
-<p class="abstract">STELLA evaluates how vision-language agents turn a household instruction into a sequence of robot actions. As agents explore a home, they must keep track of unfinished steps and adapt to physical obstacles.</p>
+<section class="brief" id="overview" aria-labelledby="brief-title">
+<div class="takeaway"><h2 id="brief-title">TL;DR</h2><p>STELLA tests how VLM agents adapt multi-step household plans. A shared harness provides <a href="#contracts">43 robot skills</a> and feedback after each action. Training and testing use separate homes, with 10 seeds per variant.</p></div>
+<div class="brief-heading"><h3>Planning and adaptation</h3><span>T01 · Breakfast reading</span></div>
+<p>Agents can change the object, destination or procedure. In 96 test pairs, an <strong>action twin</strong> adds a physical obstacle while keeping the goal fixed.</p>
+<div class="cases"><a href="#t01-overhang_ready"><span class="concept-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg></span><b>Control</b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg><span class="case-text">Bring the book from the kitchen island to the dining table.</span></a><a href="#t01-which_book"><span class="concept-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 8h6m-6 4h3"/></svg></span><b>Task-Level Adaptation</b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg><span class="case-text">Use the guest’s clue about watching TV to figure out which book to bring.</span></a><a href="#t01-which_book_act"><span class="concept-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14h18v3H3zm2 3v4m14-4v4M3 5h6v6H3zM12 8h9m-3-3 3 3-3 3"/></svg></span><b>Action + Task</b><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18 18 6M6 6h12v12"/></svg><span class="case-text">Find the same book, then clear a spot on the crowded table before placing it.</span></a></div>
+<div class="brief-heading"><h3>Scoring</h3><span>Success · score > 0</span></div>
+<p>Each layout defines its own tiers. The final state earns the highest matching score.</p>
+<ol class="scale"><li><b>1.0</b><span>Best feasible outcome</span></li><li><b>0.6</b><span>Acceptable alternative</span></li><li><b>0.3</b><span>Lower-quality completion</span></li><li><b>0</b><span>No tier met</span></li></ol>
+<p class="scoring-example">In T15, covering the pot with a plate earns <a href="#t15-lid_by_pot">0.6 when the lid is nearby</a> and <a href="#t15-no_lid">1.0 when it’s missing</a>.</p>
+</section>
 <section id="tasks" aria-label="Test tasks">
 <div class="catalog-heading"><h2><span class="sec-num">01</span>Test tasks</h2><div aria-label="Dataset" class="dataset-switch catalog-dataset-switch" id="dataset-switch" role="navigation"><a aria-current="page" class="active" href="./#dataset-switch">Test set</a><a href="./zh/training/#dataset-switch">Training set</a></div></div>
 <div id="task-browser">

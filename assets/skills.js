@@ -113,7 +113,7 @@ const tabs = [...document.querySelectorAll('.mast nav a')];
 const sections = tabs.map(a => document.getElementById(a.hash.slice(1)));
 function highlightSection() {
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
-  const selected = atEnd ? 2 : sections.findLastIndex(section => section.getBoundingClientRect().top < 130);
+  const selected = atEnd ? 2 : Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top < 130));
   tabs.forEach((a,i) => {
     if (i === selected) a.setAttribute('aria-current','location');
     else a.removeAttribute('aria-current');

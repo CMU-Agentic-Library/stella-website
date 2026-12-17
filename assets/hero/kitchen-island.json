@@ -1,0 +1,82 @@
+{
+  "renderer": "Isaac Sim 5.1",
+  "image": "kitchen-island.webp",
+  "sha256": "dc270f96a584d7ae2b6baa8767dd59fa87ed5d066fe77961c6f8f9b560a6661f",
+  "scene_task": "T07_heat_oatmeal",
+  "variant": "microwave_works",
+  "seed": 10,
+  "source_tasks_sha1": "74abbb7719d5ba5c52602e797dafc3c34ef8fb84",
+  "view": "Editorial camera and lighting for the kitchen scene. Robot start [7.5, 1.0, 0.0]. No task actions executed.",
+  "camera_eye": [
+    9.41,
+    0.6,
+    1.64
+  ],
+  "camera_target": [
+    7.42,
+    1.68,
+    1.02
+  ],
+  "render_settings": {
+    "dist": 1.72,
+    "stop": 465,
+    "lens": 20,
+    "sky": 170,
+    "sun": 1250,
+    "lights": [
+      [
+        [
+          8.4,
+          2.35,
+          2.7
+        ],
+        4500,
+        [
+          1,
+          0.78,
+          0.55
+        ]
+      ],
+      [
+        [
+          6.05,
+          1.1,
+          2.38
+        ],
+        12200,
+        [
+          0.47,
+          0.65,
+          1
+        ]
+      ],
+      [
+        [
+          4.8,
+          3.08,
+          2.7
+        ],
+        23000,
+        [
+          1,
+          0.73,
+          0.4
+        ]
+      ],
+      [
+        [
+          8.2,
+          0.12,
+          1.6
+        ],
+        950,
+        [
+          0.7,
+          0.69,
+          1
+        ]
+      ]
+    ],
+    "frames": 55
+  }
+}
