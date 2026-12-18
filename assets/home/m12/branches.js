@@ -1,7 +1,8 @@
 import { t } from '../content.js';
 import { drawing } from '../skill-art.js';
-import { tasks } from './copy.js';
+import { decisions, tasks } from './copy.js';
 import { actionName, clock, goals, iconFor, media, pad, siteName } from './sequence.js';
+import { createWorkflow } from './workflow.js';
 
 const ns = 'http://www.w3.org/2000/svg';
 const p = (x, y) => ({ x: Math.round(x), y: Math.round(y) });
@@ -44,6 +45,7 @@ export function imageCell(el, run, shot, eye = false) {
 export function growTree(root, seek) {
   const wires = root.querySelector('svg');
   const film = root.querySelector('.mt-film');
+  const workflow = createWorkflow(root, seek, () => layout(current));
   const nodes = new Map(),
     edges = new Map();
   let current,
@@ -154,6 +156,8 @@ export function growTree(root, seek) {
     const { ready, task, changed, decided, event, eventIndex, complete, order, survey } = state;
     set.clear();
     const compact = W < 790 || W / H < 1.52;
+    const inline = !compact && W >= 925 && H >= 298;
+    const showing = workflow.render(run, state, inline);
     root.classList.toggle('small-tree', compact);
     const rootPoint = p(W * 0.5, -3);
     const when = (ms) => (animate ? ms : null);
@@ -180,16 +184,28 @@ export function growTree(root, seek) {
     const done = run.tasks.slice(0, event.done);
     const index = done.length;
     // Only the tasks marked ready by this run's scheduler share the crown.
-    const left = compact ? 0 : index === 0 ? 0.045 : index < 4 ? 0.18 : index < 7 ? 0.263 : 0.35;
-    const right = compact
+    const left = compact
       ? 0
-      : !ready.length
+      : index === 0
         ? 0.045
-        : ready.length <= 2
-          ? 0.19
-          : ready.length <= 3
-            ? 0.24
-            : 0.3;
+        : index < 4
+          ? 0.18
+          : index < 7
+            ? 0.263
+            : showing
+              ? 0.293
+              : 0.35;
+    const right = inline
+      ? 0.32
+      : compact
+        ? 0
+        : !ready.length
+          ? 0.045
+          : ready.length <= 2
+            ? 0.19
+            : ready.length <= 3
+              ? 0.24
+              : 0.3;
     const center = ((1 + left - right) * W) / 2;
     const space = Math.min(W * (1 - left - right), H * (compact ? 3 : 1.82), compact ? 689 : 994);
     const point = (x, y) => p(center + x * space, H * y);
@@ -202,14 +218,18 @@ export function growTree(root, seek) {
     const pivot = point(0, compact ? 0.191 : 0.213);
     const first = point(changed ? -0.274 : compact ? 0.115 : 0.066, compact ? 0.286 : 0.336);
     const active = changed ? point(compact ? 0.202 : 0.175, compact ? 0.286 : 0.336) : first;
-    const main = point(changed ? 0.17 : compact ? 0.17 : 0.127, compact ? 0.503 : 0.622);
+    const main = showing
+      ? point(0.125, 0.508)
+      : point(changed ? 0.17 : compact ? 0.17 : 0.127, compact ? 0.503 : 0.622);
     const mainW = Math.min(
-      space * (compact ? 0.598 : 0.557),
-      compact ? Math.min(H * 0.56, H * 0.792 - 111) : H * 0.688,
-      515,
+      space * (showing ? 0.658 : compact ? 0.598 : 0.557),
+      showing ? H * 1.01 : compact ? Math.min(H * 0.56, H * 0.792 - 111) : H * 0.688,
+      showing ? 660 : 515,
     );
-    const obs = point(compact ? -0.299 : changed ? -0.278 : -0.309, compact ? 0.501 : 0.556);
-    const eyeW = Math.min(space * 0.245, H * (compact ? 0.238 : 0.254), 189);
+    const obs = showing
+      ? point(-0.362, 0.47)
+      : point(compact ? -0.299 : changed ? -0.278 : -0.309, compact ? 0.501 : 0.556);
+    const eyeW = Math.min(space * 0.245, H * (showing ? 0.365 : compact ? 0.238 : 0.254), 189);
     const source = run.events.find((s) => s.frame === task.choice);
     const eye = decided ? source : event;
     const seenHere = eye.eye && (decided || run.events.find((e) => e.eye === eye.eye).frame >= task.start);
@@ -311,7 +331,7 @@ export function growTree(root, seek) {
               y;
         edge(key, pos, at, 'history', when(40 + i * 18), 0, route);
         const caption = compact ? '' : '<span class="mt-thumb-label">' + tasks[step.id][0] + '</span>';
-        tile(
+        const completed = tile(
           key,
           at,
           w,
@@ -322,7 +342,18 @@ export function growTree(root, seek) {
           'T' + pad(step.id) + ' ' + tasks[step.id][0],
           when(185 + i * 18),
         );
-        if (!compact && rows <= 3 && row < 2) {
+        const replan = showing && step.alt;
+        if (replan) {
+          completed.classList.add('wf-replanned');
+          completed.title = goals[step.id][1] + ' → ' + decisions[step.why][0];
+          completed.setAttribute(
+            'aria-label',
+            completed.getAttribute('aria-label') + ' · ' + completed.title,
+          );
+        } else {
+          completed.removeAttribute('title');
+        }
+        if (!compact && !showing && rows <= 3 && row < 2) {
           const leaves = run.events.filter((e) => e.frame >= step.choice && e.frame < step.end);
           for (const [j, child] of [leaves[0], leaves.at(-1)].entries()) {
             const tip = p(at.x + (j ? 1 : -1) * w * 0.56, at.y + w * 0.58 + H * 0.036);
@@ -343,14 +374,17 @@ export function growTree(root, seek) {
         }
       });
     }
-    if (ready.length) {
+    if (inline) {
+      edge('workflow', rootPoint, p(W * 0.84, H * 0.11), 'history', when(0));
+    }
+    if (ready.length && !showing) {
       const pos = compact
         ? p(Math.min(W - 36, (W * (1 + leftSpan)) / 2), H * 0.827)
-        : p(W * (1 - right * 0.5), H * 0.19);
+        : p(W * (1 - right * 0.5), H * (inline ? 0.245 : 0.19));
       const updated = order
         ? t('Order changed', '顺序调整')
         : t('Also ready', '可执行') + ' <b>' + ready.length + '</b>';
-      edge('ready', rootPoint, pos, order ? 'history' : 'quiet', when(0), 0, rail(pos, 'right'));
+      if (!inline) edge('ready', rootPoint, pos, order ? 'history' : 'quiet', when(0), 0, rail(pos, 'right'));
       put('ready', pos, 'mt-group ' + (order ? 'reordered' : 'idle'), updated, when(130));
       const choices = order
         ? compact
@@ -399,47 +433,58 @@ export function growTree(root, seek) {
       () => seek(task.start),
       t('Replay this task', '从头看本项') + ' · ' + planTime,
     );
-    edge(prefix + '-trunk', head, pivot, 'active', when(85));
-    put(prefix + '-knot', pivot, 'mt-knot', '', when(195));
-    edge(planKey, pivot, first, changed ? 'retired' : 'active', when(160));
-    const preferred = state.first;
-    put(
-      planKey,
-      first,
-      'mt-plan ' + (changed ? 'retired' : 'active'),
-      drawing(state.icon) + '<span>' + preferred + '</span>',
-      when(260),
-      () => seek(task.start),
-      t('Initial plan', '首选方案') + ' · ' + preferred,
-    );
-    if (changed) {
+    if (showing) {
+      edge(prefix + '-video', head, main, 'active', when(95));
+    } else {
+      edge(prefix + '-trunk', head, pivot, 'active', when(85));
+      put(prefix + '-knot', pivot, 'mt-knot', '', when(195));
+      edge(planKey, pivot, first, changed ? 'retired' : 'active', when(160));
+      const preferred = state.first;
       put(
-        prefix + '-obstacle',
-        pivot,
-        'mt-obstacle',
-        '<span>×</span>' + state.obstacle,
-        when(0),
-        () => seek(Math.max(task.start, task.choice - 4 * run.fps)),
-        t('Replay decision', '重看决策') + ' · ' + state.obstacle,
+        planKey,
+        first,
+        'mt-plan ' + (changed ? 'retired' : 'active'),
+        drawing(state.icon) + '<span>' + preferred + '</span>',
+        when(260),
+        () => seek(task.start),
+        t('Initial plan', '首选方案') + ' · ' + preferred,
       );
-      edge(prefix + '-alt', pivot, active, 'active', when(delay));
-      put(
-        prefix + '-alt',
-        active,
-        'mt-plan active',
-        drawing(state.icon) + '<span>' + state.plan + '</span>',
-        when(delay + 200),
-        () => seek(task.choice),
-        state.plan + ' · ' + clock(task.choice / run.fps),
-      );
+      if (changed) {
+        put(
+          prefix + '-obstacle',
+          pivot,
+          'mt-obstacle',
+          '<span>×</span>' + state.obstacle,
+          when(0),
+          () => seek(Math.max(task.start, task.choice - 4 * run.fps)),
+          t('Replay decision', '重看决策') + ' · ' + state.obstacle,
+        );
+        edge(prefix + '-alt', pivot, active, 'active', when(delay));
+        put(
+          prefix + '-alt',
+          active,
+          'mt-plan active',
+          drawing(state.icon) + '<span>' + state.plan + '</span>',
+          when(delay + 200),
+          () => seek(task.choice),
+          state.plan + ' · ' + clock(task.choice / run.fps),
+        );
+      }
+      const branch = prefix + (changed ? '-chosen' : '-original');
+      edge(branch, active, main, 'active', when(delay + 260));
     }
-    const branch = prefix + (changed ? '-chosen' : '-original');
-    edge(branch, active, main, 'active', when(delay + 260));
     place(film, main, mainW);
     if (seenHere) {
       const leaf = run.events.find((e) => e.eye === eye.eye);
       const camera = prefix + '-eye';
-      edge(camera, changed ? first : head, obs, changed ? 'retired' : 'quiet', when(130), changed ? -6 : 18);
+      edge(
+        camera,
+        changed && !showing ? first : head,
+        obs,
+        showing ? 'history' : changed ? 'retired' : 'quiet',
+        when(130),
+        changed ? -6 : 18,
+      );
       const caption =
         '<span class="mt-sight"><svg aria-hidden="true" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h3l2-2h6l2 2h3v10H2z"/><circle cx="10" cy="9" r="3"/></svg>' +
         siteName(eye.site) +
@@ -449,7 +494,7 @@ export function growTree(root, seek) {
         obs,
         eyeW,
         eye.eye - 1,
-        'mt-evidence' + (changed ? ' retired' : ''),
+        'mt-evidence' + (changed && !showing ? ' retired' : ''),
         caption,
         leaf.frame,
         t('Head camera', '头部相机') + ' · ' + siteName(eye.site),
@@ -461,7 +506,7 @@ export function growTree(root, seek) {
     // Real observations arrive one by one. Retain the trace on the abandoned
     // side at a fork and start a separate live trail for the selected plan.
     const side = -1;
-    const spread = Math.min(space * 0.087, H * 0.153);
+    const spread = Math.min(space * (showing ? 0.08 : 0.087), H * 0.153);
     const width = Math.min(space * 0.072, H * 0.096, 60);
     for (const [i, item] of history.entries()) {
       const j = i % 3,

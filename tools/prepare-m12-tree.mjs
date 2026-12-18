@@ -89,7 +89,8 @@ for (const key of keys) {
   const { states, n } = read(key, 'timeline.json');
   const audit = read(key, 'audit.json');
   const { steps } = movies[key];
-  const notes = read(key, 'policy.json').filter(({ q }) => q.event);
+  const policyLog = read(key, 'policy.json');
+  const notes = policyLog.filter(({ q }) => q.event);
   const starts = notes.filter(({ q }) => q.event === 'begin');
   const changes = notes.filter(({ q }) => q.event === 'reschedule');
   assert.equal(n, audit.frames);
@@ -140,6 +141,17 @@ for (const key of keys) {
     const eye = image ? Number(image.match(/eye_(\d+)\.jpg$/)[1]) : 0;
     return { frame, verb, action, eye, site, changes, done, ...(turns && { turns }) };
   });
+  // Preserve the controller's call boundaries. A pick can span reach and
+  // grasp, while two short commands can begin on the same recorded frame.
+  const byFrame = new Map(events.map((event) => [event.frame, event]));
+  for (const { t, q } of policyLog) {
+    if (q.op === 'note') continue;
+    const frame = Math.ceil((Math.round(t * 1000) * fps) / 1000);
+    const event = byFrame.get(frame);
+    assert(event, key + ' has no video event at call frame ' + frame);
+    const item = q.kind || q.load;
+    (event.calls ??= []).push(item ? { op: q.op, item } : { op: q.op });
+  }
   const eyes = Math.max(...events.map((e) => e.eye));
   assert.equal(new Set(events.map((e) => e.eye)).size, eyes + 1);
   const frames = [...new Set([...events.map((e) => e.frame), ...steps.map((t) => t.thumb)])].sort(
@@ -181,7 +193,7 @@ for (const key of keys) {
   else writeFileSync(file, JSON.stringify(data));
   console.log(key, n, 'frames', events.length, 'events', eyes, 'camera images');
 }
-if (!check) {
+if (!check && !args.includes('--index-only')) {
   for (const key of keys) {
     const id = key.split('_')[0];
     const source = join(root, key, 'raw.mp4');

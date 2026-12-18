@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { actionName, autoRate, fromLink, pad, snapshot } from '../assets/home/m12/sequence.js';
+import { issuedCalls, otherRoute } from '../assets/home/m12/workflow.js';
 
 function recording(id) {
   const path = new URL('../assets/home/m12/tree-media/' + id + '.json', import.meta.url);
@@ -10,6 +11,23 @@ function recording(id) {
 
 for (const id of ['deep', 'tall', 'full']) {
   const run = recording(id);
+  test(id + ' exposes only calls issued so far in the current task', () => {
+    const counts = { deep: 187, tall: 183, full: 179 };
+    assert.equal(run.events.flatMap((e) => e.calls ?? []).length, counts[id]);
+    for (const event of run.events) {
+      const scene = snapshot(run, event.frame);
+      const calls = issuedCalls(run, scene);
+      if (scene.survey) {
+        assert.deepEqual(calls, [], 'the initial survey belongs to no task');
+        continue;
+      }
+      assert.ok(calls.every((c) => c.event.frame >= scene.task.start && c.event.frame <= event.frame));
+      assert.deepEqual(
+        calls.filter((c) => c.event === event).map(({ op }) => op),
+        (event.calls ?? []).map(({ op }) => op),
+      );
+    }
+  });
   test(id + ' reconstructs every frame on the same clock, including the survey and final check', () => {
     assert.equal(run.tasks.length, 12);
     assert.equal(new Set(run.tasks.map((t) => t.id)).size, 12);
@@ -55,6 +73,33 @@ for (const id of ['deep', 'tall', 'full']) {
   });
 }
 
+test('the reference recording actually executed each rejected first choice', () => {
+  const full = recording('full');
+  for (const id of ['deep', 'tall']) {
+    for (const task of recording(id).tasks.filter((s) => s.alt)) {
+      const ref = full.tasks.find((s) => s.id === task.id);
+      const calls = otherRoute(full, task.id);
+      assert.equal(ref.alt, false);
+      assert.deepEqual(
+        calls.map(({ op }) => op),
+        ['pick', 'drive', task.id === 8 ? 'wipe' : 'put'],
+      );
+      assert.ok(calls.every((c) => c.event.frame >= ref.choice && c.event.frame < ref.end));
+    }
+  }
+  assert.equal(otherRoute(full, 15)[0].item, 'lid');
+  assert.deepEqual(otherRoute(recording('deep'), 15), []);
+});
+
+test('a rejected bin does not create a second attempt to put down the can', () => {
+  const run = recording('deep');
+  const t = run.tasks.find((s) => s.id === 10);
+  const at = (f) => issuedCalls(run, snapshot(run, f)).map((c) => c.op);
+  assert.deepEqual(at(t.choice - 1), ['drive', 'observe']);
+  assert.deepEqual(at(t.choice), ['drive', 'observe', 'drive']);
+  assert.equal(at(t.end - 1).filter((op) => op === 'put').length, 1);
+});
+
 test('the desk changes scheduling, the missing lid changes only the tool', () => {
   const deep = recording('deep');
   const desk = deep.tasks.find((t) => t.id === 29);
@@ -89,7 +134,10 @@ test('automatic playback preserves turns and arm motion at recorded speed', () =
 
 test('straight travel accelerates only outside the turn and decision windows', () => {
   const task = { choice: 400 };
-  for (const [verb, rate] of [['navigate', 4], ['carry', 2]]) {
+  for (const [verb, rate] of [
+    ['navigate', 4],
+    ['carry', 2],
+  ]) {
     const event = { verb, turns: [[50, 120]] };
     assert.equal(autoRate(task, 49, 25, event), rate);
     assert.equal(autoRate(task, 50, 25, event), 1);
