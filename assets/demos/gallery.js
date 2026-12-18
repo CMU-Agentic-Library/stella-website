@@ -1,10 +1,10 @@
 (() => {
   const root = document.getElementById('demos');
-  const scene = root.querySelector('.scene');
+  const scene = document.querySelector('#simulation .scene');
   const image = scene.querySelector('img');
   const zh = document.documentElement.lang.startsWith('zh');
   const local = (en, cn) => zh ? cn : en;
-  const angle = root.querySelector('.angle');
+  const angle = scene.querySelector('.angle');
   const initial = {src: image.src, alt: image.alt};
   angle.addEventListener('click', () => {
     const overhead = scene.classList.toggle('overhead');
@@ -18,6 +18,13 @@
   const title = dialog.querySelector('#film-title');
   const entries = [...root.querySelectorAll('a.take')];
   const grid = root.querySelector('.takes');
+  const language = document.querySelector('.language');
+  language.addEventListener('click', () => {
+    const bounds = root.getBoundingClientRect();
+    const line = Math.min(innerHeight / 2, 320);
+    if (bounds.top <= line && bounds.bottom > line) language.hash = 'demos';
+  });
+  let reveal = () => {};
   if (entries.length > 3) {
     const more = document.createElement('button');
     more.type = 'button';
@@ -30,6 +37,7 @@
         ? local('Show fewer episodes', '收起视频')
         : local('View all ' + entries.length + ' episodes', '查看全部 ' + entries.length + ' 段视频');
     }
+    reveal = () => expand(true);
     expand(false);
     more.addEventListener('click', () => {
       const wasOpen = more.getAttribute('aria-expanded') === 'true';
@@ -162,12 +170,19 @@
     video.pause();
     video.removeAttribute('src');
     video.load();
-    if (route()) history.replaceState(null,'',back || '#demos');
+    if (route()) {
+      history.replaceState(null,'',back || '#demos');
+      if (!back) root.scrollIntoView({block:'start', behavior:'instant'});
+    }
+    back = null;
     active=null;
   });
   function restore() {
     const link=route();
-    if (link) show(link,false);
+    if (link) {
+      if (entries.indexOf(link) >= 3) reveal();
+      show(link,false);
+    }
     else if (dialog.open) dialog.close();
   }
   window.addEventListener('hashchange',restore);

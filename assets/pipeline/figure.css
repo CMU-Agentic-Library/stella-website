@@ -80,12 +80,10 @@ body:has(.pipeline-dialog[open]){overflow:hidden}
  .pipeline-case p{font-size:15px}
  .pipeline-case img{height:120px}
  .pipeline-tabs button{font-size:16px;padding:16px 0}
- .mast nav{gap:20px}
  .pot-scores td i{width:60%}
 }
 @media(max-width:740px){
  #pipeline{margin-top:42px;scroll-margin-top:78px}
- .mast nav{gap:clamp(9px,3.1vw,16px);flex-wrap:nowrap}
  .pipeline-head.catalog-heading{gap:6px}
  .pipeline-actions :is(a,button){padding:9px}
  .pipeline-actions span{display:none}
@@ -115,8 +113,6 @@ body:has(.pipeline-dialog[open]){overflow:hidden}
  .brief-heading{margin-top:32px}
 }
 @media(max-width:420px){
- .mast nav a,.language{font-size:13px}
- .mast-inner{padding:0 12px}
  .pipeline-head .sec-num{display:none}
  .pipeline-case h4{font-size:16px}
  .triptych{padding:0 12px}
