@@ -51,6 +51,10 @@ For scored episodes, the highest matching final-state tier for the recorded layo
 If no tier matches, the score is zero.
 The videos use accelerated playback and captions summarize the decisions.
 T07 replays the recorded actions with MALO’s updated appearance.
+The [breakfast interaction](https://cmu-agentic-library.github.io/stella-website/#question) uses a separate Blender reenactment of the manual door prototype.
+Its [25 transparent frames](../assets/home/hinge/) use the pot and lid from T07 `microwave_holds_pot`, seed 10.
+The hinge travels from 0 to 1.4 radians. The decision changes at frame 12.
+The replay links retain the button-operated door and the timestamps of the original run.
 Both T15 recordings use seed 18 and retain simulator state across a client reconnect.
 
 The illustrated T15 sequence uses staged actions and retargeted MuJoCo reference motion from seed 10.

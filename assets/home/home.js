@@ -1,5 +1,5 @@
 import { mountStage } from './stage.js';
-import { mountDecision } from './decision.js';
+import { mountDecision } from './decision.js?v=manual-door';
 import { zh, t, base, home, scene, catalog, episodes, previews, steps, situations, substitutions } from './content.js';
 import { setupFilms } from './player.js';
 

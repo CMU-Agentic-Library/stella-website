@@ -222,7 +222,15 @@ main .decision {
 .appliance {
   background: radial-gradient(ellipse at 54% 44%, #fff, transparent 70%);
 }
+.fork img.door-thumb {
+  background: linear-gradient(145deg, #f0eee8, #d5d1c9);
+  object-fit: contain;
+}
+.appliance-view:active { cursor: grabbing; }
 .appliance-view {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
   display: flex;
   width: 100%;
   filter: drop-shadow(0 16px 14px #25201027);
