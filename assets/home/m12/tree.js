@@ -112,6 +112,7 @@ export function createTree(chooseMission) {
   const track = q('.mt-track'),
     clockLabel = q('.mt-clock'),
     rateLabel = q('.mt-speed span');
+  speed.value = '8';
   video.muted = true;
   let run,
     scene,

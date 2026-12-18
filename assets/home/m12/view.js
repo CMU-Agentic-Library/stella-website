@@ -49,7 +49,7 @@ function markup() {
           <button class="m12-play"></button>
           <span class="m12-clock"></span>
           <input class="m12-seek" aria-label="${t('Playback position', '播放位置')}" type="range" min="0" value="0" step="1">
-          <select aria-label="${t('Playback speed', '播放速度')}"><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+          <select aria-label="${t('Playback speed', '播放速度')}"><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8" selected>8×</option></select>
           <button class="m12-expand" aria-label="${t('Full screen', '全屏')}">${svg('M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6')}</button>
         </div>
       </div>
