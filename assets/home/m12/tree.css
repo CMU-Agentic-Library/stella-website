@@ -1,3 +1,4 @@
+@import './workflow.css';
 /* Continuous M12 uses the same mission root, agent summary and paper as the episode trees. */
 .mt-tree {
   width: min(94%, 2080px, 181svh);
@@ -28,6 +29,7 @@
 }
 .mt-meta small a {
   margin-left: 1em;
+  white-space: nowrap;
   font-weight: 550;
   color: var(--ochre);
 }
@@ -940,6 +942,24 @@
   background: transparent;
 }
 @media (max-width: 520px) {
+  .mt-tree .tree-root h1 span {
+    display: block;
+  }
+  .mt-meta {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .mt-meta small {
+    text-align: left;
+    order: 0;
+  }
+  .mt-legend {
+    grid-column: 1/-1;
+    justify-content: space-between;
+  }
+  .mt-count {
+    font-size: 10px;
+  }
   .small-tree .mt-plan {
     font-size: max(10.5px, 2.7vw);
     padding-inline: 0.5em;
@@ -952,6 +972,18 @@
   }
   .small-tree .mt-plan.retired {
     max-width: 44%;
+  }
+}
+@media (max-width: 365px) {
+  .mt-legend .wf-open svg,
+  .mt-watch svg {
+    display: none;
+  }
+  .mt-legend {
+    gap: 0.35em;
+  }
+  .mt-count {
+    font-size: 9px;
   }
 }
 

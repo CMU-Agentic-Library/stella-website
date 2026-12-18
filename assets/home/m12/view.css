@@ -1,3 +1,4 @@
+@import './points.css';
 /* The continuous dinner run shares the landing page's mission chooser and player controls. */
 .m12-entry {
   display: inline-flex;

@@ -1,5 +1,9 @@
 import { t } from '../content.js';
 
+export const fixedSpeedOptions = [1, 2, 4, 8, 12, 16]
+  .map((rate) => `<option value="${rate}"${rate === 8 ? ' selected' : ''}>${rate}×</option>`)
+  .join('');
+
 // Bilingual summaries indexed by controller decisions. No agent transcript or benchmark score.
 export const openings = {
   deep: t('Desk occupied', '书桌被占'),

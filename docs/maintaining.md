@@ -47,6 +47,14 @@ The dinner, morning and play walkthroughs connect separate episodes, each with i
 Each continuous MuJoCo recording preserves the scene across tasks.
 Its completion counter reflects the simulation’s own final checks.
 
+The M12 player also shows demo points, separate from STELLA evaluation.
+Each completed task adds 100 points and each recorded controller call during a task costs one point.
+An observation counts as a call, while switching plans carries no extra charge.
+The opening survey and closing commands are outside the task intervals.
+Intervals include their start frame and exclude their end frame, so the next task can incur a cost on the same frame as a completion.
+Both players reconstruct this display from the [recorded timelines](../assets/home/m12/tree-media/) and [point calculation](../assets/home/m12/points.js).
+The sum in the Isaac Sim score sheet covers only the selected episodes.
+
 ## Updating assets
 
 Run generators only when refreshing media.

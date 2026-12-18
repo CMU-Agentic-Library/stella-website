@@ -1112,6 +1112,237 @@ body.paused .showcase :is(.joint, .task-leaf, .moment, .snap, .off-path, .bough,
 .mission-sheet[data-type='runs'] {
   width: min(94vw, 922px);
 }
+.results-entry {
+  gap: 0.42em;
+  min-height: 2.4em;
+  font-weight: 570;
+  white-space: nowrap;
+}
+.results-entry[hidden],
+.reading .results-entry,
+.open .results-entry {
+  display: none;
+}
+.results-entry:hover,
+.results-back:hover {
+  color: var(--ochre);
+}
+.results-entry svg {
+  color: var(--ochre);
+}
+.mission-sheet[data-type='results'] .sheet-top {
+  padding-block: 1.15em 0.3em;
+}
+.results-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35em;
+}
+.results-meta span {
+  color: var(--ochre);
+  font-size: 0.88em;
+}
+.results-meta strong {
+  margin-left: 0.35em;
+  font: 640 1.26em var(--mono);
+}
+.results-source {
+  color: var(--dim);
+  font-size: 0.9em;
+}
+.results-summary {
+  display: flex;
+  margin: 1em 0 0.7em;
+  padding: 0.85em 0;
+  background: #ffebaa;
+  border-radius: 0.7em;
+}
+.results-summary span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  gap: 0.6em;
+  font-weight: 500;
+}
+.results-summary span + span {
+  border-left: 1px solid #dabc60;
+}
+.results-summary b {
+  font: 610 1.85em/1 var(--ui);
+}
+.results-note {
+  color: var(--dim);
+  line-height: 1.5;
+  font-size: 0.9em;
+  margin-bottom: 1.15em;
+}
+.mission-sheet[data-type='results'] {
+  --score-column: 10em;
+  --calls-column: 6.6em;
+  --row-columns: minmax(0, 1fr) var(--calls-column) var(--score-column);
+  padding-bottom: 1em;
+  font-size: clamp(15px, min(1.1vw, 2svh), 18px);
+}
+.results-labels,
+.result-row button {
+  display: grid;
+  grid-template-columns: var(--row-columns);
+  text-align: left;
+}
+.results-labels {
+  padding-bottom: 0.45em;
+}
+.results-labels span {
+  font-size: 0.81em;
+  color: var(--dim);
+}
+.results-labels span:nth-child(2),
+.result-calls {
+  text-align: center;
+}
+.results-labels span:last-child {
+  padding-right: 1.7em;
+  text-align: right;
+}
+.result-row {
+  display: flex;
+  border-top: 1px solid var(--line);
+  align-items: center;
+  gap: 0.9em;
+  min-height: 3.25em;
+}
+.result-row:is(:hover, :focus-within) {
+  background: #fff2c8;
+}
+.result-row a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.result-row img {
+  width: 4em;
+  height: 2.25em;
+  object-fit: cover;
+  border-radius: 0.35em;
+  filter: brightness(0.72);
+}
+.result-row .play {
+  position: absolute;
+  color: white;
+  border-width: 5px 0 5px 8px;
+}
+.result-row a:hover img {
+  filter: brightness(0.95);
+}
+.result-row button {
+  flex: 1;
+  min-width: 0;
+  align-self: stretch;
+  font-weight: 530;
+  scroll-margin-top: 4em;
+}
+.result-name small,
+.result-calls {
+  font: 450 0.86em var(--mono);
+  color: var(--dim);
+}
+.result-name small {
+  margin-right: 0.42em;
+}
+.result-value {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75em;
+  font: 620 0.98em var(--mono);
+}
+.result-value i {
+  flex: 1;
+  background: #e5e2d7;
+  border-radius: 5px;
+  height: 0.45em;
+}
+.result-value i::before {
+  content: '';
+  display: block;
+  width: calc(100% * var(--earned));
+  height: 100%;
+  border-radius: inherit;
+  background: #efb11a;
+}
+.result-value::after {
+  content: '›';
+  color: var(--dim);
+  font: 480 1.15em var(--ui);
+  margin-right: 0.2em;
+}
+.results-back {
+  font-weight: 550;
+  color: var(--ochre);
+  white-space: nowrap;
+  min-height: 2.2em;
+}
+.result-outcome {
+  margin-top: 1em;
+}
+.result-outcome + .rule {
+  margin-top: 0.75em;
+  font-size: 0.93em;
+}
+@media (max-width: 610px) {
+  .mission-sheet[data-type='results'] {
+    --calls-column: 4em;
+    --score-column: 5em;
+  }
+  .result-row {
+    gap: 0.55em;
+    min-height: 3.6em;
+  }
+  .result-row img {
+    width: 3.2em;
+    height: 2.15em;
+  }
+  .result-name small {
+    display: block;
+  }
+  .result-name {
+    font-size: 0.92em;
+  }
+  .result-value i {
+    display: none;
+  }
+  .result-value {
+    gap: 0.4em;
+  }
+  .results-summary span {
+    gap: 0.33em;
+    font-size: 0.85em;
+    flex-direction: column;
+  }
+  .results-labels span:last-child {
+    padding-right: 0.35em;
+  }
+  .sheet-top:has(.results-back) {
+    gap: 0.35em;
+  }
+  .sheet-top .results-back {
+    font-size: 0.88em;
+  }
+}
+@media (max-width: 450px) {
+  .tools .jump {
+    display: none;
+  }
+}
+@media (max-width: 410px) {
+  .results-entry svg {
+    display: none;
+  }
+}
 .mission-sheet::backdrop {
   background: #211a13a8;
 }

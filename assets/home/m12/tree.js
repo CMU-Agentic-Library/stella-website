@@ -1,8 +1,9 @@
 import { t, agentMark } from '../content.js';
 import { bookmark } from '../bookmark.js';
 import { drawing } from '../skill-art.js';
-import { openings, tasks, verbs } from './copy.js';
+import { fixedSpeedOptions, openings, tasks, verbs } from './copy.js';
 import { growTree, imageCell } from './branches.js';
+import { createPoints } from './points.js';
 import {
   actionName,
   approaching,
@@ -13,6 +14,7 @@ import {
   iconFor,
   media,
   pad,
+  recording,
   snapshot,
 } from './sequence.js';
 
@@ -44,11 +46,11 @@ function markup() {
         <div class="comment" role="group" aria-label="${t('Summary of recorded policy decisions', '实录中的控制器决策摘要')}"><div class="speaker-line"><b>Robot use agent (Your VLM)</b><span class="mt-state"></span></div>
         <p class="reason"></p></div>
       </div>
-      <div class="controls">
+      <div class="mt-tools"><div class="controls">
         ${button('back-run', t('Previous task', '上一项任务'), arrow)}
         <label class="mt-pick mt-current"><span></span>${chevron}<select aria-label="${t('Jump to task', '跳转到任务')}"></select></label>
         ${button('next-run', t('Next task', '下一项任务'), arrow)}
-      </div>
+      </div></div>
     </div>
     <div class="mt-crown" role="group" aria-label="${t('Recorded mission tree', '连续任务执行树')}">
       <svg class="mt-links" aria-hidden="true"></svg>
@@ -73,15 +75,9 @@ function markup() {
         <input type="range" aria-label="${t('Recording position', '实录进度')}" min="0" step="1" value="0">
         <output hidden></output>
       </div>
-      <label class="mt-pick mt-speed"><span></span>${chevron}<select aria-label="${t('Playback speed', '播放速度')}">${opts(
-        [
-          ['auto', t('Auto', '自动')],
-          ['1', '1×'],
-          ['2', '2×'],
-          ['4', '4×'],
-          ['8', '8×'],
-        ],
-      )}</select></label>
+      <label class="mt-pick mt-speed"><span></span>${chevron}<select aria-label="${t('Playback speed', '播放速度')}">
+        <option value="auto">${t('Auto', '自动')}</option>${fixedSpeedOptions}
+      </select></label>
       ${button('mt-watch', t('Replay this decision', '重看本项决策'), forkIcon + '<b>' + t('See decision', '看决策') + '</b>')}
     </div>
     <div class="mt-meta">
@@ -89,18 +85,19 @@ function markup() {
         <label class="mt-pick mt-runs"><span></span>${chevron}<select aria-label="${t('Switch recorded run', '切换实录开局')}">${opts(Object.entries(openings))}</select></label>
         <span class="mt-count"></span>
       </div>
-      <small>${t('MuJoCo · Rule-based controller · Unscored', 'MuJoCo · 规则控制器实录 · 不计分')}<a href="#pipeline">${t('See scored runs', '看计分实录')} ↓</a></small>
+      <small>${t('MuJoCo · Rule-based demo · Unranked', 'MuJoCo · 规则控制器 · 不计入基准')}<a href="#pipeline">${t('T15 scores', 'T15 计分示例')} ↓</a></small>
       <a href="#skill-graph">${t('Skill graph', '技能关系图')} ↓</a>
     </div>
   </div>`;
 }
 
-export function createTree(chooseMission) {
+export function createTree(chooseMission, show) {
   const element = document.createElement('div');
   element.className = 'showcase mt-tree';
   element.innerHTML = markup();
   element.inert = true;
   const q = (s) => element.querySelector(s);
+  const points = createPoints(q('.mt-tools'), show);
   const video = q('video'),
     scrub = q('input'),
     speed = q('.mt-speed select'),
@@ -112,7 +109,6 @@ export function createTree(chooseMission) {
   const track = q('.mt-track'),
     clockLabel = q('.mt-clock'),
     rateLabel = q('.mt-speed span');
-  speed.value = '8';
   video.muted = true;
   let run,
     scene,
@@ -199,9 +195,10 @@ export function createTree(chooseMission) {
     q('.back-run').disabled = survey;
     q('.next-run').disabled = index === run.tasks.length - 1;
     element.dataset.reordered = scene.order ? 'true' : 'false';
+    const progress = event.done + '/' + run.tasks.length;
     q('.mt-count').textContent = t(
-      event.done + ' done · ' + event.changes + (event.changes === 1 ? ' fallback' : ' fallbacks'),
-      '已完成 ' + event.done + ' 项 · 改用备选 ' + event.changes + ' 次',
+      progress + ' done · ' + event.changes + (event.changes === 1 ? ' fallback' : ' fallbacks'),
+      '已完成 ' + progress + ' · 改用备选 ' + event.changes + ' 次',
     );
     const cue = decided
       ? t('Replay decision', '重看决策')
@@ -219,6 +216,7 @@ export function createTree(chooseMission) {
     if (changed || snap) {
       const before = scene;
       scene = snapshot(run, frame);
+      points(run, frame);
       const { event, task, changed: replanned, complete } = scene;
       element.dataset.event = scene.eventIndex;
       const newPhase =
@@ -317,14 +315,7 @@ export function createTree(chooseMission) {
     video.pause();
     loading = true;
     try {
-      if (!cache.has(id)) {
-        const r = await fetch(media(id, '.json'));
-        if (!r.ok) throw Error('M12 timeline ' + id + ' unavailable');
-        const data = await r.json();
-        if (data.id !== id || data.tasks?.length !== 12 || data.events?.[0]?.frame !== 0)
-          throw Error('Invalid M12 recording');
-        cache.set(id, data);
-      }
+      if (!cache.has(id)) cache.set(id, await recording(id));
       if (token !== loadToken) return;
       loading = false;
       const data = cache.get(id);
