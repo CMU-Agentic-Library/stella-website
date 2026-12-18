@@ -1,7 +1,7 @@
 (() => {
   const root = document.getElementById('pipeline');
   const tabs = [...root.querySelectorAll('.pipeline-tabs button')];
-  const panels = [...root.querySelectorAll('.pipeline-panels img')];
+  const panels = tabs.map(button => document.getElementById(button.getAttribute('aria-controls')));
   function select(index) {
     tabs.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === index));
@@ -24,9 +24,7 @@
     if (rect.top > line || rect.bottom < line) return;
     const target = new URL(language.href);
     target.hash = 'pipeline';
-    if (tabs[0].offsetWidth) {
-      target.searchParams.set('panel', tabs.find(button => button.getAttribute('aria-pressed') === 'true').dataset.panel);
-    }
+    target.searchParams.set('panel', root.querySelector('[aria-pressed=true]').dataset.panel);
     language.href = target.href;
   });
 
@@ -50,7 +48,7 @@
   }
   for (const button of root.querySelectorAll('[data-expand]')) {
     button.addEventListener('click', () => {
-      picture.src = root.querySelector('.pipeline-wide img').src;
+      picture.src = picture.dataset.src;
       dialog.showModal();
       resize(innerWidth < 700 ? 300 : 100);
       scroll.scrollTo(0, 0);

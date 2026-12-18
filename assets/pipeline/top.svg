@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-75 -50 150 100" stroke-linejoin="round" stroke-linecap="round">
+<g id="grasp-top" transform="translate(0 0)">
+<rect x="-17" y="-3" width="34" height="35" rx="2" fill="#ffd698" stroke="#1e2943" stroke-width="2.4"/>
+<path d="M-17-3L-8-10H26L17-3Z" stroke="#1e2943" stroke-width="2" fill="#ffedc7" />
+<path d="M17-3l9-7v35l-9 7Z" stroke="#1e2943" stroke-width="2" fill="#dba369" />
+<g id="jaws-top" transform="translate(4 -20) rotate(0) scale(1.08)">
+<rect x="-10" y="-17" width="20" height="16" rx="3" fill="#bfc9da" stroke="#1e2943" stroke-width="2.6"/>
+<rect x="-31" y="-8" width="62" height="18" rx="4" fill="#6b81a4" stroke="#1e2943" stroke-width="2.5"/>
+<path d="M-26 10v24h7V10Z" stroke="#1e2943" stroke-width="2.5" fill="#e2eaf6" />
+<path d="M-17 25v9" stroke="#6043ac" stroke-width="4" fill="none" />
+<path d="M26 10v24h-7V10Z" stroke="#1e2943" stroke-width="2.5" fill="#e2eaf6" />
+<path d="M17 25v9" stroke="#6043ac" stroke-width="4" fill="none" />
+</g>
+</g>
+</svg>

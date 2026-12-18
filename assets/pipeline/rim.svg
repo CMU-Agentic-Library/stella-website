@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-75 -50 150 100" stroke-linejoin="round" stroke-linecap="round">
+<g id="grasp-rim" transform="translate(0 0)">
+<path d="M-48-1Q-42 36-12 36T25-1Z" stroke="#1e2943" stroke-width="2.5" fill="#72baad" />
+<ellipse cx="-11" cy="-1" rx="36.5" ry="8" fill="#e1f9f8" stroke="#1e2943" stroke-width="2.5"/>
+<g id="jaws-rim" transform="translate(24 -19) rotate(0) scale(0.71)">
+<rect x="-10" y="-17" width="20" height="16" rx="3" fill="#bfc9da" stroke="#1e2943" stroke-width="2.6"/>
+<rect x="-31" y="-8" width="62" height="18" rx="4" fill="#6b81a4" stroke="#1e2943" stroke-width="2.5"/>
+<path d="M-26 10v24h7V10Z" stroke="#1e2943" stroke-width="2.5" fill="#e2eaf6" />
+<path d="M-17 25v9" stroke="#6043ac" stroke-width="4" fill="none" />
+<path d="M26 10v24h-7V10Z" stroke="#1e2943" stroke-width="2.5" fill="#e2eaf6" />
+<path d="M17 25v9" stroke="#6043ac" stroke-width="4" fill="none" />
+</g>
+</g>
+</svg>

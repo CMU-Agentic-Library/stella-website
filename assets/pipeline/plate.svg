@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-14 -125 254 154" stroke-linejoin="round" stroke-linecap="round">
+<g id="scene-1" transform="translate(0 0)">
+<path d="M0 0h224v18H0Z" stroke="#a9b0c1" stroke-width="2" fill="#d0d7e3" />
+<path d="M0 0l24-94h200v94Z" stroke="#a9b0c1" stroke-width="2" fill="#edf1f7" />
+<g id="pot-1" transform="translate(64 -67)">
+<ellipse cx="0" cy="48" rx="63" ry="12" fill="#d9dce6" stroke="none" stroke-width="2"/>
+<path d="M-48 4H-69Q-82 19-46 19M48 4H69Q82 19 46 19" stroke="#1e2943" stroke-width="3" fill="#f3b961" />
+<path d="M-54 0Q-52 39-42 44Q0 62 42 44Q53 37 54 0Z" stroke="#1e2943" stroke-width="3" fill="#7594bc" />
+<path d="M-44 7L-40 35M-32 12L-29 39" stroke="#bed8f7" stroke-width="5" fill="none" />
+<ellipse cx="0" cy="0" rx="54" ry="17" fill="#3d4f71" stroke="#1e2943" stroke-width="3"/>
+<ellipse cx="0" cy="3" rx="47" ry="12" fill="#eda466" stroke="#1e2943" stroke-width="2"/>
+<ellipse cx="-20" cy="4" rx="6" ry="2.4" fill="#ffe3ae" stroke="none" stroke-width="2"/>
+<ellipse cx="3" cy="-2" rx="6" ry="2.4" fill="#ffe3ae" stroke="none" stroke-width="2"/>
+<ellipse cx="19" cy="8" rx="6" ry="2.4" fill="#ffe3ae" stroke="none" stroke-width="2"/>
+<path d="M-20 -22q-7-6 0-14t0-13" stroke="#97a3b8" stroke-width="3" fill="none" />
+<path d="M0 -22q-7-6 0-14t0-13" stroke="#97a3b8" stroke-width="3" fill="none" />
+<path d="M20 -22q-7-6 0-14t0-13" stroke="#97a3b8" stroke-width="3" fill="none" />
+</g>
+<g id="plate-1" transform="translate(169 -6)">
+<ellipse cx="2" cy="8" rx="55" ry="16" fill="#c3ced7" stroke="none" stroke-width="2"/>
+<path d="M-54 0Q-50 24 0 24T54 0" stroke="#1e2943" stroke-width="2.7" fill="#c3d3e9" />
+<ellipse cx="0" cy="0" rx="54" ry="18" fill="#fff" stroke="#1e2943" stroke-width="3"/>
+<ellipse cx="0" cy="0" rx="36" ry="11" fill="#f2f6fc" stroke="#7e95bc" stroke-width="2"/>
+<path d="M-26-1Q-18-7 8-6" stroke="#d3deed" stroke-width="3" fill="none" />
+</g>
+<path d="M171 -42 Q154 -101 119 -88" stroke="#7042c3" stroke-width="4" fill="none" stroke-dasharray="6 6"/>
+<path d="M111 -84l19 2-6-15Z" stroke="none" stroke-width="0" fill="#7042c3" />
+</g>
+</svg>
