@@ -1,19 +1,9 @@
 import { t } from '../content.js';
-import { drawing } from '../skill-art.js';
-import { actionName, clock, iconFor, media, pad } from './sequence.js';
+import { actionName, callTarget, clock, media, pad } from './sequence.js';
 import { decisions, openings } from './copy.js';
 
-const fork =
-  '<svg aria-hidden="true" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6v10M5 9c0 5 12 0 12 5v2"/><circle cx="5" cy="4" r="2.4"/><circle cx="5" cy="18" r="2.4"/><circle cx="17" cy="18" r="2.4"/></svg>';
-const icon = {
-  pick: 'pick',
-  put: 'place',
-  drive: 'navigate',
-  observe: 'look',
-  wipe: 'wipe',
-  stow: 'tuck',
-  finish: 'stop',
-};
+const terminal =
+  '<svg aria-hidden="true" viewBox="0 0 22 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 4.5 4.5L5 14m6.5 0h5"/></svg>';
 
 // Restrict the trace to issued commands, including commands sharing a frame.
 // A rejected goal never creates a fictitious call or a failure.
@@ -72,7 +62,7 @@ async function preview(link, id) {
       line.className = 'wf-sample';
       line.innerHTML = '<code></code><span></span><time></time>';
       line.firstChild.textContent = call.op;
-      line.children[1].textContent = labelFor(call);
+      line.children[1].textContent = callTarget(call);
       line.lastChild.textContent = clock(call.event.frame / run.fps);
       tip.append(line);
     }
@@ -86,10 +76,10 @@ async function preview(link, id) {
 export function createWorkflow(root, seek, redraw) {
   const panel = document.createElement('aside');
   const mobile = document.createElement('button');
-  const title = t('Workflow', '执行树');
+  const title = t('Terminal', '终端');
   mobile.type = 'button';
   mobile.className = 'wf-open';
-  mobile.innerHTML = fork + title;
+  mobile.innerHTML = terminal + title;
   mobile.setAttribute('aria-controls', 'workflow');
   root.closest('.mt-tree').querySelector('.mt-legend').append(mobile);
   panel.className = 'wf';
@@ -97,7 +87,7 @@ export function createWorkflow(root, seek, redraw) {
   panel.setAttribute('aria-label', t('Recorded controller calls', '控制器实际调用'));
   panel.innerHTML = `
     <div class="wf-tabs">
-      <button type="button" class="wf-trace">${fork}${title} <b></b></button>
+      <button type="button" class="wf-trace">${terminal}${title} <b></b></button>
       <button type="button" class="wf-ready"></button>
       <button type="button" class="wf-close" aria-label="${t('Close', '关闭')}">×</button>
     </div>
@@ -180,31 +170,32 @@ export function createWorkflow(root, seek, redraw) {
       lastKey = key;
       lastCall = null;
       const at = decided && !earlier ? task.choice : task.start;
+      const revised = changed && !earlier;
       const summary = earlier
         ? t('Before decision', '决策前')
-        : changed
+        : revised
           ? obstacle
           : decided
-            ? t('Plan confirmed', '沿用原计划')
-            : t('First choice', '原计划');
+            ? t('Confirmed', '已确认')
+            : t('Plan', '计划');
       log.classList.toggle('wf-past', earlier);
       decision.innerHTML = `
         <div class="wf-top">
-        <button class="wf-observe" type="button" data-frame="${at}">
-          ${drawing('look')}<strong>${summary}</strong><time>${clock(at / run.fps)}</time>
-        </button>
-        ${decided && prior.length ? `<button type="button" class="wf-prior">${earlier ? t('Back to decision', '返回决策') : t(prior.length + ' earlier', '此前 ' + prior.length + ' 次')}</button>` : ''}
+          <button class="wf-observe" type="button" data-frame="${at}">
+            <i aria-hidden="true">${revised ? '!' : '#'}</i><span>${summary}</span><time>${clock(at / run.fps)}</time>
+          </button>
+          ${decided && prior.length ? `<button type="button" class="wf-prior">${earlier ? t('Back', '返回决策') : t(prior.length + ' earlier', '此前 ' + prior.length + ' 次')}</button>` : ''}
         </div>
-        <div class="wf-split">
-          <button type="button" class="wf-plan" data-frame="${at}">${drawing(scene.icon)}${earlier ? first : plan}</button>
-          ${
-            changed && !earlier
-              ? `<a class="wf-skipped" href="#tree-m12/full/T${pad(task.id)}/choice"
+        ${
+          revised
+            ? `<a class="wf-skipped" href="#tree-m12/full/T${pad(task.id)}/choice"
             aria-label="${t('Not used here. Watch in Fully stocked', '本局未采用，查看物品齐全开局')} · ${first}">
-            <s>${first}</s><small>${openings.full} ↗</small></a>`
-              : ''
-          }
-        </div>`;
+            <i aria-hidden="true">−</i><s>${first}</s><small>${openings.full} ↗</small></a>`
+            : ''
+        }
+        <button type="button" class="wf-plan" data-frame="${at}">
+          <i aria-hidden="true">${revised ? '+' : '›'}</i>${earlier ? first : plan}
+        </button>`;
       const other = q('.wf-skipped');
       if (other) {
         other.onpointerenter = other.onfocus = () => preview(other, task.id);
@@ -230,9 +221,9 @@ export function createWorkflow(root, seek, redraw) {
         row.dataset.op = op;
         const label = labelFor(call);
         row.title = [op, item, label, t('Replay', '回看')].filter(Boolean).join(' · ');
-        row.innerHTML = drawing(icon[op] ?? iconFor(event.verb)) + '<code></code><span></span><time></time>';
+        row.innerHTML = '<time></time><i aria-hidden="true">&gt;</i><code></code><span></span>';
         row.querySelector('code').textContent = op;
-        row.querySelector('span').textContent = label;
+        row.querySelector('span').textContent = callTarget(call);
         row.querySelector('time').textContent = clock(event.frame / run.fps);
         log.append(row);
       }

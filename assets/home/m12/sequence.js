@@ -75,6 +75,26 @@ const objects = {
   深盘: 'soup plate',
 };
 export const siteName = (name) => (zh ? name : places[name]);
+const inspectionSite = (action) => action.match(/^前往(.+)查看$/)?.[1] ?? action.match(/^查看(.+)$/)?.[1];
+const objectOf = (action) => action.replace(/^(对准|伸臂靠近|夹起|放下|放低|提起)/, '');
+
+// Keep the terminal's readable destinations distinct from raw controller arguments.
+export function callTarget({ op, event }) {
+  const { action, verb } = event;
+  if (op === 'stow') return t('arm', '机械臂');
+  if (op === 'finish') return t('complete', '完成');
+  if (op === 'wipe') return siteName('岛台');
+  const destination = inspectionSite(action);
+  if (destination) return siteName(destination);
+  const carry = action.match(/^把(.+)送到(.+)$/);
+  const object = carry ? carry[1] : objectOf(action);
+  const name = zh ? object : objects[object];
+  if (!name) return actionName(event);
+  if (carry) return name + ' → ' + siteName(carry[2]);
+  if (verb === 'align') return t('align ', '对准') + name;
+  return name;
+}
+
 export function actionName(event) {
   const { verb, action } = event;
   if (zh) return action;
@@ -83,13 +103,13 @@ export function actionName(event) {
   if (action === '松爪并收臂') return 'Release and retract';
   if (action === '沿岛台往返擦拭') return 'Wipe back and forth';
   if (action === '收回机械臂') return 'Retract the arm';
-  const dest = action.match(/^前往(.+)查看$/)?.[1] ?? action.match(/^查看(.+)$/)?.[1];
+  const dest = inspectionSite(action);
   if (dest) return (verb === 'navigate' ? 'To ' : 'Inspect ') + places[dest].toLowerCase();
   if (verb === 'carry') {
     const [, obj, where] = action.match(/^把(.+)送到(.+)$/);
     return objects[obj][0].toUpperCase() + objects[obj].slice(1) + ' to ' + places[where].toLowerCase();
   }
-  const obj = objects[action.replace(/^(对准|伸臂靠近|夹起|放下|放低|提起)/, '')];
+  const obj = objects[objectOf(action)];
   return obj ? verbs[verb] + ' ' + obj : verbs[verb];
 }
 export const iconFor = (verb) =>

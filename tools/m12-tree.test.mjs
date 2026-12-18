@@ -1,13 +1,30 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
-import { actionName, autoRate, fromLink, pad, snapshot } from '../assets/home/m12/sequence.js';
+import { actionName, autoRate, callTarget, fromLink, pad, snapshot } from '../assets/home/m12/sequence.js';
 import { issuedCalls, otherRoute } from '../assets/home/m12/workflow.js';
 
 function recording(id) {
   const path = new URL('../assets/home/m12/tree-media/' + id + '.json', import.meta.url);
   return JSON.parse(readFileSync(path, 'utf8'));
 }
+
+test('T24 searches both desks before changing the delivery destination', () => {
+  const run = recording('deep');
+  const task = run.tasks.find((step) => step.id === 24);
+  const search = snapshot(run, task.choice - 1);
+  assert.equal(search.changed, false);
+  assert.deepEqual(
+    issuedCalls(run, search).map((call) => [call.op, callTarget(call)]),
+    [
+      ['drive', 'Study desk'],
+      ['observe', 'Study desk'],
+      ['drive', 'Bedroom desk'],
+      ['observe', 'Bedroom desk'],
+    ],
+  );
+  assert.equal(snapshot(run, task.choice).changed, true);
+});
 
 for (const id of ['deep', 'tall', 'full']) {
   const run = recording(id);
@@ -22,6 +39,10 @@ for (const id of ['deep', 'tall', 'full']) {
         continue;
       }
       assert.ok(calls.every((c) => c.event.frame >= scene.task.start && c.event.frame <= event.frame));
+      for (const call of calls.filter((c) => c.event === event)) {
+        assert.ok(callTarget(call));
+        assert.doesNotMatch(callTarget(call), /undefined|NaN/);
+      }
       assert.deepEqual(
         calls.filter((c) => c.event === event).map(({ op }) => op),
         (event.calls ?? []).map(({ op }) => op),
