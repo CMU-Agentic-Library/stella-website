@@ -1,0 +1,98 @@
+[
+ {
+  "start": 0.0,
+  "end": 9.033,
+  "text": "I’m starting empty-handed. I’ll check the kitchen island for a light snack that won’t spoil his appetite for dinner.",
+  "call": "explore_furniture(furniture=\"kitchen_island\")"
+ },
+ {
+  "start": 9.033,
+  "end": 15.433,
+  "text": "I’m at the island with both hands empty. I see a covered pot on the stove but no snack on the island, so I’ll check the west kitchen counter.",
+  "call": "explore_furniture(furniture=\"kitchen_counter_1\")"
+ },
+ {
+  "start": 15.433,
+  "end": 21.833,
+  "text": "I’m at the west counter, empty-handed. The scan showed dishes and utensils, so I’ll check the north kitchen counter for fruit.",
+  "call": "explore_furniture(furniture=\"kitchen_counter_2\")"
+ },
+ {
+  "start": 21.833,
+  "end": 28.233,
+  "text": "I’m empty-handed at the north counter. I found cups but no fruit, so I’ll go to the refrigerator.",
+  "call": "navigate(destination=\"breakfast_fridge\")"
+ },
+ {
+  "start": 28.233,
+  "end": 37.333,
+  "text": "I’ve reached the closed refrigerator with both hands free. I’ll open it to check the shelf.",
+  "call": "open(articulated=\"breakfast_fridge\")"
+ },
+ {
+  "start": 37.333,
+  "end": 42.733,
+  "text": "I’m beside the fridge, empty-handed. The door moved but blocks my view, so I’ll scan the inside from another angle.",
+  "call": "explore_furniture(furniture=\"breakfast_fridge\")"
+ },
+ {
+  "start": 42.733,
+  "end": 51.833,
+  "text": "I’m at the open fridge with empty hands. The scan found no food, so I’ll close the door before checking the dining tables.",
+  "call": "close(articulated=\"breakfast_fridge\")"
+ },
+ {
+  "start": 51.833,
+  "end": 58.233,
+  "text": "I’m beside the fridge, which now looks closed, and I’m carrying nothing. I’ll check the west dining table for a snack.",
+  "call": "explore_furniture(furniture=\"dining_table_1\")"
+ },
+ {
+  "start": 58.233,
+  "end": 64.633,
+  "text": "I’m empty-handed at the west dining table. I found only an empty bowl, spoon, and cup, so I’ll check the east dining table.",
+  "call": "explore_furniture(furniture=\"dining_table_2\")"
+ },
+ {
+  "start": 64.633,
+  "end": 68.967,
+  "text": "I’m at the east dining table with both hands free. The scan showed a red apple, so I’ll label it for pickup.",
+  "call": "name(names={\"1\": \"red_apple\"})"
+ },
+ {
+  "start": 68.967,
+  "end": 73.0,
+  "text": "I’m still empty-handed at the east dining table. The apple is now labeled, so I’ll move within reach.",
+  "call": "navigate(destination=\"red_apple\")"
+ },
+ {
+  "start": 73.0,
+  "end": 79.2,
+  "text": "I’ve moved beside the apple at the east dining table. Both hands are free, so I’ll pick it up to take to the study.",
+  "call": "pick(object=\"red_apple\")"
+ },
+ {
+  "start": 79.2,
+  "end": 85.6,
+  "text": "I’m at the east dining table, and the camera shows the apple in my gripper. I’ll carry it to the study desk.",
+  "call": "navigate(destination=\"desk_1\")"
+ },
+ {
+  "start": 85.6,
+  "end": 90.633,
+  "text": "I’ve reached the study desk with the apple still in my gripper. I’ll label the blue notebook so I can set the apple beside it.",
+  "call": "name(names={\"1\": \"blue_notebook\"})"
+ },
+ {
+  "start": 90.633,
+  "end": 98.1,
+  "text": "I’m holding the apple at the study desk, and the notebook is now labeled. I’ll set the apple on the clear desktop beside it.",
+  "call": "place(object=\"red_apple\", receptacle=\"desk_1/top\", near=\"blue_notebook\")"
+ },
+ {
+  "start": 98.1,
+  "end": 103.167,
+  "text": "I’m at the study desk with both hands empty. I can see the apple resting beside the blue notebook, so the delivery is complete.",
+  "call": "finish(reason=\"Placed a red apple on the study desk beside the blue notebook as a light snack before dinner.\")"
+ }
+]

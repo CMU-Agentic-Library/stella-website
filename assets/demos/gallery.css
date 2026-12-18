@@ -64,3 +64,22 @@ html:has(.episode-screen[open]){overflow:hidden}
 
 .screen-data .cue{cursor:pointer;border:0;border-radius:18px;background:#f1edff;color:#5e3fbe;font:inherit;padding:5px 12px;white-space:pre}
 .screen-data .cue:hover,.screen-data .cue:focus-visible{color:#fff;background:#6546be}
+
+.screen-data a + a {margin-left:0}
+.more-films {display:none}
+@media (max-width:760px) {
+  .takes.preview-only .take:nth-child(n+4) {display:none}
+  .more-films {
+    display:block;
+    width:100%;
+    border:0;
+    padding:10px 8px 5px;
+    background:transparent;
+    color:#6344ac;
+    cursor:pointer;
+    font:550 14px var(--type);
+  }
+  .more-films::after {content:' ＋'}
+  .more-films[aria-expanded="true"]::after {content:' −'}
+}
+.screen-data .film-chapters{display:flex;flex:1 1 100%;gap:6px 10px;flex-wrap:wrap}

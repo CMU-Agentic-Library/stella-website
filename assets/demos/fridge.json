@@ -1,0 +1,320 @@
+[
+ {
+  "start": 0.0,
+  "end": 9.1,
+  "text": "I’m empty-handed at the starting point. I’ll check the kitchen island for leftovers first.",
+  "call": "explore_furniture(furniture=\"kitchen_island\")"
+ },
+ {
+  "start": 9.1,
+  "end": 15.5,
+  "text": "The island looks clear, and my hands are empty. I’ll check the west dining table.",
+  "call": "explore_furniture(furniture=\"dining_table_1\")"
+ },
+ {
+  "start": 15.5,
+  "end": 21.9,
+  "text": "At the west dining table, I see an apparently empty bowl, a spoon, and a cup. I’ll leave them there and check the east table empty-handed.",
+  "call": "explore_furniture(furniture=\"dining_table_2\")"
+ },
+ {
+  "start": 21.9,
+  "end": 27.467,
+  "text": "I’m at the east table with both hands free. I found a blue-lidded container with food visible inside, so I’ll label it and the nearby tray.",
+  "call": "name(names={\"1\": \"blue_lidded_leftovers\", \"2\": \"white_tray\"})"
+ },
+ {
+  "start": 27.467,
+  "end": 32.233,
+  "text": "Both items are labeled and still on the east table. I’ll move closer to the blue-lidded container with both hands free.",
+  "call": "navigate(destination=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 32.233,
+  "end": 37.567,
+  "text": "I’m beside the container at the east table, with both hands empty. I’ll pick it up with my left hand so my right can open the fridge.",
+  "call": "pick(object=\"blue_lidded_leftovers\", hands=\"left\")"
+ },
+ {
+  "start": 37.567,
+  "end": 43.067,
+  "text": "The container is still on the east table, and both grippers look empty. I’ll slide it slightly over the edge so I can grip it.",
+  "call": "expose(object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 43.067,
+  "end": 47.533,
+  "text": "The container now overhangs the east table, and my hands are free. I’ll grip the exposed edge with my left hand.",
+  "call": "pick(object=\"blue_lidded_leftovers\", hands=\"left\")"
+ },
+ {
+  "start": 47.533,
+  "end": 52.167,
+  "text": "The left gripper didn’t lift the container from the east table. Both hands are empty, so I’ll try the right gripper.",
+  "call": "pick(object=\"blue_lidded_leftovers\", hands=\"right\")"
+ },
+ {
+  "start": 52.167,
+  "end": 57.1,
+  "text": "The right gripper also missed, leaving both hands empty at the east table. I’ll reposition by the container’s new location.",
+  "call": "navigate(destination=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 57.1,
+  "end": 62.267,
+  "text": "I’ve repositioned beside the east table with both hands free. I’ll try the exposed edge with whichever gripper has better access.",
+  "call": "pick(object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 62.267,
+  "end": 67.433,
+  "text": "I’m still empty-handed at the east table, and the container hasn’t moved. I’ll check the pickup requirements for flat containers.",
+  "call": "read_skill(name=\"pick\")"
+ },
+ {
+  "start": 67.433,
+  "end": 74.433,
+  "text": "I’m empty-handed beside the east table. The pickup instructions confirm I need enough overhang, so I’ll check that with the edge-positioning skill again.",
+  "call": "expose(object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 74.433,
+  "end": 79.067,
+  "text": "The box still overhangs the east table, and both hands are empty. I’ll move left to approach the edge more directly.",
+  "call": "sidestep(distance_m=0.38)"
+ },
+ {
+  "start": 79.067,
+  "end": 84.3,
+  "text": "I’ve moved left at the east table, and the container is now to my right. I’ll try lifting it from this angle with either free hand.",
+  "call": "pick(object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 84.3,
+  "end": 89.5,
+  "text": "My right arm reached out, but the box remains on the east table and neither hand holds it. I’ll reset my arms before trying again.",
+  "call": "reset()"
+ },
+ {
+  "start": 89.5,
+  "end": 94.167,
+  "text": "My arms are tucked and empty beside the east table. I’ll try a side grip on the container to get under the lid’s lip.",
+  "call": "pick(object=\"blue_lidded_leftovers\", grasp=\"side\")"
+ },
+ {
+  "start": 94.167,
+  "end": 98.033,
+  "text": "The side grip left the box on the east table and my hands empty. I’ll try gripping it from above.",
+  "call": "pick(object=\"blue_lidded_leftovers\", grasp=\"top\")"
+ },
+ {
+  "start": 98.033,
+  "end": 104.8,
+  "text": "The top grip didn’t lift the box, and my right arm is still extended over the east table. I’ll back away slightly to give the empty grippers more room to approach.",
+  "call": "retreat(obstacle=\"dining_table_2\", distance_m=0.75)"
+ },
+ {
+  "start": 104.8,
+  "end": 110.3,
+  "text": "I’ve backed away from the east table with both hands empty. I’ll try the left gripper from this distance.",
+  "call": "pick(object=\"blue_lidded_leftovers\", hands=\"left\")"
+ },
+ {
+  "start": 110.3,
+  "end": 116.767,
+  "text": "The left gripper didn’t reach the box, and both hands are empty at the east table. I’ll tuck the extended right arm so it won’t obstruct the next approach.",
+  "call": "tuck(hand=\"right\")"
+ },
+ {
+  "start": 116.767,
+  "end": 124.2,
+  "text": "My right arm is out of the head camera’s view, but the wrist camera still shows the box on the east table. I’ll try a right-handed pickup from the backed-up position.",
+  "call": "pick(object=\"blue_lidded_leftovers\", hands=\"right\")"
+ },
+ {
+  "start": 124.2,
+  "end": 130.5,
+  "text": "The right gripper is still open, and the container remains on the east table. I’ll try drawing it just one centimetre closer to make room for the lower finger.",
+  "call": "pull(object=\"blue_lidded_leftovers\", distance_m=0.01)"
+ },
+ {
+  "start": 130.5,
+  "end": 136.3,
+  "text": "The pull didn’t visibly move the box, and I’m empty-handed at the east table. I’ll move to the right for a straighter approach to the table edge.",
+  "call": "sidestep(distance_m=-0.54)"
+ },
+ {
+  "start": 136.3,
+  "end": 141.233,
+  "text": "I’ve moved right along the east table, and the box is now on my left. I’ll use my empty left gripper to reach the overhang.",
+  "call": "pick(hands=\"left\", object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 141.233,
+  "end": 147.7,
+  "text": "The left hand didn’t engage the box. I’m empty-handed at the east table, so I’ll reposition directly in front of the container to check the remaining clearance.",
+  "call": "navigate(destination=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 147.7,
+  "end": 155.433,
+  "text": "I’m beside the east table with both hands free. From this closer angle the box looks nearly flush with the edge, so I’ll try pulling it forward two centimetres.",
+  "call": "pull(object=\"blue_lidded_leftovers\", distance_m=0.02)"
+ },
+ {
+  "start": 155.433,
+  "end": 159.833,
+  "text": "The box is still supported by the east table after the pull. Both hands are empty, so I’ll try lifting it now.",
+  "call": "pick(object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 159.833,
+  "end": 165.667,
+  "text": "The pickup didn’t move the box, and both grippers are empty at the east table. I’ll look down to check how much of the base extends past the edge.",
+  "call": "look(target=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 165.667,
+  "end": 171.633,
+  "text": "The closer view still cuts off the box’s base. I’m empty-handed at the east table, and I’ll check the tray’s position in case it’s blocking the grip.",
+  "call": "look(target=\"white_tray\")"
+ },
+ {
+  "start": 171.633,
+  "end": 177.7,
+  "text": "The tray is at the far end of the east table, well clear of the box. I’m empty-handed, so I’ll back away to clear the extended arm and get a wider view.",
+  "call": "retreat(obstacle=\"dining_table_2\", distance_m=0.9)"
+ },
+ {
+  "start": 177.7,
+  "end": 182.433,
+  "text": "I’ve backed away from the east table with both grippers open. I’ll reset both arms now that there’s room to fold them.",
+  "call": "reset()"
+ },
+ {
+  "start": 182.433,
+  "end": 187.1,
+  "text": "I’m upright near the east table with both grippers empty. I’ll look at the container from here to see the whole edge.",
+  "call": "look(target=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 187.1,
+  "end": 191.933,
+  "text": "My empty left arm is still extended in front of the box at the east table. I’ll tuck it separately to clear the approach.",
+  "call": "tuck(hand=\"left\")"
+ },
+ {
+  "start": 191.933,
+  "end": 198.533,
+  "text": "The left wrist view hasn’t changed, so the arm may still be extended. I’m empty-handed near the east table and will approach the container again from this side.",
+  "call": "navigate(destination=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 198.533,
+  "end": 203.6,
+  "text": "I’m now facing the overhang directly at the east table, with both empty arms clear of the box. I’ll try an edge grip from here.",
+  "call": "pick(object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 203.6,
+  "end": 210.367,
+  "text": "Neither gripper moved from its open position at the east table. I’ll use the edge-positioning skill from this straight-on angle to check for enough clearance.",
+  "call": "expose(object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 210.367,
+  "end": 216.833,
+  "text": "The container still overhangs the east table, and both hands are empty. I’ll lean forward slightly to extend my reach without moving the container farther out.",
+  "call": "bend(pitch_rad=0.28)"
+ },
+ {
+  "start": 216.833,
+  "end": 221.0,
+  "text": "I’m leaning toward the east table with both hands empty. I’ll try lifting the box from this lower angle.",
+  "call": "pick(object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 221.0,
+  "end": 227.733,
+  "text": "The box is still on the east table, and both grippers are empty. I’ll try a small adjustment of less than a centimetre from this angle to clear the underside.",
+  "call": "pull(object=\"blue_lidded_leftovers\", distance_m=0.008)"
+ },
+ {
+  "start": 227.733,
+  "end": 235.2,
+  "text": "The small pull didn’t visibly shift the container. I’m empty-handed at the east table and will try aligning the container with the table edge for a more even grip.",
+  "call": "square(object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 235.2,
+  "end": 240.567,
+  "text": "The box looks aligned with the east table edge, but I’m still empty-handed. I’ll shift right to line up my left shoulder with the box.",
+  "call": "sidestep(distance_m=-0.32)"
+ },
+ {
+  "start": 240.567,
+  "end": 245.933,
+  "text": "The sidestep put the container in front of my left shoulder at the east table. Both hands are free, so I’ll try the left gripper here.",
+  "call": "pick(object=\"blue_lidded_leftovers\", hands=\"left\")"
+ },
+ {
+  "start": 245.933,
+  "end": 253.067,
+  "text": "The left gripper stopped short, leaving me empty-handed beside the east table. I’ll try bracing the container to see if the left fingers can secure it while it rests on the table.",
+  "call": "brace(object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 253.067,
+  "end": 258.7,
+  "text": "The brace didn’t engage, and both hands remain empty at the east table. I’ll move left so the right gripper can approach the box straight on.",
+  "call": "sidestep(distance_m=0.58)"
+ },
+ {
+  "start": 258.7,
+  "end": 264.467,
+  "text": "I’ve moved left at the east table, and the container is now close to my right side. I’ll try gripping its exposed edge with my empty right hand.",
+  "call": "pick(object=\"blue_lidded_leftovers\", hands=\"right\")"
+ },
+ {
+  "start": 264.467,
+  "end": 270.067,
+  "text": "The right gripper opened but stopped short at the east table. I’m empty-handed, so I’ll straighten up to give the arm more room to swing in.",
+  "call": "straighten()"
+ },
+ {
+  "start": 270.067,
+  "end": 275.667,
+  "text": "I’m upright beside the east table, and the box is slightly to my right. I’ll try the right gripper again now that both empty arms are clear.",
+  "call": "pick(object=\"blue_lidded_leftovers\", hands=\"right\")"
+ },
+ {
+  "start": 275.667,
+  "end": 280.667,
+  "text": "The right hand is still empty at the east table. I’ll check whether it can reach the lid from above without shifting the box.",
+  "call": "touch(object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 280.667,
+  "end": 286.533,
+  "text": "The reach check brought me closer to the east table without moving the box. Both hands are empty, so I’ll try lifting it from this closer position.",
+  "call": "pick(object=\"blue_lidded_leftovers\")"
+ },
+ {
+  "start": 286.533,
+  "end": 293.567,
+  "text": "The closer pickup left both hands empty at the east table. From here I can reach behind the lid, so I’ll try a one-centimetre pull to clear the bottom edge.",
+  "call": "pull(object=\"blue_lidded_leftovers\", distance_m=0.01)"
+ },
+ {
+  "start": 293.567,
+  "end": 299.233,
+  "text": "The box is still resting on the east table after the pull. I’ll try one last edge grip with either empty hand, without sliding it any farther.",
+  "call": "pick(object=\"blue_lidded_leftovers\", hands=\"any\")"
+ },
+ {
+  "start": 299.233,
+  "end": 304.467,
+  "text": "I’m empty-handed at the east dining table. The last grip failed, and I’ll stop rather than risk tipping the container off the edge.",
+  "call": "finish(reason=\"Neither gripper could secure the blue-lidded leftovers after repeated attempts from different angles. The container remains partly over the edge of the east dining table, not in the fridge.\")"
+ }
+]

@@ -1,0 +1,50 @@
+[
+ {
+  "start": 0.0,
+  "end": 7.367,
+  "text": "I’m empty-handed, and the island isn’t in view yet. I’ll go there to locate the blocks.",
+  "call": "navigate(destination=\"kitchen_island\")"
+ },
+ {
+  "start": 7.367,
+  "end": 12.567,
+  "text": "I’ve reached the island with both hands empty. I’ll label the star block at the near end and the green book beside the other cube.",
+  "call": "name(names={\"6\": \"star_block\", \"1\": \"green_book\"})"
+ },
+ {
+  "start": 12.567,
+  "end": 18.1,
+  "text": "The labels are confirmed, and I’m still empty-handed at the island. I’ll move toward the green book for a closer look at the second block.",
+  "call": "navigate(destination=\"green_book\")"
+ },
+ {
+  "start": 18.1,
+  "end": 23.533,
+  "text": "I’m beside the green book with both hands free. The closer view shows a red tulip on the second block, so I’ll label it by that marking.",
+  "call": "name(names={\"4\": \"tulip_block\"})"
+ },
+ {
+  "start": 23.533,
+  "end": 29.467,
+  "text": "The tulip block is labeled and within reach at the island. Both hands are free, so I’ll pick it up from above to place it on the star block.",
+  "call": "pick(object=\"tulip_block\", grasp=\"top\")"
+ },
+ {
+  "start": 29.467,
+  "end": 34.3,
+  "text": "The wrist camera shows the tulip block in my gripper beside the island. I’ll carry it to the star block at the other end.",
+  "call": "navigate(destination=\"star_block\")"
+ },
+ {
+  "start": 34.3,
+  "end": 41.967,
+  "text": "I’ve reached the star block on the island, still holding the tulip block. I’ll center the tulip block on top and release it.",
+  "call": "stack(object=\"tulip_block\", base=\"star_block\")"
+ },
+ {
+  "start": 41.967,
+  "end": 47.033,
+  "text": "I’m beside the island with both grippers empty. The tulip block is resting squarely on the star block, so the task is complete.",
+  "call": "finish(reason=\"Confirmed visually that the tulip block is stacked on the star block on the kitchen island after release.\")"
+ }
+]

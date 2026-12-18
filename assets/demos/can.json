@@ -1,0 +1,62 @@
+[
+ {
+  "start": 0.0,
+  "end": 9.1,
+  "text": "I’m by a doorway with both hands empty. I’ll check the study first for the can near the kid’s homework.",
+  "call": "explore_room(room=\"study\")"
+ },
+ {
+  "start": 9.1,
+  "end": 16.1,
+  "text": "I’m in the study with empty hands. The scan showed an orange can beside a blue spiral notebook, so I’ll label it as the homework drink and leave it there.",
+  "call": "name(names={\"1\": \"homework_can\", \"2\": \"blue_notebook\"})"
+ },
+ {
+  "start": 16.1,
+  "end": 22.5,
+  "text": "The labels are saved, and I’m still in the study with empty hands. I’ll look for the other can and a trash bin in the open-plan kitchen and living room.",
+  "call": "explore_room(room=\"open_plan_kitchen_living_room\")"
+ },
+ {
+  "start": 22.5,
+  "end": 29.9,
+  "text": "I’m facing the kitchen island with both hands empty. The scan found a matching orange can on the island and an open gray bin by the blue shelf, so I’ll label both.",
+  "call": "name(names={\"6\": \"island_orange_can\", \"12\": \"gray_trash_bin\", \"1\": \"stove_pot\", \"2\": \"pot_lid\", \"3\": \"sponge\", \"4\": \"white_cup\", \"5\": \"orange_bottle\", \"7\": \"blue_block\", \"8\": \"red_block\", \"9\": \"rolling_pin\", \"10\": \"food_bowl\", \"11\": \"cabinet_spoon\", \"20\": \"island_spoon\", \"19\": \"floor_block\"})"
+ },
+ {
+  "start": 29.9,
+  "end": 34.967,
+  "text": "The labels are saved, and I’m facing the island with empty hands. I’ll move within reach of the orange can near the front edge.",
+  "call": "navigate(destination=\"island_orange_can\")"
+ },
+ {
+  "start": 34.967,
+  "end": 41.233,
+  "text": "I’m at the island with both hands free, and the orange can is directly in front of me. I’ll pick it up, leaving the one beside the notebook untouched.",
+  "call": "pick(object=\"island_orange_can\")"
+ },
+ {
+  "start": 41.233,
+  "end": 45.967,
+  "text": "I’m at the island, and the wrist camera shows the orange can in my right gripper. I’ll carry it to the gray trash bin.",
+  "call": "navigate(destination=\"gray_trash_bin\")"
+ },
+ {
+  "start": 45.967,
+  "end": 53.467,
+  "text": "I’ve reached the open gray bin with the can still in my right gripper. I’ll center the can over the opening and drop it in.",
+  "call": "drop(object=\"island_orange_can\", container=\"gray_trash_bin\")"
+ },
+ {
+  "start": 53.467,
+  "end": 57.933,
+  "text": "I’m beside the bin, and my right gripper is open and empty. I’ll look down to verify that the can landed inside.",
+  "call": "look(target=\"gray_trash_bin\")"
+ },
+ {
+  "start": 57.933,
+  "end": 62.9,
+  "text": "I’m beside the bin with empty hands, and I can see the orange can at the bottom. That confirms the disposal, so I’ll finish.",
+  "call": "finish(reason=\"Verified the orange can from the kitchen island is inside the gray trash bin. Left the kid’s can beside the blue notebook in the study untouched.\")"
+ }
+]

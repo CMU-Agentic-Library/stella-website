@@ -17,6 +17,27 @@
   const video = dialog.querySelector('video');
   const title = dialog.querySelector('#film-title');
   const entries = [...root.querySelectorAll('a.take')];
+  const grid = root.querySelector('.takes');
+  if (entries.length > 3) {
+    const more = document.createElement('button');
+    more.type = 'button';
+    more.className = 'more-films';
+    more.setAttribute('aria-controls', grid.id);
+    function expand(value) {
+      grid.classList.toggle('preview-only', !value);
+      more.setAttribute('aria-expanded', String(value));
+      more.textContent = value
+        ? local('Show fewer episodes', '收起视频')
+        : local('View all ' + entries.length + ' episodes', '查看全部 ' + entries.length + ' 段视频');
+    }
+    expand(false);
+    more.addEventListener('click', () => {
+      const wasOpen = more.getAttribute('aria-expanded') === 'true';
+      expand(!wasOpen);
+      if (wasOpen) grid.scrollIntoView({block: 'center'});
+    });
+    grid.after(more);
+  }
   const notes = dialog.querySelector('.screen-notes');
   const steps = notes.querySelector('ol');
   const stamp = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2,'0');
@@ -46,6 +67,13 @@
       tag.textContent = label;
       info.append(tag);
     }
+    const example = document.createElement('a');
+    example.href = link.dataset.taskLink;
+    example.textContent = local('Task & scoring ↗', '场景和评分 ↗');
+    example.target = '_blank';
+    example.rel = 'noopener';
+    example.className = 'sample-link';
+    info.append(example);
     const direct = document.createElement('a');
     direct.href = link.href;
     direct.textContent = local('Open MP4 ↗','打开 MP4 ↗');
@@ -73,20 +101,29 @@
         'demo-breakfast': [10, local('Switch to the stove', '改用灶台')],
         'demo-lid': [5, local('Place the lid', '盖上锅盖')],
         'demo-plate': [16, local('Consider a plate', '考虑用盘子代替锅盖')]
-      }[link.id];
+      }[link.id] || [Number(link.dataset.cue), link.dataset.action];
       const seek = time => {
         video.currentTime = time;
         video.play().catch(() => {});
         dialog.scrollTop = 0;
       };
-      if (highlight && turns[highlight[0]]) {
-        const start = turns[highlight[0]].start;
+      const chapters = link.id === 'demo-fridge'
+        ? [highlight, [16, local('Side grip', '尝试侧抓')], [37, local('Change posture', '调整姿势')]]
+        : [highlight];
+      const controls = chapters.length > 1 ? document.createElement('div') : info;
+      if (controls !== info) {
+        controls.className = 'film-chapters';
+        info.append(controls);
+      }
+      for (const [index, label] of chapters) {
+        if (!turns[index]) continue;
+        const start = turns[index].start;
         const cue = document.createElement('button');
         cue.className = 'cue';
         cue.type = 'button';
-        cue.textContent = '▶  ' + stamp(start) + '  ' + highlight[1];
+        cue.textContent = '▶  ' + stamp(start) + '  ' + label;
         cue.addEventListener('click', () => seek(start));
-        info.insertBefore(cue, direct);
+        controls.insertBefore(cue, controls === info ? example : null);
       }
       for (const t of turns) {
         const row = document.createElement('li');

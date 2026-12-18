@@ -1,0 +1,44 @@
+[
+ {
+  "start": 0.0,
+  "end": 9.1,
+  "text": "I’m facing a wall with both hands empty. I’ll go to the kitchen island to look for the sponge.",
+  "call": "navigate(destination=\"kitchen_island\")"
+ },
+ {
+  "start": 9.1,
+  "end": 14.433,
+  "text": "I’m at the end of the island with empty hands. I see a yellow sponge with a green scrub pad on the left, so I’ll label it for pickup.",
+  "call": "name(names={\"1\": \"yellow_green_sponge\", \"2\": \"gray_bowl\", \"3\": \"pot_lid\", \"4\": \"gray_mug\", \"5\": \"star_block\", \"6\": \"rolling_pin\"})"
+ },
+ {
+  "start": 14.433,
+  "end": 19.867,
+  "text": "The sponge is labeled and still on the island. I’m empty-handed at the end of the island, so I’ll move alongside it to reach the sponge.",
+  "call": "navigate(destination=\"yellow_green_sponge\")"
+ },
+ {
+  "start": 19.867,
+  "end": 26.167,
+  "text": "I’m beside the island with both hands free, and the sponge is now within reach. I’ll pick it up with my right hand for wiping.",
+  "call": "pick(object=\"yellow_green_sponge\", hands=\"right\")"
+ },
+ {
+  "start": 26.167,
+  "end": 32.6,
+  "text": "I’m beside the island, and the wrist camera shows the sponge in my right gripper. I’ll wipe the clear section of countertop in front of me.",
+  "call": "wipe(surface=\"kitchen_island/top\", tool=\"yellow_green_sponge\")"
+ },
+ {
+  "start": 32.6,
+  "end": 39.167,
+  "text": "The wiping pass appears complete, and I’m still beside the island with the sponge in my right hand. I’ll set it down on a clear spot on the island.",
+  "call": "place(object=\"yellow_green_sponge\", receptacle=\"kitchen_island/top\")"
+ },
+ {
+  "start": 39.167,
+  "end": 44.567,
+  "text": "I’m beside the island with both hands empty. I can see the sponge resting flat on the countertop after wiping, so I’ll finish the task.",
+  "call": "finish(reason=\"Wiped a clear section of the kitchen island with the sponge and confirmed the sponge is resting on the island.\")"
+ }
+]

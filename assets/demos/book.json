@@ -1,0 +1,56 @@
+[
+ {
+  "start": 0.0,
+  "end": 5.833,
+  "text": "I’m near a turquoise cabinet with both hands empty. I’ll go to the kitchen island to find the book.",
+  "call": "navigate(destination=\"kitchen_island\")"
+ },
+ {
+  "start": 5.833,
+  "end": 10.367,
+  "text": "I’m at the island with empty hands. I can see a green book overhanging the far edge, so I’ll label it for pickup.",
+  "call": "name(names={\"2\": \"green_book\"})"
+ },
+ {
+  "start": 10.367,
+  "end": 15.233,
+  "text": "The green book is labeled, but it’s still out of reach from this end of the island. I’ll move closer with both hands free.",
+  "call": "navigate(destination=\"green_book\")"
+ },
+ {
+  "start": 15.233,
+  "end": 22.533,
+  "text": "I’m beside the green book now, with both hands free. Its edge sticks out far enough to grasp without moving the spoon.",
+  "call": "pick(object=\"green_book\")"
+ },
+ {
+  "start": 22.533,
+  "end": 28.933,
+  "text": "I’ve lifted the green book off the island. There are two dining tables, so I’ll check the west one first for breakfast settings.",
+  "call": "navigate(destination=\"dining_table_1\")"
+ },
+ {
+  "start": 28.933,
+  "end": 35.333,
+  "text": "I’ve reached the west table with the book still in hand. I see only a spoon here, so I’ll check the east table for breakfast.",
+  "call": "navigate(destination=\"dining_table_2\")"
+ },
+ {
+  "start": 35.333,
+  "end": 40.933,
+  "text": "I’ve reached the east table with the green book. This table has breakfast dishes, so I’ll check for a clear spot within reach of the guests.",
+  "call": "mark_spots(object=\"green_book\", support=\"dining_table_2/top\")"
+ },
+ {
+  "start": 40.933,
+  "end": 50.033,
+  "text": "I’m holding the book at the east table. The marked spots show plenty of open space, so I’ll set it flat on the tabletop clear of the dishes.",
+  "call": "place(object=\"green_book\", receptacle=\"dining_table_2/top\")"
+ },
+ {
+  "start": 50.033,
+  "end": 57.867,
+  "text": "I’m beside the east dining table with both hands empty. The green book is lying flat to the left of the blue basket, clear of the breakfast dishes, so the task is complete.",
+  "call": "finish(reason=\"The green book from the kitchen island is resting on the dining table set for breakfast, clear of the dishes and within reach.\")"
+ }
+]
