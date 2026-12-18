@@ -2,26 +2,31 @@
 
 **[Open the website](https://cmu-agentic-library.github.io/stella-website/)** · **[中文官网](https://cmu-agentic-library.github.io/stella-website/zh/)** · [Benchmark code](https://github.com/CMU-Agentic-Library/ZenoBench)
 
-STELLA tests how vision-language agents revise their plans as they explore a home.
-The benchmark spans [60 household tasks](https://cmu-agentic-library.github.io/stella-website/#worlds), [43 robot skills](https://cmu-agentic-library.github.io/stella-website/#skill-library) and [5,490 episodes](https://cmu-agentic-library.github.io/stella-website/#project).
+**Can a robot change its plan and still achieve the user's goal?** STELLA evaluates adaptive planning in long-horizon mobile manipulation. Vision-language agents use [43 robot skills](https://cmu-agentic-library.github.io/stella-website/#skill-library) across [60 tasks, 549 variants and 5,490 episodes](https://cmu-agentic-library.github.io/stella-website/#worlds) in separate training and test homes.
 
 ## One request, two plans
 
-> Cover the pot of soup on the stove.
+> The soup will sit a while before we eat. Cover the pot of soup on the stove.
 
 <p>
   <a href="https://cmu-agentic-library.github.io/stella-website/#demo-lid"><img src="assets/home/traces/lid-end.webp" width="49%" alt="Watch MALO cover the pot with its lid"></a>
   <a href="https://cmu-agentic-library.github.io/stella-website/#demo-plate"><img src="assets/home/traces/plate-end.webp" width="49%" alt="Watch MALO cover the pot with a plate"></a>
 </p>
 
-With the lid nearby, MALO covers the pot in **5 skill calls**.
-Without a lid, MALO finds a plate, slides it to the counter edge and grips the rim to cover the pot in **19 skill calls**.
-Select either illustration to watch the Isaac Sim recording or [see why both plans earn full credit](https://cmu-agentic-library.github.io/stella-website/#scoring).
+Both [T15 recordings](https://cmu-agentic-library.github.io/stella-website/#pipeline) use GPT-6.3 Astra with ReAct in Isaac Sim, seed 18. The lid run took 5 skill calls and the plate run took 19. Each earned 1.0.
+
+- **Goal preservation.** The soup must be covered. The instruction leaves the choice of cover open.
+- **Functional substitution.** Selecting a plate when the lid is missing changes the plan. Sliding the plate to expose its rim solves a local grasp problem. [Watch the two decisions](https://cmu-agentic-library.github.io/stella-website/#planning).
+- **Feasibility-aware scoring.** Covering the soup with a plate earns 1.0 when the lid is missing and 0.6 when the lid is free beside the stove. [Try the scoring rules](https://cmu-agentic-library.github.io/stella-website/#scoring).
+
+The [Skill Graph](https://cmu-agentic-library.github.io/stella-website/#skill-graph) illustrates possible sequences, recovery steps and alternatives. In the ReAct recordings the VLM selects each call and its arguments. The evaluator checks the resulting scene against the layout's scoring tiers.
+
+## Continuous demonstration
 
 **[Follow a 12-task dinner mission](https://cmu-agentic-library.github.io/stella-website/#tree-m12/deep/T29)** · [Compare three runs](https://cmu-agentic-library.github.io/stella-website/#mission-m12/deep/T29)
 
 An occupied desk changes where MALO takes the homework and when it delivers a snack.
-This unscored MuJoCo demo pairs a synchronized decision tree with recordings of a rule-based RGB-D controller.
+The MuJoCo demo follows a rule-based RGB-D controller. Its demo points are separate from STELLA task scores.
 
 ## Local preview
 
