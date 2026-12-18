@@ -222,8 +222,21 @@
     }
     language.href = next.href;
   }
+  // Readers can reach the metrics by scrolling without changing the fragment.
+  language.addEventListener('click', () => {
+    syncLanguageLink();
+    const metrics = document.getElementById('metrics');
+    const evaluation = document.querySelector('.evaluation');
+    const focusLine = Math.min(innerHeight / 2, 320);
+    if (metrics.getBoundingClientRect().top <= focusLine &&
+        evaluation.getBoundingClientRect().bottom > focusLine) {
+      language.hash = 'metrics';
+    }
+  });
   window.addEventListener('hashchange', syncLanguageLink);
-  window.addEventListener('click', syncLanguageLink);
+  window.addEventListener('click', event => {
+    if (!language.contains(event.target)) syncLanguageLink();
+  });
   window.addEventListener('change', syncLanguageLink);
   window.addEventListener('input', syncLanguageLink);
   syncLanguageLink();
