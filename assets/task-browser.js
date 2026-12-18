@@ -8,6 +8,7 @@
   const query = browser.querySelector('#find-task');
   const zh = document.documentElement.lang.startsWith('zh');
   const training = library.getElementById('task-n01');
+  const home = document.querySelector('.mast .word');
   const names = (training && !zh ?
     'Breakfast in bed|Rinsing cup|Desk bin|Tidy the room|Store blocks|Paint palette|Deliver oranges|Movie snacks|Send a parcel|Teddy’s bed|Catch a leak|Paperweight|Bath toy|Pencil holder|Pack a picnic|Roll dough|Pot stand|Craft box|Pack books|Tea party|Warm milk|Hand soap|Dish sponge|Hair clips|Sunny spot|Fruit salad|Winter clothes|Unpack a parcel|Return spices|School supplies' :
     training ?
@@ -30,6 +31,35 @@
     if (style) node.className = style;
     return node;
   };
+
+  // Share one catalog layout across the two homes and both languages.
+  // Put the interactive method figure after the definitions it refers to.
+  document.body.classList.add('catalog-view');
+  const mast = document.querySelector('.mast nav');
+  mast.querySelector('[href="#overview"]').remove();
+  mast.querySelector('[href="#demos"]').remove();
+  mast.append(mast.querySelector('[href="#pipeline"]'));
+  document.querySelector('main .end').before(
+    document.getElementById('pipeline'), document.querySelector('main > .brief'));
+  const project = training ? '../' : './';
+  home.href = project + '#project';
+  home.setAttribute('aria-label', text('STELLA project overview', 'STELLA 项目概览'));
+  document.querySelector('.end a').href = home.href;
+  if (training) document.querySelector('#dataset-switch a').href = project + 'catalog.html#tasks';
+  const heading = document.querySelector('#tasks .catalog-heading h2');
+  heading.textContent = text('Task explorer', '任务库');
+  heading.setAttribute('aria-level', '1');
+  document.title = 'STELLA · ' + (training ? text('Training tasks', '训练任务库') : text('Test tasks', '测试任务库'));
+  list.prepend(el('p', text(
+    'Choose a task, then a variant to see the scene and how it is scored.',
+    '选择任务，再选一个变体，查看场景布置和评分条件。'), 'browse-prompt'));
+  const version = el('p', text(
+    'This catalog includes /crouch and /push. The interactive skill library includes /handover and /sidestep instead. ',
+    '两个版本有两项差异。本目录包含 /crouch 和 /push，交互技能库包含 /handover 和 /sidestep。'), 'catalog-context');
+  const back = el('a', text('View skill library', '查看交互技能库'));
+  back.href = project + '#skill-library';
+  version.append(back);
+  document.getElementById('skill-browser').before(version);
 
   // Keep the original articles inert until their variant is selected.
   for (const link of list.querySelectorAll('.task-index a')) {
@@ -209,7 +239,8 @@
 
   // The browsers use pushState as well as normal fragment links.
   const language = document.querySelector('.language');
-  const alternate = language.href;
+  const alternate = new URL(language.href);
+  if (!training) alternate.pathname = new URL('catalog.html', alternate).pathname;
   function syncLanguageLink() {
     const next = new URL(alternate);
     next.hash = location.hash;
