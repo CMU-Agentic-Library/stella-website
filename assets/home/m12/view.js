@@ -1,7 +1,7 @@
 import { t, agentMark } from '../content.js';
 import { bookmark } from '../bookmark.js';
 import { media as treeMedia } from './sequence.js';
-import { decisions, tasks, verbs, openings } from './copy.js';
+import { decisions, fixedSpeedOptions, tasks, verbs, openings } from './copy.js';
 
 const assets = new URL('data/', import.meta.url);
 const media = (run, file) => new URL(run.id + '/' + file, assets).href;
@@ -49,7 +49,9 @@ function markup() {
           <button class="m12-play"></button>
           <span class="m12-clock"></span>
           <input class="m12-seek" aria-label="${t('Playback position', '播放位置')}" type="range" min="0" value="0" step="1">
-          <select aria-label="${t('Playback speed', '播放速度')}"><option value=".5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option><option value="8" selected>8×</option></select>
+          <select aria-label="${t('Playback speed', '播放速度')}">
+            <option value=".5">0.5×</option>${fixedSpeedOptions}
+          </select>
           <button class="m12-expand" aria-label="${t('Full screen', '全屏')}">${svg('M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6')}</button>
         </div>
       </div>

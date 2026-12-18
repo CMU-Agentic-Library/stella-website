@@ -196,7 +196,7 @@ export function growTree(root, seek) {
               ? 0.293
               : 0.35;
     const right = inline
-      ? 0.32
+      ? bounds.panel / W + 0.02
       : compact
         ? 0
         : !ready.length
@@ -219,11 +219,11 @@ export function growTree(root, seek) {
     const first = point(changed ? -0.274 : compact ? 0.115 : 0.066, compact ? 0.286 : 0.336);
     const active = changed ? point(compact ? 0.202 : 0.175, compact ? 0.286 : 0.336) : first;
     const main = showing
-      ? point(0.125, 0.508)
+      ? point(0.125, 0.52)
       : point(changed ? 0.17 : compact ? 0.17 : 0.127, compact ? 0.503 : 0.622);
     const mainW = Math.min(
       space * (showing ? 0.658 : compact ? 0.598 : 0.557),
-      showing ? H * 1.01 : compact ? Math.min(H * 0.56, H * 0.792 - 111) : H * 0.688,
+      showing ? H * 1.07 : compact ? Math.min(H * 0.56, H * 0.792 - 111) : H * 0.688,
       showing ? 660 : 515,
     );
     const obs = showing
@@ -375,7 +375,7 @@ export function growTree(root, seek) {
       });
     }
     if (inline) {
-      edge('workflow', rootPoint, p(W * 0.84, H * 0.11), 'history', when(0));
+      edge('workflow', rootPoint, p(W * (1 - right / 2), H * 0.13), 'history', when(0));
     }
     if (ready.length && !showing) {
       const pos = compact
@@ -557,7 +557,10 @@ export function growTree(root, seek) {
     prune();
   }
   const observer = new ResizeObserver(([e]) => {
-    bounds = { w: e.contentRect.width, h: e.contentRect.height };
+    const { width, height } = e.contentRect;
+    const panel = Math.max(252, width * 0.22);
+    bounds = { w: width, h: height, panel };
+    root.style.setProperty('--workflow-width', panel + 'px');
     if (current && root.offsetWidth) layout(current);
   });
   observer.observe(root);

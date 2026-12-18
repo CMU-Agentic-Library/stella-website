@@ -1,7 +1,7 @@
 import { t, agentMark } from '../content.js';
 import { bookmark } from '../bookmark.js';
 import { drawing } from '../skill-art.js';
-import { openings, tasks, verbs } from './copy.js';
+import { fixedSpeedOptions, openings, tasks, verbs } from './copy.js';
 import { growTree, imageCell } from './branches.js';
 import {
   actionName,
@@ -73,15 +73,9 @@ function markup() {
         <input type="range" aria-label="${t('Recording position', '实录进度')}" min="0" step="1" value="0">
         <output hidden></output>
       </div>
-      <label class="mt-pick mt-speed"><span></span>${chevron}<select aria-label="${t('Playback speed', '播放速度')}">${opts(
-        [
-          ['auto', t('Auto', '自动')],
-          ['1', '1×'],
-          ['2', '2×'],
-          ['4', '4×'],
-          ['8', '8×'],
-        ],
-      )}</select></label>
+      <label class="mt-pick mt-speed"><span></span>${chevron}<select aria-label="${t('Playback speed', '播放速度')}">
+        <option value="auto">${t('Auto', '自动')}</option>${fixedSpeedOptions}
+      </select></label>
       ${button('mt-watch', t('Replay this decision', '重看本项决策'), forkIcon + '<b>' + t('See decision', '看决策') + '</b>')}
     </div>
     <div class="mt-meta">
@@ -112,7 +106,6 @@ export function createTree(chooseMission) {
   const track = q('.mt-track'),
     clockLabel = q('.mt-clock'),
     rateLabel = q('.mt-speed span');
-  speed.value = '8';
   video.muted = true;
   let run,
     scene,

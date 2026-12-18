@@ -201,7 +201,7 @@ export function createWorkflow(root, seek, redraw) {
             changed && !earlier
               ? `<a class="wf-skipped" href="#tree-m12/full/T${pad(task.id)}/choice"
             aria-label="${t('Not used here. Watch in Fully stocked', '本局未采用，查看物品齐全开局')} · ${first}">
-            <s>${first}</s><small>${t('View in Fully stocked ↗', '看物品齐全开局 ↗')}</small></a>`
+            <s>${first}</s><small>${openings.full} ↗</small></a>`
               : ''
           }
         </div>`;
@@ -228,10 +228,11 @@ export function createWorkflow(root, seek, redraw) {
         row.type = 'button';
         row.dataset.frame = event.frame;
         row.dataset.op = op;
-        row.title = [op, item].filter(Boolean).join(' · ') + ' · ' + t('Replay', '回看');
+        const label = labelFor(call);
+        row.title = [op, item, label, t('Replay', '回看')].filter(Boolean).join(' · ');
         row.innerHTML = drawing(icon[op] ?? iconFor(event.verb)) + '<code></code><span></span><time></time>';
         row.querySelector('code').textContent = op;
-        row.querySelector('span').textContent = labelFor(call);
+        row.querySelector('span').textContent = label;
         row.querySelector('time').textContent = clock(event.frame / run.fps);
         log.append(row);
       }
