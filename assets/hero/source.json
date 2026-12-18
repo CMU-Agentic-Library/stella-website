@@ -1,11 +1,11 @@
 {
   "renderer": "Isaac Sim 5.1",
   "image": "kitchen-robot.webp",
-  "sha256": "7fc98ad7d6d53463a460e85544a1dced685cb8076833f509392214ac60576ed3",
+  "sha256": "5d6a6bddeee2ee5ff37532df96255bdd29d97c4d6b1fafcd3edd0e307a71f2bf",
   "scene_task": "T07_heat_oatmeal",
   "variant": "microwave_works",
   "seed": 10,
-  "source_tasks_sha1": "74abbb7719d5ba5c52602e797dafc3c34ef8fb84",
+  "source_tasks_sha1": "8f2e5814e5a36c3a3a6eecf54870a52e8ccff828",
   "view": "Editorial camera and lighting for the kitchen scene. Robot start [7.5, 1.0, 0.0]. No task actions executed.",
   "camera_eye": [
     9.5,
@@ -79,5 +79,5 @@
     ],
     "frames": 45
   },
-  "robot": "Zeno Malo EDU \u00b7 graphite and porcelain"
+  "robot": "Zeno Malo EDU \u00b7 tuxedo"
 }

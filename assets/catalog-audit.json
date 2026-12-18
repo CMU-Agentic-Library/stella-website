@@ -1,7 +1,7 @@
 {
   "benchmark_name": "STELLA",
   "paper_title": "A Benchmark and Skill Harness for Adaptive Long-Horizon Task Planning and Execution in VLM Agents",
-  "source_tasks_sha1": "74abbb7719d5ba5c52602e797dafc3c34ef8fb84",
+  "source_tasks_sha1": "8f2e5814e5a36c3a3a6eecf54870a52e8ccff828",
   "contract_list_sha256": "e358ca6b9bbd80b106cad63bf5e8ce848098ca6d355fcd05d66f6e1d340df898",
   "total_tasks": 30,
   "total_variants": 249,
@@ -21,7 +21,7 @@
   "pending_render_tasks": [],
   "content_update_scope": "Current catalog, scoring predicates and example-seed routes",
   "render_update_scope": "All initial scene images, including object, goal and context views",
-  "route_source_commit": "83475ab895834530bcf8bbc7bc670070d8ab029f",
-  "content_source_commit": "83475ab895834530bcf8bbc7bc670070d8ab029f",
+  "route_source_commit": "8d70ce2228fca78e3c91c3fb5cdd020283a7e647",
+  "content_source_commit": "8d70ce2228fca78e3c91c3fb5cdd020283a7e647",
   "stale_scene_layouts": []
 }
