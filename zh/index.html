@@ -109,10 +109,17 @@ html[lang] .hero .hero-copy h1.stella-title .title-domain{font-size:clamp(1.25re
 <div class="analysis-row"><h4>替换分析</h4>
 <div class="type-row"><strong>替换类型</strong><ul aria-label="替换类型"><li>首选物品缺失</li><li>物品被占用</li><li>尺寸或容量不足</li><li>外观相似但不可用</li><li>更换目的地</li></ul></div>
 <p><strong>替换策略</strong> · 智能体能否找到首选物品、选择合适的替代物，或改用其他目的地？</p></div>
-<div class="brief-heading"><h3>任务得分</h3></div>
-<p>1.0、0.6 和 0.3 分都算任务成功，只有 0 分算失败。方案越适合当前场景，得分越高。</p>
+<div class="brief-heading"><h3 id="metrics">评测指标</h3></div>
+<dl class="metric-list">
+<div><dt>成功率 <span>↑</span></dt><dd>得分为 1.0、0.6 或 0.3 的回合占比。</dd></div>
+<div><dt>任务得分 <span>↑</span></dt><dd>所有回合的平均分，失败回合按 0 分计。</dd></div>
+<div><dt>耗时 <span>↓</span></dt><dd>每回合实际耗时的中位数，单位为秒。</dd></div>
+<div><dt>技能调用次数 <span>↓</span></dt><dd>每回合平均调用机器人技能的次数，含失败和重试。</dd></div>
+<div><dt>VLM 请求次数 <span>↓</span></dt><dd>每回合向模型发起请求的平均次数。</dd></div>
+</dl>
 <ol class="scale"><li><b>1.0</b><span>最优方案</span></li><li><b>0.6</b><span>较优备选方案</span></li><li><b>0.3</b><span>合格备选方案</span></li><li><b>0</b><span>任务失败</span></li></ol>
 <p class="scoring-example">T15 中，同样用盘子盖锅，<a href="#t15-lid_by_pot">锅盖在旁边时得 0.6 分</a>，<a href="#t15-no_lid">没有锅盖时得 1.0 分</a>。</p>
+<details class="metric-notes"><summary>效率指标如何统计</summary><p>从收到初始观察开始计时，到提交评分前结束。技能调用包括失败和重试，免费命名操作单独统计。VLM 请求包括重问、生成摘要和子智能体发起的请求。</p><p>除全部回合外，我们还单独比较两个智能体都获得满分的相同场景，避免把提前失败误判为效率提升。</p></details>
 </section>
 <section id="tasks" aria-label="任务">
 <div class="catalog-heading"><h2><span class="sec-num">01</span>任务</h2>

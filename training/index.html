@@ -108,10 +108,17 @@ html[lang] .hero .hero-copy h1.stella-title .title-domain{font-size:clamp(1.25re
 <div class="analysis-row"><h4>Substitution Analysis</h4>
 <div class="type-row"><strong>Substitution Type</strong><ul aria-label="Substitution Type"><li>Missing Ideal</li><li>In Use</li><li>Insufficient Fit or Capacity</li><li>Lookalike Unusable</li><li>Alternate Destination</li></ul></div>
 <p><strong>Substitution Strategy</strong> · Can the agent find the Ideal Object, choose a suitable Substitute, or change the destination?</p></div>
-<div class="brief-heading"><h3>Task Score</h3></div>
-<p>Scores of 1.0, 0.6 and 0.3 all count as success. The better the solution fits the scene, the higher the score.</p>
+<div class="brief-heading"><h3 id="metrics">Evaluation metrics</h3></div>
+<dl class="metric-list">
+<div><dt>Success Rate <span>↑</span></dt><dd>Percentage of episodes scoring 1.0, 0.6 or 0.3.</dd></div>
+<div><dt>Task Score <span>↑</span></dt><dd>Mean score across all episodes, including failures.</dd></div>
+<div><dt>Time <span>↓</span></dt><dd>Median elapsed time per episode in seconds.</dd></div>
+<div><dt>Skill Calls <span>↓</span></dt><dd>Mean robot skill calls per episode, including retries.</dd></div>
+<div><dt>VLM Calls <span>↓</span></dt><dd>Mean requests to the model per episode.</dd></div>
+</dl>
 <ol class="scale"><li><b>1.0</b><span>Best solution</span></li><li><b>0.6</b><span>Good alternative</span></li><li><b>0.3</b><span>Acceptable fallback</span></li><li><b>0</b><span>Task failed</span></li></ol>
 <p class="scoring-example">In N01, a sorting tray earns <a href="#n01-c0">0.6 when the serving tray is available</a> and <a href="#n01-t1">1.0 when it’s missing</a> (layout a).</p>
+<details class="metric-notes"><summary>How we measure efficiency</summary><p>Timing starts with the first observation and stops just before scoring. Skill calls include failures and retries. Free naming actions are counted separately. VLM calls include repeat requests, summaries and subagent requests.</p><p>We compare efficiency across all episodes and again on the same scenes where both agents earn 1.0. This keeps early failures from looking like efficiency gains.</p></details>
 </section>
 <section id="tasks" aria-label="Tasks">
 <div class="catalog-heading"><h2><span class="sec-num">01</span>Tasks</h2>
