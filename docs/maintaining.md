@@ -13,7 +13,7 @@ bun tools/preview.mjs
 ```
 
 ```sh
-node --test tools/m12-tree.test.mjs
+node --test tools/*.test.mjs
 ```
 
 1. Open [T29 at the desk decision](http://127.0.0.1:4173/#tree-m12/deep/T29/choice).
@@ -27,6 +27,17 @@ node --test tools/m12-tree.test.mjs
 
 GitHub Pages serves the root of `main` under `/stella-website/`.
 Use relative asset paths and keep `.nojekyll` in the root.
+
+## Adaptive planning walkthrough
+
+The English and Chinese landing pages share the same content and trace data.
+Check both languages when editing the comparison or scoring examples.
+
+- `#pipeline` pairs the T15 recordings. Keep counts tied to the recorded episodes in `content.js`.
+- `#scoring` lets readers try the T15 rules. The choices illustrate possible outcomes and do not add observations to the results table.
+- `#planning` links to the decision to use a plate and the action that exposes its rim. The five substitution examples point to catalog variants.
+- `#overview` retains the 12-task replay. The project introduction is at `#project`.
+- `#skill-graph` shows possible skill relations. In the ReAct runs the model chooses the next call. The evaluator checks the scene independently of the graph.
 
 ## Recordings and scores
 

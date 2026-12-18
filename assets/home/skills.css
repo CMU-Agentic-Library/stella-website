@@ -875,3 +875,11 @@ main .all-skills {
     display: none;
   }
 }
+.graph-boundary {
+  max-width: 78ch;
+  margin-top: 0.8em;
+  font-size: clamp(15px, 1.16vw, 19px);
+  color: var(--dim);
+  line-height: 1.45;
+  text-wrap: pretty;
+}

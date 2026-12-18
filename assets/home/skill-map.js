@@ -20,9 +20,10 @@ const still = (verb, image = `skills/${verb}`) =>
 function screen(shapes, revision, count) {
   return `<div class="skill-focus">
    <div class="graph-mast">
-    <div><strong>${t('Skill graph', '技能关系图')}</strong><span>${shapes.length} ${t('skills', '项技能')} · ${count} ${t('relations', '条关系')}</span></div>
+    <div><strong>${t('Skill Graph', '技能关系图')}</strong><span>${shapes.length} ${t('skills', '项技能')} · ${count} ${t('relations', '条关系')}</span></div>
     <a class="to-library" href="#skill-library">${t('Skill library', '技能库')} ↓</a>
    </div>
+   <p class="graph-boundary">${t('The Skill Graph maps possible sequences, recovery steps and alternatives. In the ReAct recordings, the VLM uses the instruction, skill descriptions and visual feedback to choose each call and its arguments. The graph is a reference for readers. A separate evaluator checks the final scene.', '技能图展示技能的衔接、失败恢复和替代关系。在 ReAct 实录中，视觉语言模型根据任务指令、技能说明和视觉反馈自主选择技能与参数。技能图不替模型选择动作，也不参与评分。')}</p>
    <div class="traversal">
      <div class="trail" aria-label="${t('Explored skills', '已探索路径')}" role="group"></div>
      <button class="reset-path" hidden>↺ ${t('Start over', '回到起点')}</button>
@@ -43,7 +44,7 @@ function screen(shapes, revision, count) {
    </div>
    <div class="graph-tip">
      <p>${t('Explore possible next actions. Select a branch to follow it.', '这里展示可选动作。点击分支，探索下一步。')}</p>
-     <a class="down" href="#project">${t('About STELLA', '了解 STELLA')} ↓</a>
+     <a class="down" href="#project">${t('About STELLA', '了解 STELLA')} ↑</a>
    </div>
  </div>`;
 }

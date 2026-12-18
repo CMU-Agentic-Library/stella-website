@@ -38,12 +38,12 @@ function markup() {
   <div class="storyboard">
     <div class="tree-root">
       <h1>${t('Can an agent change its plan mid-task?', '任务执行到一半，<span>智能体会换个办法吗？</span>')}</h1>
-      <p>${t('STELLA tests whether vision-language agents can plan household tasks and adapt to what the robot sees.', 'STELLA 评测视觉语言智能体能否根据现场变化，调整计划并指挥机器人完成家务。')}</p>
+      <p>${t('A rule-based controller adjusts the dinner plan in MuJoCo. Follow the branches to see what changes.', '在 MuJoCo 中，规则控制器根据现场情况调整晚餐计划。沿着分支查看变化。')}</p>
       <button class="missions mt-missions" type="button" aria-haspopup="dialog"><span>${title}</span>${chevron}</button></div>
     <div class="reader">
       <div class="reasoning">
         <div class="agent-face" aria-hidden="true">${agentMark}</div>
-        <div class="comment" role="group" aria-label="${t('Summary of recorded policy decisions', '实录中的控制器决策摘要')}"><div class="speaker-line"><b>Robot use agent (Your VLM)</b><span class="mt-state"></span></div>
+        <div class="comment" role="group" aria-label="${t('Summary of recorded policy decisions', '实录中的控制器决策摘要')}"><div class="speaker-line"><b>${t('RGB-D controller', 'RGB-D 控制器')}</b><span class="mt-state"></span></div>
         <p class="reason"></p></div>
       </div>
       <div class="mt-tools"><div class="controls">
@@ -85,7 +85,7 @@ function markup() {
         <label class="mt-pick mt-runs"><span></span>${chevron}<select aria-label="${t('Switch recorded run', '切换实录开局')}">${opts(Object.entries(openings))}</select></label>
         <span class="mt-count"></span>
       </div>
-      <small>${t('MuJoCo · Rule-based demo · Unranked', 'MuJoCo · 规则控制器 · 不计入基准')}<a href="#pipeline">${t('T15 scores', 'T15 计分示例')} ↓</a></small>
+      <small>${t('MuJoCo · Rule-based demo · Unranked', 'MuJoCo · 规则控制器 · 不计入基准')}<a href="#scoring">${t('T15 scores', 'T15 计分示例')} ↑</a></small>
       <a href="#skill-graph">${t('Skill graph', '技能关系图')} ↓</a>
     </div>
   </div>`;

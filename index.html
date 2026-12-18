@@ -4,13 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f9f8f3" />
-    <title>STELLA · A benchmark for adaptive robot planning</title>
+    <title>STELLA · Adaptive Planning for VLM Robot Agents</title>
     <meta
       name="description"
-      content="A benchmark and skill harness for adaptive long-horizon task planning and execution in vision-language agents. Explore two simulated homes and 5,490 household episodes."
+      content="STELLA evaluates adaptive planning in vision-language agents. Compare two robot recordings and explore functional substitution, goal preservation and feasibility-aware scoring."
     />
     <link rel="preload" href="assets/home/traces/runs.json" as="fetch" crossorigin />
-    <link rel="modulepreload" href="assets/home/m12/tree.js" />
     <link rel="modulepreload" href="assets/home/stage.js" />
     <link rel="modulepreload" href="assets/home/content.js" />
     <link rel="icon" href="assets/home/star.svg" />
@@ -24,9 +23,9 @@
     <script type="module" src="assets/home/home.js"></script>
   </head>
   <body>
-    <header class="hero" id="overview">
-      <h1 class="first-request">Can an agent change its plan mid-task?</h1>
-    </header>
+    <section class="hero" id="overview" aria-label="Mission replays">
+      <p class="first-request">Can an agent change its plan mid-task?</p>
+    </section>
     <noscript><a href="catalog.html#tasks">Open the STELLA task catalog</a></noscript>
   </body>
 </html>

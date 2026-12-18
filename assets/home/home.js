@@ -1,19 +1,21 @@
 import { mountStage } from './stage.js';
 import { mountDecision } from './decision.js';
-import { zh, t, base, home, scene, catalog, episodes, previews, steps, situations } from './content.js';
+import { zh, t, base, home, scene, catalog, episodes, previews, steps, situations, substitutions } from './content.js';
 import { setupFilms } from './player.js';
 
 const $ = (selector) => document.querySelector(selector);
 const icon = (path, size = 20) =>
   `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${path}</svg>`;
 const arrow = icon('<path d="M4 20 20 4M6 4h14v14"/>', 16);
-const brand = `<a href="#overview" class="brand"><img src="${home}star.svg" width="35" height="35" alt="">STELLA</a>`;
+const brand = `<a href="#project" class="brand"><img src="${home}star.svg" width="35" height="35" alt="">STELLA</a>`;
 const sections = [
   ['project', t('Overview', '项目概览')],
-  ['question', t('Example', '交互示例')],
-  ['skill-library', t('Skill library', '技能库')],
-  ['pipeline', t('Compare', '对照实验')],
+  ['pipeline', t('T15', 'T15 对比')],
   ['scoring', t('Scoring', '评分')],
+  ['planning', t('Adaptive Planning', '自适应规划')],
+  ['question', t('Breakfast', '早餐示例')],
+  ['overview', t('M12', 'M12')],
+  ['skill-graph', t('Skills', '技能')],
   ['gallery', t('Episodes', '任务实录')],
   ['worlds', t('Homes', '住宅环境')],
 ];
@@ -25,6 +27,36 @@ const group = (name, labels) =>
     .map((text, i) => `<button type="button" aria-pressed="${i === 0}">${text}</button>`)
     .join('')}</div>`;
 const hero = $('.hero');
+const planning = `
+    <section id="planning" class="page">
+      <div class="research-label">${t('Adaptive Planning', '自适应规划')}</div>
+      <h2>${t('What needs to change?', '该调整动作，还是改变方案？')}</h2>
+      <p class="summary">${t('A task-level decision changes the object, destination or procedure. An action-level recovery clears a local obstacle so the chosen plan can continue.', '任务层适应改变使用的物品、目的地或做法。动作层恢复解决局部操作障碍，让已选方案继续执行。点击下方片段回看这两个决策。')}</p>
+      <div class="levels">
+        <a href="#demo-plate" data-start="${episodes.plate.cues[0][0]}">
+          <img loading="lazy" alt="" src="${home}step-132.webp">
+          <div><h3>${t('Task-level Adaptation', '任务层适应')}</h3>
+          <p>${t('The agent checks the cover skill and chooses a plate in place of the missing lid. The goal stays the same.', '找不到锅盖时，智能体查阅盖锅技能的说明，改用盘子，仍要盖好汤锅。')}</p>
+          <span>${t('Watch the choice', '查看替换决策')} ↗</span></div>
+        </a>
+        <a href="#demo-plate" data-start="${steps[1][4]}">
+          <img loading="lazy" alt="" src="${home}step-138.webp">
+          <div><h3>${t('Action-level Recovery', '动作层恢复')}</h3>
+          <p>${t('Keep the plate. Slide it to the edge so the gripper can reach under the rim.', '继续用这只盘子。先把它推到台沿，露出夹爪能伸进去的边缘，再抓取。')}</p>
+          <span>${t('Watch the grasp', '查看抓取过程')} ↗</span></div>
+        </a>
+      </div>
+      <p class="fine">${t('Control variants keep the intended option available. Action + Task variants combine a planning decision with a local obstacle.', '对照变体保留可用的首选方案。动作与任务复合变体要求智能体在做出规划决策的同时，解决局部操作障碍。')}</p>
+      <div class="taxonomy">
+        <div><h2>${t('Functional Substitution', '功能替换')}</h2>
+        <p class="summary">${t('A substitute works when it serves the same purpose under the constraints of the scene. Explore five reasons to reconsider a first choice.', '功能替换的关键是找到在当前条件下仍能实现原目标的物品、位置或做法。以下五类场景展示了为什么要重新考虑首选方案。')}</p>
+        ${go(catalog('taxonomy-guide'), t('Browse the taxonomy', '查看分类说明'))}</div>
+        <div class="situations">${substitutions.map(([path, shot, title, body]) =>
+          `<a href="${catalog(path.replace('/', '-'))}"><img width="96" height="62" loading="lazy" alt="" src="${scene(path + '/' + shot)}"><div><strong>${title}</strong><p>${body}</p></div><span>${path.slice(0,3).toUpperCase()} ${arrow}</span></a>`
+        ).join('')}</div>
+      </div>
+    </section>`;
+
 const explore = go(catalog(), t('Task explorer', '任务库'));
 const route = () => {
   // Preserve published catalog links, including the variant, layout and language.
@@ -47,7 +79,7 @@ hero.insertAdjacentHTML(
     ${brand}<nav id="links" aria-label="${t('Navigation', '导航')}">${navLinks}</nav>
     <div class="tools"><button type="button" class="results-entry" hidden aria-haspopup="dialog" aria-expanded="false">
       ${icon('<path d="M4 18V10M10 18V3M16 18V7" stroke-width="3.3"/>', 17)}${t('Scores', '实录得分')}</button>
-      <a class="m12-entry" href="#mission-m12"><span class="play"></span><span>${t('Compare runs', '对照实录')}</span><b>M12</b></a><a class="language" lang="${zh ? 'en' : 'zh-CN'}">${t('中文', 'EN')}</a><a class="jump" href="#project">${t('Project', '项目介绍')} ↓</a>${replay}<button id="motion"></button>
+      <a class="m12-entry" href="#mission-m12"><span class="play"></span><span>${t('Compare runs', '对照实录')}</span><b>M12</b></a><a class="language" lang="${zh ? 'en' : 'zh-CN'}">${t('中文', 'EN')}</a><a class="jump" href="#project">${t('Project', '项目介绍')} ↑</a><button id="motion"></button>
       <button class="menu" aria-controls="links" aria-expanded="false" aria-label="${t('Menu', '菜单')}">${icon('<path d="M1 8h22M1 16h22"/>', 24)}</button>
     </div></div><div class="progress"></div></div>`,
 );
@@ -58,13 +90,20 @@ function film(key, comparison = false) {
   const row = episodes[key];
   const title = comparison
     ? key === 'lid'
-      ? t('The lid is there.', '有锅盖。')
-      : t('The lid is missing.', '没有锅盖。')
+      ? t('Use the matching lid', '用配套锅盖')
+      : t('Use a plate instead', '用盘子代替锅盖')
     : row.title;
+  const metrics = comparison
+    ? `<dl class="run-metrics">${[
+        [row.score, t('Task score', '任务得分')],
+        [row.calls, t('Skill calls', '技能调用')],
+        [row.turns, t('Model calls', '模型调用')],
+      ].map(([value, label]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`
+    : '';
   return `<article><a class="film" href="#demo-${key}">
-    <div class="frame">${compactVideo(key, 'aria-hidden="true"')}<span class="play"></span><b>${row.time}</b></div>
-    <div class="byline">${row.task} &nbsp; / &nbsp; ${t('Score', '得分')} ${row.score} &nbsp; / &nbsp; ${row.calls} ${t('skill calls', '次技能调用')}</div>
-    <h3>${title}</h3></a><p>${row.body}</p></article>`;
+    <div class="frame">${compactVideo(key, 'aria-hidden="true"')}${comparison ? `<span class="condition">${key === 'lid' ? t('Lid available', '锅盖可用') : t('Lid missing', '锅盖缺失')}</span>` : ''}<span class="play"></span><b>${row.time}</b></div>
+    ${comparison ? '' : `<div class="byline">${row.task} &nbsp; / &nbsp; ${t('Score', '得分')} ${row.score} &nbsp; / &nbsp; ${row.calls} ${t('skill calls', '次技能调用')}</div>`}
+    <h3>${title}</h3></a><p>${row.body}</p>${metrics}</article>`;
 }
 function future(row) {
   return `<article><a class="film" href="${catalog(row.task.toLowerCase() + '-' + row.variant)}">
@@ -78,34 +117,24 @@ hero.insertAdjacentHTML(
   `
   <main>
     <section class="page project" id="project">
-      <h2><img width="76" height="84" src="${base}stella.svg" alt="">STELLA</h2>
-      <p class="paper-title">${t('A Benchmark and Skill Harness for Adaptive Long‑Horizon Task Planning and Execution in VLM Agents', '面向视觉语言智能体的长程任务<span>自适应规划与执行评测基准及技能框架</span>')}</p>
-      <p class="abstract">${t('Each agent sees through the robot’s cameras and chooses from the same 43 skills. STELLA scores how well the final scene matches the request.', '智能体通过机器人相机观察环境，从同一套 43 项技能中选择动作。<span>STELLA 检查任务结束时的场景，按要求的完成情况给分。</span>')}</p>
+      <h1><img width="76" height="84" src="${base}stella.svg" alt="">STELLA</h1>
+      <p class="paper-title">${t('A Benchmark and Skill Harness for <mark>Adaptive Long‑Horizon Task Planning</mark> and Execution in VLM Agents', '面向视觉语言智能体的长程任务<span><mark>自适应规划与执行</mark>评测基准及技能框架</span>')}</p>
+      <p class="abstract">${t('Can a robot change its plan and still achieve the goal? Agents use 43 skills to navigate a home and handle objects. STELLA scores their choices against what is feasible in each scene.', '原方案行不通时，机器人能否换个办法完成目标？视觉语言智能体通过 43 项技能跨房间移动、操作物品。STELLA 根据场景中的可行方案评价最终结果。')}</p>
       <div class="actions">
-        <a class="watch" href="#question">${t('Try an example', '试试交互示例')} <span aria-hidden="true">↓</span></a>
-        <a href="#skill-library">${t('Skill library', '技能库')} <span aria-hidden="true">↓</span></a>
+        <a class="watch" href="#pipeline"><span class="play"></span>${t('Compare two runs', '对比两段实录')}</a>
+        <a href="#scoring">${t('Try scoring', '交互评分')} ↓</a>
         ${explore}
         ${go(base + 'pipeline/STELLA-wide' + (zh ? '-zh' : '') + '.pdf', t('Method PDF', '方法图 PDF'))}
       </div>
-      <div class="counts">${[
-        [60, t('Tasks', '家务任务')],
-        [549, t('Variants', '任务变体')],
-        ['5,490', t('Episodes', '评测实例')],
-        [2, t('Homes', '住宅场景')],
-      ]
-        .map(([v, k]) => '<div><b>' + v + '</b>' + k + '</div>')
-        .join('')}</div>
-    </section>
-    <section id="question" class="page decision" aria-labelledby="case-title"></section>
-    <section id="skill-library" class="page all-skills" aria-labelledby="skill-collection-title">
-      ${go(catalog('contracts'), t('Browse skill definitions', '查阅技能定义'))}
     </section>
     <section id="pipeline" class="page">
-      <h2>${t('Two plans, both worth full credit', '同一句指令，两种做法都拿满分')}</h2>
-      <p class="lead">${t('“Cover the pot of soup on the stove.”', '“把灶台上的汤锅盖好。”')}</p>
-      <div class="pair">${film('lid', true)}${film('plate', true)}</div>
-      <div class="note"><span>${t('T15 · Isaac Sim · GPT-6.3 Astra with ReAct · Seed 18. Play either run to inspect each decision.', 'T15 · Isaac Sim · GPT-6.3 Astra 搭配 ReAct · 种子 18。点击录像，逐步查看模型的决策。')}</span>
+      <div class="research-label">T15　/　${t('Goal Preservation', '目标保持')}</div>
+      <div class="heading"><h2>${t('“Cover the pot of soup on the stove.”', '“把灶台上的汤锅盖好。”')}</h2>
       ${go(catalog('task-t15'), t('Explore T15', '查看 T15'))}</div>
+      <p class="summary">${t('With no lid, the agent uses a plate to cover the same pot. Both runs earn full credit.', '锅盖缺失时，智能体改用能盖住锅口的盘子。两次实录都完成了同一目标，获得满分。')}</p>
+      <div class="pair">${film('lid', true)}${film('plate', true)}</div>
+      <div class="note"><span>Isaac Sim · GPT-6.3 Astra + ReAct · ${t('Seed', '种子')} ${episodes.lid.seed} · ${t('Two recorded episodes, shown at accelerated speed.', '两次独立实录，视频经过加速。')}</span>
+      <a href="#scoring" class="out">${t('Why both score 1.0', '为什么都是满分')} ↓</a></div>
       <details id="skills" class="walkthrough">
         <summary>${t('See five key moments in the plate run', '用五个关键动作回看餐盘盖锅的过程')}</summary>
         <div class="timeline">
@@ -115,8 +144,9 @@ hero.insertAdjacentHTML(
       </details>
     </section>
     <section id="scoring" class="page">
+      <div class="research-label">${t('Feasibility-Aware Scoring', '基于可行性的评分')}</div>
       <h2>${t('When does a plate earn full credit?', '盘子盖锅能拿满分吗？')}</h2>
-      <p class="summary">${t('Leave “Use a plate” selected and change the lid’s availability. Watch how the score changes.', '选中“用盘子”，再切换锅盖的三种状态，看看分数为什么会变。')}</p>
+      <p class="summary">${t('Try the T15 scoring rules. Keep the plate selected and change the lid’s availability. Which setup makes the plate the best choice?', '试算 T15 的评分规则。选中“用盘子”，再切换锅盖的三种状态。什么时候盘子是最合适的选择？')}</p>
       ${group(
         t('Kitchen setup', '厨房条件'),
         situations.map((s) => s.name),
@@ -125,11 +155,28 @@ hero.insertAdjacentHTML(
         <img loading="lazy" width="800" height="500" alt="">
         <div><h3></h3><div class="answers"></div><div class="result" aria-live="polite"></div></div>
       </div>
-      <p class="fine">${t('T15 assumes the chosen object covers the pot in these examples. Any positive score counts as success. A higher score means a better choice for this kitchen.', '这里假设所选物品能盖住汤锅。T15 中得分大于 0 就算成功，分数越高，说明选择越适合当前场景。')}</p>
+      <p class="fine">${t('This interactive example assumes the chosen cover fits. STELLA checks the final scene against the layout’s scoring rules and awards the highest matching tier. A positive score counts as success. No match earns zero.', '这里假设所选物品能盖住锅口。STELLA 按当前布局的规则检查最终场景，取满足条件的最高分档。得分大于零即为成功，未满足任何分档则为零分。')}</p>
+      <div class="evaluation">
+        <div><strong>${t('Success rate', '成功率')}</strong>${t('Share of episodes with a positive score.', '得分大于零的任务实例占比。')}</div>
+        <div><strong>${t('Task score', '任务得分')}</strong>${t('1.0 for the best feasible outcome. Some layouts also award 0.6 or 0.3.', '当前布局下最合适的结果得 1.0 分。部分布局还设有 0.6 或 0.3 分档。')}</div>
+        <div><strong>${t('Efficiency', '效率')}</strong>${t('Elapsed time, skill calls and model calls are reported separately from the score.', '单独统计执行耗时、技能调用和模型调用次数，三者不影响任务得分。')}</div>
+      </div>
+    </section>
+    ${planning}
+    <section id="question" class="page decision" aria-labelledby="case-title"></section>
+    <div class="mission-intro page">
+      <div><div class="research-label">${t('Continuous demo', '连续任务演示')}　/　M12</div>
+      <h2>${t('Planning across 12 tasks', '跨越 12 项任务的规划')}</h2>
+      <p class="summary">${t('Follow a rule-based RGB-D controller through dinner preparations in MuJoCo. Its demo points are separate from the Isaac Sim benchmark scores.', '观察基于规则的 RGB-D 控制器如何在 MuJoCo 中完成晚餐准备。演示积分与 Isaac Sim 基准得分分开计算。')}</p></div>
+      <a class="out" href="#mission-m12">${t('Compare three runs', '对比三次运行')} ${arrow}</a>
+    </div>
+    <div id="showcase-slot"></div>
+    <section id="skill-library" class="page all-skills" aria-labelledby="skill-collection-title">
+      ${go(catalog('contracts'), t('Browse skill definitions', '查阅技能定义'))}
     </section>
     <section id="gallery" class="page">
       <span id="demos" class="anchor"></span>
-      <div class="heading"><h2>${t('More recorded tasks', '更多任务实录')}</h2>${explore}</div>
+      <div class="heading"><h2>${t('Recorded episodes', '任务实录')}</h2><a href="#scores" class="out">${t('All recorded scores', '查看全部实录得分')} ↗</a></div>
       <p class="summary">${t('Compare full, partial and zero scores. Play a recording to follow the agent’s actions.', '对比满分、部分得分和零分的案例。点开录像，逐步查看智能体的动作。')}</p>
       <div class="filters">${group(t('Filter episodes', '筛选任务'), [t('Highlights', '精选'), t('Recordings', '全部录像'), t('Scenes', '场景预览')])}
         <label>${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>', 18)}
@@ -140,7 +187,15 @@ hero.insertAdjacentHTML(
     </section>
     <section id="worlds" class="page">
       <h2>${t('Training and testing in separate homes', '训练和测试各用一套住宅')}</h2>
-      <p class="summary">${t('Each home has 30 tasks. Across both homes, 549 task variants run with 10 starting seeds each, for 5,490 episodes.', '两套住宅各有 30 项任务，共 549 个任务变体。每个变体用 10 个随机种子运行，共 5,490 个评测实例。')}</p>
+      <p class="summary">${t('Each home has 30 tasks. Each variant has 10 starting seeds. Switch homes to inspect the two splits.', '每套住宅包含 30 项任务，每个变体对应 10 个随机种子。切换住宅可查看训练集和测试集的具体规模。')}</p>
+      <div class="counts">${[
+        [60, t('Tasks', '家务任务')],
+        [549, t('Variants', '任务变体')],
+        ['5,490', t('Episodes', '评测实例')],
+        [2, t('Homes', '住宅场景')],
+      ]
+        .map(([v, k]) => '<div><b>' + v + '</b>' + k + '</div>')
+        .join('')}</div>
       <div class="houses">
         <div class="model"><img loading="lazy" width="1400" height="1400" src="${home}test.webp" alt=""></div>
         <div class="house-info">
@@ -159,6 +214,7 @@ hero.insertAdjacentHTML(
   </div></footer>`,
 );
 
+$('#showcase-slot').replaceWith(hero);
 route();
 window.addEventListener('hashchange', route);
 mountDecision($('#question'));
@@ -169,14 +225,14 @@ const scenes = previews.filter(
   (scene) => !recordings.some((run) => run.task === scene.task && run.variant === scene.variant),
 );
 const highlights = ['can', 'book', 'fridge'].map((key) => ({ ...episodes[key], key }));
-function select(selector, paint) {
+function select(selector, paint, initial = 0) {
   const buttons = [...document.querySelectorAll(selector + ' button')];
   function set(i) {
     buttons.forEach((b, j) => b.setAttribute('aria-pressed', i === j));
     paint(i);
   }
   buttons.forEach((b, i) => (b.onclick = () => set(i)));
-  set(0);
+  set(initial);
 }
 
 const { refresh, release } = setupFilms();
@@ -254,9 +310,13 @@ select('#worlds .tabs', (i) => {
     ${go(i ? 'training/#tasks' : catalog(), i ? t('Training catalog', '训练任务库') : t('Test catalog', '测试任务库'))}`;
 });
 
-let choice = 'plate';
+// Preserve the reader's hypothetical choice when switching languages.
+const scoringParams = new URLSearchParams(location.search);
+let choice = scoringParams.get('cover') || 'plate';
+let kitchen;
 select('#scoring .tabs', (i) => {
   const s = situations[i];
+  kitchen = s.variant;
   const pic = $('.experiment img');
   pic.src = scene('t15/' + s.variant + '/' + s.image);
   pic.alt = s.description;
@@ -283,7 +343,7 @@ select('#scoring .tabs', (i) => {
     );
   }
   show();
-});
+}, Math.max(0, situations.findIndex((s) => s.variant === scoringParams.get('kitchen'))));
 select('.plate-steps', (i) => {
   const [, id, label, copy, start] = steps[i];
   const image = $('.still img');
@@ -308,7 +368,7 @@ document.addEventListener('click', (e) => {
   if (!e.target.closest('.top')) setMenu(false);
 });
 
-const targets = sections.map(([id]) => $('#' + id));
+const targets = [...document.querySelectorAll('main > section[id]')];
 const links = [...document.querySelectorAll('#links a')];
 let active = '';
 function onScroll() {
@@ -317,19 +377,27 @@ function onScroll() {
   const id =
     position >= maximum - 5
       ? targets.at(-1).id
-      : targets.findLast((node) => node.getBoundingClientRect().top <= innerHeight * 0.32)?.id || 'overview';
+      : targets.findLast((node) => node.getBoundingClientRect().top <= innerHeight * 0.32)?.id || 'project';
   if (id !== active) {
     active = id;
+    const navId = id === 'skill-library' ? 'skill-graph' : id;
     links.forEach((a) =>
-      a.hash === '#' + id ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'),
+      a.hash === '#' + navId ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'),
     );
   }
-  document.body.classList.toggle('reading', $('#project').getBoundingClientRect().top <= 68);
+  const stageBox = hero.getBoundingClientRect();
+  document.body.classList.toggle('reading', stageBox.top > 68 || stageBox.bottom < 100);
   $('.progress').style.transform = 'scaleX(' + (maximum ? position / maximum : 0) + ')';
 }
 $('.language').addEventListener('click', () => {
-  if (document.body.classList.contains('reading') && active !== 'overview')
-    $('.language').hash = '#' + active;
+  const link = $('.language');
+  link.hash = '#' + active;
+  const params = new URLSearchParams();
+  if (active === 'scoring') {
+    params.set('kitchen', kitchen);
+    params.set('cover', choice);
+  }
+  link.search = params.toString();
 });
 new ResizeObserver(onScroll).observe($('main'));
 addEventListener('scroll', onScroll, { passive: true });

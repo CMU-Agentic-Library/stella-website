@@ -7,7 +7,7 @@ export const catalog = (anchor = 'tasks') => 'catalog.html#' + anchor;
 
 // STELLA names the benchmark. The captions paraphrase the evaluated agent.
 export const modelCalls = new Set(['name', 'read_skill', 'finish']);
-export const agentName = 'Your Robot Use Agent';
+export const agentName = t('Astra · Decision summary', 'Astra · 决策摘要');
 export const agentMark = `<svg class="agent-mark" aria-hidden="true" viewBox="0 0 54 54" width="48" height="48">
   <path d="M15 43h24l4 6H11z" fill="#d4d0c3" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
   <rect x="21" y="37" width="12" height="9" rx="2" fill="currentColor"/>
@@ -84,7 +84,7 @@ export const episodes = {
       '没有找到锅盖。Astra 把盘子移到台面边缘，夹住盘沿，带回灶台盖住锅口。客户端在搜索过程中重连。',
     ),
     cues: [
-      [111.3, t('Consider a plate', '寻找替代物')],
+      [111.333, t('Consider a plate', '寻找替代物')],
       [129.3, t('Expose the rim', '推出盘沿')],
       [147.1, t('Cover the pot', '盖好汤锅')],
     ],
@@ -396,4 +396,17 @@ export const steps = [
     t('Center the plate over the pot and check the final state.', '把盘子放在锅口中央，确认最后的状态。'),
     147.1,
   ],
+];
+
+export const substitutions = [
+  ['t15/no_lid', '2_find_plate_counter_a', t('Missing Ideal', '首选物品缺失'),
+    t('With no lid in the kitchen, a plate can cover the pot.', '厨房里没有锅盖，可以用盘子盖好汤锅。')],
+  ['t15/lid_in_use', '4_find_stew_pot', t('In Use', '首选物品被占用'),
+    t('The lid covers a second pot. A plate keeps both dishes covered.', '锅盖正盖着另一锅炖菜。用盘子盖汤锅，两口锅就都能盖好。')],
+  ['t03/small_bin_or_bedroom_bin', 'wide_in_bedroom_9_goal_wide_storage_bin', t('Insufficient Fit or Capacity', '尺寸或容量不足'),
+    t('The rolling pin is too long for the small box. Look for a wider bin.', '小盒子装不下擀面杖，需要找更宽的收纳箱。')],
+  ['t19/lookalike_bin', '5_note_kitchen_cabinet_4_top', t('Lookalike Unusable', '外观相似但不适用'),
+    t('Two bins look alike. A used cup and bottle identify the recycling bin.', '两个箱子外观相似。一个装着玩具，另一个装着废杯和水瓶，后者才是回收箱。')],
+  ['t06/display_spot_or_tv', 'front_taken_5_goal_tv_stand_2_top', t('Alternate Destination', '更换目的地'),
+    t('The display spot is taken. The TV stand offers another place for the blocks.', '原来的展示位置被占用，积木也可以摆在电视柜上。')],
 ];

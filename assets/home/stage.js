@@ -338,6 +338,8 @@ export async function mountStage(stage, library) {
   }
   function jumpTask(id, overview = false, step = 0) {
     if (continuous) switchStage(false);
+    const bounds = stage.getBoundingClientRect();
+    if (bounds.top > 68 || bounds.bottom < 0) jumpTo(stage, true);
     select(id, overview ? -1 : step);
     const hash = overview ? '#mission-' + routeFor(id).id : '#episode-' + id;
     bookmark(hash, () => key === id && !!opening === overview);
@@ -472,7 +474,7 @@ export async function mountStage(stage, library) {
     const token = ++request;
     hideTurns();
     switchStage(kind);
-    if (!initial) jumpTo(stage, true);
+    if (!initial || /^#(?:tree|mission)-m12(?:\/|$)/.test(hash)) jumpTo(stage, true);
     const choose = () => query('.missions').click();
     try {
       const isTree = kind === 'tree';
@@ -509,19 +511,19 @@ export async function mountStage(stage, library) {
     const hash = location.hash;
     if (hash === '#scores') {
       // Keep the underlying player in place when a shared score sheet closes.
-      history.replaceState(history.state, '', '#overview');
+      history.replaceState(history.state, '', '#gallery');
       document.querySelector('.results-entry').click();
-      if (initial && !landingLoad) openContinuous('', 'tree', true);
+      if (initial) jumpTo(document.querySelector('#gallery'), true);
       return;
     }
     const kind =
-      !hash || hash === '#overview' || /^#tree-m12(?:\/|$)/.test(hash)
+      hash === '#overview' || /^#tree-m12(?:\/|$)/.test(hash)
         ? 'tree'
         : /^#mission-m12(?:\/|$)/.test(hash)
           ? 'detail'
           : null;
     if (kind) {
-      if (hash === '#overview' && continuous === 'tree') return;
+      if (hash === '#overview' && continuous === 'tree' && landingLoad) return;
       if (!initial || !continuous) openContinuous(hash, kind, initial);
       return;
     }
@@ -566,9 +568,7 @@ export async function mountStage(stage, library) {
     // Avoid mounting the independent Isaac recordings behind the continuous run.
     bindSheets(key);
     if (
-      !location.hash ||
       location.hash === '#overview' ||
-      location.hash === '#scores' ||
       /^#(?:tree|mission)-m12(?:\/|$)/.test(location.hash)
     )
       openLink(true);
@@ -582,10 +582,10 @@ export async function mountStage(stage, library) {
     const boundary = innerHeight * 0.5,
       box = graph.getBoundingClientRect();
     const currentPlayer = continuous === 'tree' ? landing : replay;
-    if (continuous && currentPlayer && stage.getBoundingClientRect().bottom >= boundary)
-      language.hash = currentPlayer.permalink();
-    else if (stage.getBoundingClientRect().bottom >= boundary)
-      language.hash = opening ? '#mission-' + routeFor(key).id : '#episode-' + key;
+    const bounds = stage.getBoundingClientRect();
+    const onStage = bounds.top <= boundary && bounds.bottom >= boundary;
+    if (onStage && continuous) language.hash = currentPlayer?.permalink() || '#overview';
+    else if (onStage) language.hash = opening ? '#mission-' + routeFor(key).id : '#episode-' + key;
     else if (box.top <= boundary && box.bottom > boundary)
       language.hash = graph.querySelector('h2 a')?.hash || '#skill-graph';
   });
@@ -595,6 +595,8 @@ export async function mountStage(stage, library) {
       show(stories[key].graph);
       transition = connectScenes(stage, graph);
       openLink(true);
+      if (episodic && (pivotLink(location.hash) || /^#(?:episode-|mission-(?!m12))/.test(location.hash)))
+        jumpTo(stage, true);
       const target = document.getElementById(location.hash.slice(1));
       if (target?.matches('#skill-graph, #skills, main section'))
         target.scrollIntoView({ behavior: 'instant' });
@@ -615,8 +617,7 @@ export async function mountStage(stage, library) {
     },
     { threshold: [0, 0.32, 0.65] },
   );
-  // Let a direct link settle on its section before checking whether to load
-  // the 12-task film. The main entry and explicit replay links start immediately.
+  // Defer the M12 video until it is visible or requested by a direct link.
   if (continuous === 'tree' && !landingLoad) sectionsReady.then(() => stageObserver.observe(stage));
   else stageObserver.observe(stage);
 }
