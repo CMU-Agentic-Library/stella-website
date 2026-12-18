@@ -45,7 +45,9 @@ hero.insertAdjacentHTML(
   <a href="#project" class="skip">${t('Skip to the benchmark', '跳转至评测内容')}</a>
   <div class="top"><div class="bar">
     ${brand}<nav id="links" aria-label="${t('Navigation', '导航')}">${navLinks}</nav>
-    <div class="tools"><a class="m12-entry" href="#mission-m12"><span class="play"></span><span>${t('Compare runs', '对照实录')}</span><b>M12</b></a><a class="language" lang="${zh ? 'en' : 'zh-CN'}">${t('中文', 'EN')}</a><a class="jump" href="#project">${t('Project', '项目介绍')} ↓</a>${replay}<button id="motion"></button>
+    <div class="tools"><button type="button" class="results-entry" hidden aria-haspopup="dialog" aria-expanded="false">
+      ${icon('<path d="M4 18V10M10 18V3M16 18V7" stroke-width="3.3"/>', 17)}${t('Scores', '实录得分')}</button>
+      <a class="m12-entry" href="#mission-m12"><span class="play"></span><span>${t('Compare runs', '对照实录')}</span><b>M12</b></a><a class="language" lang="${zh ? 'en' : 'zh-CN'}">${t('中文', 'EN')}</a><a class="jump" href="#project">${t('Project', '项目介绍')} ↓</a>${replay}<button id="motion"></button>
       <button class="menu" aria-controls="links" aria-expanded="false" aria-label="${t('Menu', '菜单')}">${icon('<path d="M1 8h22M1 16h22"/>', 24)}</button>
     </div></div><div class="progress"></div></div>`,
 );

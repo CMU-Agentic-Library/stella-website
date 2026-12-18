@@ -83,7 +83,7 @@ function markup() {
         <label class="mt-pick mt-runs"><span></span>${chevron}<select aria-label="${t('Switch recorded run', '切换实录开局')}">${opts(Object.entries(openings))}</select></label>
         <span class="mt-count"></span>
       </div>
-      <small>${t('MuJoCo · Rule-based controller · Unscored', 'MuJoCo · 规则控制器实录 · 不计分')}<a href="#pipeline">${t('See scored runs', '看计分实录')} ↓</a></small>
+      <small>${t('MuJoCo · Rule-based controller · Unscored', 'MuJoCo · 规则控制器实录 · 不计分')}<a href="#pipeline">${t('T15 scores', 'T15 计分示例')} ↓</a></small>
       <a href="#skill-graph">${t('Skill graph', '技能关系图')} ↓</a>
     </div>
   </div>`;
@@ -192,9 +192,10 @@ export function createTree(chooseMission) {
     q('.back-run').disabled = survey;
     q('.next-run').disabled = index === run.tasks.length - 1;
     element.dataset.reordered = scene.order ? 'true' : 'false';
+    const progress = event.done + '/' + run.tasks.length;
     q('.mt-count').textContent = t(
-      event.done + ' done · ' + event.changes + (event.changes === 1 ? ' fallback' : ' fallbacks'),
-      '已完成 ' + event.done + ' 项 · 改用备选 ' + event.changes + ' 次',
+      progress + ' done · ' + event.changes + (event.changes === 1 ? ' fallback' : ' fallbacks'),
+      '已完成 ' + progress + ' · 改用备选 ' + event.changes + ' 次',
     );
     const cue = decided
       ? t('Replay decision', '重看决策')

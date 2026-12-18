@@ -63,6 +63,7 @@
   border-radius: 0.3em;
 }
 .wf-open {
+  white-space: nowrap;
   font-weight: 560;
   font-size: 1em;
   padding: 0.4em 0.3em;

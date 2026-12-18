@@ -1,4 +1,4 @@
-import { t, episodes } from './content.js';
+import { t, episodes, home } from './content.js';
 import { chooserList } from './missions.js';
 
 // Compact bilingual labels for the exact seeded layouts. Numeric values,
@@ -121,11 +121,13 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
   const close = () => sheet.close();
   const chooser = container.querySelector('.missions');
   const score = container.querySelector('.score-button');
+  const results = document.querySelector('.results-entry');
   const hide = () => {
     const sample = sheet.querySelector('.motion-sample');
     if (sample) sample.open = false;
     chooser.setAttribute('aria-expanded', 'false');
     score.setAttribute('aria-expanded', 'false');
+    results.setAttribute('aria-expanded', 'false');
     onToggle(false);
   };
   sheet.addEventListener('close', hide);
@@ -137,15 +139,14 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
     )
       close();
   });
-  function show(type, title, html) {
-    const opener = type === 'runs' ? chooser : score;
+  function show(type, title, html, opener = type === 'runs' ? chooser : score) {
     sheet.dataset.type = type;
     sheet.innerHTML = `<div class="sheet-top"><h2 id="sheet-title">${title}</h2>
      <button class="dismiss" aria-label="${t('Close', '关闭')}">×</button></div>${html}`;
     sheet.querySelector('.dismiss').onclick = close;
     opener.setAttribute('aria-expanded', 'true');
-    onToggle(true);
-    sheet.showModal();
+    onToggle(true, type);
+    if (!sheet.open) sheet.showModal();
     sheet.scrollTop = 0;
   }
   const rows = (key) =>
@@ -183,7 +184,51 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
         onSelect(btn.dataset.run);
       };
   }
-  function grade(key) {
+  function showResults(previous) {
+    // Only these recordings have recorded scores. The M12 timeline tracks completion separately.
+    const runs = Object.entries(episodes).sort(([, a], [, b]) => a.task.localeCompare(b.task));
+    const full = runs.filter(([, row]) => Number(row.score) === 1).length;
+    const zero = runs.filter(([, row]) => Number(row.score) === 0).length;
+    const partial = runs.length - full - zero;
+    show(
+      'results',
+      t('Recorded scores', '实录得分'),
+      `<p class="results-source">Isaac Sim · GPT-6.3 Astra · ReAct</p>
+       <div class="results-summary">
+         <span><b>${full}</b> ${t('Full credit', '满分')}</span>
+         <span><b>${partial}</b> ${t('Partial credit', '部分得分')}</span>
+         <span><b>${zero}</b> ${t('No credit', '未得分')}</span>
+       </div>
+       <p class="results-note">${t(
+         'Scores apply only to these ' + runs.length + ' selected runs. The MuJoCo demo is unscored.',
+         '仅展示这 ' + runs.length + ' 段精选录像的单次得分。MuJoCo 连续任务单独统计完成数。',
+       )}</p>
+       <div class="results-labels"><span>${t('Recording', '任务实录')}</span><span>${t('Skill calls', '技能调用')}</span><span>${t('Score / 1.0', '得分 / 1.0')}</span></div>
+       ${runs
+         .map(
+           ([key, row]) => `<div class="result-row">
+          <a href="#demo-${key}" aria-label="${t('Play', '播放')} ${row.task} · ${row.title}">
+            <img src="${home}${key}.webp" alt="" width="64" height="36"><span class="play"></span>
+          </a>
+          <button type="button" data-result="${key}" aria-label="${row.task} · ${row.title} · ${row.calls} ${t('skill calls', '次技能调用')} · ${t('Score', '得分')} ${row.score} · ${t('See scoring rules', '查看评分依据')}">
+            <span class="result-name"><small>${row.task}</small> ${row.title}</span>
+            <span class="result-calls">${row.calls}</span>
+            <span class="result-value"><i style="--earned:${row.score}"></i>${row.score}</span>
+          </button>
+        </div>`,
+         )
+         .join('')}`,
+      results,
+    );
+    for (const link of sheet.querySelectorAll('.result-row a')) link.onclick = close;
+    for (const button of sheet.querySelectorAll('[data-result]')) {
+      button.onclick = () => grade(button.dataset.result, true);
+      if (button.dataset.result === previous) button.focus();
+    }
+  }
+  results.onclick = () => showResults();
+  results.hidden = false;
+  function grade(key, fromResults = false) {
     const { revision, runs } = scorecards;
     const row = episodes[key],
       record = runs[key];
@@ -198,6 +243,7 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
       <p>${t(record.en, record.zh)}</p></div>
       <div class="grade-total"><b>${row.score}</b><span>${t('Recorded score', '录像得分')}</span></div>
      </div>
+     ${fromResults ? `<p class="result-outcome">${row.body}</p>` : ''}
      <p class="rule">${t('The evaluator checks the final state against this layout’s tiers, highest first. The first match sets the score. Any positive score counts as success. Steps earn no points on their own.', '评测器按当前布局从高到低检查最终状态，命中第一档就停止。正分都算成功，步骤本身不累加分数。')}</p>
      ${
        isPot
@@ -214,7 +260,16 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
      <div class="rule-foot"><a href="${git}benchmark/test/scoring.py#L50-L69" rel="noopener" target="_blank">${t('Scoring code', '评分代码')} ↗</a>
      <a class="layout-ref" target="_blank" rel="noopener"></a>
      <a href="#demo-${key}" data-start="0" class="run-source">${t('Original run', '查看原始录像')} ↗</a></div>`,
+      fromResults ? results : score,
     );
+    if (fromResults) {
+      const back = document.createElement('button');
+      back.className = 'results-back';
+      back.textContent = '← ' + t('Scores', '得分列表');
+      back.onclick = () => showResults(key);
+      sheet.querySelector('.sheet-top').prepend(back);
+      back.focus();
+    }
     sheet.querySelector('.run-source').addEventListener('click', close);
     function draw(layout) {
       const actual = layout === key;

@@ -135,10 +135,10 @@ export async function mountStage(stage, library) {
     return;
   }
   stage.replaceChildren(viewport);
-  const bindSheets = createSheets(scorecards, viewport, jumpTask, (open) => {
+  const bindSheets = createSheets(scorecards, viewport, jumpTask, (open, type) => {
     dialog = open;
     const shown = stage.querySelector('.mt-tree:not([hidden]) .missions, .m12:not([hidden]) .missions');
-    shown?.setAttribute('aria-expanded', String(open));
+    shown?.setAttribute('aria-expanded', String(open && type === 'runs'));
     sync();
   });
   const tree = missionTree(viewport, data, focus, (id, step = 0) => jumpTask(id, false, step));
@@ -507,6 +507,13 @@ export async function mountStage(stage, library) {
   }
   function openLink(initial = false) {
     const hash = location.hash;
+    if (hash === '#scores') {
+      // Keep the underlying player in place when a shared score sheet closes.
+      history.replaceState(history.state, '', '#overview');
+      document.querySelector('.results-entry').click();
+      if (initial && !landingLoad) openContinuous('', 'tree', true);
+      return;
+    }
     const kind =
       !hash || hash === '#overview' || /^#tree-m12(?:\/|$)/.test(hash)
         ? 'tree'
@@ -561,6 +568,7 @@ export async function mountStage(stage, library) {
     if (
       !location.hash ||
       location.hash === '#overview' ||
+      location.hash === '#scores' ||
       /^#(?:tree|mission)-m12(?:\/|$)/.test(location.hash)
     )
       openLink(true);
