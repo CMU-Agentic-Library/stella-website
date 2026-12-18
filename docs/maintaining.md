@@ -1,0 +1,97 @@
+# Maintaining the STELLA website
+
+[Website](https://cmu-agentic-library.github.io/stella-website/) · [中文官网](https://cmu-agentic-library.github.io/stella-website/zh/) · [Repository overview](../README.md)
+
+## Preview and test
+
+Serve the repository root as a static site.
+The bundled Bun server supports the HTTP byte ranges the video players use for seeking.
+Run these commands from the repository root in separate terminals, using Node 22 or newer for the tests.
+
+```sh
+bun tools/preview.mjs
+```
+
+```sh
+node --test tools/m12-tree.test.mjs
+```
+
+1. Open [T29 at the desk decision](http://127.0.0.1:4173/#tree-m12/deep/T29/choice).
+   The desk is occupied, so T25 moves ahead of T24.
+2. Select **Compare runs** and switch to **Fully stocked**.
+   The player should stay on T29 and show the clear desk in that recording.
+3. Select T24 and switch back to **Desk occupied**.
+   T24 should move from step 3 to step 8.
+   Switch back to the tree and check that the playback position is preserved.
+4. Check the [Chinese page](http://127.0.0.1:4173/zh/) and a [legacy task link](http://127.0.0.1:4173/#task-t15).
+
+GitHub Pages serves the root of `main` under `/stella-website/`.
+Use relative asset paths and keep `.nojekyll` in the root.
+
+## Recordings and scores
+
+| Material | What the viewer sees | Source |
+| --- | --- | --- |
+| [Scored episodes](https://cmu-agentic-library.github.io/stella-website/#gallery) | Nine Isaac Sim recordings across eight tasks, with public model responses and tool calls | [Videos and transcripts](../assets/demos/) · [Scorecards](../assets/home/traces/scorecards.json) |
+| [Dinner mission](https://cmu-agentic-library.github.io/stella-website/#tree-m12/deep) | Three continuous MuJoCo runs of 12 tasks each, with a rule-based RGB-D controller | [25 fps videos and timelines](../assets/home/m12/tree-media/) · [Comparison index](../assets/home/m12/data/index.json) |
+| [Illustrated walkthroughs](https://cmu-agentic-library.github.io/stella-website/#mission-dinner) | Blender reconstructions linked to individual recorded turns | [Scenes](../assets/home/film/) · [Story mappings](../assets/home/stories.js) |
+
+For scored episodes, the highest matching final-state tier for the recorded layout determines the score.
+If no tier matches, the score is zero.
+The videos use accelerated playback and captions summarize the decisions.
+T07 replays the recorded actions with MALO’s updated appearance.
+Both T15 recordings use seed 18 and retain simulator state across a client reconnect.
+
+The illustrated T15 sequence uses staged actions and retargeted MuJoCo reference motion from seed 10.
+The dinner, morning and play walkthroughs connect separate episodes, each with its own initial state and score.
+Each continuous MuJoCo recording preserves the scene across tasks.
+Its completion counter reflects the simulation’s own final checks.
+
+## Updating assets
+
+Run generators only when refreshing media.
+They write derived files and require Node, FFmpeg, ffprobe and cwebp.
+Review the generated diff before committing.
+
+### Scored episodes and skills
+
+Use a clean [ZenoBench checkout](https://github.com/CMU-Agentic-Library/ZenoBench) at the revision you intend to publish.
+The first script reads the working tree and the second reads a Git commit.
+
+```sh
+node tools/prepare-landing.mjs ../ZenoBench
+node tools/prepare-missions.mjs ../ZenoBench HEAD
+```
+
+- Register each episode’s layout, seed, score and key actions in [content.js](../assets/home/content.js).
+  Supply its MP4, poster and timed transcript, then remove any superseded preview.
+- Keep the nine-row table in the [README](../README.md) aligned with the recordings.
+  The scorecard generator finds each row by its `#demo-` link and checks the seed, score, skill calls and model calls.
+- Update [Chinese skill labels](../tools/skill-labels.zh.json) when a skill changes.
+  The [skill graph](../assets/home/traces/skills.json) tracks the benchmark skill library.
+  The catalog retains its own contract version.
+- Use `--graph-only` with the first script to rebuild the graph alone.
+  Use `--posters-only` to refresh film posters and smaller versions while skipping transcript frame extraction.
+
+### Continuous dinner mission
+
+The published website already includes the three web recordings.
+Regeneration requires a separate M12 export directory with `results.json` and the `deep_10`, `tall_17` and `full_10` run folders.
+Each folder supplies the uncut follow video, observation images, timeline, policy log and audit.
+Set `M12_RUNS` to that directory.
+
+```sh
+node tools/prepare-m12-tree.mjs "${M12_RUNS:?Set M12_RUNS to the source runs directory}"
+node tools/prepare-m12.mjs "$M12_RUNS"
+node tools/prepare-m12-tree.mjs "$M12_RUNS" --check
+```
+
+The final command checks frame counts, keyframes, image sheets and timing against the original logs without writing files.
+On localhost the comparison player can use the full-resolution `follow.mp4` files.
+Git excludes these optional masters.
+
+### Task catalogs
+
+The [test](../catalog.html) and [training](../training/index.html) catalogs have matching pages under `zh/`.
+Their [test image manifest](../assets/renders/current-v6/manifest.json) and [training image manifest](../assets/training-renders/manifest.json) record seeds and checksums for the initial layouts.
+Keep task, variant and contract links working in both languages when changing [the task browser](../assets/task-browser.js).
