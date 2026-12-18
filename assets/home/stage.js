@@ -135,7 +135,7 @@ export async function mountStage(stage, library) {
     return;
   }
   stage.replaceChildren(viewport);
-  const bindSheets = createSheets(scorecards, viewport, jumpTask, (open, type) => {
+  const { bindSheets, show } = createSheets(scorecards, viewport, jumpTask, (open, type) => {
     dialog = open;
     const shown = stage.querySelector('.mt-tree:not([hidden]) .missions, .m12:not([hidden]) .missions');
     shown?.setAttribute('aria-expanded', String(open && type === 'runs'));
@@ -476,8 +476,8 @@ export async function mountStage(stage, library) {
     const choose = () => query('.missions').click();
     try {
       const isTree = kind === 'tree';
-      if (isTree) landingLoad ??= import('./m12/tree.js').then(({ createTree }) => createTree(choose));
-      else replayLoad ??= import('./m12/view.js').then(({ createPlayer }) => createPlayer(choose));
+      if (isTree) landingLoad ??= import('./m12/tree.js').then(({ createTree }) => createTree(choose, show));
+      else replayLoad ??= import('./m12/view.js').then(({ createPlayer }) => createPlayer(choose, show));
       const player = await (isTree ? landingLoad : replayLoad);
       if (continuous !== kind || token !== request) return;
       if (isTree) landing = player;

@@ -122,12 +122,11 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
   const chooser = container.querySelector('.missions');
   const score = container.querySelector('.score-button');
   const results = document.querySelector('.results-entry');
+  let activeOpener;
   const hide = () => {
     const sample = sheet.querySelector('.motion-sample');
     if (sample) sample.open = false;
-    chooser.setAttribute('aria-expanded', 'false');
-    score.setAttribute('aria-expanded', 'false');
-    results.setAttribute('aria-expanded', 'false');
+    activeOpener?.setAttribute('aria-expanded', 'false');
     onToggle(false);
   };
   sheet.addEventListener('close', hide);
@@ -144,6 +143,7 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
     sheet.innerHTML = `<div class="sheet-top"><h2 id="sheet-title">${title}</h2>
      <button class="dismiss" aria-label="${t('Close', '关闭')}">×</button></div>${html}`;
     sheet.querySelector('.dismiss').onclick = close;
+    activeOpener = opener;
     opener.setAttribute('aria-expanded', 'true');
     onToggle(true, type);
     if (!sheet.open) sheet.showModal();
@@ -190,18 +190,20 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
     const full = runs.filter(([, row]) => Number(row.score) === 1).length;
     const zero = runs.filter(([, row]) => Number(row.score) === 0).length;
     const partial = runs.length - full - zero;
+    const sum = runs.reduce((total, [, row]) => total + Number(row.score), 0).toFixed(1);
     show(
       'results',
       t('Recorded scores', '实录得分'),
-      `<p class="results-source">Isaac Sim · GPT-6.3 Astra · ReAct</p>
+      `<div class="results-meta"><p class="results-source">Isaac Sim · GPT-6.3 Astra · ReAct</p>
+       <span>${t('Selected runs', '样例合计')} <strong>${sum} / ${runs.length}</strong></span></div>
        <div class="results-summary">
          <span><b>${full}</b> ${t('Full credit', '满分')}</span>
          <span><b>${partial}</b> ${t('Partial credit', '部分得分')}</span>
          <span><b>${zero}</b> ${t('No credit', '未得分')}</span>
        </div>
        <p class="results-note">${t(
-         'Scores apply only to these ' + runs.length + ' selected runs. The MuJoCo demo is unscored.',
-         '仅展示这 ' + runs.length + ' 段精选录像的单次得分。MuJoCo 连续任务单独统计完成数。',
+         'This sum covers only these ' + runs.length + ' examples. It excludes the MuJoCo demo.',
+         '仅合计这 ' + runs.length + ' 段精选录像的得分，不代表完整基准成绩。MuJoCo 演示积分另计。',
        )}</p>
        <div class="results-labels"><span>${t('Recording', '任务实录')}</span><span>${t('Skill calls', '技能调用')}</span><span>${t('Score / 1.0', '得分 / 1.0')}</span></div>
        ${runs
@@ -317,7 +319,7 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
     for (const el of sheet.querySelectorAll('[data-layout]')) el.onclick = () => draw(el.dataset.layout);
     draw(key);
   }
-  return (key) => {
+  function bindSheets(key) {
     chooser.onclick = () => choose(key);
     score.onclick = () => grade(key);
     score.innerHTML = `<span>${t('Scoring', '评分规则')} ↗</span><div>${rows(key)
@@ -325,5 +327,6 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
       .join('')}</div>`;
     score.setAttribute('aria-label', t('How this run is scored', '这次任务如何计分'));
     return () => grade(key);
-  };
+  }
+  return { bindSheets, show };
 }

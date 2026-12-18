@@ -1,6 +1,7 @@
 import { t, agentMark } from '../content.js';
 import { bookmark } from '../bookmark.js';
-import { media as treeMedia } from './sequence.js';
+import { media as treeMedia, recording } from './sequence.js';
+import { createPoints } from './points.js';
 import { decisions, fixedSpeedOptions, tasks, verbs, openings } from './copy.js';
 
 const assets = new URL('data/', import.meta.url);
@@ -23,7 +24,7 @@ function markup() {
     <div class="m12-title">
       <small>M12 <i></i> MuJoCo</small>
       <h1><button class="missions" aria-haspopup="dialog">${t('Dinner for everyone', '为全家准备晚餐')}${svg('M5 9l7 7 7-7')}</button></h1>
-      <div class="m12-progress"></div>
+      <div class="m12-stats"><div class="m12-progress"></div></div>
     </div>
     <div class="m12-rail" role="group" aria-label="${t('Jump to a task decision', '跳到任务决策')}"></div>
     <div class="m12-body">
@@ -66,7 +67,7 @@ function markup() {
       </div>
       <a href="#skill-graph">${t('Skill graph', '技能关系图')} ↓</a>
     </div>
-    <div class="m12-notes">${t('Continuous MuJoCo replay · RGB-D rule-based controller · Separate from benchmark scoring', 'MuJoCo 连续回放 · RGB-D 规则控制器 · 完成数不计入基准评分')}</div>`;
+    <div class="m12-notes">${t('Continuous MuJoCo replay · RGB-D rule-based controller · Separate from benchmark scoring', 'MuJoCo 连续回放 · RGB-D 规则控制器 · 演示积分不计入基准评分')}</div>`;
 }
 
 // Draw from measured button positions so the links survive a reorder or a font change.
@@ -80,7 +81,9 @@ function connect(root, q) {
   const path = (from, to, hot, side = false) => {
     const [a, b] = from,
       [c, d] = to;
-    const controls = side ? `${(a + c) / 2} ${b},${(a + c) / 2} ${d}` : `${a} ${(b + d) / 2},${c} ${(b + d) / 2}`;
+    const controls = side
+      ? `${(a + c) / 2} ${b},${(a + c) / 2} ${d}`
+      : `${a} ${(b + d) / 2},${c} ${(b + d) / 2}`;
     return `<path d="M${a} ${b} C${controls},${c} ${d}" class="${hot ? 'on' : side ? 'alt' : ''}"/>`;
   };
   const title = point(q('h1 button'), 0.5, 1);
@@ -112,7 +115,7 @@ function connect(root, q) {
   svg.innerHTML = lines + highlight + `<circle cx="${title[0]}" cy="${title[1]}" r="4"/>`;
 }
 
-export async function createPlayer(chooseMission) {
+export async function createPlayer(chooseMission, show) {
   const response = await fetch(new URL('index.json', assets));
   if (!response.ok) throw Error('M12 recording index unavailable');
   const { fps, runs } = await response.json();
@@ -120,6 +123,10 @@ export async function createPlayer(chooseMission) {
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   await Promise.all(
     runs.map(async (run) => {
+      // The comparison index lacks call boundaries. Keep playback available if
+      // the additional trace is offline, and never estimate costs from verbs.
+      const trace = await recording(run.id).catch(() => null);
+      if (trace?.frames === run.frames && trace.seed === run.seed && trace.fps === fps) run.trace = trace;
       run.video = treeMedia(run.id, '.mp4');
       if (!local) return;
       const source = media(run, 'follow.mp4');
@@ -131,6 +138,7 @@ export async function createPlayer(chooseMission) {
   element.className = 'm12';
   element.innerHTML = markup();
   const q = (sel) => element.querySelector(sel);
+  const points = createPoints(q('.m12-stats'), show);
   const rail = q('.m12-rail'),
     forks = q('.m12-forks'),
     video = q('video'),
@@ -210,6 +218,7 @@ export async function createPlayer(chooseMission) {
     }
     if (event !== mark) {
       event = mark;
+      points(run.trace, frame);
       const decided = frame >= task.choice;
       const done = mark.done === 12;
       const state = done

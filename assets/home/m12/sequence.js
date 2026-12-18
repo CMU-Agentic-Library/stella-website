@@ -5,6 +5,15 @@ export const pad = (n) => String(n).padStart(2, '0');
 export const clock = (seconds) => pad(Math.floor(seconds / 60)) + ':' + pad(Math.floor(seconds % 60));
 export const media = (id, suffix) => new URL('tree-media/' + id + suffix, import.meta.url).href;
 
+export async function recording(id) {
+  const response = await fetch(media(id, '.json'));
+  if (!response.ok) throw Error('M12 timeline ' + id + ' unavailable');
+  const data = await response.json();
+  if (data.id !== id || data.tasks?.length !== 12 || data.events?.[0]?.frame !== 0)
+    throw Error('Invalid M12 recording');
+  return data;
+}
+
 // The first choice describes a goal. A fallback only becomes visible on the
 // policy's decision frame. Neither the goal nor an available task is a rollout.
 export const goals = {

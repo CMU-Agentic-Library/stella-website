@@ -1,0 +1,218 @@
+.mt-tools,
+.m12-stats {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  gap: 0.35em;
+}
+.m12-stats {
+  justify-self: end;
+  justify-items: end;
+}
+.demo-pts {
+  display: flex;
+  gap: 0.48em;
+  min-height: 2.1em;
+  font-size: max(12px, 0.96em);
+  white-space: nowrap;
+  color: var(--char);
+  font-variant-numeric: tabular-nums;
+}
+.pts-label {
+  font-weight: 550;
+  font-size: 0.92em;
+  color: var(--dim);
+}
+.pts-label::after {
+  content: ' ↗';
+  color: var(--ochre);
+}
+.demo-pts:hover .pts-label {
+  color: var(--ochre);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.demo-pts strong {
+  font: 650 1.45em/1 var(--ui);
+  letter-spacing: -0.035em;
+}
+.pts-delta {
+  display: flex;
+  gap: 0.23em;
+  font: 600 0.92em/1.34 var(--mono);
+}
+.pts-delta span,
+.pts-final .pts-delta {
+  border-radius: 0.32em;
+  padding: 0.13em 0.37em;
+  background: #eeebdf;
+  color: #67532c;
+}
+.pts-delta:empty {
+  display: none;
+}
+.pts-award .pts-delta span:first-child,
+.pts-final .pts-delta {
+  background: #ffdf7e;
+  color: var(--char);
+}
+.pts-final strong {
+  color: var(--ochre);
+}
+@media (min-width: 1070px) and (min-aspect-ratio: 107/100) {
+  .mt-tools .demo-pts {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 1.7em);
+    translate: 0 -50%;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    gap: 0.32em 0.72em;
+    font-size: 1em;
+    text-align: left;
+  }
+  .mt-tools .pts-label {
+    grid-column: 1/-1;
+    font-size: 1em;
+  }
+  .mt-tools .demo-pts strong {
+    font-size: 2.5em;
+  }
+  .mt-tools .pts-delta {
+    font-size: 0.98em;
+    flex-direction: column;
+  }
+  .mt-tools .pts-delta span::after {
+    content: ' ' attr(data-why);
+    font-weight: 450;
+  }
+}
+@media (max-width: 960px), (max-aspect-ratio: 106/100) {
+  .m12 .m12-title {
+    flex-wrap: wrap;
+    gap: 0.22em 1.15em;
+  }
+  .m12-stats {
+    gap: 0;
+  }
+}
+@media (max-width: 640px) {
+  .m12-stats {
+    order: -1;
+    width: 100%;
+    justify-items: center;
+  }
+  .mt-tools .pts-final .pts-delta {
+    display: none;
+  }
+}
+@media (max-width: 630px) {
+  .mt-tree .reader {
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .mt-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 0.12em;
+  }
+  .mt-tree .mt-tools .controls {
+    position: static;
+    width: auto;
+    gap: 0.28em;
+  }
+  .mt-tools .demo-pts {
+    gap: 0.35em;
+  }
+  .mt-tools .pts-label::after {
+    content: '';
+  }
+  .mt-tools .pts-label {
+    font-size: 0.9em;
+  }
+}
+@media (max-width: 380px) {
+  .mt-tools .demo-pts {
+    font-size: 11px;
+    gap: 0.2em;
+  }
+  .mt-tools .pts-delta {
+    font-size: 0.87em;
+  }
+  .mt-tools .pts-delta span {
+    padding-inline: 0.18em;
+  }
+  .mt-tools .demo-pts strong {
+    font-size: 1.3em;
+  }
+  .mt-tree .mt-tools .controls {
+    gap: 0;
+  }
+}
+.mission-sheet[data-type='points'] {
+  width: min(94vw, 620px);
+  font-size: clamp(14px, min(1.15vw, 1.9svh), 18px);
+}
+.mission-sheet[data-type='points'] .sheet-top {
+  padding-block: 1.18em 0.33em;
+}
+.pts-sum {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  margin: 1.08em 0 0.9em;
+  padding: 1em 0.6em;
+  background: #ffebaa;
+  border-radius: 0.7em;
+  font-variant-numeric: tabular-nums;
+}
+.pts-sum span {
+  flex: 1;
+  text-align: center;
+  color: #5e4b20;
+  font-size: 0.87em;
+}
+.pts-sum b {
+  display: block;
+  color: var(--char);
+  font: 620 2em/1.25 var(--ui);
+}
+.pts-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+}
+.pts-table :is(th, td) {
+  padding: 0.55em 0;
+  font-weight: 500;
+  border-bottom: 1px solid var(--line);
+}
+.pts-table thead th,
+.pts-table th span {
+  font-size: 0.88em;
+  color: var(--dim);
+}
+.pts-table th:first-child {
+  text-align: left;
+}
+.pts-table td,
+.pts-table th span {
+  font-family: var(--mono);
+}
+.pts-table td:last-child {
+  font-weight: 650;
+}
+.pts-table th span {
+  margin-right: 0.38em;
+}
+@media (max-width: 480px) {
+  .pts-table {
+    font-size: 0.9em;
+  }
+  .pts-sum span {
+    font-size: 0.8em;
+  }
+}

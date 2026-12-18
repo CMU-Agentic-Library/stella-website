@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { actionName, autoRate, callTarget, fromLink, pad, snapshot } from '../assets/home/m12/sequence.js';
 import { issuedCalls, otherRoute } from '../assets/home/m12/workflow.js';
+import { pointsAt } from '../assets/home/m12/points.js';
 
 function recording(id) {
   const path = new URL('../assets/home/m12/tree-media/' + id + '.json', import.meta.url);
@@ -28,6 +29,32 @@ test('T24 searches both desks before changing the delivery destination', () => {
 
 for (const id of ['deep', 'tall', 'full']) {
   const run = recording(id);
+  test(id + ' demo points reconcile to issued task calls, independent of playback order', () => {
+    const first = run.tasks[0];
+    assert.equal(pointsAt(run, first.start - 1).total, 0);
+    assert.equal(pointsAt(run, first.start).total, -1);
+    const final = pointsAt(run, run.frames - 1);
+    assert.equal(final.total, { deep: 1017, tall: 1021, full: 1025 }[id]);
+    assert.deepEqual(pointsAt(run, run.tasks.at(-1).end), final);
+    for (const event of [...run.events].reverse()) {
+      const { rows, total, cost, earned } = pointsAt(run, event.frame);
+      const active = run.tasks.filter((task) => task.start <= event.frame);
+      assert.deepEqual(
+        rows.map((r) => r.id),
+        active.map((r) => r.id),
+      );
+      const calls = run.events
+        .filter((e) => e.frame <= event.frame && e.frame >= first.start && e.frame < run.tasks.at(-1).end)
+        .flatMap((e) => e.calls ?? []);
+      assert.equal(cost, calls.length);
+      assert.equal(earned, 100 * event.done);
+      assert.equal(total, earned - cost);
+      assert.equal(
+        rows.reduce((sum, row) => sum + row.total, 0),
+        total,
+      );
+    }
+  });
   test(id + ' exposes only calls issued so far in the current task', () => {
     const counts = { deep: 187, tall: 183, full: 179 };
     assert.equal(run.events.flatMap((e) => e.calls ?? []).length, counts[id]);
@@ -93,6 +120,19 @@ for (const id of ['deep', 'tall', 'full']) {
     }
   });
 }
+
+test('simultaneous task completion and the next command both appear in the ledger', () => {
+  const run = recording('deep');
+  const frame = run.tasks.find((task) => task.id === 24).end;
+  const score = pointsAt(run, frame);
+  assert.equal(score.total - pointsAt(run, frame - 1).total, 99);
+  assert.equal(score.rows.at(-2).total, 88);
+  assert.equal(score.rows.at(-1).total, -1);
+  assert.equal(score.last.completed, 24);
+  assert.deepEqual(score.last.ops, ['drive']);
+  const pair = run.events.find((e) => e.calls?.length === 2);
+  assert.equal(pointsAt(run, pair.frame).total - pointsAt(run, pair.frame - 1).total, -2);
+});
 
 test('the reference recording actually executed each rejected first choice', () => {
   const full = recording('full');
