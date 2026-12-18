@@ -202,12 +202,6 @@ main,.mast-inner{max-width:1184px;margin:auto;padding:0 32px}
 .eval-compare a:hover,.eval-compare a:focus-visible{border-color:#ac95df;transform:translateY(-2px)}
 .eval-compare a b{color:#5e3bb3;font-size:20px;font-weight:650;margin-left:6px}
 .eval-compare a svg{color:#80789e}
-.metric-notes{margin-top:8px}
-.metric-notes summary{display:inline-flex;align-items:center;gap:7px;list-style:none;font-size:14px;padding:8px 0;cursor:pointer;color:#625782;font-weight:500}
-.metric-notes summary::-webkit-details-marker{display:none}
-.metric-notes summary:after{content:'';height:6px;width:6px;border-right:1.5px solid;border-bottom:1.5px solid;transform:translateY(-2px) rotate(45deg)}
-.metric-notes[open] summary:after{transform:translateY(1px) rotate(225deg)}
-.metric-notes p{margin:6px 0;font-size:15px}
 @media(max-width:1000px){
  .eval-panel{padding:20px}
  .eval-compare{padding:15px 20px}
