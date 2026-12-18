@@ -6,9 +6,13 @@
   const trail = browser.querySelector('.browse-path');
   const filter = browser.querySelector('#category');
   const query = browser.querySelector('#find-task');
-  const names = (location.pathname.includes('/training/') ?
+  const zh = document.documentElement.lang.startsWith('zh');
+  const training = library.getElementById('task-n01');
+  const names = (training && !zh ?
+    'Breakfast in bed|Rinsing cup|Desk bin|Tidy the room|Store blocks|Paint palette|Deliver oranges|Movie snacks|Send a parcel|Teddy’s bed|Catch a leak|Paperweight|Bath toy|Pencil holder|Pack a picnic|Roll dough|Pot stand|Craft box|Pack books|Tea party|Warm milk|Hand soap|Dish sponge|Hair clips|Sunny spot|Fruit salad|Winter clothes|Unpack a parcel|Return spices|School supplies' :
+    training ?
     '床上早餐|漱口杯|书桌垃圾桶|整理房间|收纳积木|调色盘|送橘子|电影零食|寄包裹|小熊床|接漏水|压住作业本|洗澡玩具|收纳铅笔|准备野餐|擀饺子皮|垫锅|手工盒|装书搬家|玩具茶会|热奶瓶|补充洗手液|洗碗海绵|归还发卡|给花找阳光|水果沙拉|收冬衣|拆快递|归还调料|上学准备' :
-    document.documentElement.lang.startsWith('zh') ?
+    zh ?
     '早餐读物|搭积木|收好厨具|准备饮品|文具准备|展示积木|加热早餐|擦拭台面|番茄料理|物品归位|收纳安排|整理物品|摆餐具|收好图书|盖汤锅|准备零食|藏物品|晚餐餐具|垃圾回收|归还瓶子|寻找用品|整理采购|捡起物品|送餐|招待客人|儿童物品|冷藏食品|床边水杯|清理餐桌|准备餐具' :
     'Breakfast reading|Toy tower|Kitchen tools|Drink station|Desk supplies|Block display|Heat breakfast|Wipe surfaces|Tomato dish|Put things away|Storage choices|Tidy up|Set the table|Store books|Cover the pot|Pack a snack|Hide objects|Dinner settings|Recycling|Return a bottle|Find supplies|Store groceries|Dropped items|Deliver food|Serve a guest|Kids’ things|Chill food|Bedside cup|Clear the table|Meal preparation').split('|');
   const empty = document.createElement('p');
@@ -16,7 +20,6 @@
   list.append(empty);
   const guide = document.querySelector('.catalog-guide');
   const dialog = document.querySelector('.t01-lightbox');
-  const zh = document.documentElement.lang.startsWith('zh');
   const text = (en, cn) => zh ? cn : en;
   const tasks = new Map();
   const variants = new Map();
@@ -164,6 +167,16 @@
     if (!variant) render(task);
   });
   window.addEventListener('hashchange', () => navigate(location.hash.slice(1), true));
+  // Language links carry the selected layout and filter only across this page load.
+  const incoming = new URL(location.href);
+  const category = incoming.searchParams.get('category');
+  if (categories.has(category)) filter.value = category;
+  const layout = incoming.searchParams.get('layout');
+  if (layout || category) {
+    incoming.searchParams.delete('layout');
+    incoming.searchParams.delete('category');
+    history.replaceState(null, '', incoming);
+  }
   render();
   if (location.hash) navigate(location.hash.slice(1), true);
 
@@ -188,4 +201,30 @@
     }
     if (event.target === dialog) dialog.close();
   });
+
+  if (layout) {
+    const tab = [...slot.querySelectorAll('[data-layout]')].find(t => t.dataset.layout === layout);
+    tab?.click();
+  }
+
+  // The browsers use pushState as well as normal fragment links.
+  const language = document.querySelector('.language');
+  const alternate = language.href;
+  function syncLanguageLink() {
+    const next = new URL(alternate);
+    next.hash = location.hash;
+    if (activeVariant && next.hash === '#' + activeVariant.id) {
+      const selected = slot.querySelector('[data-layout][aria-pressed="true"]');
+      if (selected) next.searchParams.set('layout', selected.dataset.layout);
+    }
+    if (filter.value && /^#(tasks$|task-|[tn]\d{2}-)/.test(next.hash)) {
+      next.searchParams.set('category', filter.value);
+    }
+    language.href = next.href;
+  }
+  window.addEventListener('hashchange', syncLanguageLink);
+  window.addEventListener('click', syncLanguageLink);
+  window.addEventListener('change', syncLanguageLink);
+  window.addEventListener('input', syncLanguageLink);
+  syncLanguageLink();
 })();

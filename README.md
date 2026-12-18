@@ -12,11 +12,11 @@ From the repository root, run
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open the [English test catalog](http://127.0.0.1:8000/#tasks), [Chinese test catalog](http://127.0.0.1:8000/zh/#tasks) or [Chinese training catalog](http://127.0.0.1:8000/zh/training/#tasks).
+Open the [English test catalog](http://127.0.0.1:8000/#tasks), [Chinese test catalog](http://127.0.0.1:8000/zh/#tasks), [English training catalog](http://127.0.0.1:8000/training/#tasks) or [Chinese training catalog](http://127.0.0.1:8000/zh/training/#tasks).
 
 ## Site files
 
-- `index.html`, `zh/index.html` and `zh/training/index.html` contain the pages and task cards.
+- `index.html`, `training/index.html`, `zh/index.html` and `zh/training/index.html` contain the pages and task cards.
 - `assets/task-browser.js` and `assets/skills.js` control task and skill selection.
 - `assets/paper.css` and `assets/task-browser.css` style the site. The Outfit font is bundled with its [license](assets/fonts/OFL.txt).
 - `assets/` also contains the scene renders, skill contracts and downloadable data.
