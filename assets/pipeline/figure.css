@@ -69,7 +69,6 @@ body:has(.pipeline-dialog[open]){overflow:hidden}
 .pot-scores td{--fill:#865bda}
 .pot-scores td:last-child{--fill:#1b9386}
 .pot-scores td i{display:inline-block;vertical-align:middle;width:72%;height:9px;margin-right:10px;border-radius:8px;background:linear-gradient(90deg,var(--fill) var(--amount),#edeaf5 var(--amount))}
-.brief-heading h3{font-size:29px;letter-spacing:-.025em}
 .brief-heading{margin:46px 0 10px}
 #adaptation{scroll-margin-top:92px}
 @media(prefers-reduced-motion:no-preference){
@@ -88,7 +87,6 @@ body:has(.pipeline-dialog[open]){overflow:hidden}
  #pipeline{margin-top:42px;scroll-margin-top:78px}
  .mast nav{gap:clamp(9px,3.1vw,16px);flex-wrap:nowrap}
  .pipeline-head.catalog-heading{gap:6px}
- .pipeline-head h2{font-size:clamp(19px,5.65vw,26px)}
  .pipeline-actions :is(a,button){padding:9px}
  .pipeline-actions span{display:none}
  .pipeline-story{border-radius:18px}
@@ -114,7 +112,6 @@ body:has(.pipeline-dialog[open]){overflow:hidden}
  .pot-scores :is(td,th){padding:12px 2px;font-size:14px}
  .pot-scores th:first-child{width:28%}
  .pot-scores td i{width:52%;margin-right:6px;height:7px}
- .brief-heading h3{font-size:22px}
  .brief-heading{margin-top:32px}
 }
 @media(max-width:420px){
