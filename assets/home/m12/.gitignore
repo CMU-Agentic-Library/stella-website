@@ -1,0 +1,4 @@
+# The comparison player shares the web videos in tree-media/.
+# Only the optional full-resolution video exports stay local.
+/data/*/follow.mp4
+/data/*/follow.tmp

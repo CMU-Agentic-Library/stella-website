@@ -99,3 +99,35 @@
   object-fit: cover;
   object-position: top;
 }
+
+/* The generated catalogs also contain the former project introduction.
+   Keep those sections available for direct links. */
+body.catalog-view {
+  --bg: #f7f5f0;
+  --ink: #1c1b19;
+  --border: #dedbd2;
+  --muted: #5a5854;
+  --green: #805215;
+  --pale: #fff0bc;
+}
+body.catalog-view::before,
+.catalog-view main > .paper-intro,
+.catalog-view main > :is(#overview, #simulation, #demos):not(:target, :has(:target)),
+.catalog-view .catalog-heading .sec-num {display: none}
+.catalog-view .mast {background: #f7f5f0f5}
+.catalog-view #tasks {margin-top: 0; padding-top: 32px}
+.catalog-view #pipeline {margin-top: 54px}
+.catalog-view .catalog-context {margin: -4px 0 20px; font-size: 15px; color: var(--muted)}
+.catalog-view .catalog-context a {color: var(--green); font-weight: 550}
+.catalog-view .splits a[aria-current] {background: var(--ink); border-color: var(--ink)}
+.catalog-view .splits a[aria-current] span {color: #fff1c0}
+.catalog-view :is(#task-browser, #skill-browser) {box-shadow: none; border-radius: 14px}
+.catalog-view #task-browser .task-index a,
+.catalog-view .families a,
+.catalog-view .verbs a {border-color: var(--border); background: #f9f8f4}
+.catalog-view #task-browser .task-index a:hover,
+.catalog-view :is(.families, .verbs, .variant-menu) a:hover,
+.catalog-view .splits a:not([aria-current]):hover {background: var(--pale); border-color: #edc863; box-shadow: none}
+@media (min-width: 375px) and (max-width: 760px) {
+  .catalog-view .word {font-size: 15px; gap: 4px}
+}
