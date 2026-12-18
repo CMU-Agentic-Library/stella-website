@@ -114,3 +114,16 @@ Git excludes these optional masters.
 The [test](../catalog.html) and [training](../training/index.html) catalogs have matching pages under `zh/`.
 Their [test image manifest](../assets/renders/current-v6/manifest.json) and [training image manifest](../assets/training-renders/manifest.json) record seeds and checksums for the initial layouts.
 Keep task, variant and contract links working in both languages when changing [the task browser](../assets/task-browser.js).
+
+### GT skill sequences
+
+Run `python tools/export-gt.py /path/to/ZenoBench` with the benchmark Python environment.
+Use `--check` to verify a release without writing files.
+The exporter checks the example calls in both languages against `episode.catalog.reference_steps` at each render seed.
+It embeds the list of valid seeds and any alternate calls directly in each catalog.
+Changing the seed updates the sequence and download. The scene images stay on the example seed.
+
+The T07 handle images show a separate prototype check and a replay of its saved poses.
+The original microwave uses a door key. The download preserves the benchmark calls in `steps`
+and keeps the prototype actions in `manual_door_preview`. These annotations do not contribute
+calls, scores or recorded results.

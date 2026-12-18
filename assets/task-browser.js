@@ -118,13 +118,153 @@
     slot.append(heading, menu);
   }
 
+  // The prototype keeps the original high-level skill names.
+  // Describe the prototype separately from the original scored recordings.
+  const gtIndex = JSON.parse(document.getElementById('gt-routes')?.textContent || '{}');
+  const assetRoot = new URL('.', document.currentScript.src);
+  const gtSeed = Number(new URLSearchParams(location.search).get('gtSeed'));
+  const initialVariant = location.hash.slice(1);
+  const initialLayout = new URLSearchParams(location.search).get('layout');
+  const microwaveActions = {
+    open: text('Pull the handle', '抓住把手拉开炉门'),
+    close: text('Close by the handle', '握住把手合上炉门'),
+    stop: text('Open the door to stop heating', '拉开炉门停止加热'),
+    press: text('Press Start', '按下启动键'),
+    heat: text('Press Start and wait for the target temperature', '按下启动键，等待达到目标温度'),
+  };
+
+  function manualDoor(step) {
+    const a = step.args;
+    if (step.skill === 'press') return a.button === 'kitchen_microwave/start_button';
+    return a.articulated === 'kitchen_microwave' || a.appliance === 'kitchen_microwave';
+  }
+
+  function roleLabel(step) {
+    if (step.expect === 'fail') return text('Expected failure', '预期失败');
+    if (step.role === 'recover' || step.role === 'recovery') return text('Recovery', '恢复操作');
+    if (step.role === 'alternative') return text('Alternative', '替代方案');
+  }
+
+  function doorPreview() {
+    const box = el('details', '', 'gt-preview');
+    box.append(el('summary', text('Manual door prototype · T07', '手拉门原型 · T07')));
+    box.append(el('p', text(
+      'The robot pulls the handle to open the door. Opening it stops heating. The original benchmark uses a door button. The frames below show a separate T07 check and a replay of its recorded motion.',
+      '机器人抓住把手拉开炉门，开门即停止加热。原版基准使用按键开门。下图来自 T07 独立验证和该次验证的轨迹回放。')));
+    const pictures = el('div', '', 'gt-pictures');
+    for (const [name, caption] of [
+      ['new-side', text('Start button and handle', '启动键与把手')],
+      ['pull-hand', text('Handle grasp · trajectory replay', '抓拉把手 · 轨迹回放')],
+    ]) {
+      const zoom = el('button', '', 't01-zoom');
+      const image = el('img');
+      image.alt = caption;
+      image.loading = 'lazy';
+      image.src = zoom.dataset.image = new URL('gt/' + name + '.webp', assetRoot).href;
+      zoom.append(image);
+      pictures.append(zoom);
+    }
+    box.append(pictures);
+    return box;
+  }
+
+  function mountSequence(panel, variant) {
+    const task = variant.task.number;
+    const layout = panel.dataset.layoutPanel;
+    const entry = gtIndex[task + '/' + layout];
+    if (!entry) return;
+    const seq = panel.querySelector('.t01-sequence');
+    const flow = seq.querySelector('.t01-flow');
+    const list = seq.querySelector('.t01-steps');
+    const sample = [...list.children].map(li => JSON.parse(li.dataset.step));
+    const routeLabel = seq.querySelector('.t01-route-id');
+    const route = routeLabel.querySelector('code').textContent;
+    if (zh) routeLabel.replaceChildren('参考路线 · ', el('code', route));
+    const title = seq.querySelector('h4');
+    const count = el('span');
+    count.setAttribute('aria-live', 'polite');
+    title.replaceChildren(text('GT skill sequence', 'GT 技能调用序列'), count);
+    const controls = el('div', '', 'gt-controls');
+    const download = el('button', text('Download JSON', '下载 JSON'), 'gt-download');
+    const select = el('select');
+    select.setAttribute('aria-label', text('Reference seed', '参考序列种子'));
+    for (const seed of entry.seeds) select.add(new Option('Seed ' + seed, seed));
+    select.value = initialVariant === variant.id && entry.seeds.includes(gtSeed) &&
+      (!initialLayout || initialLayout === layout) ? gtSeed : entry.sample;
+    const bar = el('div', '', 'gt-bar');
+    title.before(bar);
+    controls.append(select, download);
+    bar.append(title, controls);
+    const note = el('p', '', 'gt-note');
+    if (entry.alternatives.length) {
+      note.textContent = text(
+        'Steps vary by seed. Scene images show seed ' + entry.sample + '.',
+        '步骤随种子变化。场景图固定展示种子 ' + entry.sample + '。');
+    } else if (entry.seeds.length > 1) {
+      note.textContent = text('All ' + entry.seeds.length + ' seeds share this sequence.',
+        '该布局的 ' + entry.seeds.length + ' 个种子共用此序列。');
+    }
+    if (note.textContent) bar.after(note);
+    if (sample.some(s => manualDoor(s) && microwaveActions[s.skill])) {
+      flow.before(doorPreview());
+    }
+
+    function current() {
+      const seed = Number(select.value);
+      const match = entry.alternatives.find(g => g.seeds.includes(seed));
+      return {split: training ? 'train' : 'test', task, variant: variant.card.querySelector('.t01-vid').textContent,
+        layout, seed, route, steps: match ? match.steps : sample};
+    }
+
+    function renderSteps() {
+      const {steps} = current();
+      count.textContent = text(steps.length + (steps.length === 1 ? ' step' : ' steps'), steps.length + ' 步');
+      flow.replaceChildren();
+      list.replaceChildren();
+      steps.forEach((step, i) => {
+        const label = step.skill.split('_').map(w => w[0].toUpperCase() + w.slice(1)).join(' ');
+        const action = manualDoor(step) && microwaveActions[step.skill];
+        const role = roleLabel(step);
+        flow.append(el('span', label, 't01-flow-chip'));
+        const li = el('li');
+        li.dataset.step = JSON.stringify(step);
+        const description = el('div');
+        const heading = el('div', '', 't01-step-title');
+        heading.append(el('strong', label));
+        if (role) heading.append(el('span', role, step.expect === 'fail' ? 'gt-failure' : 'gt-role'));
+        if (action && step.expect !== 'fail') heading.append(el('span', action, 'gt-action'));
+        const args = Object.entries(step.args).map(([k, v]) => k + '=' + JSON.stringify(v));
+        description.append(heading, el('code', step.skill + '(' + args.join(', ') + ')'));
+        li.append(el('span', String(i + 1).padStart(2, '0'), 't01-step-number'), description);
+        list.append(li);
+      });
+    }
+
+    download.addEventListener('click', () => {
+      const data = current();
+      const actions = data.steps.flatMap((step, i) =>
+        manualDoor(step) && microwaveActions[step.skill]
+          ? [{step: i + 1, action: microwaveActions[step.skill]}] : []);
+      if (actions.length) data.manual_door_preview = {example: 'T07', actions};
+      const link = el('a');
+      link.download = task + '-' + layout + '-seed-' + data.seed + '.json';
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], {type: 'application/json'}));
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    });
+    select.addEventListener('change', renderSteps);
+    renderSteps();
+  }
+
   function showCard(v) {
     const about = el('details', '', 'task-notes');
     about.append(el('summary', text('Task overview and image guide', '任务概览与读图说明')));
     for (const note of v.task.source.querySelectorAll('.t01-intro,.t01-evidence-note,.tw-placement-legend,.t01-source')) {
       about.append(note.cloneNode(true));
     }
-    slot.append(v.card.cloneNode(true), about);
+    const card = v.card.cloneNode(true);
+    for (const panel of card.querySelectorAll('[data-layout-panel]')) mountSequence(panel, v);
+    slot.append(card, about);
   }
 
   let activeTask;
@@ -201,8 +341,9 @@
   const incoming = new URL(location.href);
   const category = incoming.searchParams.get('category');
   if (categories.has(category)) filter.value = category;
-  const layout = incoming.searchParams.get('layout');
-  if (layout || category) {
+  const layout = initialLayout;
+  if (layout || category || gtSeed) {
+    incoming.searchParams.delete('gtSeed');
     incoming.searchParams.delete('layout');
     incoming.searchParams.delete('category');
     history.replaceState(null, '', incoming);
@@ -246,6 +387,8 @@
     next.hash = location.hash;
     if (activeVariant && next.hash === '#' + activeVariant.id) {
       const selected = slot.querySelector('[data-layout][aria-pressed="true"]');
+      const seed = slot.querySelector('[data-layout-panel]:not([hidden]) .gt-controls select');
+      if (seed) next.searchParams.set('gtSeed', seed.value);
       if (selected) next.searchParams.set('layout', selected.dataset.layout);
     }
     if (filter.value && /^#(tasks$|task-|[tn]\d{2}-)/.test(next.hash)) {

@@ -19,7 +19,7 @@
   "latest_render_manifest": "/assets/renders/current-v6/manifest.json",
   "latest_render_images": 3256,
   "pending_render_tasks": [],
-  "content_update_scope": "Current catalog, scoring predicates and example-seed routes",
+  "content_update_scope": "Current catalog, scoring predicates and seed-specific reference routes",
   "render_update_scope": "All initial scene images, including object, goal and context views",
   "route_source_commit": "8d70ce2228fca78e3c91c3fb5cdd020283a7e647",
   "content_source_commit": "8d70ce2228fca78e3c91c3fb5cdd020283a7e647",
