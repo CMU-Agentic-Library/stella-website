@@ -11,10 +11,6 @@ execution:
   static_explore: true
   preconditions: record        # requires only recorded: the robot tries (docs/feedback/PLAN.md D11)
   verify: robot                # judged by what the robot measures, not the world's state
-  disabled_skills: [roll, search,   # profile.PAUSED_SKILLS, in its four groups -- broken (BROKEN_SKILLS): roll's drag skids (12-09); search picks the instance to find by its GT kind (12-08)
-                    fetch, collect, sort, clear, arrange, empty, hide, swap, restore,   # composite (profile.COMPOSITE_SKILLS, 12-01)
-                    identify, measure, count, inspect,   # perception (profile.PERCEPTION_SKILLS, 12-10): the planner sees for itself
-                    face, sidestep, point, wave, knock, center, sweep, tip, flip, shake, handover, dip, pour]   # no route uses them (profile.UNUSED_SKILLS, 12-10)
 observation:
   cameras: [head]
   image_size: [720, 1280]       # the real H1 head camera (12-09): one eye of its 2560 x 720 side-by-side stereo,

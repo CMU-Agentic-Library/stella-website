@@ -1,0 +1,146 @@
+[
+ {
+  "start": 0.0,
+  "end": 9.1,
+  "text": "I’m by a blue shelf with both hands empty. I’ll go to the stove to find the soup pot and look for its lid.",
+  "call": "navigate(destination=\"kitchen_stove\")"
+ },
+ {
+  "start": 9.1,
+  "end": 14.833,
+  "text": "I’ve reached the stove with empty hands and can see the uncovered soup. I’ll label the pot so I can target it when I put the lid on.",
+  "call": "name(names={\"1\": \"soup_pot\"})"
+ },
+ {
+  "start": 14.833,
+  "end": 19.567,
+  "text": "I’m beside the stove with both hands free. The pot is labeled, and I’ll check the kitchen island for the lid.",
+  "call": "explore_furniture(furniture=\"kitchen_island\")"
+ },
+ {
+  "start": 19.567,
+  "end": 25.967,
+  "text": "I’m by the island with empty hands. The scan showed a blue book but no lid, so I’ll look around the rest of the kitchen.",
+  "call": "explore_room(room=\"open_plan_kitchen_living_room\")"
+ },
+ {
+  "start": 25.967,
+  "end": 35.533,
+  "text": "I’m beside the stove with empty hands. The room scan didn’t reveal a lid, so I’ll check inside the kitchen cabinets, starting with cabinet 4.",
+  "call": "open(articulated=\"kitchen_cabinet_4\")"
+ },
+ {
+  "start": 35.533,
+  "end": 41.267,
+  "text": "I’m at the cabinets with both hands free. I can see a spoon on cabinet 6, but not inside cabinet 4 yet, so I’ll inspect its shelves.",
+  "call": "explore_furniture(furniture=\"kitchen_cabinet_4\")"
+ },
+ {
+  "start": 41.267,
+  "end": 51.367,
+  "text": "I’m at the open turquoise cabinet with empty hands. The shelf scan didn’t show a lid, so I’ll close the door before checking the next cabinet.",
+  "call": "close(articulated=\"kitchen_cabinet_4\")"
+ },
+ {
+  "start": 51.367,
+  "end": 61.633,
+  "text": "I’m beside the turquoise cabinet with empty hands. Its door is out of view after closing, so I’ll move on to the wooden cabinet with the spoon on top.",
+  "call": "open(articulated=\"kitchen_cabinet_6\")"
+ },
+ {
+  "start": 61.633,
+  "end": 66.767,
+  "text": "I’m at the open wooden cabinet with empty hands. There’s a bowl on the upper shelf, so I’ll look below it for the lid.",
+  "call": "look(target=\"kitchen_cabinet_6/inside_bottom\")"
+ },
+ {
+  "start": 66.767,
+  "end": 72.733,
+  "text": "I’m still at the wooden cabinet with empty hands. The lower shelf looks empty, so I’ll close the door.",
+  "call": "close(articulated=\"kitchen_cabinet_6\")"
+ },
+ {
+  "start": 72.733,
+  "end": 79.133,
+  "text": "The wooden cabinet looks closed, and I’m beside it with both hands free. I’ll check the remaining cabinet in this room for the lid.",
+  "call": "open(articulated=\"cabinet_2\")"
+ },
+ {
+  "start": 79.133,
+  "end": 84.633,
+  "text": "I’m beside cabinet 2 with empty hands. I can’t see inside from this angle after opening it, so I’ll scan its shelves.",
+  "call": "explore_furniture(furniture=\"cabinet_2\")"
+ },
+ {
+  "start": 84.633,
+  "end": 91.033,
+  "text": "I’m at cabinet 2 with empty hands. The scan showed no lid, so I’ll close the cabinet before checking the other kitchen counters.",
+  "call": "close(articulated=\"cabinet_2\")"
+ },
+ {
+  "start": 91.033,
+  "end": 97.433,
+  "text": "I’m by cabinet 2 with empty hands. Its door is out of view after closing, and I’ll check the west kitchen counter for the lid.",
+  "call": "explore_furniture(furniture=\"kitchen_counter_1\")"
+ },
+ {
+  "start": 97.433,
+  "end": 104.933,
+  "text": "I’m at the west kitchen counter with empty hands. I found a white plate that might work as a cover, so I’ll label it before checking for a fitted lid.",
+  "call": "name(names={\"2\": \"west_white_plate\"})"
+ },
+ {
+  "start": 104.933,
+  "end": 111.333,
+  "text": "The plate is labeled and still on the west counter. I’m empty-handed, so I’ll check the north kitchen counter for a fitted lid.",
+  "call": "explore_furniture(furniture=\"kitchen_counter_2\")"
+ },
+ {
+  "start": 111.333,
+  "end": 118.5,
+  "text": "I’m at the north counter with empty hands. The scan showed another plate but no fitted lid, so I’ll check how to use a plate as a cover.",
+  "call": "read_skill(name=\"cover\")"
+ },
+ {
+  "start": 118.5,
+  "end": 124.333,
+  "text": "I’m still at the north counter with empty hands. The instructions confirm a plate can rest on the pot rim, so I’ll label the one here.",
+  "call": "name(names={\"2\": \"north_white_plate\"})"
+ },
+ {
+  "start": 124.333,
+  "end": 129.333,
+  "text": "I’m empty-handed at the north counter. The plate is labeled, so I’ll move directly in front of it to reach the rim.",
+  "call": "navigate(destination=\"north_white_plate\")"
+ },
+ {
+  "start": 129.333,
+  "end": 134.3,
+  "text": "I’ve reached the plate with both hands free. I’ll slide it just far enough over the counter edge to grasp the rim.",
+  "call": "expose(object=\"north_white_plate\")"
+ },
+ {
+  "start": 134.3,
+  "end": 140.7,
+  "text": "I’m at the north counter with both hands free. The plate’s rim extends over the edge, so I’ll grasp it and lift the plate.",
+  "call": "pick(object=\"north_white_plate\")"
+ },
+ {
+  "start": 140.7,
+  "end": 147.1,
+  "text": "I’ve lifted the white plate by its rim at the north counter. I’ll carry it back to the soup pot on the stove.",
+  "call": "navigate(destination=\"soup_pot\")"
+ },
+ {
+  "start": 147.1,
+  "end": 156.5,
+  "text": "I’m back at the stove holding the plate, and the soup pot is in view. I’ll center the plate over the opening and lower it onto the rim.",
+  "call": "cover(container=\"soup_pot\", lid=\"north_white_plate\")"
+ },
+ {
+  "start": 156.5,
+  "end": 163.6,
+  "text": "I’m at the stove with both hands empty. The plate is resting flat and centered on the pot, so the soup is covered and the task is complete.",
+  "call": "finish(reason=\"The white plate rests on the rim and fully covers the soup pot on the stove.\")"
+ }
+]

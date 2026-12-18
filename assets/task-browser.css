@@ -73,3 +73,29 @@
 @media (max-width: 720px) {
   #task-selection .t01-variant {scroll-margin-top: 214px}
 }
+
+/* Show the camera frame at its native aspect ratio. Localized captions
+   live outside the image and stay legible at mobile sizes. */
+#tasks .t01-variant .tw-new-renders img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}
+#tasks .tw-new-renders .tw-render-tag {
+  display: inline-block;
+  margin: 0 3px 0 0;
+  color: #5c4492;
+  font-size: 12px;
+}
+#tasks .tw-new-renders figcaption {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.t01-lightbox img:is([src*="renders/current-v6/"],[src*="training-renders/"]) {
+  width: min(90vw, 144dvh, 1280px);
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+}

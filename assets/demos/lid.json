@@ -1,0 +1,44 @@
+[
+ {
+  "start": 0.0,
+  "end": 7.533,
+  "text": "I’m away from the stove with both hands empty. I’ll go to the stove to find the soup pot and look for its lid.",
+  "call": "navigate(destination=\"kitchen_stove\")"
+ },
+ {
+  "start": 7.533,
+  "end": 15.133,
+  "text": "I’m at the stove with both hands empty. I can see the soup pot on the burner and a lid on the island, so I’ll label them for pickup and placement.",
+  "call": "name(names={\"2\": \"soup_pot\", \"3\": \"black_knob_lid\"})"
+ },
+ {
+  "start": 15.133,
+  "end": 20.6,
+  "text": "I’m beside the stove, empty-handed, and both labels are confirmed. I’ll move into position to pick up the lid from the island.",
+  "call": "navigate(destination=\"black_knob_lid\")"
+ },
+ {
+  "start": 20.6,
+  "end": 27.033,
+  "text": "I’m at the island with both hands free, and the lid is directly in front of me. I’ll pick it up by the knob.",
+  "call": "pick(object=\"black_knob_lid\")"
+ },
+ {
+  "start": 27.033,
+  "end": 31.867,
+  "text": "I’m at the island with the lid’s knob securely between the gripper fingers. I’ll carry it over to the soup pot.",
+  "call": "navigate(destination=\"soup_pot\")"
+ },
+ {
+  "start": 31.867,
+  "end": 40.9,
+  "text": "I’m back at the stove, still holding the lid by its knob. The open pot is directly ahead, so I’ll center the lid on the rim and release it.",
+  "call": "cover(container=\"soup_pot\", lid=\"black_knob_lid\")"
+ },
+ {
+  "start": 40.9,
+  "end": 45.3,
+  "text": "I’m at the stove with both hands empty. The lid is resting on the pot’s rim, so I’ll finish the task.",
+  "call": "finish(reason=\"The soup pot is covered with its lid and remains on the stove.\")"
+ }
+]

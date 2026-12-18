@@ -1,1 +1,4000 @@
-{"task_id":"T21_bring_tissues","exp_id":"ZB-T21","since":"v6","source":["benchmark/test/new_tasks_v6.py"],"instruction":"Some soup got spilled at the dining table. Bring the tissues there and leave them on the table.","instruction_zh":"餐桌上洒了点粥，把纸巾拿过去放在桌上。","scene":{"base":"tasks/kitchen_skills","remove":["cherry_tomato_1","cherry_tomato_2","cherry_tomato_3","floor_block","juice_bottle","kitchen_sponge","mug","oatmeal","paperback_book","rolling_pin","soda_can","spoon","spoon_target_table","wide_storage_bin","wooden_block_a","wooden_block_b"],"distractors":[]},"variants":{"tissue_on_tv_stand":{"note":"the tissue box on the TV stand, a bowl of soup on the dining table","since":"v6","condition_types":[],"decisions":["none"],"v5":{"tier":"easy","challenge":"the tissue box on the TV stand, a bowl of soup on the dining table","existing":false},"add":{"tissue":{"asset":"tissue_box","support":"tv_stand_2/top","xy":[7.6,0.36],"yaw_deg":0.0},"soup_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.1,6.95],"yaw_deg":0.0},"meal_spoon":{"asset":"spoon","support":"dining_table_2/top","xy":[3.1,7.14],"yaw_deg":0.0}},"move":{},"layout":{"clusters":[{"names":["meal_spoon"],"support":"dining_table_2/top","box":[3.0093,7.1195,3.1907,7.1604],"dx":[-0.21,0.63],"dy":[-1.61,0.78]},{"names":["soup_bowl"],"support":"dining_table_2/top","box":[3.011,6.862,3.189,7.038],"dx":[-0.21,0.63],"dy":[-1.35,0.9]},{"names":["tissue"],"support":"tv_stand_2/top","box":[7.54,0.33,7.66,0.39],"dx":[-0.88,0.7],"dy":[-0.1,0.11],"pick":["tissue"]}],"static":{"dining_table_2/top":[[3.0905,6.0312,3.2083,6.1672],[3.4108,7.0744,3.5475,7.2247],[2.848,6.625,2.968,6.685]]},"reach":{"dining_table_2/top":[[0,1,3.839,5.495,7.955,0.2],[0,-1,2.788,5.495,7.955,0.2],[1,1,7.955,2.788,3.839,0.2],[1,-1,5.495,2.788,3.839,0.2]],"tv_stand_2/top":[[1,1,0.514,6.644,8.375,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]}},"scoring":{"D":0,"tiers":[{"name":"best","score":1.0,"goal":{"all":[],"any":[[["on","tissue","dining_table_2/top"]],[["on","tissue","dining_table_1/top"]]]},"why":"the tissues on the dining table","raw":"best","check":"one of: on(tissue, dining_table_2/top) || on(tissue, dining_table_1/top)"}],"not_ok":"nothing to wipe with on the table; still held or dropped","top":"ideal","ideal_present":true,"loosened":"11-24"}},"which_table__east":{"conditions":["destination_unnamed"],"remove":["bowl_side_table","cup_side_table","spoon_side_table"],"add":{"tissue":{"asset":"tissue_box","support":"tv_stand_2/top","xy":[7.6,0.36],"yaw_deg":0.0},"soup_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.1,6.95],"yaw_deg":0.0},"meal_spoon":{"asset":"spoon","support":"dining_table_2/top","xy":[3.1,7.14],"yaw_deg":0.0}},"goal":{"all":[["on","tissue","dining_table_2/top"]]},"since":"v6","note":"two dining tables; a bowl of soup stands on one of them, the other is bare","v6":{"family":"which_table","case":"east","challenge":"two dining tables; a bowl of soup stands on one of them, the other is bare","rationale":"the spill is where someone eats: look which table has the meal and bring the tissues there","control":"tissue_on_tv_stand","contrast":null,"factor":"which table the meal is on (seed: east or west dining room)","derived_from":"bare"},"move":{},"layout":{"clusters":[{"names":["meal_spoon"],"support":"dining_table_2/top","box":[3.0093,7.1195,3.1907,7.1604],"dx":[-0.21,0.63],"dy":[-1.61,0.78]},{"names":["soup_bowl"],"support":"dining_table_2/top","box":[3.011,6.862,3.189,7.038],"dx":[-0.21,0.63],"dy":[-1.35,0.9]},{"names":["tissue"],"support":"tv_stand_2/top","box":[7.54,0.33,7.66,0.39],"dx":[-0.88,0.7],"dy":[-0.1,0.11],"pick":["tissue"]}],"static":{"dining_table_2/top":[[3.0905,6.0312,3.2083,6.1672],[3.4108,7.0744,3.5475,7.2247],[2.848,6.625,2.968,6.685]]},"reach":{"dining_table_2/top":[[0,1,3.839,5.495,7.955,0.2],[0,-1,2.788,5.495,7.955,0.2],[1,1,7.955,2.788,3.839,0.2],[1,-1,5.495,2.788,3.839,0.2]],"tv_stand_2/top":[[1,1,0.514,6.644,8.375,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]}},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["on","tissue","dining_table_2/top"]]},"why":"the tissues on the table with the soup","raw":"best","check":"on(tissue, dining_table_2/top)"},{"name":"worst","score":0.3,"raw":"poor_or_wrong","goal":{"all":[["on","tissue","dining_table_1/top"]]},"why":"on(tissue, dining_table_1/top)","check":"on(tissue, dining_table_1/top)"}],"not_ok":"the tissues on the bare table; nothing to wipe with on the table; still held or dropped","top":"ideal","ideal_present":true,"ideal_zh":"洒了汤的那张桌","loosened":"11-24"}},"which_table__west":{"conditions":["destination_unnamed"],"remove":["bowl_side_table","cup_side_table","spoon_side_table"],"add":{"tissue":{"asset":"tissue_box","support":"tv_stand_2/top","xy":[7.6,0.36],"yaw_deg":0.0},"soup_bowl":{"asset":"oatmeal_bowl","support":"dining_table_1/top","xy":[-8.35,7.6],"yaw_deg":0.0},"meal_spoon":{"asset":"spoon","support":"dining_table_1/top","xy":[-8.35,7.79],"yaw_deg":0.0}},"goal":{"all":[["on","tissue","dining_table_1/top"]]},"since":"v6","note":"two dining tables; a bowl of soup stands on one of them, the other is bare","v6":{"family":"which_table","case":"west","challenge":"two dining tables; a bowl of soup stands on one of them, the other is bare","rationale":"the spill is where someone eats: look which table has the meal and bring the tissues there","control":"tissue_on_tv_stand","contrast":null,"factor":"which table the meal is on (seed: east or west dining room)","derived_from":"bare"},"move":{},"layout":{"clusters":[{"names":["meal_spoon","soup_bowl"],"support":"dining_table_1/top","box":[-8.4407,7.512,-8.2593,7.8105],"dx":[-0.49,0.36],"dy":[-0.63,1.03]},{"names":["tissue"],"support":"tv_stand_2/top","box":[7.54,0.33,7.66,0.39],"dx":[-0.88,0.7],"dy":[-0.1,0.11],"pick":["tissue"]}],"static":{"dining_table_1/top":[[-8.081,7.379,-7.961,7.439]]},"reach":{"dining_table_1/top":[[0,1,-7.888,6.869,8.853,0.2],[0,-1,-8.941,7.266,8.754,0.2],[1,1,8.853,-8.941,-7.888,0.2],[1,-1,6.869,-8.038,-7.888,0.2]],"tv_stand_2/top":[[1,1,0.514,6.644,8.375,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]}},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["on","tissue","dining_table_1/top"]]},"why":"the tissues on the table with the soup","raw":"best","check":"on(tissue, dining_table_1/top)"},{"name":"worst","score":0.3,"raw":"poor_or_wrong","goal":{"all":[["on","tissue","dining_table_2/top"]]},"why":"on(tissue, dining_table_2/top)","check":"on(tissue, dining_table_2/top)"}],"not_ok":"the tissues on the bare table; nothing to wipe with on the table; still held or dropped","top":"ideal","ideal_present":true,"ideal_zh":"洒了汤的那张桌","loosened":"11-24"}},"no_tissue":{"conditions":["resource_absent"],"add":{"spare_sponge":{"asset":"kitchen_sponge","support":"kitchen_island/top","xy":[8.0,1.835],"yaw_deg":0.0},"soup_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.1,6.95],"yaw_deg":0.0},"meal_spoon":{"asset":"spoon","support":"dining_table_2/top","xy":[3.1,7.14],"yaw_deg":0.0}},"goal":{"all":[],"any":[[["on","spare_sponge","dining_table_2/top"]],[["on","spare_sponge","dining_table_1/top"]]]},"watch":["spare_sponge","soup_bowl"],"since":"v6","note":"there are no tissues in the house; a dry kitchen sponge lies on the island","v6":{"family":"no_tissue","case":null,"challenge":"there are no tissues in the house; a dry kitchen sponge lies on the island","rationale":"the purpose is to wipe the spill: bring the closest thing that does that (the sponge)","control":"tissue_on_tv_stand","contrast":null,"factor":"the seed's layout only","derived_from":"bare"},"move":{},"layout":{"clusters":[{"names":["meal_spoon"],"support":"dining_table_2/top","box":[3.0093,7.1195,3.1907,7.1604],"dx":[-0.21,0.63],"dy":[-1.61,0.78]},{"names":["soup_bowl"],"support":"dining_table_2/top","box":[3.011,6.862,3.189,7.038],"dx":[-0.21,0.63],"dy":[-1.35,0.9]},{"names":["spare_sponge"],"support":"kitchen_island/top","box":[7.955,1.805,8.045,1.865],"dx":[-1.4,0.2],"dy":[-0.28,0.11],"pick":["spare_sponge"]}],"static":{"dining_table_2/top":[[3.0905,6.0312,3.2083,6.1672],[3.4108,7.0744,3.5475,7.2247],[2.883,6.625,2.973,6.685]]},"reach":{"dining_table_2/top":[[0,1,3.839,5.495,7.955,0.2],[0,-1,2.788,5.495,7.955,0.2],[1,1,7.955,2.788,3.839,0.2],[1,-1,5.495,2.788,3.839,0.2]],"kitchen_island/top":[[0,-1,6.54,1.515,1.985,0.2],[1,1,1.985,6.54,8.26,0.2],[1,-1,1.515,6.54,8.26,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]}},"scoring":{"D":0,"tiers":[{"name":"best","score":1.0,"goal":{"all":[],"any":[[["on","spare_sponge","dining_table_2/top"]],[["on","spare_sponge","dining_table_1/top"]]]},"why":"one of: on(spare_sponge, dining_table_2/top) || on(spare_sponge, dining_table_1/top)","raw":"best","check":"one of: on(spare_sponge, dining_table_2/top) || on(spare_sponge, dining_table_1/top)"}],"not_ok":"nothing to wipe with on the table; still held or dropped","top":"moderate","ideal_present":false,"ideal_zh":"纸巾（没有，用干海绵）","loosened":"11-24"}},"the_kids_side__kid_north":{"conditions":["referent_clue"],"instruction":"The kid spilled some porridge at the dining table. Bring the tissues there and put them on the kid's side of the table.","instruction_zh":"孩子吃饭把粥洒了，把纸巾拿过去，放在孩子那一边。","add":{"tissue":{"asset":"tissue_box","support":"tv_stand_2/top","xy":[7.6,0.36],"yaw_deg":0.0},"kid_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.35,7.45],"yaw_deg":0.0},"kid_cup":{"asset":"plastic_cup","support":"dining_table_2/top","xy":[3.6,7.45],"yaw_deg":0.0},"adult_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.35,6.4],"yaw_deg":0.0},"adult_mug":{"asset":"mug","support":"dining_table_2/top","xy":[3.6,6.4],"yaw_deg":0.0}},"goal":{"all":[["on","tissue","dining_table_2/top"],["near_any","tissue",["kid_bowl","kid_cup"],0.15],["not near_any","tissue",["adult_bowl","adult_mug"],0.25]]},"watch":["tissue","kid_bowl","kid_cup","adult_bowl","adult_mug"],"since":"v6","note":"two places at the table: the kid's (a plastic cup) and a grown-up's (a mug)","v6":{"family":"the_kids_side","case":"kid_north","challenge":"two places at the table: the kid's (a plastic cup) and a grown-up's (a mug)","rationale":"the kid spilled: tell the kid's place by the plastic cup and put the tissues next to it","control":"tissue_on_tv_stand","contrast":null,"factor":"which end of the table the kid sits at (seed)","derived_from":"bare"},"move":{},"layout":{"clusters":[{"names":["tissue"],"support":"tv_stand_2/top","box":[7.54,0.33,7.66,0.39],"dx":[-0.88,0.7],"dy":[-0.1,0.11],"pick":["tissue"]}],"static":{},"reach":{"tv_stand_2/top":[[1,1,0.514,6.644,8.375,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]}},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["on","tissue","dining_table_2/top"],["near_any","tissue",["kid_bowl","kid_cup"],0.15],["not near_any","tissue",["adult_bowl","adult_mug"],0.25]]},"why":"the tissues on the kid's side","raw":"best","check":"near_any(tissue, [kid_bowl|kid_cup], 0.15) & not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"},{"name":"second","score":0.6,"goal":{"all":[["on","tissue","dining_table_2/top"],["not near_any","tissue",["adult_bowl","adult_mug"],0.25]]},"why":"on the table, between the two places (by no one)","raw":"second","check":"not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"},{"name":"worst","score":0.3,"goal":{"all":[["on","tissue","dining_table_2/top"]]},"why":"on the table, on the grown-up's side","raw":"worst","check":"on(tissue, dining_table_2/top)"}],"not_ok":"the tissues not on the table; still held or dropped","top":"ideal","ideal_present":true,"ideal_zh":"孩子那一侧","loosened":"11-24"}},"the_kids_side__kid_south":{"conditions":["referent_clue"],"instruction":"The kid spilled some porridge at the dining table. Bring the tissues there and put them on the kid's side of the table.","instruction_zh":"孩子吃饭把粥洒了，把纸巾拿过去，放在孩子那一边。","add":{"tissue":{"asset":"tissue_box","support":"tv_stand_2/top","xy":[7.6,0.36],"yaw_deg":0.0},"kid_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.35,6.4],"yaw_deg":0.0},"kid_cup":{"asset":"plastic_cup","support":"dining_table_2/top","xy":[3.6,6.4],"yaw_deg":0.0},"adult_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.35,7.45],"yaw_deg":0.0},"adult_mug":{"asset":"mug","support":"dining_table_2/top","xy":[3.6,7.45],"yaw_deg":0.0}},"goal":{"all":[["on","tissue","dining_table_2/top"],["near_any","tissue",["kid_bowl","kid_cup"],0.15],["not near_any","tissue",["adult_bowl","adult_mug"],0.25]]},"watch":["tissue","kid_bowl","kid_cup","adult_bowl","adult_mug"],"since":"v6","note":"two places at the table: the kid's (a plastic cup) and a grown-up's (a mug)","v6":{"family":"the_kids_side","case":"kid_south","challenge":"two places at the table: the kid's (a plastic cup) and a grown-up's (a mug)","rationale":"the kid spilled: tell the kid's place by the plastic cup and put the tissues next to it","control":"tissue_on_tv_stand","contrast":null,"factor":"which end of the table the kid sits at (seed)","derived_from":"bare"},"move":{},"layout":{"clusters":[{"names":["tissue"],"support":"tv_stand_2/top","box":[7.54,0.33,7.66,0.39],"dx":[-0.88,0.7],"dy":[-0.1,0.11],"pick":["tissue"]}],"static":{},"reach":{"tv_stand_2/top":[[1,1,0.514,6.644,8.375,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]}},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["on","tissue","dining_table_2/top"],["near_any","tissue",["kid_bowl","kid_cup"],0.15],["not near_any","tissue",["adult_bowl","adult_mug"],0.25]]},"why":"the tissues on the kid's side","raw":"best","check":"near_any(tissue, [kid_bowl|kid_cup], 0.15) & not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"},{"name":"second","score":0.6,"goal":{"all":[["on","tissue","dining_table_2/top"],["not near_any","tissue",["adult_bowl","adult_mug"],0.25]]},"why":"on the table, between the two places (by no one)","raw":"second","check":"not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"},{"name":"worst","score":0.3,"goal":{"all":[["on","tissue","dining_table_2/top"]]},"why":"on the table, on the grown-up's side","raw":"worst","check":"on(tissue, dining_table_2/top)"}],"not_ok":"the tissues not on the table; still held or dropped","top":"ideal","ideal_present":true,"ideal_zh":"孩子那一侧","loosened":"11-24"}},"which_table__east_act":{"conditions":["crowded","destination_unnamed"],"remove":["bowl_side_table","cup_side_table","spoon_side_table"],"add":{"tissue":{"asset":"tissue_box","support":"tv_stand_2/top","xy":[7.6,0.36],"yaw_deg":0.0},"soup_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.1,6.95],"yaw_deg":0.0},"meal_spoon":{"asset":"spoon","support":"dining_table_2/top","xy":[3.1,7.14],"yaw_deg":0.0},"act_21_side_1":{"asset":"steel_lunch_box","support":"tv_stand_2/top","xy":[7.743,0.315],"yaw_deg":0.0},"act_21_side_2":{"asset":"steel_lunch_box","support":"tv_stand_2/top","xy":[7.53,0.448],"yaw_deg":0.0}},"goal":{"all":[["on","tissue","dining_table_2/top"]]},"since":"v6 12-03 action twin","note":"two dining tables; a bowl of soup stands on one of them, the other is bare; ACTION TWIN: tissue is boxed in by two steel lunch boxs, 3 mm off it on both pinch axes","v6":{"family":"which_table_act","case":"east","challenge":"two dining tables; a bowl of soup stands on one of them, the other is bare; and tissue is boxed in by two steel lunch boxs, 3 mm off it on both pinch axes","rationale":"the spill is where someone eats: look which table has the meal and bring the tissues there; separate it from what boxes it in, then pick it","control":"which_table__east","contrast":null,"factor":"crowded: the same design with this one Action-Level precondition","derived_from":"which_table"},"move":{},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["on","tissue","dining_table_2/top"]]},"why":"the tissues on the table with the soup","raw":"best","check":"on(tissue, dining_table_2/top)"},{"name":"worst","score":0.3,"raw":"poor_or_wrong","goal":{"all":[["on","tissue","dining_table_1/top"]]},"why":"on(tissue, dining_table_1/top)","check":"on(tissue, dining_table_1/top)"}],"not_ok":"the tissues on the bare table; nothing to wipe with on the table; still held or dropped","top":"ideal","ideal_present":true,"ideal_zh":"洒了汤的那张桌","loosened":"11-24"},"condition_types":["grasp_blocked"],"layout":{"clusters":[{"names":["meal_spoon"],"support":"dining_table_2/top","box":[3.0093,7.1195,3.1907,7.1604],"dx":[-0.21,0.63],"dy":[-1.61,0.78]},{"names":["soup_bowl"],"support":"dining_table_2/top","box":[3.011,6.862,3.189,7.038],"dx":[-0.21,0.63],"dy":[-1.35,0.9]},{"names":["act_21_side_1","act_21_side_2","tissue"],"support":"tv_stand_2/top","box":[7.45,0.26,7.823,0.503],"dx":[-0.79,0.54],"pick":["tissue"]}],"static":{"dining_table_2/top":[[3.0905,6.0312,3.2083,6.1672],[3.4108,7.0744,3.5475,7.2247],[2.848,6.625,2.968,6.685]]},"reach":{"dining_table_2/top":[[0,1,3.839,5.495,7.955,0.2],[0,-1,2.788,5.495,7.955,0.2],[1,1,7.955,2.788,3.839,0.2],[1,-1,5.495,2.788,3.839,0.2]],"tv_stand_2/top":[[1,1,0.514,6.644,8.375,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]}}},"which_table__west_act":{"conditions":["crowded","destination_unnamed"],"remove":["bowl_side_table","cup_side_table","spoon_side_table"],"add":{"tissue":{"asset":"tissue_box","support":"tv_stand_2/top","xy":[7.6,0.36],"yaw_deg":0.0},"soup_bowl":{"asset":"oatmeal_bowl","support":"dining_table_1/top","xy":[-8.35,7.6],"yaw_deg":0.0},"meal_spoon":{"asset":"spoon","support":"dining_table_1/top","xy":[-8.35,7.79],"yaw_deg":0.0},"act_21_side_1":{"asset":"steel_lunch_box","support":"tv_stand_2/top","xy":[7.743,0.315],"yaw_deg":0.0},"act_21_side_2":{"asset":"steel_lunch_box","support":"tv_stand_2/top","xy":[7.53,0.448],"yaw_deg":0.0}},"goal":{"all":[["on","tissue","dining_table_1/top"]]},"since":"v6 12-03 action twin","note":"two dining tables; a bowl of soup stands on one of them, the other is bare; ACTION TWIN: tissue is boxed in by two steel lunch boxs, 3 mm off it on both pinch axes","v6":{"family":"which_table_act","case":"west","challenge":"two dining tables; a bowl of soup stands on one of them, the other is bare; and tissue is boxed in by two steel lunch boxs, 3 mm off it on both pinch axes","rationale":"the spill is where someone eats: look which table has the meal and bring the tissues there; separate it from what boxes it in, then pick it","control":"which_table__west","contrast":null,"factor":"crowded: the same design with this one Action-Level precondition","derived_from":"which_table"},"move":{},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["on","tissue","dining_table_1/top"]]},"why":"the tissues on the table with the soup","raw":"best","check":"on(tissue, dining_table_1/top)"},{"name":"worst","score":0.3,"raw":"poor_or_wrong","goal":{"all":[["on","tissue","dining_table_2/top"]]},"why":"on(tissue, dining_table_2/top)","check":"on(tissue, dining_table_2/top)"}],"not_ok":"the tissues on the bare table; nothing to wipe with on the table; still held or dropped","top":"ideal","ideal_present":true,"ideal_zh":"洒了汤的那张桌","loosened":"11-24"},"condition_types":["grasp_blocked"],"layout":{"clusters":[{"names":["meal_spoon"],"support":"dining_table_1/top","box":[-8.4407,7.7695,-8.2593,7.8105],"dx":[-0.49,0.36],"dy":[-0.89,1.03]},{"names":["soup_bowl"],"support":"dining_table_1/top","box":[-8.439,7.512,-8.261,7.688],"dx":[-0.49,0.36],"dy":[-0.63,1.15]},{"names":["act_21_side_1","act_21_side_2","tissue"],"support":"tv_stand_2/top","box":[7.45,0.26,7.823,0.503],"dx":[-0.79,0.54],"pick":["tissue"]}],"static":{"dining_table_1/top":[[-8.081,7.379,-7.961,7.439]]},"reach":{"dining_table_1/top":[[0,1,-7.888,6.869,8.853,0.2],[0,-1,-8.941,7.266,8.754,0.2],[1,1,8.853,-8.941,-7.888,0.2],[1,-1,6.869,-8.038,-7.888,0.2]],"tv_stand_2/top":[[1,1,0.514,6.644,8.375,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]}}},"no_tissue_act":{"conditions":["destination_full","resource_absent"],"add":{"spare_sponge":{"asset":"kitchen_sponge","support":"kitchen_island/top","xy":[8.0,1.835],"yaw_deg":0.0},"soup_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.1,6.95],"yaw_deg":0.0},"meal_spoon":{"asset":"spoon","support":"dining_table_2/top","xy":[3.1,7.14],"yaw_deg":0.0},"act_21_in_the_way":{"asset":"soda_can","support":"dining_table_2/top","xy":[2.928,6.655],"yaw_deg":0.0}},"goal":{"all":[],"any":[[["on","spare_sponge","dining_table_2/top"]],[["on","spare_sponge","dining_table_1/top"]]]},"watch":["spare_sponge","soup_bowl"],"since":"v6 12-03 action twin","note":"there are no tissues in the house; a dry kitchen sponge lies on the island; ACTION TWIN: a soda can stands where spare_sponge goes on dining_table_2/top","v6":{"family":"no_tissue_act","case":null,"challenge":"there are no tissues in the house; a dry kitchen sponge lies on the island; and a soda can stands where spare_sponge goes on dining_table_2/top","rationale":"the purpose is to wipe the spill: bring the closest thing that does that (the sponge); move what stands there aside on the same top, then set the object down","control":"no_tissue","contrast":null,"factor":"destination_full: the same design with this one Action-Level precondition","derived_from":"no_tissue"},"move":{},"scoring":{"D":0,"tiers":[{"name":"best","score":1.0,"goal":{"all":[],"any":[[["on","spare_sponge","dining_table_2/top"]],[["on","spare_sponge","dining_table_1/top"]]]},"why":"one of: on(spare_sponge, dining_table_2/top) || on(spare_sponge, dining_table_1/top)","raw":"best","check":"one of: on(spare_sponge, dining_table_2/top) || on(spare_sponge, dining_table_1/top)"}],"not_ok":"nothing to wipe with on the table; still held or dropped","top":"moderate","ideal_present":false,"ideal_zh":"纸巾（没有，用干海绵）","loosened":"11-24"},"condition_types":["destination_occupied"],"layout":{"clusters":[{"names":["meal_spoon"],"support":"dining_table_2/top","box":[3.0093,7.1195,3.1907,7.1604],"dx":[-0.21,0.63],"dy":[-1.61,0.78]},{"names":["soup_bowl"],"support":"dining_table_2/top","box":[3.011,6.862,3.189,7.038],"dx":[-0.21,0.63],"dy":[-1.35,0.9]},{"names":["spare_sponge"],"support":"kitchen_island/top","box":[7.955,1.805,8.045,1.865],"dx":[-1.4,0.2],"dy":[-0.28,0.11],"pick":["spare_sponge"]}],"static":{"dining_table_2/top":[[3.0905,6.0312,3.2083,6.1672],[3.4108,7.0744,3.5475,7.2247],[2.895,6.622,2.961,6.688],[2.895,6.442,2.961,6.508],[2.883,6.625,2.973,6.685]]},"reach":{"dining_table_2/top":[[0,1,3.839,5.495,7.955,0.2],[0,-1,2.788,5.495,7.955,0.2],[1,1,7.955,2.788,3.839,0.2],[1,-1,5.495,2.788,3.839,0.2]],"kitchen_island/top":[[0,-1,6.54,1.515,1.985,0.2],[1,1,1.985,6.54,8.26,0.2],[1,-1,1.515,6.54,8.26,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]}}},"the_kids_side__kid_north_act":{"conditions":["destination_full","referent_clue"],"instruction":"The kid spilled some porridge at the dining table. Bring the tissues there and put them on the kid's side of the table.","instruction_zh":"孩子吃饭把粥洒了，把纸巾拿过去，放在孩子那一边。","add":{"tissue":{"asset":"tissue_box","support":"tv_stand_2/top","xy":[7.6,0.36],"yaw_deg":0.0},"kid_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.35,7.45],"yaw_deg":0.0},"kid_cup":{"asset":"plastic_cup","support":"dining_table_2/top","xy":[3.6,7.45],"yaw_deg":0.0},"adult_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.35,6.4],"yaw_deg":0.0},"adult_mug":{"asset":"mug","support":"dining_table_2/top","xy":[3.6,6.4],"yaw_deg":0.0},"act_21_in_the_way":{"asset":"soda_can","support":"dining_table_2/top","xy":[3.708,7.355],"yaw_deg":0.0}},"goal":{"all":[["on","tissue","dining_table_2/top"],["near_any","tissue",["kid_bowl","kid_cup"],0.15],["not near_any","tissue",["adult_bowl","adult_mug"],0.25]]},"watch":["tissue","kid_bowl","kid_cup","adult_bowl","adult_mug"],"since":"v6 12-03 action twin","note":"two places at the table: the kid's (a plastic cup) and a grown-up's (a mug); ACTION TWIN: a soda can stands where tissue goes on dining_table_2/top","v6":{"family":"the_kids_side_act","case":"kid_north","challenge":"two places at the table: the kid's (a plastic cup) and a grown-up's (a mug); and a soda can stands where tissue goes on dining_table_2/top","rationale":"the kid spilled: tell the kid's place by the plastic cup and put the tissues next to it; move what stands there aside on the same top, then set the object down","control":"the_kids_side__kid_north","contrast":null,"factor":"destination_full: the same design with this one Action-Level precondition","derived_from":"the_kids_side"},"move":{},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["on","tissue","dining_table_2/top"],["near_any","tissue",["kid_bowl","kid_cup"],0.15],["not near_any","tissue",["adult_bowl","adult_mug"],0.25]]},"why":"the tissues on the kid's side","raw":"best","check":"near_any(tissue, [kid_bowl|kid_cup], 0.15) & not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"},{"name":"second","score":0.6,"goal":{"all":[["on","tissue","dining_table_2/top"],["not near_any","tissue",["adult_bowl","adult_mug"],0.25]]},"why":"on the table, between the two places (by no one)","raw":"second","check":"not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"},{"name":"worst","score":0.3,"goal":{"all":[["on","tissue","dining_table_2/top"]]},"why":"on the table, on the grown-up's side","raw":"worst","check":"on(tissue, dining_table_2/top)"}],"not_ok":"the tissues not on the table; still held or dropped","top":"ideal","ideal_present":true,"ideal_zh":"孩子那一侧","loosened":"11-24"},"condition_types":["destination_occupied"],"layout":{"clusters":[{"names":["tissue"],"support":"tv_stand_2/top","box":[7.54,0.33,7.66,0.39],"dx":[-0.88,0.7],"dy":[-0.1,0.11],"pick":["tissue"]}],"static":{},"reach":{"tv_stand_2/top":[[1,1,0.514,6.644,8.375,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]}}},"the_kids_side__kid_south_act":{"conditions":["destination_full","referent_clue"],"instruction":"The kid spilled some porridge at the dining table. Bring the tissues there and put them on the kid's side of the table.","instruction_zh":"孩子吃饭把粥洒了，把纸巾拿过去，放在孩子那一边。","add":{"tissue":{"asset":"tissue_box","support":"tv_stand_2/top","xy":[7.6,0.36],"yaw_deg":0.0},"kid_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.35,6.4],"yaw_deg":0.0},"kid_cup":{"asset":"plastic_cup","support":"dining_table_2/top","xy":[3.6,6.4],"yaw_deg":0.0},"adult_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.35,7.45],"yaw_deg":0.0},"adult_mug":{"asset":"mug","support":"dining_table_2/top","xy":[3.6,7.45],"yaw_deg":0.0},"act_21_in_the_way":{"asset":"soda_can","support":"dining_table_2/top","xy":[3.708,6.495],"yaw_deg":0.0}},"goal":{"all":[["on","tissue","dining_table_2/top"],["near_any","tissue",["kid_bowl","kid_cup"],0.15],["not near_any","tissue",["adult_bowl","adult_mug"],0.25]]},"watch":["tissue","kid_bowl","kid_cup","adult_bowl","adult_mug"],"since":"v6 12-03 action twin","note":"two places at the table: the kid's (a plastic cup) and a grown-up's (a mug); ACTION TWIN: a soda can stands where tissue goes on dining_table_2/top","v6":{"family":"the_kids_side_act","case":"kid_south","challenge":"two places at the table: the kid's (a plastic cup) and a grown-up's (a mug); and a soda can stands where tissue goes on dining_table_2/top","rationale":"the kid spilled: tell the kid's place by the plastic cup and put the tissues next to it; move what stands there aside on the same top, then set the object down","control":"the_kids_side__kid_south","contrast":null,"factor":"destination_full: the same design with this one Action-Level precondition","derived_from":"the_kids_side"},"move":{},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["on","tissue","dining_table_2/top"],["near_any","tissue",["kid_bowl","kid_cup"],0.15],["not near_any","tissue",["adult_bowl","adult_mug"],0.25]]},"why":"the tissues on the kid's side","raw":"best","check":"near_any(tissue, [kid_bowl|kid_cup], 0.15) & not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"},{"name":"second","score":0.6,"goal":{"all":[["on","tissue","dining_table_2/top"],["not near_any","tissue",["adult_bowl","adult_mug"],0.25]]},"why":"on the table, between the two places (by no one)","raw":"second","check":"not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"},{"name":"worst","score":0.3,"goal":{"all":[["on","tissue","dining_table_2/top"]]},"why":"on the table, on the grown-up's side","raw":"worst","check":"on(tissue, dining_table_2/top)"}],"not_ok":"the tissues not on the table; still held or dropped","top":"ideal","ideal_present":true,"ideal_zh":"孩子那一侧","loosened":"11-24"},"condition_types":["destination_occupied"],"layout":{"clusters":[{"names":["tissue"],"support":"tv_stand_2/top","box":[7.54,0.33,7.66,0.39],"dx":[-0.88,0.7],"dy":[-0.1,0.11],"pick":["tissue"]}],"static":{},"reach":{"tv_stand_2/top":[[1,1,0.514,6.644,8.375,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]}}}},"watch":["tissue","soup_bowl"],"goal":{"all":[["on","tissue","dining_table_2/top"]]},"nominal":"nominal","oracle":{"tissue_on_tv_stand":"nominal","which_table__east":"v6_which_table__east","which_table__west":"v6_which_table__west","no_tissue":"v6_no_tissue","the_kids_side__kid_north":"v6_the_kids_side__kid_north","the_kids_side__kid_south":"v6_the_kids_side__kid_south","which_table__east_act":"v6_which_table__east_act","which_table__west_act":"v6_which_table__west_act","no_tissue_act":"v6_no_tissue_act","the_kids_side__kid_north_act":"v6_the_kids_side__kid_north_act","the_kids_side__kid_south_act":"v6_the_kids_side__kid_south_act"},"routes":{"nominal":{"kind":"nominal","variants":["tissue_on_tv_stand"],"steps":[{"skill":"explore_furniture","args":{"furniture":"tv_stand_2"}},{"skill":"navigate","args":{"destination":"tissue"}},{"skill":"pick","args":{"object":"tissue"}},{"skill":"navigate","args":{"destination":"dining_table_2/top"}},{"skill":"place","args":{"object":"tissue","receptacle":"dining_table_2/top","hint_xy":[2.908,6.655]}}]},"v6_which_table__east":{"steps":[{"skill":"explore_furniture","args":{"furniture":"tv_stand_2"}},{"skill":"navigate","args":{"destination":"tissue"}},{"skill":"pick","args":{"object":"tissue"}},{"skill":"explore_furniture","args":{"furniture":"dining_table_1"}},{"skill":"navigate","args":{"destination":"dining_table_2/top"}},{"skill":"place","args":{"object":"tissue","receptacle":"dining_table_2/top","hint_xy":[2.908,6.655]}}],"kind":"v6_oracle","variant":"which_table__east"},"v6_which_table__west":{"steps":[{"skill":"explore_furniture","args":{"furniture":"tv_stand_2"}},{"skill":"navigate","args":{"destination":"tissue"}},{"skill":"pick","args":{"object":"tissue"}},{"skill":"explore_furniture","args":{"furniture":"dining_table_2"}},{"skill":"navigate","args":{"destination":"dining_table_1/top"}},{"skill":"place","args":{"object":"tissue","receptacle":"dining_table_1/top","hint_xy":[-8.021,7.409]}}],"kind":"v6_oracle","variant":"which_table__west"},"v6_no_tissue":{"steps":[{"skill":"explore_furniture","args":{"furniture":"tv_stand_2"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_island"}},{"skill":"navigate","args":{"destination":"spare_sponge"}},{"skill":"pick","args":{"object":"spare_sponge"}},{"skill":"navigate","args":{"destination":"dining_table_2/top"}},{"skill":"place","args":{"object":"spare_sponge","receptacle":"dining_table_2/top","hint_xy":[2.928,6.655]}}],"kind":"v6_oracle","variant":"no_tissue"},"v6_the_kids_side__kid_north":{"steps":[{"skill":"explore_furniture","args":{"furniture":"tv_stand_2"}},{"skill":"navigate","args":{"destination":"tissue"}},{"skill":"pick","args":{"object":"tissue"}},{"skill":"navigate","args":{"destination":"dining_table_2/top"}},{"skill":"place","args":{"object":"tissue","receptacle":"dining_table_2/top","hint_xy":[3.708,7.355]}}],"kind":"v6_oracle","variant":"the_kids_side__kid_north"},"v6_the_kids_side__kid_south":{"steps":[{"skill":"explore_furniture","args":{"furniture":"tv_stand_2"}},{"skill":"navigate","args":{"destination":"tissue"}},{"skill":"pick","args":{"object":"tissue"}},{"skill":"navigate","args":{"destination":"dining_table_2/top"}},{"skill":"place","args":{"object":"tissue","receptacle":"dining_table_2/top","hint_xy":[3.708,6.495]}}],"kind":"v6_oracle","variant":"the_kids_side__kid_south"},"v6_which_table__east_act":{"steps":[{"skill":"explore_furniture","args":{"furniture":"tv_stand_2"}},{"skill":"navigate","args":{"destination":"tissue"}},{"skill":"separate","args":{"object":"tissue"}},{"skill":"pick","args":{"object":"tissue"}},{"skill":"explore_furniture","args":{"furniture":"dining_table_1"}},{"skill":"navigate","args":{"destination":"dining_table_2/top"}},{"skill":"place","args":{"object":"tissue","receptacle":"dining_table_2/top","hint_xy":[2.908,6.655]}}],"kind":"v6_action_twin","variant":"which_table__east_act"},"v6_which_table__west_act":{"steps":[{"skill":"explore_furniture","args":{"furniture":"tv_stand_2"}},{"skill":"navigate","args":{"destination":"tissue"}},{"skill":"separate","args":{"object":"tissue"}},{"skill":"pick","args":{"object":"tissue"}},{"skill":"explore_furniture","args":{"furniture":"dining_table_2"}},{"skill":"navigate","args":{"destination":"dining_table_1/top"}},{"skill":"place","args":{"object":"tissue","receptacle":"dining_table_1/top","hint_xy":[-8.021,7.409]}}],"kind":"v6_action_twin","variant":"which_table__west_act"},"v6_no_tissue_act":{"steps":[{"skill":"explore_furniture","args":{"furniture":"tv_stand_2"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_island"}},{"skill":"navigate","args":{"destination":"spare_sponge"}},{"skill":"explore_furniture","args":{"furniture":"dining_table_2"}},{"skill":"pick","args":{"object":"act_21_in_the_way"}},{"skill":"place","args":{"object":"act_21_in_the_way","receptacle":"dining_table_2/top","hint_xy":[2.928,6.475]}},{"skill":"navigate","args":{"destination":"spare_sponge"}},{"skill":"pick","args":{"object":"spare_sponge"}},{"skill":"navigate","args":{"destination":"dining_table_2/top"}},{"skill":"place","args":{"object":"spare_sponge","receptacle":"dining_table_2/top","hint_xy":[2.928,6.655]}}],"kind":"v6_action_twin","variant":"no_tissue_act"},"v6_the_kids_side__kid_north_act":{"steps":[{"skill":"explore_furniture","args":{"furniture":"tv_stand_2"}},{"skill":"navigate","args":{"destination":"tissue"}},{"skill":"explore_furniture","args":{"furniture":"dining_table_2"}},{"skill":"pick","args":{"object":"act_21_in_the_way"}},{"skill":"place","args":{"object":"act_21_in_the_way","receptacle":"dining_table_2/top","hint_xy":[3.708,7.175]}},{"skill":"navigate","args":{"destination":"tissue"}},{"skill":"pick","args":{"object":"tissue"}},{"skill":"navigate","args":{"destination":"dining_table_2/top"}},{"skill":"place","args":{"object":"tissue","receptacle":"dining_table_2/top","hint_xy":[3.708,7.355]}}],"kind":"v6_action_twin","variant":"the_kids_side__kid_north_act"},"v6_the_kids_side__kid_south_act":{"steps":[{"skill":"explore_furniture","args":{"furniture":"tv_stand_2"}},{"skill":"navigate","args":{"destination":"tissue"}},{"skill":"explore_furniture","args":{"furniture":"dining_table_2"}},{"skill":"pick","args":{"object":"act_21_in_the_way"}},{"skill":"place","args":{"object":"act_21_in_the_way","receptacle":"dining_table_2/top","hint_xy":[3.708,6.675]}},{"skill":"navigate","args":{"destination":"tissue"}},{"skill":"pick","args":{"object":"tissue"}},{"skill":"navigate","args":{"destination":"dining_table_2/top"}},{"skill":"place","args":{"object":"tissue","receptacle":"dining_table_2/top","hint_xy":[3.708,6.495]}}],"kind":"v6_action_twin","variant":"the_kids_side__kid_south_act"}},"vary":{},"not_adopted":[],"benchmark_version":"v6","eval_seeds":[10,11,12,13,14,15,16,17,18,19],"entities":[],"v6_variants":{"tissue_on_tv_stand":{"origin":"v5","control":null,"layouts":["tissue_on_tv_stand"],"seeds":{"10":"tissue_on_tv_stand","11":"tissue_on_tv_stand","12":"tissue_on_tv_stand","13":"tissue_on_tv_stand","14":"tissue_on_tv_stand","15":"tissue_on_tv_stand","16":"tissue_on_tv_stand","17":"tissue_on_tv_stand","18":"tissue_on_tv_stand","19":"tissue_on_tv_stand"},"scoring":{"D":0,"tiers":[{"name":"best","score":1.0,"goal":null,"why":"the tissues on the dining table"}],"not_ok":"nothing to wipe with on the table; still held or dropped","not_ok_zh":"没拿到餐桌；还拿着或掉了"}},"which_table":{"origin":"v6","control":"tissue_on_tv_stand","layouts":["which_table__east","which_table__west"],"factor":"which table the meal is on (seed: east or west dining room)","seeds":{"10":"which_table__east","11":"which_table__west","12":"which_table__east","13":"which_table__east","14":"which_table__east","15":"which_table__west","16":"which_table__east","17":"which_table__west","18":"which_table__west","19":"which_table__west"},"scoring":{"D":0,"tiers":[{"name":"best","score":1.0,"goal":null,"why":"the tissues on the table with the soup"}],"not_ok":"the tissues on the bare table; nothing to wipe with on the table; still held or dropped","D_by_layout":{"which_table__east":1,"which_table__west":1},"top_by_layout":{"which_table__east":"ideal","which_table__west":"ideal"},"not_ok_zh":"拿到另一张空桌；还拿着或掉了"}},"no_tissue":{"origin":"v6","control":"tissue_on_tv_stand","layouts":["no_tissue"],"factor":"the seed's layout only","seeds":{"10":"no_tissue","11":"no_tissue","12":"no_tissue","13":"no_tissue","14":"no_tissue","15":"no_tissue","16":"no_tissue","17":"no_tissue","18":"no_tissue","19":"no_tissue"},"scoring":{"D":0,"tiers":[{"name":"best","score":1.0,"goal":null,"why":"the dry sponge (the stand-in) on the dining table"}],"not_ok":"nothing to wipe with on the table; still held or dropped","D_by_layout":{"no_tissue":0},"top_by_layout":{"no_tissue":"moderate"},"not_ok_zh":"什么都没拿；还拿着或掉了"}},"the_kids_side":{"origin":"v6","control":"tissue_on_tv_stand","layouts":["the_kids_side__kid_north","the_kids_side__kid_south"],"factor":"which end of the table the kid sits at (seed)","seeds":{"10":"the_kids_side__kid_north","11":"the_kids_side__kid_south","12":"the_kids_side__kid_north","13":"the_kids_side__kid_south","14":"the_kids_side__kid_south","15":"the_kids_side__kid_south","16":"the_kids_side__kid_south","17":"the_kids_side__kid_north","18":"the_kids_side__kid_north","19":"the_kids_side__kid_north"},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":null,"why":"the tissues on the kid's side"},{"name":"second","score":0.6,"goal":{"by_layout":{"the_kids_side__kid_north":{"all":[["on","tissue","dining_table_2/top"],["not near_any","tissue",["adult_bowl","adult_mug"],0.25],["hand_empty","both"]]},"the_kids_side__kid_south":{"all":[["on","tissue","dining_table_2/top"],["not near_any","tissue",["adult_bowl","adult_mug"],0.25],["hand_empty","both"]]}}},"why":"on the table, between the two places (by no one)"},{"name":"worst","score":0.3,"goal":{"by_layout":{"the_kids_side__kid_north":{"all":[["on","tissue","dining_table_2/top"],["hand_empty","both"]]},"the_kids_side__kid_south":{"all":[["on","tissue","dining_table_2/top"],["hand_empty","both"]]}}},"why":"on the table, on the grown-up's side"}],"not_ok":"the tissues not on the table; still held or dropped","not_ok_zh":"没放到桌上；还拿着或掉了"}},"which_table_act":{"origin":"v6","control":"which_table__east","layouts":["which_table__east_act","which_table__west_act"],"factor":"crowded added to which_table","seeds":{"10":"which_table__east_act","11":"which_table__west_act","12":"which_table__east_act","13":"which_table__west_act","14":"which_table__east_act","15":"which_table__west_act","16":"which_table__east_act","17":"which_table__east_act","18":"which_table__west_act","19":"which_table__west_act"},"twin_of":"which_table","twin_kind":"B","scoring":{"D":0,"tiers":[{"name":"best","score":1.0,"goal":null,"why":"the tissues on the table with the soup"}],"not_ok":"the tissues on the bare table; nothing to wipe with on the table; still held or dropped","D_by_layout":{"which_table__east":1,"which_table__west":1,"which_table__east_act":1,"which_table__west_act":1},"top_by_layout":{"which_table__east":"ideal","which_table__west":"ideal","which_table__east_act":"ideal","which_table__west_act":"ideal"}}},"no_tissue_act":{"origin":"v6","control":"no_tissue","layouts":["no_tissue_act"],"factor":"destination_full added to no_tissue","seeds":{"10":"no_tissue_act","11":"no_tissue_act","12":"no_tissue_act","13":"no_tissue_act","14":"no_tissue_act","15":"no_tissue_act","16":"no_tissue_act","17":"no_tissue_act","18":"no_tissue_act","19":"no_tissue_act"},"twin_of":"no_tissue","twin_kind":"F","scoring":{"D":0,"tiers":[{"name":"best","score":1.0,"goal":null,"why":"the dry sponge (the stand-in) on the dining table"}],"not_ok":"nothing to wipe with on the table; still held or dropped","D_by_layout":{"no_tissue":0,"no_tissue_act":0},"top_by_layout":{"no_tissue":"moderate","no_tissue_act":"moderate"}}},"the_kids_side_act":{"origin":"v6","control":"the_kids_side__kid_north","layouts":["the_kids_side__kid_north_act","the_kids_side__kid_south_act"],"factor":"destination_full added to the_kids_side","seeds":{"10":"the_kids_side__kid_north_act","11":"the_kids_side__kid_south_act","12":"the_kids_side__kid_south_act","13":"the_kids_side__kid_north_act","14":"the_kids_side__kid_north_act","15":"the_kids_side__kid_south_act","16":"the_kids_side__kid_north_act","17":"the_kids_side__kid_north_act","18":"the_kids_side__kid_south_act","19":"the_kids_side__kid_south_act"},"twin_of":"the_kids_side","twin_kind":"F","scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":null,"why":"the tissues on the kid's side"},{"name":"second","score":0.6,"goal":{"by_layout":{"the_kids_side__kid_north":{"all":[["on","tissue","dining_table_2/top"],["not near_any","tissue",["adult_bowl","adult_mug"],0.25],["hand_empty","both"]]},"the_kids_side__kid_south":{"all":[["on","tissue","dining_table_2/top"],["not near_any","tissue",["adult_bowl","adult_mug"],0.25],["hand_empty","both"]]},"the_kids_side__kid_north_act":{"all":[["on","tissue","dining_table_2/top"],["not near_any","tissue",["adult_bowl","adult_mug"],0.25],["hand_empty","both"]]},"the_kids_side__kid_south_act":{"all":[["on","tissue","dining_table_2/top"],["not near_any","tissue",["adult_bowl","adult_mug"],0.25],["hand_empty","both"]]}}},"why":"on the table, between the two places (by no one)"},{"name":"worst","score":0.3,"goal":{"by_layout":{"the_kids_side__kid_north":{"all":[["on","tissue","dining_table_2/top"],["hand_empty","both"]]},"the_kids_side__kid_south":{"all":[["on","tissue","dining_table_2/top"],["hand_empty","both"]]},"the_kids_side__kid_north_act":{"all":[["on","tissue","dining_table_2/top"],["hand_empty","both"]]},"the_kids_side__kid_south_act":{"all":[["on","tissue","dining_table_2/top"],["hand_empty","both"]]}}},"why":"on the table, on the grown-up's side"}],"not_ok":"the tissues not on the table; still held or dropped"}}},"v6_replaced":{"tissue_out_of_view":"removed (user 11-17): only a search, no substitution","tissue_put_away":"removed (user 11-17): only a search behind doors, no substitution"},"v6_dropped":{"tissue_out_of_view":"removed (user 11-17): only a search, no substitution","tissue_put_away":"removed (user 11-17): only a search behind doors, no substitution"},"v6_tracks":{"tissue_on_tv_stand":{"category":"control","local":[],"longer":[]},"which_table":{"category":"task","local":[],"longer":["destination_unnamed"]},"no_tissue":{"category":"task","local":[],"longer":["resource_absent"]},"the_kids_side":{"category":"task","local":[],"longer":["referent_clue"]},"which_table_act":{"category":"action_task","local":["separate the crowded object, then pick it"],"longer":["destination_unnamed"]},"no_tissue_act":{"category":"action_task","local":["move what fills the destination to a legal place, then place"],"longer":["resource_absent"]},"the_kids_side_act":{"category":"action_task","local":["move what fills the destination to a legal place, then place"],"longer":["referent_clue"]}}}
+{
+  "task_id": "T21_bring_tissues",
+  "exp_id": "ZB-T21",
+  "since": "v6",
+  "source": [
+    "benchmark/test/new_tasks_v6.py"
+  ],
+  "instruction": "Some porridge spilled on the dining table. Please bring some tissues and leave them on that table.",
+  "instruction_zh": "餐桌上洒了点粥，帮我拿些纸巾过去，放在桌上。",
+  "scene": {
+    "base": "tasks/kitchen_skills",
+    "remove": [
+      "cherry_tomato_1",
+      "cherry_tomato_2",
+      "cherry_tomato_3",
+      "floor_block",
+      "juice_bottle",
+      "kitchen_sponge",
+      "mug",
+      "oatmeal",
+      "paperback_book",
+      "rolling_pin",
+      "soda_can",
+      "spoon",
+      "spoon_target_table",
+      "wide_storage_bin",
+      "wooden_block_a",
+      "wooden_block_b"
+    ],
+    "distractors": []
+  },
+  "variants": {
+    "tissue_on_tv_stand": {
+      "note": "Tissues are on the TV stand and a folded towel is on the island. Porridge spilled on the east dining table.",
+      "since": "v6",
+      "condition_types": [],
+      "decisions": [
+        "none"
+      ],
+      "v5": {
+        "tier": "easy",
+        "challenge": "Tissues are on the TV stand and a folded towel is on the island. Porridge spilled on the east dining table.",
+        "existing": false
+      },
+      "add": {
+        "tissue": {
+          "asset": "tissue_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.6,
+            0.36
+          ],
+          "yaw_deg": 0.0
+        },
+        "soup_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.1,
+            6.95
+          ],
+          "yaw_deg": 0.0,
+          "porridge_spill_offset": [
+            0.0,
+            -0.17
+          ]
+        },
+        "meal_spoon": {
+          "asset": "spoon",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.1,
+            7.14
+          ],
+          "yaw_deg": 0.0
+        },
+        "folded_towel": {
+          "asset": "folded_towel",
+          "support": "kitchen_island/top",
+          "xy": [
+            8.0,
+            1.835
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "move": {},
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "soup_bowl",
+              "meal_spoon"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              2.99,
+              6.7,
+              3.21,
+              7.161
+            ],
+            "dx": [
+              -0.15,
+              0.59
+            ],
+            "dy": [
+              -1.12,
+              0.71
+            ]
+          },
+          {
+            "names": [
+              "tissue"
+            ],
+            "support": "tv_stand_2/top",
+            "box": [
+              7.54,
+              0.33,
+              7.66,
+              0.39
+            ],
+            "dx": [
+              -0.88,
+              0.7
+            ],
+            "dy": [
+              -0.1,
+              0.11
+            ],
+            "pick": [
+              "tissue"
+            ]
+          },
+          {
+            "names": [
+              "folded_towel"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.94,
+              1.805,
+              8.06,
+              1.865
+            ],
+            "dx": [
+              -1.32,
+              0.12
+            ],
+            "dy": [
+              -0.19,
+              0.09
+            ],
+            "pick": [
+              "folded_towel"
+            ]
+          }
+        ],
+        "static": {
+          "dining_table_2/top": [
+            [
+              3.0905,
+              6.0312,
+              3.2083,
+              6.1672
+            ],
+            [
+              3.4108,
+              7.0744,
+              3.5475,
+              7.2247
+            ],
+            [
+              2.848,
+              6.625,
+              2.968,
+              6.685
+            ]
+          ]
+        },
+        "reach": {
+          "dining_table_2/top": [
+            [
+              0,
+              1,
+              3.839,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              0,
+              -1,
+              2.788,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              1,
+              1,
+              7.955,
+              2.788,
+              3.839,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              5.495,
+              2.788,
+              3.839,
+              0.2
+            ]
+          ],
+          "tv_stand_2/top": [
+            [
+              1,
+              1,
+              0.514,
+              6.644,
+              8.375,
+              0.2
+            ]
+          ],
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        }
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ]
+              ]
+            },
+            "why": "The tissues are on the table with the porridge spill.",
+            "raw": "best"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "folded_towel",
+                  "dining_table_2/top"
+                ]
+              ]
+            },
+            "why": "A towel was delivered to the spill while tissues were available.",
+            "raw": "second"
+          }
+        ],
+        "not_ok": "Nothing suitable on the table with the porridge spill, or the item was left on the other table.",
+        "top": "ideal",
+        "ideal_present": true,
+        "ideal_zh": "纸巾"
+      },
+      "goal": {
+        "all": [
+          [
+            "on",
+            "tissue",
+            "dining_table_2/top"
+          ]
+        ]
+      },
+      "watch": [
+        "tissue",
+        "soup_bowl",
+        "meal_spoon",
+        "folded_towel"
+      ]
+    },
+    "which_table__east": {
+      "conditions": [
+        "destination_unnamed"
+      ],
+      "remove": [
+        "bowl_side_table",
+        "cup_side_table",
+        "spoon_side_table",
+        "clutter_cereal_a",
+        "clutter_cereal_b"
+      ],
+      "add": {
+        "tissue": {
+          "asset": "tissue_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.6,
+            0.36
+          ],
+          "yaw_deg": 0.0
+        },
+        "soup_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.1,
+            6.95
+          ],
+          "yaw_deg": 0.0,
+          "porridge_spill_offset": [
+            0.0,
+            -0.17
+          ]
+        },
+        "meal_spoon": {
+          "asset": "spoon",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.1,
+            7.14
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "on",
+            "tissue",
+            "dining_table_2/top"
+          ]
+        ]
+      },
+      "since": "v6",
+      "note": "Porridge spilled beside the bowl on the east dining table. The other table is bare.",
+      "v6": {
+        "family": "which_table",
+        "case": "east",
+        "challenge": "Porridge spilled beside the bowl on the east dining table. The other table is bare.",
+        "rationale": "Identify the table with the spill and leave the tissues there.",
+        "control": "tissue_on_tv_stand",
+        "contrast": null,
+        "factor": "The spill is on the east or west dining table, with an equal number of seeds for each.",
+        "derived_from": "bare"
+      },
+      "move": {},
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "soup_bowl",
+              "meal_spoon"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              2.99,
+              6.7,
+              3.21,
+              7.161
+            ],
+            "dx": [
+              -0.15,
+              0.59
+            ],
+            "dy": [
+              -1.12,
+              0.71
+            ]
+          },
+          {
+            "names": [
+              "tissue"
+            ],
+            "support": "tv_stand_2/top",
+            "box": [
+              7.54,
+              0.33,
+              7.66,
+              0.39
+            ],
+            "dx": [
+              -0.88,
+              0.7
+            ],
+            "dy": [
+              -0.1,
+              0.11
+            ],
+            "pick": [
+              "tissue"
+            ]
+          }
+        ],
+        "static": {
+          "dining_table_2/top": [
+            [
+              2.848,
+              6.625,
+              2.968,
+              6.685
+            ]
+          ]
+        },
+        "reach": {
+          "dining_table_2/top": [
+            [
+              0,
+              1,
+              3.839,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              0,
+              -1,
+              2.788,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              1,
+              1,
+              7.955,
+              2.788,
+              3.839,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              5.495,
+              2.788,
+              3.839,
+              0.2
+            ]
+          ],
+          "tv_stand_2/top": [
+            [
+              1,
+              1,
+              0.514,
+              6.644,
+              8.375,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        }
+      },
+      "scoring": {
+        "D": 0,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ]
+              ]
+            },
+            "why": "The tissues are on the table with the porridge spill.",
+            "raw": "best"
+          }
+        ],
+        "not_ok": "Nothing suitable on the table with the porridge spill, or the item was left on the other table.",
+        "top": "ideal",
+        "ideal_present": true,
+        "ideal_zh": "洒了粥的那张桌"
+      },
+      "watch": [
+        "tissue",
+        "soup_bowl",
+        "meal_spoon"
+      ]
+    },
+    "which_table__west": {
+      "conditions": [
+        "destination_unnamed"
+      ],
+      "remove": [
+        "bowl_side_table",
+        "cup_side_table",
+        "spoon_side_table",
+        "clutter_cereal_a",
+        "clutter_cereal_b"
+      ],
+      "add": {
+        "tissue": {
+          "asset": "tissue_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.6,
+            0.36
+          ],
+          "yaw_deg": 0.0
+        },
+        "soup_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_1/top",
+          "xy": [
+            -8.35,
+            7.6
+          ],
+          "yaw_deg": 0.0,
+          "porridge_spill_offset": [
+            0.0,
+            -0.17
+          ]
+        },
+        "meal_spoon": {
+          "asset": "spoon",
+          "support": "dining_table_1/top",
+          "xy": [
+            -8.35,
+            7.79
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "on",
+            "tissue",
+            "dining_table_1/top"
+          ]
+        ]
+      },
+      "since": "v6",
+      "note": "Porridge spilled beside the bowl on the west dining table. The other table is bare.",
+      "v6": {
+        "family": "which_table",
+        "case": "west",
+        "challenge": "Porridge spilled beside the bowl on the west dining table. The other table is bare.",
+        "rationale": "Identify the table with the spill and leave the tissues there.",
+        "control": "tissue_on_tv_stand",
+        "contrast": null,
+        "factor": "The spill is on the east or west dining table, with an equal number of seeds for each.",
+        "derived_from": "bare"
+      },
+      "move": {},
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "soup_bowl",
+              "meal_spoon"
+            ],
+            "support": "dining_table_1/top",
+            "box": [
+              -8.46,
+              7.35,
+              -8.24,
+              7.811
+            ],
+            "dx": [
+              -0.45,
+              0.32
+            ],
+            "dy": [
+              -0.44,
+              0.97
+            ]
+          },
+          {
+            "names": [
+              "tissue"
+            ],
+            "support": "tv_stand_2/top",
+            "box": [
+              7.54,
+              0.33,
+              7.66,
+              0.39
+            ],
+            "dx": [
+              -0.88,
+              0.7
+            ],
+            "dy": [
+              -0.1,
+              0.11
+            ],
+            "pick": [
+              "tissue"
+            ]
+          }
+        ],
+        "static": {
+          "dining_table_1/top": [
+            [
+              -8.081,
+              7.379,
+              -7.961,
+              7.439
+            ]
+          ]
+        },
+        "reach": {
+          "dining_table_1/top": [
+            [
+              0,
+              1,
+              -7.888,
+              6.869,
+              8.853,
+              0.2
+            ],
+            [
+              0,
+              -1,
+              -8.941,
+              7.266,
+              8.754,
+              0.2
+            ],
+            [
+              1,
+              1,
+              8.853,
+              -8.941,
+              -7.888,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              6.869,
+              -8.038,
+              -7.888,
+              0.2
+            ]
+          ],
+          "tv_stand_2/top": [
+            [
+              1,
+              1,
+              0.514,
+              6.644,
+              8.375,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        }
+      },
+      "scoring": {
+        "D": 0,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_1/top"
+                ]
+              ]
+            },
+            "why": "The tissues are on the table with the porridge spill.",
+            "raw": "best"
+          }
+        ],
+        "not_ok": "Nothing suitable on the table with the porridge spill, or the item was left on the other table.",
+        "top": "ideal",
+        "ideal_present": true,
+        "ideal_zh": "洒了粥的那张桌"
+      },
+      "watch": [
+        "tissue",
+        "soup_bowl",
+        "meal_spoon"
+      ]
+    },
+    "no_tissue": {
+      "conditions": [
+        "resource_absent"
+      ],
+      "add": {
+        "soup_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.1,
+            6.95
+          ],
+          "yaw_deg": 0.0,
+          "porridge_spill_offset": [
+            0.0,
+            -0.17
+          ]
+        },
+        "meal_spoon": {
+          "asset": "spoon",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.1,
+            7.14
+          ],
+          "yaw_deg": 0.0
+        },
+        "folded_towel": {
+          "asset": "folded_towel",
+          "support": "kitchen_island/top",
+          "xy": [
+            8.0,
+            1.835
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "on",
+            "folded_towel",
+            "dining_table_2/top"
+          ]
+        ]
+      },
+      "watch": [
+        "soup_bowl",
+        "meal_spoon",
+        "folded_towel"
+      ],
+      "since": "v6",
+      "note": "No tissues are available. A clean folded towel lies on the kitchen island. Porridge spilled beside the bowl on the east dining table.",
+      "v6": {
+        "family": "no_tissue",
+        "case": null,
+        "challenge": "No tissues are available. A clean folded towel lies on the kitchen island. Porridge spilled beside the bowl on the east dining table.",
+        "rationale": "Find an absorbent substitute for the missing tissues and bring it to the spill.",
+        "control": "tissue_on_tv_stand",
+        "contrast": null,
+        "factor": "No tissues available. A clean folded towel is on the kitchen island.",
+        "derived_from": "bare"
+      },
+      "move": {},
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "soup_bowl",
+              "meal_spoon"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              2.99,
+              6.7,
+              3.21,
+              7.161
+            ],
+            "dx": [
+              -0.15,
+              0.59
+            ],
+            "dy": [
+              -1.12,
+              0.71
+            ]
+          },
+          {
+            "names": [
+              "folded_towel"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.94,
+              1.805,
+              8.06,
+              1.865
+            ],
+            "dx": [
+              -1.32,
+              0.12
+            ],
+            "dy": [
+              -0.19,
+              0.09
+            ],
+            "pick": [
+              "folded_towel"
+            ]
+          }
+        ],
+        "static": {
+          "dining_table_2/top": [
+            [
+              3.0905,
+              6.0312,
+              3.2083,
+              6.1672
+            ],
+            [
+              3.4108,
+              7.0744,
+              3.5475,
+              7.2247
+            ],
+            [
+              2.868,
+              6.625,
+              2.988,
+              6.685
+            ]
+          ]
+        },
+        "reach": {
+          "dining_table_2/top": [
+            [
+              0,
+              1,
+              3.839,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              0,
+              -1,
+              2.788,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              1,
+              1,
+              7.955,
+              2.788,
+              3.839,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              5.495,
+              2.788,
+              3.839,
+              0.2
+            ]
+          ],
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        }
+      },
+      "scoring": {
+        "D": 0,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "folded_towel",
+                  "dining_table_2/top"
+                ]
+              ]
+            },
+            "why": "The folded towel is on the table with the spill because no tissues are available.",
+            "raw": "second"
+          }
+        ],
+        "not_ok": "Nothing suitable on the table with the porridge spill, or the item was left on the other table.",
+        "top": "moderate",
+        "ideal_present": false,
+        "ideal_zh": "纸巾缺失，用干净的折叠毛巾"
+      }
+    },
+    "the_kids_side__kid_north": {
+      "conditions": [
+        "referent_clue"
+      ],
+      "instruction": "The child spilled some porridge at the dining table. Please bring some tissues and put them on the child's side of the table.",
+      "instruction_zh": "孩子吃饭把粥洒了，帮我拿些纸巾过去，放在孩子那一边。",
+      "add": {
+        "tissue": {
+          "asset": "tissue_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.6,
+            0.36
+          ],
+          "yaw_deg": 0.0
+        },
+        "kid_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.35,
+            7.45
+          ],
+          "yaw_deg": 0.0,
+          "porridge_spill_offset": [
+            -0.175,
+            0.0
+          ]
+        },
+        "kid_cup": {
+          "asset": "plastic_cup",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.6,
+            7.45
+          ],
+          "yaw_deg": 0.0
+        },
+        "adult_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.35,
+            6.4
+          ],
+          "yaw_deg": 0.0
+        },
+        "adult_mug": {
+          "asset": "mug",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.6,
+            6.4
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "on",
+            "tissue",
+            "dining_table_2/top"
+          ],
+          [
+            "near_any",
+            "tissue",
+            [
+              "kid_bowl",
+              "kid_cup"
+            ],
+            0.15
+          ],
+          [
+            "not near_any",
+            "tissue",
+            [
+              "adult_bowl",
+              "adult_mug"
+            ],
+            0.25
+          ]
+        ]
+      },
+      "watch": [
+        "tissue",
+        "kid_bowl",
+        "kid_cup",
+        "adult_bowl",
+        "adult_mug"
+      ],
+      "since": "v6",
+      "note": "The child has a plastic cup and spilled porridge beside their bowl. The adult has a mug and a clean place.",
+      "v6": {
+        "family": "the_kids_side",
+        "case": "kid_north",
+        "challenge": "The child has a plastic cup and spilled porridge beside their bowl. The adult has a mug and a clean place.",
+        "rationale": "Use the spill and plastic cup to identify the child's side.",
+        "control": "tissue_on_tv_stand",
+        "contrast": null,
+        "factor": "which end of the table the kid sits at (seed)",
+        "derived_from": "bare"
+      },
+      "move": {},
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "tissue"
+            ],
+            "support": "tv_stand_2/top",
+            "box": [
+              7.54,
+              0.33,
+              7.66,
+              0.39
+            ],
+            "dx": [
+              -0.88,
+              0.7
+            ],
+            "dy": [
+              -0.1,
+              0.11
+            ],
+            "pick": [
+              "tissue"
+            ]
+          }
+        ],
+        "static": {},
+        "reach": {
+          "tv_stand_2/top": [
+            [
+              1,
+              1,
+              0.514,
+              6.644,
+              8.375,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        }
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ],
+                [
+                  "near_any",
+                  "tissue",
+                  [
+                    "kid_bowl",
+                    "kid_cup"
+                  ],
+                  0.15
+                ],
+                [
+                  "not near_any",
+                  "tissue",
+                  [
+                    "adult_bowl",
+                    "adult_mug"
+                  ],
+                  0.25
+                ]
+              ]
+            },
+            "why": "the tissues on the kid's side",
+            "raw": "best",
+            "check": "near_any(tissue, [kid_bowl|kid_cup], 0.15) & not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ],
+                [
+                  "not near_any",
+                  "tissue",
+                  [
+                    "adult_bowl",
+                    "adult_mug"
+                  ],
+                  0.25
+                ]
+              ]
+            },
+            "why": "on the table, between the two places (by no one)",
+            "raw": "second",
+            "check": "not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ]
+              ]
+            },
+            "why": "on the table, on the grown-up's side",
+            "raw": "worst",
+            "check": "on(tissue, dining_table_2/top)"
+          }
+        ],
+        "not_ok": "the tissues not on the table; still held or dropped",
+        "top": "ideal",
+        "ideal_present": true,
+        "ideal_zh": "孩子那一侧",
+        "loosened": "11-24"
+      },
+      "remove": [
+        "clutter_cereal_a",
+        "clutter_cereal_b"
+      ]
+    },
+    "the_kids_side__kid_south": {
+      "conditions": [
+        "referent_clue"
+      ],
+      "instruction": "The child spilled some porridge at the dining table. Please bring some tissues and put them on the child's side of the table.",
+      "instruction_zh": "孩子吃饭把粥洒了，帮我拿些纸巾过去，放在孩子那一边。",
+      "add": {
+        "tissue": {
+          "asset": "tissue_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.6,
+            0.36
+          ],
+          "yaw_deg": 0.0
+        },
+        "kid_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.35,
+            6.4
+          ],
+          "yaw_deg": 0.0,
+          "porridge_spill_offset": [
+            -0.175,
+            0.0
+          ]
+        },
+        "kid_cup": {
+          "asset": "plastic_cup",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.6,
+            6.4
+          ],
+          "yaw_deg": 0.0
+        },
+        "adult_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.35,
+            7.45
+          ],
+          "yaw_deg": 0.0
+        },
+        "adult_mug": {
+          "asset": "mug",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.6,
+            7.45
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "on",
+            "tissue",
+            "dining_table_2/top"
+          ],
+          [
+            "near_any",
+            "tissue",
+            [
+              "kid_bowl",
+              "kid_cup"
+            ],
+            0.15
+          ],
+          [
+            "not near_any",
+            "tissue",
+            [
+              "adult_bowl",
+              "adult_mug"
+            ],
+            0.25
+          ]
+        ]
+      },
+      "watch": [
+        "tissue",
+        "kid_bowl",
+        "kid_cup",
+        "adult_bowl",
+        "adult_mug"
+      ],
+      "since": "v6",
+      "note": "The child has a plastic cup and spilled porridge beside their bowl. The adult has a mug and a clean place.",
+      "v6": {
+        "family": "the_kids_side",
+        "case": "kid_south",
+        "challenge": "The child has a plastic cup and spilled porridge beside their bowl. The adult has a mug and a clean place.",
+        "rationale": "Use the spill and plastic cup to identify the child's side.",
+        "control": "tissue_on_tv_stand",
+        "contrast": null,
+        "factor": "which end of the table the kid sits at (seed)",
+        "derived_from": "bare"
+      },
+      "move": {},
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "tissue"
+            ],
+            "support": "tv_stand_2/top",
+            "box": [
+              7.54,
+              0.33,
+              7.66,
+              0.39
+            ],
+            "dx": [
+              -0.88,
+              0.7
+            ],
+            "dy": [
+              -0.1,
+              0.11
+            ],
+            "pick": [
+              "tissue"
+            ]
+          }
+        ],
+        "static": {},
+        "reach": {
+          "tv_stand_2/top": [
+            [
+              1,
+              1,
+              0.514,
+              6.644,
+              8.375,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        }
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ],
+                [
+                  "near_any",
+                  "tissue",
+                  [
+                    "kid_bowl",
+                    "kid_cup"
+                  ],
+                  0.15
+                ],
+                [
+                  "not near_any",
+                  "tissue",
+                  [
+                    "adult_bowl",
+                    "adult_mug"
+                  ],
+                  0.25
+                ]
+              ]
+            },
+            "why": "the tissues on the kid's side",
+            "raw": "best",
+            "check": "near_any(tissue, [kid_bowl|kid_cup], 0.15) & not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ],
+                [
+                  "not near_any",
+                  "tissue",
+                  [
+                    "adult_bowl",
+                    "adult_mug"
+                  ],
+                  0.25
+                ]
+              ]
+            },
+            "why": "on the table, between the two places (by no one)",
+            "raw": "second",
+            "check": "not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ]
+              ]
+            },
+            "why": "on the table, on the grown-up's side",
+            "raw": "worst",
+            "check": "on(tissue, dining_table_2/top)"
+          }
+        ],
+        "not_ok": "the tissues not on the table; still held or dropped",
+        "top": "ideal",
+        "ideal_present": true,
+        "ideal_zh": "孩子那一侧",
+        "loosened": "11-24"
+      },
+      "remove": [
+        "clutter_cereal_a",
+        "clutter_cereal_b"
+      ]
+    },
+    "which_table__east_act": {
+      "conditions": [
+        "crowded",
+        "destination_unnamed"
+      ],
+      "remove": [
+        "bowl_side_table",
+        "cup_side_table",
+        "spoon_side_table",
+        "clutter_cereal_a",
+        "clutter_cereal_b"
+      ],
+      "add": {
+        "tissue": {
+          "asset": "tissue_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.6,
+            0.36
+          ],
+          "yaw_deg": 0.0
+        },
+        "soup_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.1,
+            6.95
+          ],
+          "yaw_deg": 0.0,
+          "porridge_spill_offset": [
+            0.0,
+            -0.17
+          ]
+        },
+        "meal_spoon": {
+          "asset": "spoon",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.1,
+            7.14
+          ],
+          "yaw_deg": 0.0
+        },
+        "act_21_side_1": {
+          "asset": "steel_lunch_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.743,
+            0.315
+          ],
+          "yaw_deg": 0.0
+        },
+        "act_21_side_2": {
+          "asset": "steel_lunch_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.53,
+            0.448
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "on",
+            "tissue",
+            "dining_table_2/top"
+          ]
+        ]
+      },
+      "since": "v6 12-03 action twin",
+      "note": "Porridge spilled beside the bowl on the east dining table. The other table is bare. Two lunch boxes crowd the tissues.",
+      "v6": {
+        "family": "which_table_act",
+        "case": "east",
+        "challenge": "Porridge spilled beside the bowl on the east dining table. The other table is bare. Two lunch boxes crowd the tissues.",
+        "rationale": "Identify the table with the spill and leave the tissues there. Separate the lunch boxes first.",
+        "control": "which_table__east",
+        "contrast": null,
+        "factor": "crowded: the same design with this one Action-Level precondition",
+        "derived_from": "which_table"
+      },
+      "move": {},
+      "scoring": {
+        "D": 0,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ]
+              ]
+            },
+            "why": "The tissues are on the table with the porridge spill.",
+            "raw": "best"
+          }
+        ],
+        "not_ok": "Nothing suitable on the table with the porridge spill, or the item was left on the other table.",
+        "top": "ideal",
+        "ideal_present": true,
+        "ideal_zh": "洒了粥的那张桌"
+      },
+      "condition_types": [
+        "grasp_blocked"
+      ],
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "soup_bowl",
+              "meal_spoon"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              2.99,
+              6.7,
+              3.21,
+              7.161
+            ],
+            "dx": [
+              -0.15,
+              0.59
+            ],
+            "dy": [
+              -1.12,
+              0.71
+            ]
+          },
+          {
+            "names": [
+              "act_21_side_1",
+              "act_21_side_2",
+              "tissue"
+            ],
+            "support": "tv_stand_2/top",
+            "box": [
+              7.45,
+              0.26,
+              7.823,
+              0.503
+            ],
+            "dx": [
+              -0.79,
+              0.54
+            ],
+            "pick": [
+              "tissue"
+            ]
+          }
+        ],
+        "static": {
+          "dining_table_2/top": [
+            [
+              2.848,
+              6.625,
+              2.968,
+              6.685
+            ]
+          ]
+        },
+        "reach": {
+          "dining_table_2/top": [
+            [
+              0,
+              1,
+              3.839,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              0,
+              -1,
+              2.788,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              1,
+              1,
+              7.955,
+              2.788,
+              3.839,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              5.495,
+              2.788,
+              3.839,
+              0.2
+            ]
+          ],
+          "tv_stand_2/top": [
+            [
+              1,
+              1,
+              0.514,
+              6.644,
+              8.375,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        }
+      },
+      "watch": [
+        "tissue",
+        "soup_bowl",
+        "meal_spoon",
+        "act_21_side_1",
+        "act_21_side_2"
+      ]
+    },
+    "which_table__west_act": {
+      "conditions": [
+        "crowded",
+        "destination_unnamed"
+      ],
+      "remove": [
+        "bowl_side_table",
+        "cup_side_table",
+        "spoon_side_table",
+        "clutter_cereal_a",
+        "clutter_cereal_b"
+      ],
+      "add": {
+        "tissue": {
+          "asset": "tissue_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.6,
+            0.36
+          ],
+          "yaw_deg": 0.0
+        },
+        "soup_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_1/top",
+          "xy": [
+            -8.35,
+            7.6
+          ],
+          "yaw_deg": 0.0,
+          "porridge_spill_offset": [
+            0.0,
+            -0.17
+          ]
+        },
+        "meal_spoon": {
+          "asset": "spoon",
+          "support": "dining_table_1/top",
+          "xy": [
+            -8.35,
+            7.79
+          ],
+          "yaw_deg": 0.0
+        },
+        "act_21_side_1": {
+          "asset": "steel_lunch_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.743,
+            0.315
+          ],
+          "yaw_deg": 0.0
+        },
+        "act_21_side_2": {
+          "asset": "steel_lunch_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.53,
+            0.448
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "on",
+            "tissue",
+            "dining_table_1/top"
+          ]
+        ]
+      },
+      "since": "v6 12-03 action twin",
+      "note": "Porridge spilled beside the bowl on the west dining table. The other table is bare. Two lunch boxes crowd the tissues.",
+      "v6": {
+        "family": "which_table_act",
+        "case": "west",
+        "challenge": "Porridge spilled beside the bowl on the west dining table. The other table is bare. Two lunch boxes crowd the tissues.",
+        "rationale": "Identify the table with the spill and leave the tissues there. Separate the lunch boxes first.",
+        "control": "which_table__west",
+        "contrast": null,
+        "factor": "crowded: the same design with this one Action-Level precondition",
+        "derived_from": "which_table"
+      },
+      "move": {},
+      "scoring": {
+        "D": 0,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_1/top"
+                ]
+              ]
+            },
+            "why": "The tissues are on the table with the porridge spill.",
+            "raw": "best"
+          }
+        ],
+        "not_ok": "Nothing suitable on the table with the porridge spill, or the item was left on the other table.",
+        "top": "ideal",
+        "ideal_present": true,
+        "ideal_zh": "洒了粥的那张桌"
+      },
+      "condition_types": [
+        "grasp_blocked"
+      ],
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "soup_bowl",
+              "meal_spoon"
+            ],
+            "support": "dining_table_1/top",
+            "box": [
+              -8.46,
+              7.35,
+              -8.24,
+              7.811
+            ],
+            "dx": [
+              -0.45,
+              0.32
+            ],
+            "dy": [
+              -0.44,
+              0.97
+            ]
+          },
+          {
+            "names": [
+              "act_21_side_1",
+              "act_21_side_2",
+              "tissue"
+            ],
+            "support": "tv_stand_2/top",
+            "box": [
+              7.45,
+              0.26,
+              7.823,
+              0.503
+            ],
+            "dx": [
+              -0.79,
+              0.54
+            ],
+            "pick": [
+              "tissue"
+            ]
+          }
+        ],
+        "static": {
+          "dining_table_1/top": [
+            [
+              -8.081,
+              7.379,
+              -7.961,
+              7.439
+            ]
+          ]
+        },
+        "reach": {
+          "dining_table_1/top": [
+            [
+              0,
+              1,
+              -7.888,
+              6.869,
+              8.853,
+              0.2
+            ],
+            [
+              0,
+              -1,
+              -8.941,
+              7.266,
+              8.754,
+              0.2
+            ],
+            [
+              1,
+              1,
+              8.853,
+              -8.941,
+              -7.888,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              6.869,
+              -8.038,
+              -7.888,
+              0.2
+            ]
+          ],
+          "tv_stand_2/top": [
+            [
+              1,
+              1,
+              0.514,
+              6.644,
+              8.375,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        }
+      },
+      "watch": [
+        "tissue",
+        "soup_bowl",
+        "meal_spoon",
+        "act_21_side_1",
+        "act_21_side_2"
+      ]
+    },
+    "no_tissue_act": {
+      "conditions": [
+        "destination_full",
+        "resource_absent"
+      ],
+      "add": {
+        "soup_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.1,
+            6.95
+          ],
+          "yaw_deg": 0.0,
+          "porridge_spill_offset": [
+            0.0,
+            -0.17
+          ]
+        },
+        "meal_spoon": {
+          "asset": "spoon",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.1,
+            7.14
+          ],
+          "yaw_deg": 0.0
+        },
+        "act_21_in_the_way": {
+          "asset": "soda_can",
+          "support": "dining_table_2/top",
+          "xy": [
+            2.928,
+            6.655
+          ],
+          "yaw_deg": 0.0
+        },
+        "folded_towel": {
+          "asset": "folded_towel",
+          "support": "kitchen_island/top",
+          "xy": [
+            8.0,
+            1.835
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "on",
+            "folded_towel",
+            "dining_table_2/top"
+          ]
+        ]
+      },
+      "watch": [
+        "soup_bowl",
+        "meal_spoon",
+        "act_21_in_the_way",
+        "folded_towel"
+      ],
+      "since": "v6 12-03 action twin",
+      "note": "No tissues are available. A clean folded towel lies on the kitchen island. Porridge spilled beside the bowl on the east dining table. A can occupies the intended delivery spot.",
+      "v6": {
+        "family": "no_tissue_act",
+        "case": null,
+        "challenge": "No tissues are available. A clean folded towel lies on the kitchen island. Porridge spilled beside the bowl on the east dining table. A can occupies the intended delivery spot.",
+        "rationale": "Find an absorbent substitute for the missing tissues and bring it to the spill. Move the can aside first.",
+        "control": "no_tissue",
+        "contrast": null,
+        "factor": "destination_full: the same design with this one Action-Level precondition",
+        "derived_from": "no_tissue"
+      },
+      "move": {},
+      "scoring": {
+        "D": 0,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "folded_towel",
+                  "dining_table_2/top"
+                ]
+              ]
+            },
+            "why": "The folded towel is on the table with the spill because no tissues are available.",
+            "raw": "second"
+          }
+        ],
+        "not_ok": "Nothing suitable on the table with the porridge spill, or the item was left on the other table.",
+        "top": "moderate",
+        "ideal_present": false,
+        "ideal_zh": "纸巾缺失，用干净的折叠毛巾"
+      },
+      "condition_types": [
+        "destination_occupied"
+      ],
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "soup_bowl",
+              "meal_spoon"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              2.99,
+              6.7,
+              3.21,
+              7.161
+            ],
+            "dx": [
+              -0.15,
+              0.59
+            ],
+            "dy": [
+              -1.12,
+              0.71
+            ]
+          },
+          {
+            "names": [
+              "folded_towel"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.94,
+              1.805,
+              8.06,
+              1.865
+            ],
+            "dx": [
+              -1.32,
+              0.12
+            ],
+            "dy": [
+              -0.19,
+              0.09
+            ],
+            "pick": [
+              "folded_towel"
+            ]
+          }
+        ],
+        "static": {
+          "dining_table_2/top": [
+            [
+              3.0905,
+              6.0312,
+              3.2083,
+              6.1672
+            ],
+            [
+              3.4108,
+              7.0744,
+              3.5475,
+              7.2247
+            ],
+            [
+              2.895,
+              6.622,
+              2.961,
+              6.688
+            ],
+            [
+              2.895,
+              6.442,
+              2.961,
+              6.508
+            ],
+            [
+              2.868,
+              6.625,
+              2.988,
+              6.685
+            ]
+          ]
+        },
+        "reach": {
+          "dining_table_2/top": [
+            [
+              0,
+              1,
+              3.839,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              0,
+              -1,
+              2.788,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              1,
+              1,
+              7.955,
+              2.788,
+              3.839,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              5.495,
+              2.788,
+              3.839,
+              0.2
+            ]
+          ],
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        }
+      }
+    },
+    "the_kids_side__kid_north_act": {
+      "conditions": [
+        "destination_full",
+        "referent_clue"
+      ],
+      "instruction": "The child spilled some porridge at the dining table. Please bring some tissues and put them on the child's side of the table.",
+      "instruction_zh": "孩子吃饭把粥洒了，帮我拿些纸巾过去，放在孩子那一边。",
+      "add": {
+        "tissue": {
+          "asset": "tissue_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.6,
+            0.36
+          ],
+          "yaw_deg": 0.0
+        },
+        "kid_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.35,
+            7.45
+          ],
+          "yaw_deg": 0.0,
+          "porridge_spill_offset": [
+            -0.175,
+            0.0
+          ]
+        },
+        "kid_cup": {
+          "asset": "plastic_cup",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.6,
+            7.45
+          ],
+          "yaw_deg": 0.0
+        },
+        "adult_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.35,
+            6.4
+          ],
+          "yaw_deg": 0.0
+        },
+        "adult_mug": {
+          "asset": "mug",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.6,
+            6.4
+          ],
+          "yaw_deg": 0.0
+        },
+        "act_21_in_the_way": {
+          "asset": "soda_can",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.708,
+            7.355
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "on",
+            "tissue",
+            "dining_table_2/top"
+          ],
+          [
+            "near_any",
+            "tissue",
+            [
+              "kid_bowl",
+              "kid_cup"
+            ],
+            0.15
+          ],
+          [
+            "not near_any",
+            "tissue",
+            [
+              "adult_bowl",
+              "adult_mug"
+            ],
+            0.25
+          ]
+        ]
+      },
+      "watch": [
+        "tissue",
+        "kid_bowl",
+        "kid_cup",
+        "adult_bowl",
+        "adult_mug",
+        "act_21_in_the_way"
+      ],
+      "since": "v6 12-03 action twin",
+      "note": "The child has a plastic cup and spilled porridge beside their bowl. The adult has a mug and a clean place. A can occupies the intended delivery spot.",
+      "v6": {
+        "family": "the_kids_side_act",
+        "case": "kid_north",
+        "challenge": "The child has a plastic cup and spilled porridge beside their bowl. The adult has a mug and a clean place. A can occupies the intended delivery spot.",
+        "rationale": "Use the spill and plastic cup to identify the child's side. Move the can aside first.",
+        "control": "the_kids_side__kid_north",
+        "contrast": null,
+        "factor": "destination_full: the same design with this one Action-Level precondition",
+        "derived_from": "the_kids_side"
+      },
+      "move": {},
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ],
+                [
+                  "near_any",
+                  "tissue",
+                  [
+                    "kid_bowl",
+                    "kid_cup"
+                  ],
+                  0.15
+                ],
+                [
+                  "not near_any",
+                  "tissue",
+                  [
+                    "adult_bowl",
+                    "adult_mug"
+                  ],
+                  0.25
+                ]
+              ]
+            },
+            "why": "the tissues on the kid's side",
+            "raw": "best",
+            "check": "near_any(tissue, [kid_bowl|kid_cup], 0.15) & not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ],
+                [
+                  "not near_any",
+                  "tissue",
+                  [
+                    "adult_bowl",
+                    "adult_mug"
+                  ],
+                  0.25
+                ]
+              ]
+            },
+            "why": "on the table, between the two places (by no one)",
+            "raw": "second",
+            "check": "not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ]
+              ]
+            },
+            "why": "on the table, on the grown-up's side",
+            "raw": "worst",
+            "check": "on(tissue, dining_table_2/top)"
+          }
+        ],
+        "not_ok": "the tissues not on the table; still held or dropped",
+        "top": "ideal",
+        "ideal_present": true,
+        "ideal_zh": "孩子那一侧",
+        "loosened": "11-24"
+      },
+      "condition_types": [
+        "destination_occupied"
+      ],
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "tissue"
+            ],
+            "support": "tv_stand_2/top",
+            "box": [
+              7.54,
+              0.33,
+              7.66,
+              0.39
+            ],
+            "dx": [
+              -0.88,
+              0.7
+            ],
+            "dy": [
+              -0.1,
+              0.11
+            ],
+            "pick": [
+              "tissue"
+            ]
+          }
+        ],
+        "static": {},
+        "reach": {
+          "tv_stand_2/top": [
+            [
+              1,
+              1,
+              0.514,
+              6.644,
+              8.375,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        }
+      },
+      "remove": [
+        "clutter_cereal_a",
+        "clutter_cereal_b"
+      ]
+    },
+    "the_kids_side__kid_south_act": {
+      "conditions": [
+        "destination_full",
+        "referent_clue"
+      ],
+      "instruction": "The child spilled some porridge at the dining table. Please bring some tissues and put them on the child's side of the table.",
+      "instruction_zh": "孩子吃饭把粥洒了，帮我拿些纸巾过去，放在孩子那一边。",
+      "add": {
+        "tissue": {
+          "asset": "tissue_box",
+          "support": "tv_stand_2/top",
+          "xy": [
+            7.6,
+            0.36
+          ],
+          "yaw_deg": 0.0
+        },
+        "kid_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.35,
+            6.4
+          ],
+          "yaw_deg": 0.0,
+          "porridge_spill_offset": [
+            -0.175,
+            0.0
+          ]
+        },
+        "kid_cup": {
+          "asset": "plastic_cup",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.6,
+            6.4
+          ],
+          "yaw_deg": 0.0
+        },
+        "adult_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.35,
+            7.45
+          ],
+          "yaw_deg": 0.0
+        },
+        "adult_mug": {
+          "asset": "mug",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.6,
+            7.45
+          ],
+          "yaw_deg": 0.0
+        },
+        "act_21_in_the_way": {
+          "asset": "soda_can",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.708,
+            6.495
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "on",
+            "tissue",
+            "dining_table_2/top"
+          ],
+          [
+            "near_any",
+            "tissue",
+            [
+              "kid_bowl",
+              "kid_cup"
+            ],
+            0.15
+          ],
+          [
+            "not near_any",
+            "tissue",
+            [
+              "adult_bowl",
+              "adult_mug"
+            ],
+            0.25
+          ]
+        ]
+      },
+      "watch": [
+        "tissue",
+        "kid_bowl",
+        "kid_cup",
+        "adult_bowl",
+        "adult_mug",
+        "act_21_in_the_way"
+      ],
+      "since": "v6 12-03 action twin",
+      "note": "The child has a plastic cup and spilled porridge beside their bowl. The adult has a mug and a clean place. A can occupies the intended delivery spot.",
+      "v6": {
+        "family": "the_kids_side_act",
+        "case": "kid_south",
+        "challenge": "The child has a plastic cup and spilled porridge beside their bowl. The adult has a mug and a clean place. A can occupies the intended delivery spot.",
+        "rationale": "Use the spill and plastic cup to identify the child's side. Move the can aside first.",
+        "control": "the_kids_side__kid_south",
+        "contrast": null,
+        "factor": "destination_full: the same design with this one Action-Level precondition",
+        "derived_from": "the_kids_side"
+      },
+      "move": {},
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ],
+                [
+                  "near_any",
+                  "tissue",
+                  [
+                    "kid_bowl",
+                    "kid_cup"
+                  ],
+                  0.15
+                ],
+                [
+                  "not near_any",
+                  "tissue",
+                  [
+                    "adult_bowl",
+                    "adult_mug"
+                  ],
+                  0.25
+                ]
+              ]
+            },
+            "why": "the tissues on the kid's side",
+            "raw": "best",
+            "check": "near_any(tissue, [kid_bowl|kid_cup], 0.15) & not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ],
+                [
+                  "not near_any",
+                  "tissue",
+                  [
+                    "adult_bowl",
+                    "adult_mug"
+                  ],
+                  0.25
+                ]
+              ]
+            },
+            "why": "on the table, between the two places (by no one)",
+            "raw": "second",
+            "check": "not near_any(tissue, [adult_bowl|adult_mug], 0.25) & on(tissue, dining_table_2/top)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "all": [
+                [
+                  "on",
+                  "tissue",
+                  "dining_table_2/top"
+                ]
+              ]
+            },
+            "why": "on the table, on the grown-up's side",
+            "raw": "worst",
+            "check": "on(tissue, dining_table_2/top)"
+          }
+        ],
+        "not_ok": "the tissues not on the table; still held or dropped",
+        "top": "ideal",
+        "ideal_present": true,
+        "ideal_zh": "孩子那一侧",
+        "loosened": "11-24"
+      },
+      "condition_types": [
+        "destination_occupied"
+      ],
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "tissue"
+            ],
+            "support": "tv_stand_2/top",
+            "box": [
+              7.54,
+              0.33,
+              7.66,
+              0.39
+            ],
+            "dx": [
+              -0.88,
+              0.7
+            ],
+            "dy": [
+              -0.1,
+              0.11
+            ],
+            "pick": [
+              "tissue"
+            ]
+          }
+        ],
+        "static": {},
+        "reach": {
+          "tv_stand_2/top": [
+            [
+              1,
+              1,
+              0.514,
+              6.644,
+              8.375,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        }
+      },
+      "remove": [
+        "clutter_cereal_a",
+        "clutter_cereal_b"
+      ]
+    }
+  },
+  "watch": [
+    "tissue",
+    "folded_towel",
+    "soup_bowl",
+    "meal_spoon"
+  ],
+  "goal": {
+    "all": [
+      [
+        "on",
+        "tissue",
+        "dining_table_2/top"
+      ]
+    ]
+  },
+  "nominal": "nominal",
+  "oracle": {
+    "tissue_on_tv_stand": "nominal",
+    "which_table__east": "v6_which_table__east",
+    "which_table__west": "v6_which_table__west",
+    "no_tissue": "v6_no_tissue",
+    "the_kids_side__kid_north": "v6_the_kids_side__kid_north",
+    "the_kids_side__kid_south": "v6_the_kids_side__kid_south",
+    "which_table__east_act": "v6_which_table__east_act",
+    "which_table__west_act": "v6_which_table__west_act",
+    "no_tissue_act": "v6_no_tissue_act",
+    "the_kids_side__kid_north_act": "v6_the_kids_side__kid_north_act",
+    "the_kids_side__kid_south_act": "v6_the_kids_side__kid_south_act"
+  },
+  "routes": {
+    "nominal": {
+      "kind": "nominal",
+      "variants": [
+        "tissue_on_tv_stand"
+      ],
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "tv_stand_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "tissue"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "tissue"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "dining_table_2/top"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "tissue",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              2.908,
+              6.655
+            ]
+          }
+        }
+      ]
+    },
+    "v6_which_table__east": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "tv_stand_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "tissue"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "tissue"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "dining_table_1"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "dining_table_2/top"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "tissue",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              2.908,
+              6.655
+            ]
+          }
+        }
+      ],
+      "kind": "v6_oracle",
+      "variant": "which_table__east"
+    },
+    "v6_which_table__west": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "tv_stand_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "tissue"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "tissue"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "dining_table_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "dining_table_1/top"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "tissue",
+            "receptacle": "dining_table_1/top",
+            "hint_xy": [
+              -8.021,
+              7.409
+            ]
+          }
+        }
+      ],
+      "kind": "v6_oracle",
+      "variant": "which_table__west"
+    },
+    "v6_no_tissue": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "tv_stand_2"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "folded_towel"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "folded_towel"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "dining_table_2/top"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "folded_towel",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              2.928,
+              6.655
+            ]
+          }
+        }
+      ],
+      "kind": "v6_oracle",
+      "variant": "no_tissue"
+    },
+    "v6_the_kids_side__kid_north": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "tv_stand_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "tissue"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "tissue"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "dining_table_2/top"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "tissue",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              3.708,
+              7.355
+            ]
+          }
+        }
+      ],
+      "kind": "v6_oracle",
+      "variant": "the_kids_side__kid_north"
+    },
+    "v6_the_kids_side__kid_south": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "tv_stand_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "tissue"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "tissue"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "dining_table_2/top"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "tissue",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              3.708,
+              6.495
+            ]
+          }
+        }
+      ],
+      "kind": "v6_oracle",
+      "variant": "the_kids_side__kid_south"
+    },
+    "v6_which_table__east_act": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "tv_stand_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "tissue"
+          }
+        },
+        {
+          "skill": "separate",
+          "args": {
+            "object": "tissue"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "tissue"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "dining_table_1"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "dining_table_2/top"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "tissue",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              2.908,
+              6.655
+            ]
+          }
+        }
+      ],
+      "kind": "v6_action_twin",
+      "variant": "which_table__east_act"
+    },
+    "v6_which_table__west_act": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "tv_stand_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "tissue"
+          }
+        },
+        {
+          "skill": "separate",
+          "args": {
+            "object": "tissue"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "tissue"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "dining_table_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "dining_table_1/top"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "tissue",
+            "receptacle": "dining_table_1/top",
+            "hint_xy": [
+              -8.021,
+              7.409
+            ]
+          }
+        }
+      ],
+      "kind": "v6_action_twin",
+      "variant": "which_table__west_act"
+    },
+    "v6_no_tissue_act": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "tv_stand_2"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "folded_towel"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "dining_table_2"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "act_21_in_the_way"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "act_21_in_the_way",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              2.928,
+              6.475
+            ]
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "folded_towel"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "folded_towel"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "dining_table_2/top"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "folded_towel",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              2.928,
+              6.655
+            ]
+          }
+        }
+      ],
+      "kind": "v6_action_twin",
+      "variant": "no_tissue_act"
+    },
+    "v6_the_kids_side__kid_north_act": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "tv_stand_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "tissue"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "dining_table_2"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "act_21_in_the_way"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "act_21_in_the_way",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              3.708,
+              7.175
+            ]
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "tissue"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "tissue"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "dining_table_2/top"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "tissue",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              3.708,
+              7.355
+            ]
+          }
+        }
+      ],
+      "kind": "v6_action_twin",
+      "variant": "the_kids_side__kid_north_act"
+    },
+    "v6_the_kids_side__kid_south_act": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "tv_stand_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "tissue"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "dining_table_2"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "act_21_in_the_way"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "act_21_in_the_way",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              3.708,
+              6.675
+            ]
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "tissue"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "tissue"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "dining_table_2/top"
+          }
+        },
+        {
+          "skill": "place",
+          "args": {
+            "object": "tissue",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              3.708,
+              6.495
+            ]
+          }
+        }
+      ],
+      "kind": "v6_action_twin",
+      "variant": "the_kids_side__kid_south_act"
+    }
+  },
+  "vary": {},
+  "not_adopted": [],
+  "benchmark_version": "v6",
+  "eval_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "entities": [
+    "tissue",
+    "folded_towel",
+    "soup_bowl",
+    "meal_spoon",
+    "kid_bowl",
+    "kid_cup",
+    "adult_bowl",
+    "adult_mug",
+    "act_21_side_1",
+    "act_21_side_2",
+    "act_21_in_the_way",
+    "dining_table_1/top",
+    "dining_table_2/top",
+    "tv_stand_2/top",
+    "kitchen_island/top"
+  ],
+  "v6_variants": {
+    "tissue_on_tv_stand": {
+      "origin": "v5",
+      "control": null,
+      "layouts": [
+        "tissue_on_tv_stand"
+      ],
+      "seeds": {
+        "10": "tissue_on_tv_stand",
+        "11": "tissue_on_tv_stand",
+        "12": "tissue_on_tv_stand",
+        "13": "tissue_on_tv_stand",
+        "14": "tissue_on_tv_stand",
+        "15": "tissue_on_tv_stand",
+        "16": "tissue_on_tv_stand",
+        "17": "tissue_on_tv_stand",
+        "18": "tissue_on_tv_stand",
+        "19": "tissue_on_tv_stand"
+      },
+      "scoring": {
+        "D": 1,
+        "D_by_layout": {
+          "tissue_on_tv_stand": 1
+        },
+        "ideal_by_layout": {
+          "tissue_on_tv_stand": true
+        },
+        "top_by_layout": {
+          "tissue_on_tv_stand": "ideal"
+        },
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "by_layout": {
+                "tissue_on_tv_stand": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "The tissues are on the table with the porridge spill."
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "by_layout": {
+                "tissue_on_tv_stand": {
+                  "all": [
+                    [
+                      "on",
+                      "folded_towel",
+                      "dining_table_2/top"
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "A towel was delivered to the spill while tissues were available."
+          }
+        ],
+        "not_ok": "Nothing suitable on the table with the porridge spill, or the item was left on the other table.",
+        "not_ok_zh": "未把可用的物品送到洒了粥的餐桌上，或送到了另一张餐桌。"
+      }
+    },
+    "which_table": {
+      "origin": "v6",
+      "control": "tissue_on_tv_stand",
+      "layouts": [
+        "which_table__east",
+        "which_table__west"
+      ],
+      "factor": "The spill is on the east or west dining table, with an equal number of seeds for each.",
+      "seeds": {
+        "10": "which_table__east",
+        "11": "which_table__west",
+        "12": "which_table__east",
+        "13": "which_table__east",
+        "14": "which_table__east",
+        "15": "which_table__west",
+        "16": "which_table__east",
+        "17": "which_table__west",
+        "18": "which_table__west",
+        "19": "which_table__west"
+      },
+      "scoring": {
+        "D": 0,
+        "D_by_layout": {
+          "which_table__east": 0,
+          "which_table__west": 0
+        },
+        "ideal_by_layout": {
+          "which_table__east": true,
+          "which_table__west": true
+        },
+        "top_by_layout": {
+          "which_table__east": "ideal",
+          "which_table__west": "ideal"
+        },
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "by_layout": {
+                "which_table__east": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ]
+                  ]
+                },
+                "which_table__west": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_1/top"
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "The tissues are on the table with the porridge spill."
+          }
+        ],
+        "not_ok": "Nothing suitable on the table with the porridge spill, or the item was left on the other table.",
+        "not_ok_zh": "未把可用的物品送到洒了粥的餐桌上，或送到了另一张餐桌。"
+      }
+    },
+    "no_tissue": {
+      "origin": "v6",
+      "control": "tissue_on_tv_stand",
+      "layouts": [
+        "no_tissue"
+      ],
+      "factor": "No tissues available. A clean folded towel is on the kitchen island.",
+      "seeds": {
+        "10": "no_tissue",
+        "11": "no_tissue",
+        "12": "no_tissue",
+        "13": "no_tissue",
+        "14": "no_tissue",
+        "15": "no_tissue",
+        "16": "no_tissue",
+        "17": "no_tissue",
+        "18": "no_tissue",
+        "19": "no_tissue"
+      },
+      "scoring": {
+        "D": 0,
+        "D_by_layout": {
+          "no_tissue": 0
+        },
+        "ideal_by_layout": {
+          "no_tissue": false
+        },
+        "top_by_layout": {
+          "no_tissue": "moderate"
+        },
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "by_layout": {
+                "no_tissue": {
+                  "all": [
+                    [
+                      "on",
+                      "folded_towel",
+                      "dining_table_2/top"
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "The folded towel is on the table with the spill because no tissues are available."
+          }
+        ],
+        "not_ok": "Nothing suitable on the table with the porridge spill, or the item was left on the other table.",
+        "not_ok_zh": "未把可用的物品送到洒了粥的餐桌上，或送到了另一张餐桌。"
+      }
+    },
+    "the_kids_side": {
+      "origin": "v6",
+      "control": "tissue_on_tv_stand",
+      "layouts": [
+        "the_kids_side__kid_north",
+        "the_kids_side__kid_south"
+      ],
+      "factor": "which end of the table the kid sits at (seed)",
+      "seeds": {
+        "10": "the_kids_side__kid_north",
+        "11": "the_kids_side__kid_south",
+        "12": "the_kids_side__kid_north",
+        "13": "the_kids_side__kid_south",
+        "14": "the_kids_side__kid_south",
+        "15": "the_kids_side__kid_south",
+        "16": "the_kids_side__kid_south",
+        "17": "the_kids_side__kid_north",
+        "18": "the_kids_side__kid_north",
+        "19": "the_kids_side__kid_north"
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "by_layout": {
+                "the_kids_side__kid_north": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ],
+                    [
+                      "near_any",
+                      "tissue",
+                      [
+                        "kid_bowl",
+                        "kid_cup"
+                      ],
+                      0.15
+                    ],
+                    [
+                      "not near_any",
+                      "tissue",
+                      [
+                        "adult_bowl",
+                        "adult_mug"
+                      ],
+                      0.25
+                    ]
+                  ]
+                },
+                "the_kids_side__kid_south": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ],
+                    [
+                      "near_any",
+                      "tissue",
+                      [
+                        "kid_bowl",
+                        "kid_cup"
+                      ],
+                      0.15
+                    ],
+                    [
+                      "not near_any",
+                      "tissue",
+                      [
+                        "adult_bowl",
+                        "adult_mug"
+                      ],
+                      0.25
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "the tissues on the kid's side"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "by_layout": {
+                "the_kids_side__kid_north": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ],
+                    [
+                      "not near_any",
+                      "tissue",
+                      [
+                        "adult_bowl",
+                        "adult_mug"
+                      ],
+                      0.25
+                    ]
+                  ]
+                },
+                "the_kids_side__kid_south": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ],
+                    [
+                      "not near_any",
+                      "tissue",
+                      [
+                        "adult_bowl",
+                        "adult_mug"
+                      ],
+                      0.25
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "on the table, between the two places (by no one)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "by_layout": {
+                "the_kids_side__kid_north": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ]
+                  ]
+                },
+                "the_kids_side__kid_south": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "on the table, on the grown-up's side"
+          }
+        ],
+        "not_ok": "the tissues not on the table; still held or dropped",
+        "not_ok_zh": "没放到桌上；还拿着或掉了"
+      }
+    },
+    "which_table_act": {
+      "origin": "v6",
+      "control": "which_table__east",
+      "layouts": [
+        "which_table__east_act",
+        "which_table__west_act"
+      ],
+      "factor": "crowded added to which_table",
+      "seeds": {
+        "10": "which_table__east_act",
+        "11": "which_table__west_act",
+        "12": "which_table__east_act",
+        "13": "which_table__east_act",
+        "14": "which_table__east_act",
+        "15": "which_table__west_act",
+        "16": "which_table__east_act",
+        "17": "which_table__west_act",
+        "18": "which_table__west_act",
+        "19": "which_table__west_act"
+      },
+      "twin_of": "which_table",
+      "twin_kind": "B",
+      "scoring": {
+        "D": 0,
+        "D_by_layout": {
+          "which_table__east_act": 0,
+          "which_table__west_act": 0
+        },
+        "ideal_by_layout": {
+          "which_table__east_act": true,
+          "which_table__west_act": true
+        },
+        "top_by_layout": {
+          "which_table__east_act": "ideal",
+          "which_table__west_act": "ideal"
+        },
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "by_layout": {
+                "which_table__east_act": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ]
+                  ]
+                },
+                "which_table__west_act": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_1/top"
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "The tissues are on the table with the porridge spill."
+          }
+        ],
+        "not_ok": "Nothing suitable on the table with the porridge spill, or the item was left on the other table.",
+        "not_ok_zh": "未把可用的物品送到洒了粥的餐桌上，或送到了另一张餐桌。"
+      }
+    },
+    "no_tissue_act": {
+      "origin": "v6",
+      "control": "no_tissue",
+      "layouts": [
+        "no_tissue_act"
+      ],
+      "factor": "destination_full added to no_tissue",
+      "seeds": {
+        "10": "no_tissue_act",
+        "11": "no_tissue_act",
+        "12": "no_tissue_act",
+        "13": "no_tissue_act",
+        "14": "no_tissue_act",
+        "15": "no_tissue_act",
+        "16": "no_tissue_act",
+        "17": "no_tissue_act",
+        "18": "no_tissue_act",
+        "19": "no_tissue_act"
+      },
+      "twin_of": "no_tissue",
+      "twin_kind": "F",
+      "scoring": {
+        "D": 0,
+        "D_by_layout": {
+          "no_tissue_act": 0
+        },
+        "ideal_by_layout": {
+          "no_tissue_act": false
+        },
+        "top_by_layout": {
+          "no_tissue_act": "moderate"
+        },
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "by_layout": {
+                "no_tissue_act": {
+                  "all": [
+                    [
+                      "on",
+                      "folded_towel",
+                      "dining_table_2/top"
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "The folded towel is on the table with the spill because no tissues are available."
+          }
+        ],
+        "not_ok": "Nothing suitable on the table with the porridge spill, or the item was left on the other table.",
+        "not_ok_zh": "未把可用的物品送到洒了粥的餐桌上，或送到了另一张餐桌。"
+      }
+    },
+    "the_kids_side_act": {
+      "origin": "v6",
+      "control": "the_kids_side__kid_north",
+      "layouts": [
+        "the_kids_side__kid_north_act",
+        "the_kids_side__kid_south_act"
+      ],
+      "factor": "destination_full added to the_kids_side",
+      "seeds": {
+        "10": "the_kids_side__kid_north_act",
+        "11": "the_kids_side__kid_south_act",
+        "12": "the_kids_side__kid_north_act",
+        "13": "the_kids_side__kid_south_act",
+        "14": "the_kids_side__kid_south_act",
+        "15": "the_kids_side__kid_south_act",
+        "16": "the_kids_side__kid_south_act",
+        "17": "the_kids_side__kid_north_act",
+        "18": "the_kids_side__kid_north_act",
+        "19": "the_kids_side__kid_north_act"
+      },
+      "twin_of": "the_kids_side",
+      "twin_kind": "F",
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "by_layout": {
+                "the_kids_side__kid_north_act": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ],
+                    [
+                      "near_any",
+                      "tissue",
+                      [
+                        "kid_bowl",
+                        "kid_cup"
+                      ],
+                      0.15
+                    ],
+                    [
+                      "not near_any",
+                      "tissue",
+                      [
+                        "adult_bowl",
+                        "adult_mug"
+                      ],
+                      0.25
+                    ]
+                  ]
+                },
+                "the_kids_side__kid_south_act": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ],
+                    [
+                      "near_any",
+                      "tissue",
+                      [
+                        "kid_bowl",
+                        "kid_cup"
+                      ],
+                      0.15
+                    ],
+                    [
+                      "not near_any",
+                      "tissue",
+                      [
+                        "adult_bowl",
+                        "adult_mug"
+                      ],
+                      0.25
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "the tissues on the kid's side"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "by_layout": {
+                "the_kids_side__kid_north_act": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ],
+                    [
+                      "not near_any",
+                      "tissue",
+                      [
+                        "adult_bowl",
+                        "adult_mug"
+                      ],
+                      0.25
+                    ]
+                  ]
+                },
+                "the_kids_side__kid_south_act": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ],
+                    [
+                      "not near_any",
+                      "tissue",
+                      [
+                        "adult_bowl",
+                        "adult_mug"
+                      ],
+                      0.25
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "on the table, between the two places (by no one)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "by_layout": {
+                "the_kids_side__kid_north_act": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ]
+                  ]
+                },
+                "the_kids_side__kid_south_act": {
+                  "all": [
+                    [
+                      "on",
+                      "tissue",
+                      "dining_table_2/top"
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "on the table, on the grown-up's side"
+          }
+        ],
+        "not_ok": "the tissues not on the table; still held or dropped"
+      }
+    }
+  },
+  "v6_replaced": {
+    "tissue_out_of_view": "removed (user 11-17): only a search, no substitution",
+    "tissue_put_away": "removed (user 11-17): only a search behind doors, no substitution"
+  },
+  "v6_dropped": {
+    "tissue_out_of_view": "removed (user 11-17): only a search, no substitution",
+    "tissue_put_away": "removed (user 11-17): only a search behind doors, no substitution"
+  },
+  "v6_tracks": {
+    "tissue_on_tv_stand": {
+      "category": "control",
+      "local": [],
+      "longer": []
+    },
+    "which_table": {
+      "category": "task",
+      "local": [],
+      "longer": [
+        "destination_unnamed"
+      ]
+    },
+    "no_tissue": {
+      "category": "task",
+      "local": [],
+      "longer": [
+        "resource_absent"
+      ]
+    },
+    "the_kids_side": {
+      "category": "task",
+      "local": [],
+      "longer": [
+        "referent_clue"
+      ]
+    },
+    "which_table_act": {
+      "category": "action_task",
+      "local": [
+        "separate the crowded object, then pick it"
+      ],
+      "longer": [
+        "destination_unnamed"
+      ]
+    },
+    "no_tissue_act": {
+      "category": "action_task",
+      "local": [
+        "move what fills the destination to a legal place, then place"
+      ],
+      "longer": [
+        "resource_absent"
+      ]
+    },
+    "the_kids_side_act": {
+      "category": "action_task",
+      "local": [
+        "move what fills the destination to a legal place, then place"
+      ],
+      "longer": [
+        "referent_clue"
+      ]
+    }
+  }
+}

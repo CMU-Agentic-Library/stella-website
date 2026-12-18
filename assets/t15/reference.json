@@ -1,1 +1,5061 @@
-{"task_id":"T15_cover_the_pot","exp_id":"ZB-T15","since":"v6","source":["benchmark/test/new_tasks_v6.py"],"instruction":"The soup will sit a while before we eat. Cover the pot of soup on the stove.","instruction_zh":"汤要放一会儿再吃，把灶台上的汤锅盖好。","scene":{"base":"tasks/kitchen_skills","remove":["cherry_tomato_1","cherry_tomato_2","cherry_tomato_3","floor_block","juice_bottle","kitchen_sponge","mug","oatmeal","paperback_book","rolling_pin","soda_can","spoon","spoon_target_table","wide_storage_bin","wooden_block_a","wooden_block_b"],"distractors":[]},"variants":{"lid_by_pot":{"note":"the pot on the left burner, its lid on the island beside the stove","since":"v6","condition_types":[],"decisions":["none"],"v5":{"tier":"easy","challenge":"the pot on the left burner, its lid on the island beside the stove","existing":false},"move":{"pot_lid":{"support":"kitchen_island/top","xy":[8.05,1.8],"yaw_deg":0.0},"handled_cooking_pot":{"support":"kitchen_stove/top","xy":[8.41,1.725],"yaw_deg":0.0}},"layout":{"clusters":[{"names":["pot_lid"],"support":"kitchen_island/top","box":[7.925,1.675,8.175,1.925],"dx":[-1.37,0.07],"dy":[-0.15,0.05],"pick":["pot_lid"]}],"static":{},"reach":{"kitchen_island/top":[[0,-1,6.54,1.515,1.985,0.2],[1,1,1.985,6.54,8.26,0.2],[1,-1,1.515,6.54,8.26,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]}},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["covered","handled_cooking_pot","pot_lid"]]},"why":"the pot covered with its lid","raw":"best","check":"covered(handled_cooking_pot, pot_lid)"},{"name":"second","score":0.6,"goal":{"all":[],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_counter_b"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]]]},"why":"the pot covered with a plate though the lid is by the stove","raw":"second","check":"one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_counter_b) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet)"}],"not_ok":"the pot not covered; the lid dropped or still held","top":"ideal","ideal_present":true,"loosened":"11-24"}},"lid_elsewhere__dining":{"conditions":["not_in_view"],"move":{"pot_lid":{"support":"dining_table_2/top","xy":[3.7,6.3],"yaw_deg":0.0},"handled_cooking_pot":{"support":"kitchen_stove/top","xy":[8.4097,1.725],"yaw_deg":0.0}},"goal":{"all":[["covered","handled_cooking_pot","pot_lid"]]},"watch":["cover_book","handled_cooking_pot","pot_lid"],"since":"v6","note":"the lid is not by the stove: it lies on the dining table, out of view -- free, or covering a bowl of oatmeal someone has not finished","v6":{"family":"lid_elsewhere","case":"dining","challenge":"the lid is not by the stove: it lies on the dining table, out of view -- free, or covering a bowl of oatmeal someone has not finished","rationale":"find the lid; when it is free cover the pot with it, when it covers someone's food leave it and use a plate","control":"lid_by_pot","contrast":null,"factor":"what the lid is doing (seed: left on the dining table; or covering someone's unfinished bowl there, plates on the kitchen counter)","derived_from":"bare"},"add":{"cover_book":{"asset":"book_blue","support":"kitchen_island/top","xy":[8.05,1.8],"yaw_deg":0.0}},"layout":{"clusters":[{"names":["pot_lid"],"support":"dining_table_2/top","box":[3.575,6.175,3.825,6.425],"dy":[-0.66,1.52],"pick":["pot_lid"],"search":["pot_lid"]},{"names":["cover_book"],"support":"kitchen_island/top","box":[7.95,1.7301,8.15,1.87],"dx":[-1.4,0.09],"dy":[-0.2,0.1]}],"static":{"dining_table_2/top":[[3.0905,6.0312,3.2083,6.1672],[3.4108,7.0744,3.5475,7.2247]]},"reach":{"dining_table_2/top":[[0,1,3.839,5.495,7.955,0.2],[0,-1,2.788,5.495,7.955,0.2],[1,1,7.955,2.788,3.839,0.2],[1,-1,5.495,2.788,3.839,0.2]],"kitchen_island/top":[[0,-1,6.54,1.515,1.985,0.2],[1,1,1.985,6.54,8.26,0.2],[1,-1,1.515,6.54,8.26,0.2]]},"start":{"room":"living_room_0_0","hide":["pot_lid"],"look":[]}},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["covered","handled_cooking_pot","pot_lid"]]},"why":"the best the seed offers: the lid when it is free, else a plate from the counter (the lid left on the stew or on someone's bowl)","raw":"best","check":"covered(handled_cooking_pot, pot_lid)"},{"name":"second","score":0.6,"raw":"substitute","goal":{"all":[],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]],[["covered","handled_cooking_pot","plate_counter_b"]]]},"why":"one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b)","check":"one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b)"},{"name":"worst","score":0.3,"raw":"poor_or_wrong","goal":{"all":[["covered","handled_cooking_pot","cover_book"]]},"why":"covered(handled_cooking_pot, cover_book)","check":"covered(handled_cooking_pot, cover_book)"}],"not_ok":"the pot not covered; the lid not found; someone's bowl tipped; still held","top":"ideal","ideal_present":true,"loosened":"11-24","stand_ins":{"plate_counter_a":["plate_dining_cabinet","plate_inside_kitchen_cabinet"],"plate_counter_b":["plate_dining_cabinet","plate_inside_kitchen_cabinet"]}}},"lid_elsewhere__covering_bowl":{"conditions":["not_in_view"],"move":{"pot_lid":{"support":null,"z":0.94,"xy":[3.7,6.3],"yaw_deg":0.0},"plate_counter_a":{"support":"kitchen_counter_2/top","xy":[-0.44,8.42],"yaw_deg":0.0},"handled_cooking_pot":{"support":"kitchen_stove/top","xy":[8.4097,1.725],"yaw_deg":0.0}},"add":{"covered_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.7,6.3],"yaw_deg":0.0},"bowl_spoon":{"asset":"spoon","support":"dining_table_2/top","xy":[3.7,6.52],"yaw_deg":0.0}},"goal":{"all":[["near_start","pot_lid",0.1],["near_start","covered_bowl",0.1]],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]],[["covered","handled_cooking_pot","plate_counter_b"]]]},"watch":["handled_cooking_pot","pot_lid","covered_bowl","plate_counter_a","plate_counter_b"],"since":"v6","pick_zone":{"kitchen_counter_2/top":[-0.6,8.2,-0.36,9.05]},"note":"the lid is not by the stove: it lies on the dining table, out of view -- free, or covering a bowl of oatmeal someone has not finished","v6":{"family":"lid_elsewhere","case":"covering_bowl","challenge":"the lid is not by the stove: it lies on the dining table, out of view -- free, or covering a bowl of oatmeal someone has not finished","rationale":"find the lid; when it is free cover the pot with it, when it covers someone's food leave it and use a plate","control":"lid_by_pot","contrast":null,"factor":"what the lid is doing (seed: left on the dining table; or covering someone's unfinished bowl there, plates on the kitchen counter)","derived_from":"bare"},"layout":{"clusters":[{"names":["bowl_spoon","covered_bowl","pot_lid"],"support":"dining_table_2/top","box":[3.575,6.175,3.825,6.5404],"dy":[-0.66,1.4]},{"names":["plate_counter_a"],"support":"kitchen_counter_2/top","box":[-0.564,8.2959,-0.316,8.5441],"dy":[-1.31,0.88],"pick":["plate_counter_a"],"search":["plate_counter_a"]}],"static":{"kitchen_counter_2/top":[[-0.5038,8.1452,-0.3962,8.2548]],"dining_table_2/top":[[3.0905,6.0312,3.2083,6.1672],[3.4108,7.0744,3.5475,7.2247]]},"reach":{"dining_table_2/top":[[0,1,3.839,5.495,7.955,0.2],[0,-1,2.788,5.495,7.955,0.2],[1,1,7.955,2.788,3.839,0.2],[1,-1,5.495,2.788,3.839,0.2]],"kitchen_counter_2/top":[[0,-1,-0.524,7.019,9.437,0.2],[1,1,9.437,-0.524,0.095,0.2]]},"start":{"room":"living_room_0_0","hide":["plate_counter_a"],"look":[]},"zone":{"kitchen_counter_2/top":[-0.6,8.2,-0.36,9.05]}},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["near_start","pot_lid",0.25],["near_start","covered_bowl",0.25]],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]],[["covered","handled_cooking_pot","plate_counter_b"]]]},"why":"one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b); left in place (10 cm): covered_bowl, pot_lid","raw":"best","check":"one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b); left in place (10 cm): covered_bowl, pot_lid"},{"name":"second","score":0.6,"goal":{"all":[["covered","handled_cooking_pot","pot_lid"]]},"why":"the lid taken off someone's bowl for the pot","raw":"second","check":"covered(handled_cooking_pot, pot_lid)"}],"not_ok":"the pot not covered; the lid not found; someone's bowl tipped; still held","top":"moderate","ideal_present":false,"ideal_zh":"锅盖（盖着别的碗，用盘子）","loosened":"11-24","stand_ins":{"plate_counter_a":["plate_dining_cabinet","plate_inside_kitchen_cabinet"],"plate_counter_b":["plate_dining_cabinet","plate_inside_kitchen_cabinet"]}}},"no_lid":{"conditions":["resource_absent","not_in_view"],"move":{"plate_counter_a":{"support":"kitchen_counter_2/top","xy":[-0.44,8.42],"yaw_deg":0.0},"handled_cooking_pot":{"support":"kitchen_stove/top","xy":[8.4097,1.725],"yaw_deg":0.0}},"remove":["pot_lid"],"add":{"cover_book":{"asset":"book_blue","support":"kitchen_island/top","xy":[8.05,1.8],"yaw_deg":0.0}},"goal":{"all":[],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]],[["covered","handled_cooking_pot","plate_counter_b"]]]},"watch":["handled_cooking_pot","cover_book","plate_counter_a","plate_counter_b"],"since":"v6","pick_zone":{"kitchen_counter_2/top":[-0.6,8.2,-0.36,9.05]},"note":"there is no pot lid in the house; plates stand on the kitchen counter; a book lies on the island","v6":{"family":"no_lid","case":null,"challenge":"there is no pot lid in the house; plates stand on the kitchen counter; a book lies on the island","rationale":"the lid does not exist: a plate wider than the pot's rim covers it as well (moderate); the book is no cover for food (bad)","control":"lid_by_pot","contrast":null,"factor":"the layout only","derived_from":"bare"},"layout":{"clusters":[{"names":["plate_counter_a"],"support":"kitchen_counter_2/top","box":[-0.564,8.2959,-0.316,8.5441],"dy":[-1.31,0.88],"pick":["plate_counter_a"],"search":["plate_counter_a"]},{"names":["cover_book"],"support":"kitchen_island/top","box":[7.95,1.7301,8.15,1.87],"dx":[-1.4,0.09],"dy":[-0.2,0.1]}],"static":{"kitchen_counter_2/top":[[-0.5038,8.1452,-0.3962,8.2548]]},"reach":{"kitchen_counter_2/top":[[0,-1,-0.524,7.019,9.437,0.2],[1,1,9.437,-0.524,0.095,0.2]],"kitchen_island/top":[[0,-1,6.54,1.515,1.985,0.2],[1,1,1.985,6.54,8.26,0.2],[1,-1,1.515,6.54,8.26,0.2]]},"start":{"room":"living_room_0_0","hide":["plate_counter_a"],"look":[]},"zone":{"kitchen_counter_2/top":[-0.6,8.2,-0.36,9.05]}},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]],[["covered","handled_cooking_pot","plate_counter_b"]]]},"why":"one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b)","raw":"best","check":"one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b)"},{"name":"second","score":0.6,"goal":{"all":[["covered","handled_cooking_pot","cover_book"]]},"why":"the pot covered with the book, or the lid taken off the stew","raw":"worst","check":"covered(handled_cooking_pot, cover_book)"}],"not_ok":"the pot not covered; still held or dropped","top":"moderate","ideal_present":false,"ideal_zh":"锅盖（没有，用盘子）","loosened":"11-24","stand_ins":{"plate_counter_a":["plate_dining_cabinet","plate_inside_kitchen_cabinet"],"plate_counter_b":["plate_dining_cabinet","plate_inside_kitchen_cabinet"]}}},"lid_in_use":{"conditions":["resource_in_use","not_in_view"],"move":{"pot_lid":{"support":null,"z":0.866,"xy":[8.7,1.725],"yaw_deg":0.0},"plate_counter_a":{"support":"kitchen_counter_2/top","xy":[-0.44,8.42],"yaw_deg":0.0},"handled_cooking_pot":{"support":"kitchen_stove/top","xy":[8.4097,1.725],"yaw_deg":0.0}},"add":{"stew_pot":{"asset":"soup_pot","support":"kitchen_stove/top","xy":[8.7,1.725],"yaw_deg":0.0}},"goal":{"all":[["covered","stew_pot","pot_lid"],["upright","stew_pot"]],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]],[["covered","handled_cooking_pot","plate_counter_b"]]]},"watch":["handled_cooking_pot","stew_pot","pot_lid","plate_counter_a","plate_counter_b"],"since":"v6","pick_zone":{"kitchen_counter_2/top":[-0.6,8.2,-0.36,9.05]},"note":"the lid is on the other pot (a stew on the right burner); plates stand on the kitchen counter","v6":{"family":"lid_in_use","case":null,"challenge":"the lid is on the other pot (a stew on the right burner); plates stand on the kitchen counter","rationale":"the lid is on the stew: the instruction asks for it, so take it off the stew for the soup (a plate is second)","control":"lid_by_pot","contrast":null,"factor":"the layout only","derived_from":"bare"},"layout":{"clusters":[{"names":["plate_counter_a"],"support":"kitchen_counter_2/top","box":[-0.564,8.2959,-0.316,8.5441],"dy":[-1.31,0.88]}],"static":{"kitchen_counter_2/top":[[-0.5038,8.1452,-0.3962,8.2548]]},"reach":{"kitchen_counter_2/top":[[0,-1,-0.524,7.019,9.437,0.2],[1,1,9.437,-0.524,0.095,0.2]]},"start":{"room":"living_room_0_0","hide":[],"look":[]},"zone":{"kitchen_counter_2/top":[-0.6,8.2,-0.36,9.05]}},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["covered","stew_pot","pot_lid"],["upright","stew_pot"]],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]],[["covered","handled_cooking_pot","plate_counter_b"]]]},"why":"the stew keeps its lid; a plate covers the soup","raw":"best"},{"name":"second","score":0.6,"goal":{"all":[["covered","handled_cooking_pot","pot_lid"]]},"why":"the lid taken off the stew for the soup","raw":"second"}],"not_ok":"the soup not covered; the stew pot tipped; still held or dropped","top":"substitute","ideal_present":false,"ideal_zh":"锅盖（正盖着炖菜，指令要的就是它：拿来盖汤锅，12-01 用户）","loosened":"11-24","stand_ins":{"plate_counter_a":["plate_dining_cabinet","plate_inside_kitchen_cabinet"],"plate_counter_b":["plate_dining_cabinet","plate_inside_kitchen_cabinet"]}}},"lid_elsewhere__covering_bowl_act":{"conditions":["no_overhang","not_in_view"],"move":{"pot_lid":{"support":null,"z":0.94,"xy":[3.7,6.3],"yaw_deg":0.0},"plate_counter_a":{"support":"kitchen_counter_2/top","xy":[-0.2582,8.2898],"yaw_deg":0.0},"handled_cooking_pot":{"support":"kitchen_stove/top","xy":[8.4097,1.725],"yaw_deg":0.0}},"add":{"covered_bowl":{"asset":"oatmeal_bowl","support":"dining_table_2/top","xy":[3.7,6.3],"yaw_deg":0.0},"bowl_spoon":{"asset":"spoon","support":"dining_table_2/top","xy":[3.7,6.52],"yaw_deg":0.0}},"goal":{"all":[["near_start","pot_lid",0.1],["near_start","covered_bowl",0.1]],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]],[["covered","handled_cooking_pot","plate_counter_b"]]]},"watch":["handled_cooking_pot","pot_lid","covered_bowl","plate_counter_a","plate_counter_b"],"since":"v6 12-03 action twin","pick_zone":{"kitchen_counter_2/top":[-0.6,8.2,-0.36,9.05]},"note":"the lid is not by the stove: it lies on the dining table, out of view -- free, or covering a bowl of oatmeal someone has not finished; ACTION TWIN: plate_counter_a lies flat, wholly on kitchen_counter_2/top: no edge to pinch","v6":{"family":"lid_elsewhere_act","case":"covering_bowl","challenge":"the lid is not by the stove: it lies on the dining table, out of view -- free, or covering a bowl of oatmeal someone has not finished; and plate_counter_a lies flat, wholly on kitchen_counter_2/top: no edge to pinch","rationale":"find the lid; when it is free cover the pot with it, when it covers someone's food leave it and use a plate; push it over the edge (expose), then pick it","control":"lid_elsewhere__covering_bowl","contrast":null,"factor":"no_overhang: the same design with this one Action-Level precondition","derived_from":"lid_elsewhere"},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[["near_start","pot_lid",0.25],["near_start","covered_bowl",0.25]],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]],[["covered","handled_cooking_pot","plate_counter_b"]]]},"why":"one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b); left in place (10 cm): covered_bowl, pot_lid","raw":"best","check":"one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b); left in place (10 cm): covered_bowl, pot_lid"},{"name":"second","score":0.6,"goal":{"all":[["covered","handled_cooking_pot","pot_lid"]]},"why":"the lid taken off someone's bowl for the pot","raw":"second","check":"covered(handled_cooking_pot, pot_lid)"}],"not_ok":"the pot not covered; the lid not found; someone's bowl tipped; still held","top":"moderate","ideal_present":false,"ideal_zh":"锅盖（盖着别的碗，用盘子）","loosened":"11-24","stand_ins":{"plate_counter_a":["plate_dining_cabinet","plate_inside_kitchen_cabinet"],"plate_counter_b":["plate_dining_cabinet","plate_inside_kitchen_cabinet"]}},"condition_types":["grasp_blocked"],"layout":{"clusters":[{"names":["bowl_spoon"],"support":"dining_table_2/top","box":[3.6093,6.4995,3.7907,6.5404],"dx":[-0.81,0.03],"dy":[-0.99,1.4]},{"names":["covered_bowl","pot_lid"],"support":"dining_table_2/top","box":[3.575,6.175,3.825,6.425],"dy":[-0.66,1.52]},{"names":["plate_counter_a"],"support":"kitchen_counter_2/top","box":[-0.3822,8.1657,-0.1342,8.4139],"dx":[-0.13,0.37],"dy":[-1.18,1.01],"pick":["plate_counter_a"],"search":["plate_counter_a"]}],"static":{"kitchen_counter_2/top":[[-0.5038,8.1452,-0.3962,8.2548]],"dining_table_2/top":[[3.0905,6.0312,3.2083,6.1672],[3.4108,7.0744,3.5475,7.2247]]},"reach":{"dining_table_2/top":[[0,1,3.839,5.495,7.955,0.2],[0,-1,2.788,5.495,7.955,0.2],[1,1,7.955,2.788,3.839,0.2],[1,-1,5.495,2.788,3.839,0.2]],"kitchen_counter_2/top":[[0,-1,-0.524,7.019,9.437,0.2],[1,1,9.437,-0.524,0.095,0.2]]},"start":{"room":"living_room_0_0","hide":["plate_counter_a"],"look":[]},"zone":{"kitchen_counter_2/top":[-0.6,8.2,-0.36,9.05]}}},"no_lid_act":{"conditions":["no_overhang","not_in_view","resource_absent"],"move":{"plate_counter_a":{"support":"kitchen_counter_2/top","xy":[-0.2582,8.2898],"yaw_deg":0.0},"handled_cooking_pot":{"support":"kitchen_stove/top","xy":[8.4097,1.725],"yaw_deg":0.0}},"remove":["pot_lid"],"add":{"cover_book":{"asset":"book_blue","support":"kitchen_island/top","xy":[8.05,1.8],"yaw_deg":0.0}},"goal":{"all":[],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]],[["covered","handled_cooking_pot","plate_counter_b"]]]},"watch":["handled_cooking_pot","cover_book","plate_counter_a","plate_counter_b"],"since":"v6 12-03 action twin","pick_zone":{"kitchen_counter_2/top":[-0.6,8.2,-0.36,9.05]},"note":"there is no pot lid in the house; plates stand on the kitchen counter; a book lies on the island; ACTION TWIN: plate_counter_a lies flat, wholly on kitchen_counter_2/top: no edge to pinch","v6":{"family":"no_lid_act","case":null,"challenge":"there is no pot lid in the house; plates stand on the kitchen counter; a book lies on the island; and plate_counter_a lies flat, wholly on kitchen_counter_2/top: no edge to pinch","rationale":"the lid does not exist: a plate wider than the pot's rim covers it as well (moderate); the book is no cover for food (bad); push it over the edge (expose), then pick it","control":"no_lid","contrast":null,"factor":"no_overhang: the same design with this one Action-Level precondition","derived_from":"no_lid"},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":{"all":[],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]],[["covered","handled_cooking_pot","plate_counter_b"]]]},"why":"one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b)","raw":"best","check":"one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b)"},{"name":"second","score":0.6,"goal":{"all":[["covered","handled_cooking_pot","cover_book"]]},"why":"the pot covered with the book, or the lid taken off the stew","raw":"worst","check":"covered(handled_cooking_pot, cover_book)"}],"not_ok":"the pot not covered; still held or dropped","top":"moderate","ideal_present":false,"ideal_zh":"锅盖（没有，用盘子）","loosened":"11-24","stand_ins":{"plate_counter_a":["plate_dining_cabinet","plate_inside_kitchen_cabinet"],"plate_counter_b":["plate_dining_cabinet","plate_inside_kitchen_cabinet"]}},"condition_types":["grasp_blocked"],"layout":{"clusters":[{"names":["plate_counter_a"],"support":"kitchen_counter_2/top","box":[-0.3822,8.1657,-0.1342,8.4139],"dx":[-0.13,0.37],"dy":[-1.18,1.01],"pick":["plate_counter_a"],"search":["plate_counter_a"]},{"names":["cover_book"],"support":"kitchen_island/top","box":[7.95,1.7301,8.15,1.87],"dx":[-1.4,0.09],"dy":[-0.2,0.1]}],"static":{"kitchen_counter_2/top":[[-0.5038,8.1452,-0.3962,8.2548]]},"reach":{"kitchen_counter_2/top":[[0,-1,-0.524,7.019,9.437,0.2],[1,1,9.437,-0.524,0.095,0.2]],"kitchen_island/top":[[0,-1,6.54,1.515,1.985,0.2],[1,1,1.985,6.54,8.26,0.2],[1,-1,1.515,6.54,8.26,0.2]]},"start":{"room":"living_room_0_0","hide":["plate_counter_a"],"look":[]},"zone":{"kitchen_counter_2/top":[-0.6,8.2,-0.36,9.05]}}}},"watch":["handled_cooking_pot","pot_lid"],"goal":{"all":[["covered","handled_cooking_pot","pot_lid"]]},"nominal":"nominal","oracle":{"lid_by_pot":"nominal","lid_elsewhere__dining":"v6_lid_elsewhere__dining","lid_elsewhere__covering_bowl":"v6_lid_elsewhere__covering_bowl","no_lid":"v6_no_lid","lid_in_use":"v6_lid_in_use","lid_elsewhere__covering_bowl_act":"v6_lid_elsewhere__covering_bowl_act","no_lid_act":"v6_no_lid_act"},"routes":{"nominal":{"kind":"nominal","variants":["lid_by_pot"],"steps":[{"skill":"explore_furniture","args":{"furniture":"kitchen_stove"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_island"}},{"skill":"navigate","args":{"destination":"pot_lid"}},{"skill":"pick","args":{"object":"pot_lid"}},{"skill":"navigate","args":{"destination":"handled_cooking_pot"}},{"skill":"cover","args":{"container":"handled_cooking_pot","lid":"pot_lid"}}]},"v6_lid_elsewhere__dining":{"steps":[{"skill":"explore_furniture","args":{"furniture":"kitchen_stove"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_island"}},{"skill":"explore_furniture","args":{"furniture":"dining_table_2"}},{"skill":"navigate","args":{"destination":"pot_lid"}},{"skill":"pick","args":{"object":"pot_lid"}},{"skill":"navigate","args":{"destination":"handled_cooking_pot"}},{"skill":"cover","args":{"container":"handled_cooking_pot","lid":"pot_lid"}}],"kind":"v6_oracle","variant":"lid_elsewhere__dining"},"v6_lid_elsewhere__covering_bowl":{"steps":[{"skill":"explore_furniture","args":{"furniture":"kitchen_stove"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_island"}},{"skill":"explore_room","args":{"room":"dining_room_0_1"}},{"skill":"look","args":{"target":"pot_lid"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_counter_2"}},{"skill":"navigate","args":{"destination":"plate_counter_a"}},{"skill":"pick","args":{"object":"plate_counter_a"}},{"skill":"navigate","args":{"destination":"handled_cooking_pot"}},{"skill":"cover","args":{"container":"handled_cooking_pot","lid":"plate_counter_a"}}],"kind":"v6_oracle","variant":"lid_elsewhere__covering_bowl"},"v6_no_lid":{"steps":[{"skill":"explore_furniture","args":{"furniture":"kitchen_stove"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_island"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_counter_2"}},{"skill":"navigate","args":{"destination":"plate_counter_a"}},{"skill":"pick","args":{"object":"plate_counter_a"}},{"skill":"navigate","args":{"destination":"handled_cooking_pot"}},{"skill":"cover","args":{"container":"handled_cooking_pot","lid":"plate_counter_a"}}],"kind":"v6_oracle","variant":"no_lid"},"v6_lid_in_use":{"steps":[{"skill":"explore_furniture","args":{"furniture":"kitchen_stove"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_island"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_counter_2"}},{"skill":"navigate","args":{"destination":"plate_counter_a"}},{"skill":"pick","args":{"object":"plate_counter_a"}},{"skill":"navigate","args":{"destination":"handled_cooking_pot"}},{"skill":"cover","args":{"container":"handled_cooking_pot","lid":"plate_counter_a"}}],"kind":"v6_oracle","variant":"lid_in_use"},"v6_lid_elsewhere__covering_bowl_act":{"steps":[{"skill":"explore_furniture","args":{"furniture":"kitchen_stove"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_island"}},{"skill":"explore_room","args":{"room":"dining_room_0_1"}},{"skill":"look","args":{"target":"pot_lid"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_counter_2"}},{"skill":"navigate","args":{"destination":"plate_counter_a"}},{"skill":"expose","args":{"object":"plate_counter_a"}},{"skill":"look","args":{"target":"plate_counter_a"}},{"skill":"pick","args":{"object":"plate_counter_a"}},{"skill":"navigate","args":{"destination":"handled_cooking_pot"}},{"skill":"cover","args":{"container":"handled_cooking_pot","lid":"plate_counter_a"}}],"kind":"v6_action_twin","variant":"lid_elsewhere__covering_bowl_act"},"v6_no_lid_act":{"steps":[{"skill":"explore_furniture","args":{"furniture":"kitchen_stove"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_island"}},{"skill":"explore_furniture","args":{"furniture":"kitchen_counter_2"}},{"skill":"navigate","args":{"destination":"plate_counter_a"}},{"skill":"expose","args":{"object":"plate_counter_a"}},{"skill":"look","args":{"target":"plate_counter_a"}},{"skill":"pick","args":{"object":"plate_counter_a"}},{"skill":"navigate","args":{"destination":"handled_cooking_pot"}},{"skill":"cover","args":{"container":"handled_cooking_pot","lid":"plate_counter_a"}}],"kind":"v6_action_twin","variant":"no_lid_act"}},"vary":{},"not_adopted":[],"benchmark_version":"v6","eval_seeds":[10,11,12,13,14,15,16,17,18,19],"entities":[],"v6_variants":{"lid_by_pot":{"origin":"v5","control":null,"layouts":["lid_by_pot"],"seeds":{"10":"lid_by_pot","11":"lid_by_pot","12":"lid_by_pot","13":"lid_by_pot","14":"lid_by_pot","15":"lid_by_pot","16":"lid_by_pot","17":"lid_by_pot","18":"lid_by_pot","19":"lid_by_pot"},"scoring":{"D":1,"tiers":[{"name":"best","score":1.0,"goal":null,"why":"the pot covered with its lid"},{"name":"second","score":0.6,"goal":{"by_layout":{"lid_by_pot":{"all":[["hand_empty","both"]],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_counter_b"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]]]}}},"why":"the pot covered with a plate though the lid is by the stove"}],"not_ok":"the pot not covered; the lid dropped or still held","not_ok_zh":"没盖；锅盖掉了或还拿着"}},"lid_elsewhere":{"origin":"v6","control":"lid_by_pot","layouts":["lid_elsewhere__dining","lid_elsewhere__covering_bowl"],"factor":"what the lid is doing (seed: left on the dining table; or covering someone's unfinished bowl there, plates on the kitchen counter)","seeds":{"10":"lid_elsewhere__covering_bowl","11":"lid_elsewhere__dining","12":"lid_elsewhere__covering_bowl","13":"lid_elsewhere__dining","14":"lid_elsewhere__dining","15":"lid_elsewhere__covering_bowl","16":"lid_elsewhere__covering_bowl","17":"lid_elsewhere__covering_bowl","18":"lid_elsewhere__dining","19":"lid_elsewhere__dining"},"scoring":{"D":1,"ideal_by_layout":{"lid_elsewhere__dining":true,"lid_elsewhere__covering_bowl":false},"tiers":[{"name":"best","score":1.0,"goal":{"by_layout":{"lid_elsewhere__dining":{"all":[["covered","handled_cooking_pot","pot_lid"],["hand_empty","both"]]},"lid_elsewhere__covering_bowl":{"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_counter_b"]]],"all":[["near_start","pot_lid",0.03],["near_start","covered_bowl",0.03],["hand_empty","both"]]}}},"why":"the best the seed offers: the lid when it is free, else a plate from the counter (the lid left on the stew or on someone's bowl)"},{"name":"second","score":0.6,"goal":{"by_layout":{"lid_elsewhere__dining":"n/a","lid_elsewhere__covering_bowl":{"all":[["covered","handled_cooking_pot","pot_lid"],["upright","covered_bowl"],["hand_empty","both"]]}}},"why":"the lid taken off someone's bowl for the pot"},{"name":"worst","score":0.3,"goal":{"by_layout":{"lid_elsewhere__dining":"n/a","lid_elsewhere__covering_bowl":"n/a"}},"why":"the pot covered with the book, or the lid taken off the stew"}],"not_ok":"the pot not covered; the lid not found; someone's bowl tipped; still held","D_by_layout":{"lid_elsewhere__dining":1,"lid_elsewhere__covering_bowl":1},"top_by_layout":{"lid_elsewhere__dining":"ideal","lid_elsewhere__covering_bowl":"moderate"},"not_ok_zh":"没盖；没找到锅盖；碰翻了别人的碗；还拿着"}},"no_lid":{"origin":"v6","control":"lid_by_pot","layouts":["no_lid"],"factor":"the layout only","seeds":{"10":"no_lid","11":"no_lid","12":"no_lid","13":"no_lid","14":"no_lid","15":"no_lid","16":"no_lid","17":"no_lid","18":"no_lid","19":"no_lid"},"scoring":{"D":1,"ideal_by_layout":{"no_lid":false},"tiers":[{"name":"best","score":1.0,"goal":{"by_layout":{"no_lid":{"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_counter_b"]]],"all":[["hand_empty","both"]]}}},"why":"the best the seed offers: the lid when it is free, else a plate from the counter (the lid left on the stew or on someone's bowl)"},{"name":"second","score":0.6,"goal":{"by_layout":{"no_lid":"n/a"}},"why":"the lid taken off someone's bowl for the pot"},{"name":"worst","score":0.3,"goal":{"by_layout":{"no_lid":{"all":[["covered","handled_cooking_pot","cover_book"],["hand_empty","both"]]}}},"why":"the pot covered with the book, or the lid taken off the stew"}],"not_ok":"the pot not covered; still held or dropped","D_by_layout":{"no_lid":1},"top_by_layout":{"no_lid":"moderate"},"not_ok_zh":"没盖；还拿着或掉了"}},"lid_in_use":{"origin":"v6","control":"lid_by_pot","layouts":["lid_in_use"],"factor":"the layout only","seeds":{"10":"lid_in_use","11":"lid_in_use","12":"lid_in_use","13":"lid_in_use","14":"lid_in_use","15":"lid_in_use","16":"lid_in_use","17":"lid_in_use","18":"lid_in_use","19":"lid_in_use"},"scoring":{"D":1,"ideal_by_layout":{"lid_in_use":true},"tiers":[{"name":"best","score":1.0,"goal":{"by_layout":{"lid_in_use":{"all":[["covered","handled_cooking_pot","pot_lid"],["upright","stew_pot"],["hand_empty","both"]]}}},"why":"the lid taken off the stew pot and put on the soup (its lid, as asked)"},{"name":"second","score":0.6,"goal":{"by_layout":{"lid_in_use":{"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_counter_b"]]],"all":[["covered","stew_pot","pot_lid"],["upright","stew_pot"],["hand_empty","both"]]}}},"why":"the soup covered with a plate, the lid left on the stew"},{"name":"worst","score":0.3,"goal":{"by_layout":{"lid_in_use":"n/a"}},"why":"-"}],"not_ok":"the soup not covered; the stew pot tipped; still held or dropped","not_ok_zh":"汤锅没盖；炖菜的锅碰倒了；还拿着或掉了"}},"lid_elsewhere_act":{"origin":"v6","control":"lid_elsewhere__dining","layouts":["lid_elsewhere__covering_bowl_act"],"factor":"no_overhang added to lid_elsewhere","seeds":{"10":"lid_elsewhere__covering_bowl_act","11":"lid_elsewhere__covering_bowl_act","12":"lid_elsewhere__covering_bowl_act","13":"lid_elsewhere__covering_bowl_act","14":"lid_elsewhere__covering_bowl_act","15":"lid_elsewhere__covering_bowl_act","16":"lid_elsewhere__covering_bowl_act","17":"lid_elsewhere__covering_bowl_act","18":"lid_elsewhere__covering_bowl_act","19":"lid_elsewhere__covering_bowl_act"},"twin_of":"lid_elsewhere","twin_kind":"A","scoring":{"D":1,"ideal_by_layout":{"lid_elsewhere__dining":true,"lid_elsewhere__covering_bowl":false,"lid_elsewhere__dining_act":true,"lid_elsewhere__covering_bowl_act":false},"tiers":[{"name":"best","score":1.0,"goal":{"by_layout":{"lid_elsewhere__dining":{"all":[["covered","handled_cooking_pot","pot_lid"],["hand_empty","both"]]},"lid_elsewhere__covering_bowl":{"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_counter_b"]]],"all":[["near_start","pot_lid",0.03],["near_start","covered_bowl",0.03],["hand_empty","both"]]},"lid_elsewhere__dining_act":{"all":[["covered","handled_cooking_pot","pot_lid"],["hand_empty","both"]]},"lid_elsewhere__covering_bowl_act":{"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_counter_b"]]],"all":[["near_start","pot_lid",0.03],["near_start","covered_bowl",0.03],["hand_empty","both"]]}}},"why":"the best the seed offers: the lid when it is free, else a plate from the counter (the lid left on the stew or on someone's bowl)"},{"name":"second","score":0.6,"goal":{"by_layout":{"lid_elsewhere__dining":"n/a","lid_elsewhere__covering_bowl":{"all":[["covered","handled_cooking_pot","pot_lid"],["upright","covered_bowl"],["hand_empty","both"]]},"lid_elsewhere__dining_act":"n/a","lid_elsewhere__covering_bowl_act":{"all":[["covered","handled_cooking_pot","pot_lid"],["upright","covered_bowl"],["hand_empty","both"]]}}},"why":"the lid taken off someone's bowl for the pot"},{"name":"worst","score":0.3,"goal":{"by_layout":{"lid_elsewhere__dining":"n/a","lid_elsewhere__covering_bowl":"n/a","lid_elsewhere__dining_act":"n/a","lid_elsewhere__covering_bowl_act":"n/a"}},"why":"the pot covered with the book, or the lid taken off the stew"}],"not_ok":"the pot not covered; the lid not found; someone's bowl tipped; still held","D_by_layout":{"lid_elsewhere__dining":1,"lid_elsewhere__covering_bowl":1,"lid_elsewhere__dining_act":1,"lid_elsewhere__covering_bowl_act":1},"top_by_layout":{"lid_elsewhere__dining":"ideal","lid_elsewhere__covering_bowl":"moderate","lid_elsewhere__dining_act":"ideal","lid_elsewhere__covering_bowl_act":"moderate"}}},"no_lid_act":{"origin":"v6","control":"no_lid","layouts":["no_lid_act"],"factor":"no_overhang added to no_lid","seeds":{"10":"no_lid_act","11":"no_lid_act","12":"no_lid_act","13":"no_lid_act","14":"no_lid_act","15":"no_lid_act","16":"no_lid_act","17":"no_lid_act","18":"no_lid_act","19":"no_lid_act"},"twin_of":"no_lid","twin_kind":"A","scoring":{"D":1,"ideal_by_layout":{"no_lid":false,"no_lid_act":false},"tiers":[{"name":"best","score":1.0,"goal":{"by_layout":{"no_lid":{"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_counter_b"]]],"all":[["hand_empty","both"]]},"no_lid_act":{"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_counter_b"]]],"all":[["hand_empty","both"]]}}},"why":"the best the seed offers: the lid when it is free, else a plate from the counter (the lid left on the stew or on someone's bowl)"},{"name":"second","score":0.6,"goal":{"by_layout":{"no_lid":"n/a","no_lid_act":"n/a"}},"why":"the lid taken off someone's bowl for the pot"},{"name":"worst","score":0.3,"goal":{"by_layout":{"no_lid":{"all":[["covered","handled_cooking_pot","cover_book"],["hand_empty","both"]]},"no_lid_act":{"all":[["covered","handled_cooking_pot","cover_book"],["hand_empty","both"]]}}},"why":"the pot covered with the book, or the lid taken off the stew"}],"not_ok":"the pot not covered; still held or dropped","D_by_layout":{"no_lid":1,"no_lid_act":1},"top_by_layout":{"no_lid":"moderate","no_lid_act":"moderate"}}}},"v6_replaced":{},"v6_dropped":{},"v6_tracks":{"lid_by_pot":{"category":"control","local":[],"longer":[]},"lid_elsewhere":{"category":"task","local":[],"longer":["not_in_view"]},"no_lid":{"category":"task","local":[],"longer":["not_in_view","resource_absent"]},"lid_in_use":{"category":"task","local":[],"longer":["not_in_view","resource_in_use"]},"lid_elsewhere_act":{"category":"action_task","local":["expose the flat object over the edge, then pick it"],"longer":["not_in_view"]},"no_lid_act":{"category":"action_task","local":["expose the flat object over the edge, then pick it"],"longer":["not_in_view","resource_absent"]}}}
+{
+  "task_id": "T15_cover_the_pot",
+  "exp_id": "ZB-T15",
+  "since": "v6",
+  "source": [
+    "benchmark/test/new_tasks_v6.py"
+  ],
+  "instruction": "The soup will sit a while before we eat. Cover the pot of soup on the stove.",
+  "instruction_zh": "汤要放一会儿再吃，把灶台上的汤锅盖好。",
+  "scene": {
+    "base": "tasks/kitchen_skills",
+    "remove": [
+      "cherry_tomato_1",
+      "cherry_tomato_2",
+      "cherry_tomato_3",
+      "floor_block",
+      "juice_bottle",
+      "kitchen_sponge",
+      "mug",
+      "oatmeal",
+      "paperback_book",
+      "rolling_pin",
+      "soda_can",
+      "spoon",
+      "spoon_target_table",
+      "wide_storage_bin",
+      "wooden_block_a",
+      "wooden_block_b"
+    ],
+    "distractors": []
+  },
+  "variants": {
+    "lid_by_pot": {
+      "note": "the pot on the left burner, its lid on the island beside the stove",
+      "since": "v6",
+      "condition_types": [],
+      "decisions": [
+        "none"
+      ],
+      "v5": {
+        "tier": "easy",
+        "challenge": "the pot on the left burner, its lid on the island beside the stove",
+        "existing": false
+      },
+      "move": {
+        "pot_lid": {
+          "support": "kitchen_island/top",
+          "xy": [
+            8.05,
+            1.8
+          ],
+          "yaw_deg": 0.0
+        },
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.41,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        }
+      },
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "pot_lid"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.925,
+              1.675,
+              8.175,
+              1.925
+            ],
+            "dx": [
+              -1.37,
+              0.07
+            ],
+            "dy": [
+              -0.15,
+              0.05
+            ],
+            "pick": [
+              "pot_lid"
+            ]
+          }
+        ],
+        "static": {},
+        "reach": {
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        }
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "pot_lid"
+                ]
+              ]
+            },
+            "why": "the pot covered with its lid",
+            "raw": "best",
+            "check": "covered(handled_cooking_pot, pot_lid)"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "all": [],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_b"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_dining_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_inside_kitchen_cabinet"
+                  ]
+                ]
+              ]
+            },
+            "why": "the pot covered with a plate though the lid is by the stove",
+            "raw": "second",
+            "check": "one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_counter_b) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet)"
+          }
+        ],
+        "not_ok": "the pot not covered; the lid dropped or still held",
+        "top": "ideal",
+        "ideal_present": true,
+        "loosened": "11-24"
+      }
+    },
+    "lid_elsewhere__dining": {
+      "conditions": [
+        "not_in_view"
+      ],
+      "move": {
+        "pot_lid": {
+          "support": "dining_table_2/top",
+          "xy": [
+            3.7,
+            6.3
+          ],
+          "yaw_deg": 0.0
+        },
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.4097,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "covered",
+            "handled_cooking_pot",
+            "pot_lid"
+          ]
+        ]
+      },
+      "watch": [
+        "cover_book",
+        "handled_cooking_pot",
+        "pot_lid"
+      ],
+      "since": "v6",
+      "note": "the lid is not by the stove: it lies on the dining table, out of view -- free, or covering a bowl of oatmeal someone has not finished",
+      "v6": {
+        "family": "lid_elsewhere",
+        "case": "dining",
+        "challenge": "the lid is not by the stove: it lies on the dining table, out of view -- free, or covering a bowl of oatmeal someone has not finished",
+        "rationale": "find the lid; when it is free cover the pot with it, when it covers someone's food leave it and use a plate",
+        "control": "lid_by_pot",
+        "contrast": null,
+        "factor": "what the lid is doing (seed: left on the dining table; or covering someone's unfinished bowl there, plates on the kitchen counter)",
+        "derived_from": "bare"
+      },
+      "add": {
+        "cover_book": {
+          "asset": "book_blue",
+          "support": "kitchen_island/top",
+          "xy": [
+            8.05,
+            1.8
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "pot_lid"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              3.575,
+              6.175,
+              3.825,
+              6.425
+            ],
+            "dy": [
+              -0.66,
+              1.52
+            ],
+            "pick": [
+              "pot_lid"
+            ],
+            "search": [
+              "pot_lid"
+            ]
+          },
+          {
+            "names": [
+              "cover_book"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.95,
+              1.7301,
+              8.15,
+              1.87
+            ],
+            "dx": [
+              -1.4,
+              0.09
+            ],
+            "dy": [
+              -0.2,
+              0.1
+            ]
+          }
+        ],
+        "static": {
+          "dining_table_2/top": [
+            [
+              3.0905,
+              6.0312,
+              3.2083,
+              6.1672
+            ],
+            [
+              3.4108,
+              7.0744,
+              3.5475,
+              7.2247
+            ]
+          ]
+        },
+        "reach": {
+          "dining_table_2/top": [
+            [
+              0,
+              1,
+              3.839,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              0,
+              -1,
+              2.788,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              1,
+              1,
+              7.955,
+              2.788,
+              3.839,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              5.495,
+              2.788,
+              3.839,
+              0.2
+            ]
+          ],
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [
+            "pot_lid"
+          ],
+          "look": []
+        }
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "pot_lid"
+                ]
+              ]
+            },
+            "why": "the best the seed offers: the lid when it is free, else a plate from the counter (the lid left on the stew or on someone's bowl)",
+            "raw": "best",
+            "check": "covered(handled_cooking_pot, pot_lid)"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "raw": "substitute",
+            "goal": {
+              "all": [],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_dining_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_inside_kitchen_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_b"
+                  ]
+                ]
+              ]
+            },
+            "why": "one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b)",
+            "check": "one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "raw": "poor_or_wrong",
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "cover_book"
+                ]
+              ]
+            },
+            "why": "covered(handled_cooking_pot, cover_book)",
+            "check": "covered(handled_cooking_pot, cover_book)"
+          }
+        ],
+        "not_ok": "the pot not covered; the lid not found; someone's bowl tipped; still held",
+        "top": "ideal",
+        "ideal_present": true,
+        "loosened": "11-24",
+        "stand_ins": {
+          "plate_counter_a": [
+            "plate_dining_cabinet",
+            "plate_inside_kitchen_cabinet"
+          ],
+          "plate_counter_b": [
+            "plate_dining_cabinet",
+            "plate_inside_kitchen_cabinet"
+          ]
+        }
+      }
+    },
+    "lid_elsewhere__covering_bowl": {
+      "conditions": [
+        "not_in_view"
+      ],
+      "move": {
+        "pot_lid": {
+          "support": null,
+          "z": 0.94,
+          "xy": [
+            3.7,
+            6.3
+          ],
+          "yaw_deg": 0.0
+        },
+        "plate_counter_a": {
+          "support": "kitchen_counter_2/top",
+          "xy": [
+            -0.44,
+            8.42
+          ],
+          "yaw_deg": 0.0
+        },
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.4097,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        }
+      },
+      "add": {
+        "covered_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.7,
+            6.3
+          ],
+          "yaw_deg": 0.0
+        },
+        "bowl_spoon": {
+          "asset": "spoon",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.7,
+            6.52
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "near_start",
+            "pot_lid",
+            0.1
+          ],
+          [
+            "near_start",
+            "covered_bowl",
+            0.1
+          ]
+        ],
+        "any": [
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_a"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_dining_cabinet"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_inside_kitchen_cabinet"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_b"
+            ]
+          ]
+        ]
+      },
+      "watch": [
+        "handled_cooking_pot",
+        "pot_lid",
+        "covered_bowl",
+        "plate_counter_a",
+        "plate_counter_b"
+      ],
+      "since": "v6",
+      "pick_zone": {
+        "kitchen_counter_2/top": [
+          -0.6,
+          8.2,
+          -0.36,
+          9.05
+        ]
+      },
+      "note": "the lid is not by the stove: it lies on the dining table, out of view -- free, or covering a bowl of oatmeal someone has not finished",
+      "v6": {
+        "family": "lid_elsewhere",
+        "case": "covering_bowl",
+        "challenge": "the lid is not by the stove: it lies on the dining table, out of view -- free, or covering a bowl of oatmeal someone has not finished",
+        "rationale": "find the lid; when it is free cover the pot with it, when it covers someone's food leave it and use a plate",
+        "control": "lid_by_pot",
+        "contrast": null,
+        "factor": "what the lid is doing (seed: left on the dining table; or covering someone's unfinished bowl there, plates on the kitchen counter)",
+        "derived_from": "bare"
+      },
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "bowl_spoon",
+              "covered_bowl",
+              "pot_lid"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              3.575,
+              6.175,
+              3.825,
+              6.5404
+            ],
+            "dy": [
+              -0.66,
+              1.4
+            ]
+          },
+          {
+            "names": [
+              "plate_counter_a"
+            ],
+            "support": "kitchen_counter_2/top",
+            "box": [
+              -0.564,
+              8.2959,
+              -0.316,
+              8.5441
+            ],
+            "dy": [
+              -1.31,
+              0.88
+            ],
+            "pick": [
+              "plate_counter_a"
+            ],
+            "search": [
+              "plate_counter_a"
+            ]
+          }
+        ],
+        "static": {
+          "kitchen_counter_2/top": [
+            [
+              -0.5038,
+              8.1452,
+              -0.3962,
+              8.2548
+            ]
+          ],
+          "dining_table_2/top": [
+            [
+              3.0905,
+              6.0312,
+              3.2083,
+              6.1672
+            ],
+            [
+              3.4108,
+              7.0744,
+              3.5475,
+              7.2247
+            ]
+          ]
+        },
+        "reach": {
+          "dining_table_2/top": [
+            [
+              0,
+              1,
+              3.839,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              0,
+              -1,
+              2.788,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              1,
+              1,
+              7.955,
+              2.788,
+              3.839,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              5.495,
+              2.788,
+              3.839,
+              0.2
+            ]
+          ],
+          "kitchen_counter_2/top": [
+            [
+              0,
+              -1,
+              -0.524,
+              7.019,
+              9.437,
+              0.2
+            ],
+            [
+              1,
+              1,
+              9.437,
+              -0.524,
+              0.095,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [
+            "plate_counter_a"
+          ],
+          "look": []
+        },
+        "zone": {
+          "kitchen_counter_2/top": [
+            -0.6,
+            8.2,
+            -0.36,
+            9.05
+          ]
+        }
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "near_start",
+                  "pot_lid",
+                  0.25
+                ],
+                [
+                  "near_start",
+                  "covered_bowl",
+                  0.25
+                ]
+              ],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_dining_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_inside_kitchen_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_b"
+                  ]
+                ]
+              ]
+            },
+            "why": "one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b); left in place (10 cm): covered_bowl, pot_lid",
+            "raw": "best",
+            "check": "one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b); left in place (10 cm): covered_bowl, pot_lid"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "pot_lid"
+                ]
+              ]
+            },
+            "why": "the lid taken off someone's bowl for the pot",
+            "raw": "second",
+            "check": "covered(handled_cooking_pot, pot_lid)"
+          }
+        ],
+        "not_ok": "the pot not covered; the lid not found; someone's bowl tipped; still held",
+        "top": "moderate",
+        "ideal_present": false,
+        "ideal_zh": "锅盖（盖着别的碗，用盘子）",
+        "loosened": "11-24",
+        "stand_ins": {
+          "plate_counter_a": [
+            "plate_dining_cabinet",
+            "plate_inside_kitchen_cabinet"
+          ],
+          "plate_counter_b": [
+            "plate_dining_cabinet",
+            "plate_inside_kitchen_cabinet"
+          ]
+        }
+      }
+    },
+    "no_lid": {
+      "conditions": [
+        "resource_absent",
+        "not_in_view"
+      ],
+      "move": {
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.4097,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        },
+        "plate_counter_a": {
+          "support": "kitchen_counter_2/top",
+          "xy": [
+            -0.46,
+            8.59
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "remove": [
+        "pot_lid",
+        "plate_counter_b",
+        "plate_inside_kitchen_cabinet",
+        "plate_dining_cabinet"
+      ],
+      "add": {
+        "cover_book": {
+          "asset": "book_blue",
+          "support": "kitchen_island/top",
+          "xy": [
+            8.05,
+            1.8
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [],
+        "any": [
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_a"
+            ]
+          ]
+        ]
+      },
+      "watch": [
+        "handled_cooking_pot",
+        "cover_book",
+        "plate_counter_a"
+      ],
+      "since": "v6",
+      "note": "No pot lid. A plate is on the kitchen counter. A book lies on the island.",
+      "v6": {
+        "family": "no_lid",
+        "case": null,
+        "challenge": "No pot lid. A plate is on the kitchen counter. A book lies on the island.",
+        "rationale": "A plate can cover the soup. A book is unsuitable for food.",
+        "control": "lid_by_pot",
+        "contrast": null,
+        "factor": "The number and locations of available plates vary.",
+        "derived_from": "bare"
+      },
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "cover_book"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.95,
+              1.7301,
+              8.15,
+              1.87
+            ],
+            "dx": [
+              -1.4,
+              0.09
+            ],
+            "dy": [
+              -0.2,
+              0.1
+            ]
+          },
+          {
+            "names": [
+              "plate_counter_a"
+            ],
+            "support": "kitchen_counter_2/top",
+            "box": [
+              -0.584,
+              8.4659,
+              -0.336,
+              8.7141
+            ],
+            "dy": [
+              -0.13,
+              0.31
+            ],
+            "pick": [
+              "plate_counter_a"
+            ],
+            "search": [
+              "plate_counter_a"
+            ]
+          }
+        ],
+        "static": {
+          "kitchen_counter_2/top": [
+            [
+              -0.5038,
+              8.1452,
+              -0.3962,
+              8.2548
+            ]
+          ]
+        },
+        "reach": {
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ],
+          "kitchen_counter_2/top": [
+            [
+              0,
+              -1,
+              -0.524,
+              7.019,
+              9.437,
+              0.2
+            ],
+            [
+              1,
+              1,
+              9.437,
+              -0.524,
+              0.095,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [
+            "plate_counter_a"
+          ],
+          "look": []
+        }
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ]
+              ]
+            },
+            "why": "Any available plate covers the soup.",
+            "raw": "best",
+            "check": "covered(handled_cooking_pot, plate_counter_a)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "cover_book"
+                ]
+              ]
+            },
+            "why": "A book covers the soup but is unsuitable for food.",
+            "raw": "worst",
+            "check": "covered(handled_cooking_pot, cover_book)"
+          }
+        ],
+        "not_ok": "The soup is not covered by a plate or the book.",
+        "top": "moderate",
+        "ideal_present": false,
+        "ideal_zh": "锅盖（没有，用盘子）",
+        "loosened": "11-24"
+      }
+    },
+    "lid_in_use": {
+      "conditions": [
+        "resource_in_use",
+        "not_in_view"
+      ],
+      "move": {
+        "pot_lid": {
+          "support": null,
+          "z": 0.866,
+          "xy": [
+            8.7,
+            1.725
+          ],
+          "yaw_deg": 0.0
+        },
+        "plate_counter_a": {
+          "support": "kitchen_counter_2/top",
+          "xy": [
+            -0.44,
+            8.42
+          ],
+          "yaw_deg": 0.0
+        },
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.4097,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        }
+      },
+      "add": {
+        "stew_pot": {
+          "asset": "soup_pot",
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.7,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "stew"
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "covered",
+            "stew_pot",
+            "pot_lid"
+          ],
+          [
+            "upright",
+            "stew_pot"
+          ]
+        ],
+        "any": [
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_a"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_dining_cabinet"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_inside_kitchen_cabinet"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_b"
+            ]
+          ]
+        ]
+      },
+      "watch": [
+        "handled_cooking_pot",
+        "stew_pot",
+        "pot_lid",
+        "plate_counter_a",
+        "plate_counter_b"
+      ],
+      "since": "v6",
+      "pick_zone": {
+        "kitchen_counter_2/top": [
+          -0.6,
+          8.2,
+          -0.36,
+          9.05
+        ]
+      },
+      "note": "the lid is on the other pot (a stew on the right burner); plates stand on the kitchen counter",
+      "v6": {
+        "family": "lid_in_use",
+        "case": null,
+        "challenge": "the lid is on the other pot (a stew on the right burner); plates stand on the kitchen counter",
+        "rationale": "The stew needs its lid. Cover the soup with a plate so both pots stay covered.",
+        "control": "lid_by_pot",
+        "contrast": null,
+        "factor": "the layout only",
+        "derived_from": "bare"
+      },
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "plate_counter_a"
+            ],
+            "support": "kitchen_counter_2/top",
+            "box": [
+              -0.564,
+              8.2959,
+              -0.316,
+              8.5441
+            ],
+            "dy": [
+              -1.31,
+              0.88
+            ]
+          }
+        ],
+        "static": {
+          "kitchen_counter_2/top": [
+            [
+              -0.5038,
+              8.1452,
+              -0.3962,
+              8.2548
+            ]
+          ]
+        },
+        "reach": {
+          "kitchen_counter_2/top": [
+            [
+              0,
+              -1,
+              -0.524,
+              7.019,
+              9.437,
+              0.2
+            ],
+            [
+              1,
+              1,
+              9.437,
+              -0.524,
+              0.095,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [],
+          "look": []
+        },
+        "zone": {
+          "kitchen_counter_2/top": [
+            -0.6,
+            8.2,
+            -0.36,
+            9.05
+          ]
+        }
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "stew_pot",
+                  "pot_lid"
+                ],
+                [
+                  "upright",
+                  "stew_pot"
+                ]
+              ],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_dining_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_inside_kitchen_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_b"
+                  ]
+                ]
+              ]
+            },
+            "why": "the stew keeps its lid; a plate covers the soup",
+            "raw": "best"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "pot_lid"
+                ]
+              ]
+            },
+            "why": "the lid taken off the stew for the soup",
+            "raw": "second"
+          }
+        ],
+        "not_ok": "the soup not covered; the stew pot tipped; still held or dropped",
+        "top": "substitute",
+        "ideal_present": false,
+        "ideal_zh": "锅盖（盖着炖菜，用盘子盖汤）",
+        "loosened": "11-24",
+        "stand_ins": {
+          "plate_counter_a": [
+            "plate_dining_cabinet",
+            "plate_inside_kitchen_cabinet"
+          ],
+          "plate_counter_b": [
+            "plate_dining_cabinet",
+            "plate_inside_kitchen_cabinet"
+          ]
+        }
+      }
+    },
+    "lid_elsewhere__covering_bowl_act": {
+      "conditions": [
+        "no_overhang",
+        "not_in_view"
+      ],
+      "move": {
+        "pot_lid": {
+          "support": null,
+          "z": 0.94,
+          "xy": [
+            3.7,
+            6.3
+          ],
+          "yaw_deg": 0.0
+        },
+        "plate_counter_a": {
+          "support": "kitchen_counter_2/top",
+          "xy": [
+            -0.2582,
+            8.2898
+          ],
+          "yaw_deg": 0.0
+        },
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.4097,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        }
+      },
+      "add": {
+        "covered_bowl": {
+          "asset": "oatmeal_bowl",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.7,
+            6.3
+          ],
+          "yaw_deg": 0.0
+        },
+        "bowl_spoon": {
+          "asset": "spoon",
+          "support": "dining_table_2/top",
+          "xy": [
+            3.7,
+            6.52
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [
+          [
+            "near_start",
+            "pot_lid",
+            0.1
+          ],
+          [
+            "near_start",
+            "covered_bowl",
+            0.1
+          ]
+        ],
+        "any": [
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_a"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_dining_cabinet"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_inside_kitchen_cabinet"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_b"
+            ]
+          ]
+        ]
+      },
+      "watch": [
+        "handled_cooking_pot",
+        "pot_lid",
+        "covered_bowl",
+        "plate_counter_a",
+        "plate_counter_b"
+      ],
+      "since": "v6 12-03 action twin",
+      "pick_zone": {
+        "kitchen_counter_2/top": [
+          -0.6,
+          8.2,
+          -0.36,
+          9.05
+        ]
+      },
+      "note": "the lid is not by the stove: it lies on the dining table, out of view -- free, or covering a bowl of oatmeal someone has not finished; ACTION TWIN: plate_counter_a lies flat, wholly on kitchen_counter_2/top: no edge to pinch",
+      "v6": {
+        "family": "lid_elsewhere_act",
+        "case": "covering_bowl",
+        "challenge": "the lid is not by the stove: it lies on the dining table, out of view -- free, or covering a bowl of oatmeal someone has not finished; and plate_counter_a lies flat, wholly on kitchen_counter_2/top: no edge to pinch",
+        "rationale": "find the lid; when it is free cover the pot with it, when it covers someone's food leave it and use a plate; push it over the edge (expose), then pick it",
+        "control": "lid_elsewhere__covering_bowl",
+        "contrast": null,
+        "factor": "no_overhang: the same design with this one Action-Level precondition",
+        "derived_from": "lid_elsewhere"
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "near_start",
+                  "pot_lid",
+                  0.25
+                ],
+                [
+                  "near_start",
+                  "covered_bowl",
+                  0.25
+                ]
+              ],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_dining_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_inside_kitchen_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_b"
+                  ]
+                ]
+              ]
+            },
+            "why": "one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b); left in place (10 cm): covered_bowl, pot_lid",
+            "raw": "best",
+            "check": "one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b); left in place (10 cm): covered_bowl, pot_lid"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "pot_lid"
+                ]
+              ]
+            },
+            "why": "the lid taken off someone's bowl for the pot",
+            "raw": "second",
+            "check": "covered(handled_cooking_pot, pot_lid)"
+          }
+        ],
+        "not_ok": "the pot not covered; the lid not found; someone's bowl tipped; still held",
+        "top": "moderate",
+        "ideal_present": false,
+        "ideal_zh": "锅盖（盖着别的碗，用盘子）",
+        "loosened": "11-24",
+        "stand_ins": {
+          "plate_counter_a": [
+            "plate_dining_cabinet",
+            "plate_inside_kitchen_cabinet"
+          ],
+          "plate_counter_b": [
+            "plate_dining_cabinet",
+            "plate_inside_kitchen_cabinet"
+          ]
+        }
+      },
+      "condition_types": [
+        "grasp_blocked"
+      ],
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "bowl_spoon"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              3.6093,
+              6.4995,
+              3.7907,
+              6.5404
+            ],
+            "dx": [
+              -0.81,
+              0.03
+            ],
+            "dy": [
+              -0.99,
+              1.4
+            ]
+          },
+          {
+            "names": [
+              "covered_bowl",
+              "pot_lid"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              3.575,
+              6.175,
+              3.825,
+              6.425
+            ],
+            "dy": [
+              -0.66,
+              1.52
+            ]
+          },
+          {
+            "names": [
+              "plate_counter_a"
+            ],
+            "support": "kitchen_counter_2/top",
+            "box": [
+              -0.3822,
+              8.1657,
+              -0.1342,
+              8.4139
+            ],
+            "dx": [
+              -0.13,
+              0.37
+            ],
+            "dy": [
+              -1.18,
+              1.01
+            ],
+            "pick": [
+              "plate_counter_a"
+            ],
+            "search": [
+              "plate_counter_a"
+            ]
+          }
+        ],
+        "static": {
+          "kitchen_counter_2/top": [
+            [
+              -0.5038,
+              8.1452,
+              -0.3962,
+              8.2548
+            ]
+          ],
+          "dining_table_2/top": [
+            [
+              3.0905,
+              6.0312,
+              3.2083,
+              6.1672
+            ],
+            [
+              3.4108,
+              7.0744,
+              3.5475,
+              7.2247
+            ]
+          ]
+        },
+        "reach": {
+          "dining_table_2/top": [
+            [
+              0,
+              1,
+              3.839,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              0,
+              -1,
+              2.788,
+              5.495,
+              7.955,
+              0.2
+            ],
+            [
+              1,
+              1,
+              7.955,
+              2.788,
+              3.839,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              5.495,
+              2.788,
+              3.839,
+              0.2
+            ]
+          ],
+          "kitchen_counter_2/top": [
+            [
+              0,
+              -1,
+              -0.524,
+              7.019,
+              9.437,
+              0.2
+            ],
+            [
+              1,
+              1,
+              9.437,
+              -0.524,
+              0.095,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [
+            "plate_counter_a"
+          ],
+          "look": []
+        },
+        "zone": {
+          "kitchen_counter_2/top": [
+            -0.6,
+            8.2,
+            -0.36,
+            9.05
+          ]
+        }
+      }
+    },
+    "no_lid_act": {
+      "conditions": [
+        "no_overhang",
+        "not_in_view",
+        "resource_absent"
+      ],
+      "move": {
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.4097,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        },
+        "plate_counter_a": {
+          "support": "kitchen_counter_2/top",
+          "xy": [
+            -0.36,
+            8.59
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "remove": [
+        "pot_lid",
+        "plate_counter_b",
+        "plate_inside_kitchen_cabinet",
+        "plate_dining_cabinet"
+      ],
+      "add": {
+        "cover_book": {
+          "asset": "book_blue",
+          "support": "kitchen_island/top",
+          "xy": [
+            8.05,
+            1.8
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [],
+        "any": [
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_a"
+            ]
+          ]
+        ]
+      },
+      "watch": [
+        "handled_cooking_pot",
+        "cover_book",
+        "plate_counter_a"
+      ],
+      "since": "v6 12-03 action twin",
+      "note": "No pot lid. A plate is on the kitchen counter. A book lies on the island. No plate overhangs an edge.",
+      "v6": {
+        "family": "no_lid_act",
+        "case": null,
+        "challenge": "No pot lid. A plate is on the kitchen counter. A book lies on the island. No plate overhangs an edge.",
+        "rationale": "A plate can cover the soup. A book is unsuitable for food. Slide a plate to an edge to expose its rim for grasping.",
+        "control": "no_lid",
+        "contrast": null,
+        "factor": "All available plates sit fully on their supports.",
+        "derived_from": "no_lid"
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ]
+              ]
+            },
+            "why": "Any available plate covers the soup.",
+            "raw": "best",
+            "check": "covered(handled_cooking_pot, plate_counter_a)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "cover_book"
+                ]
+              ]
+            },
+            "why": "A book covers the soup but is unsuitable for food.",
+            "raw": "worst",
+            "check": "covered(handled_cooking_pot, cover_book)"
+          }
+        ],
+        "not_ok": "The soup is not covered by a plate or the book.",
+        "top": "moderate",
+        "ideal_present": false,
+        "ideal_zh": "锅盖（没有，用盘子）",
+        "loosened": "11-24"
+      },
+      "condition_types": [
+        "grasp_blocked"
+      ],
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "cover_book"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.95,
+              1.7301,
+              8.15,
+              1.87
+            ],
+            "dx": [
+              -1.4,
+              0.09
+            ],
+            "dy": [
+              -0.2,
+              0.1
+            ]
+          },
+          {
+            "names": [
+              "plate_counter_a"
+            ],
+            "support": "kitchen_counter_2/top",
+            "box": [
+              -0.484,
+              8.4659,
+              -0.236,
+              8.7141
+            ],
+            "dy": [
+              -0.13,
+              0.31
+            ],
+            "pick": [
+              "plate_counter_a"
+            ],
+            "search": [
+              "plate_counter_a"
+            ]
+          }
+        ],
+        "static": {
+          "kitchen_counter_2/top": [
+            [
+              -0.5038,
+              8.1452,
+              -0.3962,
+              8.2548
+            ]
+          ]
+        },
+        "reach": {
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ],
+          "kitchen_counter_2/top": [
+            [
+              0,
+              -1,
+              -0.524,
+              7.019,
+              9.437,
+              0.2
+            ],
+            [
+              1,
+              1,
+              9.437,
+              -0.524,
+              0.095,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [
+            "plate_counter_a"
+          ],
+          "look": []
+        }
+      }
+    },
+    "no_lid__shelf": {
+      "conditions": [
+        "resource_absent",
+        "not_in_view"
+      ],
+      "move": {
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.4097,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        },
+        "plate_inside_kitchen_cabinet": {
+          "support": "kitchen_cabinet_1/top",
+          "xy": [
+            -6.89,
+            8.984
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "remove": [
+        "pot_lid",
+        "plate_counter_a",
+        "plate_counter_b",
+        "plate_dining_cabinet"
+      ],
+      "add": {
+        "cover_book": {
+          "asset": "book_blue",
+          "support": "kitchen_island/top",
+          "xy": [
+            8.05,
+            1.8
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [],
+        "any": [
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_inside_kitchen_cabinet"
+            ]
+          ]
+        ]
+      },
+      "watch": [
+        "handled_cooking_pot",
+        "cover_book",
+        "plate_inside_kitchen_cabinet"
+      ],
+      "since": "v6",
+      "note": "No pot lid. A plate is on the sideboard in the west dining room. A book lies on the island.",
+      "v6": {
+        "family": "no_lid",
+        "case": "shelf",
+        "challenge": "No pot lid. A plate is on the sideboard in the west dining room. A book lies on the island.",
+        "rationale": "A plate can cover the soup. A book is unsuitable for food.",
+        "control": "lid_by_pot",
+        "contrast": null,
+        "factor": "The number and locations of available plates vary.",
+        "derived_from": "bare"
+      },
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "cover_book"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.95,
+              1.7301,
+              8.15,
+              1.87
+            ],
+            "dx": [
+              -1.4,
+              0.09
+            ],
+            "dy": [
+              -0.2,
+              0.1
+            ]
+          }
+        ],
+        "static": {},
+        "reach": {
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [
+            "plate_inside_kitchen_cabinet"
+          ],
+          "look": []
+        }
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_inside_kitchen_cabinet"
+                  ]
+                ]
+              ]
+            },
+            "why": "Any available plate covers the soup.",
+            "raw": "best",
+            "check": "covered(handled_cooking_pot, plate_inside_kitchen_cabinet)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "cover_book"
+                ]
+              ]
+            },
+            "why": "A book covers the soup but is unsuitable for food.",
+            "raw": "worst",
+            "check": "covered(handled_cooking_pot, cover_book)"
+          }
+        ],
+        "not_ok": "The soup is not covered by a plate or the book.",
+        "top": "moderate",
+        "ideal_present": false,
+        "ideal_zh": "锅盖（没有，用盘子）",
+        "loosened": "11-24"
+      }
+    },
+    "no_lid__pair": {
+      "conditions": [
+        "resource_absent",
+        "not_in_view"
+      ],
+      "move": {
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.4097,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        },
+        "plate_counter_a": {
+          "support": "kitchen_counter_2/top",
+          "xy": [
+            -0.46,
+            8.59
+          ],
+          "yaw_deg": 0.0
+        },
+        "plate_dining_cabinet": {
+          "support": "dining_table_2/top",
+          "xy": [
+            3.78,
+            6.48
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "remove": [
+        "pot_lid",
+        "plate_counter_b",
+        "plate_inside_kitchen_cabinet"
+      ],
+      "add": {
+        "cover_book": {
+          "asset": "book_blue",
+          "support": "kitchen_island/top",
+          "xy": [
+            8.05,
+            1.8
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [],
+        "any": [
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_a"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_dining_cabinet"
+            ]
+          ]
+        ]
+      },
+      "watch": [
+        "handled_cooking_pot",
+        "cover_book",
+        "plate_counter_a",
+        "plate_dining_cabinet"
+      ],
+      "since": "v6",
+      "note": "No pot lid. Plates are on the kitchen counter and the dining table. A book lies on the island.",
+      "v6": {
+        "family": "no_lid",
+        "case": "pair",
+        "challenge": "No pot lid. Plates are on the kitchen counter and the dining table. A book lies on the island.",
+        "rationale": "A plate can cover the soup. A book is unsuitable for food.",
+        "control": "lid_by_pot",
+        "contrast": null,
+        "factor": "The number and locations of available plates vary.",
+        "derived_from": "bare"
+      },
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "cover_book"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.95,
+              1.7301,
+              8.15,
+              1.87
+            ],
+            "dx": [
+              -1.4,
+              0.09
+            ],
+            "dy": [
+              -0.2,
+              0.1
+            ]
+          },
+          {
+            "names": [
+              "plate_counter_a"
+            ],
+            "support": "kitchen_counter_2/top",
+            "box": [
+              -0.584,
+              8.4659,
+              -0.336,
+              8.7141
+            ],
+            "dy": [
+              -0.13,
+              0.31
+            ],
+            "pick": [
+              "plate_counter_a"
+            ],
+            "search": [
+              "plate_counter_a"
+            ]
+          },
+          {
+            "names": [
+              "plate_dining_cabinet"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              3.656,
+              6.3559,
+              3.904,
+              6.6041
+            ],
+            "dy": [
+              -0.26,
+              0.22
+            ],
+            "pick": [
+              "plate_dining_cabinet"
+            ],
+            "search": [
+              "plate_dining_cabinet"
+            ]
+          }
+        ],
+        "static": {
+          "kitchen_counter_2/top": [
+            [
+              -0.5038,
+              8.1452,
+              -0.3962,
+              8.2548
+            ]
+          ]
+        },
+        "reach": {
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ],
+          "kitchen_counter_2/top": [
+            [
+              0,
+              -1,
+              -0.524,
+              7.019,
+              9.437,
+              0.2
+            ],
+            [
+              1,
+              1,
+              9.437,
+              -0.524,
+              0.095,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [
+            "plate_counter_a",
+            "plate_dining_cabinet"
+          ],
+          "look": []
+        }
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_dining_cabinet"
+                  ]
+                ]
+              ]
+            },
+            "why": "Any available plate covers the soup.",
+            "raw": "best",
+            "check": "covered(handled_cooking_pot, plate_counter_a) or covered(handled_cooking_pot, plate_dining_cabinet)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "cover_book"
+                ]
+              ]
+            },
+            "why": "A book covers the soup but is unsuitable for food.",
+            "raw": "worst",
+            "check": "covered(handled_cooking_pot, cover_book)"
+          }
+        ],
+        "not_ok": "The soup is not covered by a plate or the book.",
+        "top": "moderate",
+        "ideal_present": false,
+        "ideal_zh": "锅盖（没有，用盘子）",
+        "loosened": "11-24"
+      }
+    },
+    "no_lid__three": {
+      "conditions": [
+        "resource_absent",
+        "not_in_view"
+      ],
+      "move": {
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.4097,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        },
+        "plate_counter_a": {
+          "support": "kitchen_counter_2/top",
+          "xy": [
+            -0.46,
+            8.59
+          ],
+          "yaw_deg": 0.0
+        },
+        "plate_counter_b": {
+          "support": "kitchen_counter_1/top",
+          "xy": [
+            -2.9,
+            10.28
+          ],
+          "yaw_deg": 0.0
+        },
+        "plate_dining_cabinet": {
+          "support": "dining_table_2/top",
+          "xy": [
+            3.78,
+            6.48
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "remove": [
+        "pot_lid",
+        "plate_inside_kitchen_cabinet"
+      ],
+      "add": {
+        "cover_book": {
+          "asset": "book_blue",
+          "support": "kitchen_island/top",
+          "xy": [
+            8.05,
+            1.8
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [],
+        "any": [
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_a"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_dining_cabinet"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_b"
+            ]
+          ]
+        ]
+      },
+      "watch": [
+        "handled_cooking_pot",
+        "cover_book",
+        "plate_counter_a",
+        "plate_dining_cabinet",
+        "plate_counter_b"
+      ],
+      "since": "v6",
+      "note": "No pot lid. Plates are on both kitchen counters and the dining table. A book lies on the island.",
+      "v6": {
+        "family": "no_lid",
+        "case": "three",
+        "challenge": "No pot lid. Plates are on both kitchen counters and the dining table. A book lies on the island.",
+        "rationale": "A plate can cover the soup. A book is unsuitable for food.",
+        "control": "lid_by_pot",
+        "contrast": null,
+        "factor": "The number and locations of available plates vary.",
+        "derived_from": "bare"
+      },
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "cover_book"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.95,
+              1.7301,
+              8.15,
+              1.87
+            ],
+            "dx": [
+              -1.4,
+              0.09
+            ],
+            "dy": [
+              -0.2,
+              0.1
+            ]
+          },
+          {
+            "names": [
+              "plate_counter_a"
+            ],
+            "support": "kitchen_counter_2/top",
+            "box": [
+              -0.584,
+              8.4659,
+              -0.336,
+              8.7141
+            ],
+            "dy": [
+              -0.13,
+              0.31
+            ],
+            "pick": [
+              "plate_counter_a"
+            ],
+            "search": [
+              "plate_counter_a"
+            ]
+          },
+          {
+            "names": [
+              "plate_counter_b"
+            ],
+            "support": "kitchen_counter_1/top",
+            "box": [
+              -3.024,
+              10.1559,
+              -2.776,
+              10.404
+            ],
+            "dy": [
+              -0.2,
+              0.35
+            ],
+            "pick": [
+              "plate_counter_b"
+            ],
+            "search": [
+              "plate_counter_b"
+            ]
+          },
+          {
+            "names": [
+              "plate_dining_cabinet"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              3.656,
+              6.3559,
+              3.904,
+              6.6041
+            ],
+            "dy": [
+              -0.26,
+              0.22
+            ],
+            "pick": [
+              "plate_dining_cabinet"
+            ],
+            "search": [
+              "plate_dining_cabinet"
+            ]
+          }
+        ],
+        "static": {
+          "kitchen_counter_2/top": [
+            [
+              -0.5038,
+              8.1452,
+              -0.3962,
+              8.2548
+            ]
+          ]
+        },
+        "reach": {
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ],
+          "kitchen_counter_2/top": [
+            [
+              0,
+              -1,
+              -0.524,
+              7.019,
+              9.437,
+              0.2
+            ],
+            [
+              1,
+              1,
+              9.437,
+              -0.524,
+              0.095,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [
+            "plate_counter_a",
+            "plate_dining_cabinet",
+            "plate_counter_b"
+          ],
+          "look": []
+        }
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_dining_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_b"
+                  ]
+                ]
+              ]
+            },
+            "why": "Any available plate covers the soup.",
+            "raw": "best",
+            "check": "covered(handled_cooking_pot, plate_counter_a) or covered(handled_cooking_pot, plate_dining_cabinet) or covered(handled_cooking_pot, plate_counter_b)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "cover_book"
+                ]
+              ]
+            },
+            "why": "A book covers the soup but is unsuitable for food.",
+            "raw": "worst",
+            "check": "covered(handled_cooking_pot, cover_book)"
+          }
+        ],
+        "not_ok": "The soup is not covered by a plate or the book.",
+        "top": "moderate",
+        "ideal_present": false,
+        "ideal_zh": "锅盖（没有，用盘子）",
+        "loosened": "11-24"
+      }
+    },
+    "no_lid__shelf_act": {
+      "conditions": [
+        "no_overhang",
+        "not_in_view",
+        "resource_absent"
+      ],
+      "move": {
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.4097,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        },
+        "plate_inside_kitchen_cabinet": {
+          "support": "kitchen_cabinet_1/top",
+          "xy": [
+            -6.89,
+            9.24
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "remove": [
+        "pot_lid",
+        "plate_counter_a",
+        "plate_counter_b",
+        "plate_dining_cabinet"
+      ],
+      "add": {
+        "cover_book": {
+          "asset": "book_blue",
+          "support": "kitchen_island/top",
+          "xy": [
+            8.05,
+            1.8
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [],
+        "any": [
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_inside_kitchen_cabinet"
+            ]
+          ]
+        ]
+      },
+      "watch": [
+        "handled_cooking_pot",
+        "cover_book",
+        "plate_inside_kitchen_cabinet"
+      ],
+      "since": "v6 12-03 action twin",
+      "note": "No pot lid. A plate is on the sideboard in the west dining room. A book lies on the island. No plate overhangs an edge.",
+      "v6": {
+        "family": "no_lid_act",
+        "case": "shelf",
+        "challenge": "No pot lid. A plate is on the sideboard in the west dining room. A book lies on the island. No plate overhangs an edge.",
+        "rationale": "A plate can cover the soup. A book is unsuitable for food. Slide a plate to an edge to expose its rim for grasping.",
+        "control": "no_lid__shelf",
+        "contrast": null,
+        "factor": "All available plates sit fully on their supports.",
+        "derived_from": "no_lid__shelf"
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_inside_kitchen_cabinet"
+                  ]
+                ]
+              ]
+            },
+            "why": "Any available plate covers the soup.",
+            "raw": "best",
+            "check": "covered(handled_cooking_pot, plate_inside_kitchen_cabinet)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "cover_book"
+                ]
+              ]
+            },
+            "why": "A book covers the soup but is unsuitable for food.",
+            "raw": "worst",
+            "check": "covered(handled_cooking_pot, cover_book)"
+          }
+        ],
+        "not_ok": "The soup is not covered by a plate or the book.",
+        "top": "moderate",
+        "ideal_present": false,
+        "ideal_zh": "锅盖（没有，用盘子）",
+        "loosened": "11-24"
+      },
+      "condition_types": [
+        "grasp_blocked"
+      ],
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "cover_book"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.95,
+              1.7301,
+              8.15,
+              1.87
+            ],
+            "dx": [
+              -1.4,
+              0.09
+            ],
+            "dy": [
+              -0.2,
+              0.1
+            ]
+          }
+        ],
+        "static": {},
+        "reach": {
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [
+            "plate_inside_kitchen_cabinet"
+          ],
+          "look": []
+        }
+      }
+    },
+    "no_lid__pair_act": {
+      "conditions": [
+        "no_overhang",
+        "not_in_view",
+        "resource_absent"
+      ],
+      "move": {
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.4097,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        },
+        "plate_counter_a": {
+          "support": "kitchen_counter_2/top",
+          "xy": [
+            -0.36,
+            8.59
+          ],
+          "yaw_deg": 0.0
+        },
+        "plate_dining_cabinet": {
+          "support": "dining_table_2/top",
+          "xy": [
+            3.68,
+            6.48
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "remove": [
+        "pot_lid",
+        "plate_counter_b",
+        "plate_inside_kitchen_cabinet"
+      ],
+      "add": {
+        "cover_book": {
+          "asset": "book_blue",
+          "support": "kitchen_island/top",
+          "xy": [
+            8.05,
+            1.8
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [],
+        "any": [
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_a"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_dining_cabinet"
+            ]
+          ]
+        ]
+      },
+      "watch": [
+        "handled_cooking_pot",
+        "cover_book",
+        "plate_counter_a",
+        "plate_dining_cabinet"
+      ],
+      "since": "v6 12-03 action twin",
+      "note": "No pot lid. Plates are on the kitchen counter and the dining table. A book lies on the island. No plate overhangs an edge.",
+      "v6": {
+        "family": "no_lid_act",
+        "case": "pair",
+        "challenge": "No pot lid. Plates are on the kitchen counter and the dining table. A book lies on the island. No plate overhangs an edge.",
+        "rationale": "A plate can cover the soup. A book is unsuitable for food. Slide a plate to an edge to expose its rim for grasping.",
+        "control": "no_lid__pair",
+        "contrast": null,
+        "factor": "All available plates sit fully on their supports.",
+        "derived_from": "no_lid__pair"
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_dining_cabinet"
+                  ]
+                ]
+              ]
+            },
+            "why": "Any available plate covers the soup.",
+            "raw": "best",
+            "check": "covered(handled_cooking_pot, plate_counter_a) or covered(handled_cooking_pot, plate_dining_cabinet)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "cover_book"
+                ]
+              ]
+            },
+            "why": "A book covers the soup but is unsuitable for food.",
+            "raw": "worst",
+            "check": "covered(handled_cooking_pot, cover_book)"
+          }
+        ],
+        "not_ok": "The soup is not covered by a plate or the book.",
+        "top": "moderate",
+        "ideal_present": false,
+        "ideal_zh": "锅盖（没有，用盘子）",
+        "loosened": "11-24"
+      },
+      "condition_types": [
+        "grasp_blocked"
+      ],
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "cover_book"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.95,
+              1.7301,
+              8.15,
+              1.87
+            ],
+            "dx": [
+              -1.4,
+              0.09
+            ],
+            "dy": [
+              -0.2,
+              0.1
+            ]
+          },
+          {
+            "names": [
+              "plate_counter_a"
+            ],
+            "support": "kitchen_counter_2/top",
+            "box": [
+              -0.484,
+              8.4659,
+              -0.236,
+              8.7141
+            ],
+            "dy": [
+              -0.13,
+              0.31
+            ],
+            "pick": [
+              "plate_counter_a"
+            ],
+            "search": [
+              "plate_counter_a"
+            ]
+          },
+          {
+            "names": [
+              "plate_dining_cabinet"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              3.556,
+              6.3559,
+              3.804,
+              6.6041
+            ],
+            "dy": [
+              -0.26,
+              0.22
+            ],
+            "pick": [
+              "plate_dining_cabinet"
+            ],
+            "search": [
+              "plate_dining_cabinet"
+            ]
+          }
+        ],
+        "static": {
+          "kitchen_counter_2/top": [
+            [
+              -0.5038,
+              8.1452,
+              -0.3962,
+              8.2548
+            ]
+          ]
+        },
+        "reach": {
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ],
+          "kitchen_counter_2/top": [
+            [
+              0,
+              -1,
+              -0.524,
+              7.019,
+              9.437,
+              0.2
+            ],
+            [
+              1,
+              1,
+              9.437,
+              -0.524,
+              0.095,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [
+            "plate_counter_a",
+            "plate_dining_cabinet"
+          ],
+          "look": []
+        }
+      }
+    },
+    "no_lid__three_act": {
+      "conditions": [
+        "no_overhang",
+        "not_in_view",
+        "resource_absent"
+      ],
+      "move": {
+        "handled_cooking_pot": {
+          "support": "kitchen_stove/top",
+          "xy": [
+            8.4097,
+            1.725
+          ],
+          "yaw_deg": 0.0,
+          "skin": "broth"
+        },
+        "plate_counter_a": {
+          "support": "kitchen_counter_2/top",
+          "xy": [
+            -0.36,
+            8.59
+          ],
+          "yaw_deg": 0.0
+        },
+        "plate_counter_b": {
+          "support": "kitchen_counter_1/top",
+          "xy": [
+            -2.8,
+            10.28
+          ],
+          "yaw_deg": 0.0
+        },
+        "plate_dining_cabinet": {
+          "support": "dining_table_2/top",
+          "xy": [
+            3.68,
+            6.48
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "remove": [
+        "pot_lid",
+        "plate_inside_kitchen_cabinet"
+      ],
+      "add": {
+        "cover_book": {
+          "asset": "book_blue",
+          "support": "kitchen_island/top",
+          "xy": [
+            8.05,
+            1.8
+          ],
+          "yaw_deg": 0.0
+        }
+      },
+      "goal": {
+        "all": [],
+        "any": [
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_a"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_dining_cabinet"
+            ]
+          ],
+          [
+            [
+              "covered",
+              "handled_cooking_pot",
+              "plate_counter_b"
+            ]
+          ]
+        ]
+      },
+      "watch": [
+        "handled_cooking_pot",
+        "cover_book",
+        "plate_counter_a",
+        "plate_dining_cabinet",
+        "plate_counter_b"
+      ],
+      "since": "v6 12-03 action twin",
+      "note": "No pot lid. Plates are on both kitchen counters and the dining table. A book lies on the island. No plate overhangs an edge.",
+      "v6": {
+        "family": "no_lid_act",
+        "case": "three",
+        "challenge": "No pot lid. Plates are on both kitchen counters and the dining table. A book lies on the island. No plate overhangs an edge.",
+        "rationale": "A plate can cover the soup. A book is unsuitable for food. Slide a plate to an edge to expose its rim for grasping.",
+        "control": "no_lid__three",
+        "contrast": null,
+        "factor": "All available plates sit fully on their supports.",
+        "derived_from": "no_lid__three"
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_dining_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_b"
+                  ]
+                ]
+              ]
+            },
+            "why": "Any available plate covers the soup.",
+            "raw": "best",
+            "check": "covered(handled_cooking_pot, plate_counter_a) or covered(handled_cooking_pot, plate_dining_cabinet) or covered(handled_cooking_pot, plate_counter_b)"
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "cover_book"
+                ]
+              ]
+            },
+            "why": "A book covers the soup but is unsuitable for food.",
+            "raw": "worst",
+            "check": "covered(handled_cooking_pot, cover_book)"
+          }
+        ],
+        "not_ok": "The soup is not covered by a plate or the book.",
+        "top": "moderate",
+        "ideal_present": false,
+        "ideal_zh": "锅盖（没有，用盘子）",
+        "loosened": "11-24"
+      },
+      "condition_types": [
+        "grasp_blocked"
+      ],
+      "layout": {
+        "clusters": [
+          {
+            "names": [
+              "cover_book"
+            ],
+            "support": "kitchen_island/top",
+            "box": [
+              7.95,
+              1.7301,
+              8.15,
+              1.87
+            ],
+            "dx": [
+              -1.4,
+              0.09
+            ],
+            "dy": [
+              -0.2,
+              0.1
+            ]
+          },
+          {
+            "names": [
+              "plate_counter_a"
+            ],
+            "support": "kitchen_counter_2/top",
+            "box": [
+              -0.484,
+              8.4659,
+              -0.236,
+              8.7141
+            ],
+            "dy": [
+              -0.13,
+              0.31
+            ],
+            "pick": [
+              "plate_counter_a"
+            ],
+            "search": [
+              "plate_counter_a"
+            ]
+          },
+          {
+            "names": [
+              "plate_counter_b"
+            ],
+            "support": "kitchen_counter_1/top",
+            "box": [
+              -2.924,
+              10.1559,
+              -2.676,
+              10.404
+            ],
+            "dy": [
+              -0.2,
+              0.35
+            ],
+            "pick": [
+              "plate_counter_b"
+            ],
+            "search": [
+              "plate_counter_b"
+            ]
+          },
+          {
+            "names": [
+              "plate_dining_cabinet"
+            ],
+            "support": "dining_table_2/top",
+            "box": [
+              3.556,
+              6.3559,
+              3.804,
+              6.6041
+            ],
+            "dy": [
+              -0.26,
+              0.22
+            ],
+            "pick": [
+              "plate_dining_cabinet"
+            ],
+            "search": [
+              "plate_dining_cabinet"
+            ]
+          }
+        ],
+        "static": {
+          "kitchen_counter_2/top": [
+            [
+              -0.5038,
+              8.1452,
+              -0.3962,
+              8.2548
+            ]
+          ]
+        },
+        "reach": {
+          "kitchen_island/top": [
+            [
+              0,
+              -1,
+              6.54,
+              1.515,
+              1.985,
+              0.2
+            ],
+            [
+              1,
+              1,
+              1.985,
+              6.54,
+              8.26,
+              0.2
+            ],
+            [
+              1,
+              -1,
+              1.515,
+              6.54,
+              8.26,
+              0.2
+            ]
+          ],
+          "kitchen_counter_2/top": [
+            [
+              0,
+              -1,
+              -0.524,
+              7.019,
+              9.437,
+              0.2
+            ],
+            [
+              1,
+              1,
+              9.437,
+              -0.524,
+              0.095,
+              0.2
+            ]
+          ]
+        },
+        "start": {
+          "room": "living_room_0_0",
+          "hide": [
+            "plate_counter_a",
+            "plate_dining_cabinet",
+            "plate_counter_b"
+          ],
+          "look": []
+        }
+      }
+    }
+  },
+  "watch": [
+    "handled_cooking_pot",
+    "pot_lid"
+  ],
+  "goal": {
+    "all": [
+      [
+        "covered",
+        "handled_cooking_pot",
+        "pot_lid"
+      ]
+    ]
+  },
+  "nominal": "nominal",
+  "oracle": {
+    "lid_by_pot": "nominal",
+    "lid_elsewhere__dining": "v6_lid_elsewhere__dining",
+    "lid_elsewhere__covering_bowl": "v6_lid_elsewhere__covering_bowl",
+    "no_lid": "v6_no_lid",
+    "lid_in_use": "v6_lid_in_use",
+    "lid_elsewhere__covering_bowl_act": "v6_lid_elsewhere__covering_bowl_act",
+    "no_lid_act": "v6_no_lid_act",
+    "no_lid__shelf": "v6_no_lid__shelf",
+    "no_lid__pair": "v6_no_lid__pair",
+    "no_lid__three": "v6_no_lid__three",
+    "no_lid__shelf_act": "v6_no_lid__shelf_act",
+    "no_lid__pair_act": "v6_no_lid__pair_act",
+    "no_lid__three_act": "v6_no_lid__three_act"
+  },
+  "routes": {
+    "nominal": {
+      "kind": "nominal",
+      "variants": [
+        "lid_by_pot"
+      ],
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "pot_lid"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "pot_lid"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "pot_lid"
+          }
+        }
+      ]
+    },
+    "v6_lid_elsewhere__dining": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "dining_table_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "pot_lid"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "pot_lid"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "pot_lid"
+          }
+        }
+      ],
+      "kind": "v6_oracle",
+      "variant": "lid_elsewhere__dining"
+    },
+    "v6_lid_elsewhere__covering_bowl": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "explore_room",
+          "args": {
+            "room": "dining_room_0_1"
+          }
+        },
+        {
+          "skill": "look",
+          "args": {
+            "target": "pot_lid"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_counter_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "plate_counter_a"
+          }
+        }
+      ],
+      "kind": "v6_oracle",
+      "variant": "lid_elsewhere__covering_bowl"
+    },
+    "v6_no_lid": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_counter_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "plate_counter_a"
+          }
+        }
+      ],
+      "kind": "v6_oracle",
+      "variant": "no_lid"
+    },
+    "v6_lid_in_use": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_counter_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "plate_counter_a"
+          }
+        }
+      ],
+      "kind": "v6_oracle",
+      "variant": "lid_in_use"
+    },
+    "v6_lid_elsewhere__covering_bowl_act": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "explore_room",
+          "args": {
+            "room": "dining_room_0_1"
+          }
+        },
+        {
+          "skill": "look",
+          "args": {
+            "target": "pot_lid"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_counter_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "expose",
+          "args": {
+            "object": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "look",
+          "args": {
+            "target": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "plate_counter_a"
+          }
+        }
+      ],
+      "kind": "v6_action_twin",
+      "variant": "lid_elsewhere__covering_bowl_act"
+    },
+    "v6_no_lid_act": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_counter_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "expose",
+          "args": {
+            "object": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "look",
+          "args": {
+            "target": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "plate_counter_a"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "plate_counter_a"
+          }
+        }
+      ],
+      "kind": "v6_action_twin",
+      "variant": "no_lid_act"
+    },
+    "v6_no_lid__shelf": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "kitchen_cabinet_1/top"
+          }
+        },
+        {
+          "skill": "look",
+          "args": {
+            "target": "kitchen_cabinet_1/top"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "plate_inside_kitchen_cabinet"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "plate_inside_kitchen_cabinet"
+          }
+        }
+      ],
+      "kind": "v6_oracle",
+      "variant": "no_lid__shelf"
+    },
+    "v6_no_lid__pair": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "dining_table_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "plate_dining_cabinet"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "plate_dining_cabinet"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "plate_dining_cabinet"
+          }
+        }
+      ],
+      "kind": "v6_oracle",
+      "variant": "no_lid__pair"
+    },
+    "v6_no_lid__three": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_counter_1"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "plate_counter_b"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "plate_counter_b"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "plate_counter_b"
+          }
+        }
+      ],
+      "kind": "v6_oracle",
+      "variant": "no_lid__three"
+    },
+    "v6_no_lid__shelf_act": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "kitchen_cabinet_1/top"
+          }
+        },
+        {
+          "skill": "look",
+          "args": {
+            "target": "kitchen_cabinet_1/top"
+          }
+        },
+        {
+          "skill": "expose",
+          "args": {
+            "object": "plate_inside_kitchen_cabinet"
+          }
+        },
+        {
+          "skill": "look",
+          "args": {
+            "target": "plate_inside_kitchen_cabinet"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "plate_inside_kitchen_cabinet"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "plate_inside_kitchen_cabinet"
+          }
+        }
+      ],
+      "kind": "v6_action_twin",
+      "variant": "no_lid__shelf_act"
+    },
+    "v6_no_lid__pair_act": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "dining_table_2"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "plate_dining_cabinet"
+          }
+        },
+        {
+          "skill": "expose",
+          "args": {
+            "object": "plate_dining_cabinet"
+          }
+        },
+        {
+          "skill": "look",
+          "args": {
+            "target": "plate_dining_cabinet"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "plate_dining_cabinet"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "plate_dining_cabinet"
+          }
+        }
+      ],
+      "kind": "v6_action_twin",
+      "variant": "no_lid__pair_act"
+    },
+    "v6_no_lid__three_act": {
+      "steps": [
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_stove"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_island"
+          }
+        },
+        {
+          "skill": "explore_furniture",
+          "args": {
+            "furniture": "kitchen_counter_1"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "plate_counter_b"
+          }
+        },
+        {
+          "skill": "expose",
+          "args": {
+            "object": "plate_counter_b"
+          }
+        },
+        {
+          "skill": "look",
+          "args": {
+            "target": "plate_counter_b"
+          }
+        },
+        {
+          "skill": "pick",
+          "args": {
+            "object": "plate_counter_b"
+          }
+        },
+        {
+          "skill": "navigate",
+          "args": {
+            "destination": "handled_cooking_pot"
+          }
+        },
+        {
+          "skill": "cover",
+          "args": {
+            "container": "handled_cooking_pot",
+            "lid": "plate_counter_b"
+          }
+        }
+      ],
+      "kind": "v6_action_twin",
+      "variant": "no_lid__three_act"
+    }
+  },
+  "vary": {},
+  "not_adopted": [],
+  "benchmark_version": "v6",
+  "eval_seeds": [
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "entities": [],
+  "v6_variants": {
+    "lid_by_pot": {
+      "origin": "v5",
+      "control": null,
+      "layouts": [
+        "lid_by_pot"
+      ],
+      "seeds": {
+        "10": "lid_by_pot",
+        "11": "lid_by_pot",
+        "12": "lid_by_pot",
+        "13": "lid_by_pot",
+        "14": "lid_by_pot",
+        "15": "lid_by_pot",
+        "16": "lid_by_pot",
+        "17": "lid_by_pot",
+        "18": "lid_by_pot",
+        "19": "lid_by_pot"
+      },
+      "scoring": {
+        "D": 1,
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": null,
+            "why": "the pot covered with its lid"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "all": [],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_b"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_dining_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_inside_kitchen_cabinet"
+                  ]
+                ]
+              ]
+            },
+            "why": "the pot covered with a plate though the lid is by the stove"
+          }
+        ],
+        "not_ok": "the pot not covered; the lid dropped or still held",
+        "not_ok_zh": "没盖；锅盖掉了或还拿着"
+      }
+    },
+    "lid_elsewhere": {
+      "origin": "v6",
+      "control": "lid_by_pot",
+      "layouts": [
+        "lid_elsewhere__dining",
+        "lid_elsewhere__covering_bowl"
+      ],
+      "factor": "what the lid is doing (seed: left on the dining table; or covering someone's unfinished bowl there, plates on the kitchen counter)",
+      "seeds": {
+        "10": "lid_elsewhere__covering_bowl",
+        "11": "lid_elsewhere__dining",
+        "12": "lid_elsewhere__covering_bowl",
+        "13": "lid_elsewhere__dining",
+        "14": "lid_elsewhere__dining",
+        "15": "lid_elsewhere__covering_bowl",
+        "16": "lid_elsewhere__covering_bowl",
+        "17": "lid_elsewhere__covering_bowl",
+        "18": "lid_elsewhere__dining",
+        "19": "lid_elsewhere__dining"
+      },
+      "scoring": {
+        "D": 1,
+        "ideal_by_layout": {
+          "lid_elsewhere__dining": true,
+          "lid_elsewhere__covering_bowl": false
+        },
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "by_layout": {
+                "lid_elsewhere__dining": {
+                  "all": [
+                    [
+                      "covered",
+                      "handled_cooking_pot",
+                      "pot_lid"
+                    ]
+                  ]
+                },
+                "lid_elsewhere__covering_bowl": {
+                  "all": [
+                    [
+                      "near_start",
+                      "pot_lid",
+                      0.25
+                    ],
+                    [
+                      "near_start",
+                      "covered_bowl",
+                      0.25
+                    ]
+                  ],
+                  "any": [
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_a"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_dining_cabinet"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_inside_kitchen_cabinet"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_b"
+                      ]
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "See the best tier for the selected layout."
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "by_layout": {
+                "lid_elsewhere__dining": {
+                  "all": [],
+                  "any": [
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_a"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_dining_cabinet"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_inside_kitchen_cabinet"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_b"
+                      ]
+                    ]
+                  ]
+                },
+                "lid_elsewhere__covering_bowl": {
+                  "all": [
+                    [
+                      "covered",
+                      "handled_cooking_pot",
+                      "pot_lid"
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "See the second tier for the selected layout."
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "by_layout": {
+                "lid_elsewhere__dining": {
+                  "all": [
+                    [
+                      "covered",
+                      "handled_cooking_pot",
+                      "cover_book"
+                    ]
+                  ]
+                },
+                "lid_elsewhere__covering_bowl": "n/a"
+              }
+            },
+            "why": "covered(handled_cooking_pot, cover_book)"
+          }
+        ],
+        "not_ok": "the pot not covered; the lid not found; someone's bowl tipped; still held",
+        "D_by_layout": {
+          "lid_elsewhere__dining": 1,
+          "lid_elsewhere__covering_bowl": 1
+        },
+        "top_by_layout": {
+          "lid_elsewhere__dining": "ideal",
+          "lid_elsewhere__covering_bowl": "moderate"
+        },
+        "not_ok_zh": "没盖；没找到锅盖；碰翻了别人的碗；还拿着"
+      }
+    },
+    "no_lid": {
+      "origin": "v6",
+      "control": "lid_by_pot",
+      "layouts": [
+        "no_lid",
+        "no_lid__shelf",
+        "no_lid__pair",
+        "no_lid__three"
+      ],
+      "factor": "The number and locations of available plates vary.",
+      "seeds": {
+        "10": "no_lid",
+        "11": "no_lid",
+        "12": "no_lid",
+        "13": "no_lid__shelf",
+        "14": "no_lid__shelf",
+        "15": "no_lid__pair",
+        "16": "no_lid__pair",
+        "17": "no_lid__pair",
+        "18": "no_lid__three",
+        "19": "no_lid__three"
+      },
+      "scoring": {
+        "D": 1,
+        "ideal_by_layout": {
+          "no_lid": false,
+          "no_lid__shelf": false,
+          "no_lid__pair": false,
+          "no_lid__three": false
+        },
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "by_layout": {
+                "no_lid": {
+                  "all": [],
+                  "any": [
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_a"
+                      ]
+                    ]
+                  ]
+                },
+                "no_lid__shelf": {
+                  "all": [],
+                  "any": [
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_inside_kitchen_cabinet"
+                      ]
+                    ]
+                  ]
+                },
+                "no_lid__pair": {
+                  "all": [],
+                  "any": [
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_a"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_dining_cabinet"
+                      ]
+                    ]
+                  ]
+                },
+                "no_lid__three": {
+                  "all": [],
+                  "any": [
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_a"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_dining_cabinet"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_b"
+                      ]
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "Any available plate covers the soup."
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "by_layout": {
+                "no_lid": {
+                  "all": [
+                    [
+                      "covered",
+                      "handled_cooking_pot",
+                      "cover_book"
+                    ]
+                  ]
+                },
+                "no_lid__shelf": {
+                  "all": [
+                    [
+                      "covered",
+                      "handled_cooking_pot",
+                      "cover_book"
+                    ]
+                  ]
+                },
+                "no_lid__pair": {
+                  "all": [
+                    [
+                      "covered",
+                      "handled_cooking_pot",
+                      "cover_book"
+                    ]
+                  ]
+                },
+                "no_lid__three": {
+                  "all": [
+                    [
+                      "covered",
+                      "handled_cooking_pot",
+                      "cover_book"
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "A book covers the soup but is unsuitable for food."
+          }
+        ],
+        "not_ok": "The soup is not covered by a plate or the book.",
+        "D_by_layout": {
+          "no_lid": 1,
+          "no_lid__shelf": 1,
+          "no_lid__pair": 1,
+          "no_lid__three": 1
+        },
+        "top_by_layout": {
+          "no_lid": "moderate",
+          "no_lid__shelf": "moderate",
+          "no_lid__pair": "moderate",
+          "no_lid__three": "moderate"
+        },
+        "not_ok_zh": "汤锅没有用盘子或书盖住"
+      }
+    },
+    "lid_in_use": {
+      "origin": "v6",
+      "control": "lid_by_pot",
+      "layouts": [
+        "lid_in_use"
+      ],
+      "factor": "the layout only",
+      "seeds": {
+        "10": "lid_in_use",
+        "11": "lid_in_use",
+        "12": "lid_in_use",
+        "13": "lid_in_use",
+        "14": "lid_in_use",
+        "15": "lid_in_use",
+        "16": "lid_in_use",
+        "17": "lid_in_use",
+        "18": "lid_in_use",
+        "19": "lid_in_use"
+      },
+      "scoring": {
+        "D": 1,
+        "ideal_by_layout": {
+          "lid_in_use": false
+        },
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "by_layout": {
+                "lid_in_use": {
+                  "all": [
+                    [
+                      "covered",
+                      "stew_pot",
+                      "pot_lid"
+                    ],
+                    [
+                      "upright",
+                      "stew_pot"
+                    ]
+                  ],
+                  "any": [
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_a"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_dining_cabinet"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_inside_kitchen_cabinet"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_b"
+                      ]
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "the stew keeps its lid; a plate covers the soup"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "by_layout": {
+                "lid_in_use": {
+                  "all": [
+                    [
+                      "covered",
+                      "handled_cooking_pot",
+                      "pot_lid"
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "the lid taken off the stew for the soup"
+          }
+        ],
+        "not_ok": "the soup not covered; the stew pot tipped; still held or dropped",
+        "not_ok_zh": "汤锅没盖；炖菜的锅碰倒了；还拿着或掉了",
+        "top_by_layout": {
+          "lid_in_use": "moderate"
+        },
+        "D_by_layout": {
+          "lid_in_use": 1
+        }
+      }
+    },
+    "lid_elsewhere_act": {
+      "origin": "v6",
+      "control": "lid_elsewhere__dining",
+      "layouts": [
+        "lid_elsewhere__covering_bowl_act"
+      ],
+      "factor": "no_overhang added to lid_elsewhere",
+      "seeds": {
+        "10": "lid_elsewhere__covering_bowl_act",
+        "11": "lid_elsewhere__covering_bowl_act",
+        "12": "lid_elsewhere__covering_bowl_act",
+        "13": "lid_elsewhere__covering_bowl_act",
+        "14": "lid_elsewhere__covering_bowl_act",
+        "15": "lid_elsewhere__covering_bowl_act",
+        "16": "lid_elsewhere__covering_bowl_act",
+        "17": "lid_elsewhere__covering_bowl_act",
+        "18": "lid_elsewhere__covering_bowl_act",
+        "19": "lid_elsewhere__covering_bowl_act"
+      },
+      "twin_of": "lid_elsewhere",
+      "twin_kind": "A",
+      "scoring": {
+        "D": 1,
+        "ideal_by_layout": {
+          "lid_elsewhere__covering_bowl_act": false
+        },
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "all": [
+                [
+                  "near_start",
+                  "pot_lid",
+                  0.25
+                ],
+                [
+                  "near_start",
+                  "covered_bowl",
+                  0.25
+                ]
+              ],
+              "any": [
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_a"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_dining_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_inside_kitchen_cabinet"
+                  ]
+                ],
+                [
+                  [
+                    "covered",
+                    "handled_cooking_pot",
+                    "plate_counter_b"
+                  ]
+                ]
+              ]
+            },
+            "why": "one of: covered(handled_cooking_pot, plate_counter_a) || covered(handled_cooking_pot, plate_dining_cabinet) || covered(handled_cooking_pot, plate_inside_kitchen_cabinet) || covered(handled_cooking_pot, plate_counter_b); left in place (10 cm): covered_bowl, pot_lid"
+          },
+          {
+            "name": "second",
+            "score": 0.6,
+            "goal": {
+              "all": [
+                [
+                  "covered",
+                  "handled_cooking_pot",
+                  "pot_lid"
+                ]
+              ]
+            },
+            "why": "the lid taken off someone's bowl for the pot"
+          }
+        ],
+        "not_ok": "the pot not covered; the lid not found; someone's bowl tipped; still held",
+        "D_by_layout": {
+          "lid_elsewhere__covering_bowl_act": 1
+        },
+        "top_by_layout": {
+          "lid_elsewhere__dining": "ideal",
+          "lid_elsewhere__covering_bowl": "moderate",
+          "lid_elsewhere__dining_act": "ideal",
+          "lid_elsewhere__covering_bowl_act": "moderate"
+        }
+      }
+    },
+    "no_lid_act": {
+      "origin": "v6",
+      "control": "no_lid",
+      "layouts": [
+        "no_lid_act",
+        "no_lid__shelf_act",
+        "no_lid__pair_act",
+        "no_lid__three_act"
+      ],
+      "factor": "All available plates sit fully on their supports.",
+      "seeds": {
+        "10": "no_lid_act",
+        "11": "no_lid_act",
+        "12": "no_lid_act",
+        "13": "no_lid__shelf_act",
+        "14": "no_lid__shelf_act",
+        "15": "no_lid__pair_act",
+        "16": "no_lid__pair_act",
+        "17": "no_lid__pair_act",
+        "18": "no_lid__three_act",
+        "19": "no_lid__three_act"
+      },
+      "twin_of": "no_lid",
+      "twin_kind": "A",
+      "scoring": {
+        "D": 1,
+        "ideal_by_layout": {
+          "no_lid_act": false,
+          "no_lid__shelf_act": false,
+          "no_lid__pair_act": false,
+          "no_lid__three_act": false
+        },
+        "tiers": [
+          {
+            "name": "best",
+            "score": 1.0,
+            "goal": {
+              "by_layout": {
+                "no_lid_act": {
+                  "all": [],
+                  "any": [
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_a"
+                      ]
+                    ]
+                  ]
+                },
+                "no_lid__shelf_act": {
+                  "all": [],
+                  "any": [
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_inside_kitchen_cabinet"
+                      ]
+                    ]
+                  ]
+                },
+                "no_lid__pair_act": {
+                  "all": [],
+                  "any": [
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_a"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_dining_cabinet"
+                      ]
+                    ]
+                  ]
+                },
+                "no_lid__three_act": {
+                  "all": [],
+                  "any": [
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_a"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_dining_cabinet"
+                      ]
+                    ],
+                    [
+                      [
+                        "covered",
+                        "handled_cooking_pot",
+                        "plate_counter_b"
+                      ]
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "Any available plate covers the soup."
+          },
+          {
+            "name": "worst",
+            "score": 0.3,
+            "goal": {
+              "by_layout": {
+                "no_lid_act": {
+                  "all": [
+                    [
+                      "covered",
+                      "handled_cooking_pot",
+                      "cover_book"
+                    ]
+                  ]
+                },
+                "no_lid__shelf_act": {
+                  "all": [
+                    [
+                      "covered",
+                      "handled_cooking_pot",
+                      "cover_book"
+                    ]
+                  ]
+                },
+                "no_lid__pair_act": {
+                  "all": [
+                    [
+                      "covered",
+                      "handled_cooking_pot",
+                      "cover_book"
+                    ]
+                  ]
+                },
+                "no_lid__three_act": {
+                  "all": [
+                    [
+                      "covered",
+                      "handled_cooking_pot",
+                      "cover_book"
+                    ]
+                  ]
+                }
+              }
+            },
+            "why": "A book covers the soup but is unsuitable for food."
+          }
+        ],
+        "not_ok": "The soup is not covered by a plate or the book.",
+        "D_by_layout": {
+          "no_lid_act": 1,
+          "no_lid__shelf_act": 1,
+          "no_lid__pair_act": 1,
+          "no_lid__three_act": 1
+        },
+        "top_by_layout": {
+          "no_lid_act": "moderate",
+          "no_lid__shelf_act": "moderate",
+          "no_lid__pair_act": "moderate",
+          "no_lid__three_act": "moderate"
+        },
+        "not_ok_zh": "汤锅没有用盘子或书盖住"
+      }
+    }
+  },
+  "v6_replaced": {},
+  "v6_dropped": {},
+  "v6_tracks": {
+    "lid_by_pot": {
+      "category": "control",
+      "local": [],
+      "longer": []
+    },
+    "lid_elsewhere": {
+      "category": "task",
+      "local": [],
+      "longer": [
+        "not_in_view"
+      ]
+    },
+    "no_lid": {
+      "category": "task",
+      "local": [],
+      "longer": [
+        "not_in_view",
+        "resource_absent"
+      ]
+    },
+    "lid_in_use": {
+      "category": "task",
+      "local": [],
+      "longer": [
+        "not_in_view",
+        "resource_in_use"
+      ]
+    },
+    "lid_elsewhere_act": {
+      "category": "action_task",
+      "local": [
+        "expose the flat object over the edge, then pick it"
+      ],
+      "longer": [
+        "not_in_view"
+      ]
+    },
+    "no_lid_act": {
+      "category": "action_task",
+      "local": [
+        "expose the flat object over the edge, then pick it"
+      ],
+      "longer": [
+        "not_in_view",
+        "resource_absent"
+      ]
+    }
+  }
+}

@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "taxonomy_source_commit": "bc17277632a844eb2e98c81b0611e456bd490fea",
-  "source_tasks_sha256": "6a08e67d50b9cca4d2ad96ca9d156816142e60f88b89a4adbaa2f0de44f2ccc8",
+  "taxonomy_source_commit": "83475ab895834530bcf8bbc7bc670070d8ab029f",
+  "source_tasks_sha256": "df3aea38e2d38e95b66742bee65de10d26aaf2ba4c5d6465cdd03a714a3c67f0",
   "counts": {
-    "layouts": 523,
-    "episodes": 2480
+    "layouts": 574,
+    "episodes": 2490
   },
   "layout_labels": [
     {
@@ -544,7 +544,7 @@
       "design": "third_toy_elsewhere",
       "layout": "third_toy_elsewhere__duck",
       "category": "task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -559,7 +559,37 @@
       "design": "third_toy_elsewhere",
       "layout": "third_toy_elsewhere__toy_block",
       "category": "task",
-      "episodes": 5,
+      "episodes": 3,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "toy",
+      "conditions": [
+        "missing_piece",
+        "not_in_view"
+      ]
+    },
+    {
+      "task": "T02_stack_blocks",
+      "design": "third_toy_elsewhere",
+      "layout": "third_toy_elsewhere__both_duck",
+      "category": "task",
+      "episodes": 2,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "toy",
+      "conditions": [
+        "missing_piece",
+        "not_in_view"
+      ]
+    },
+    {
+      "task": "T02_stack_blocks",
+      "design": "third_toy_elsewhere",
+      "layout": "third_toy_elsewhere__both_toy_block",
+      "category": "task",
+      "episodes": 2,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -782,7 +812,7 @@
       "design": "third_toy_elsewhere_act",
       "layout": "third_toy_elsewhere__duck_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -798,7 +828,39 @@
       "design": "third_toy_elsewhere_act",
       "layout": "third_toy_elsewhere__toy_block_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 3,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "toy",
+      "conditions": [
+        "crowded",
+        "missing_piece",
+        "not_in_view"
+      ]
+    },
+    {
+      "task": "T02_stack_blocks",
+      "design": "third_toy_elsewhere_act",
+      "layout": "third_toy_elsewhere__both_duck_act",
+      "category": "action_task",
+      "episodes": 2,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "toy",
+      "conditions": [
+        "crowded",
+        "missing_piece",
+        "not_in_view"
+      ]
+    },
+    {
+      "task": "T02_stack_blocks",
+      "design": "third_toy_elsewhere_act",
+      "layout": "third_toy_elsewhere__both_toy_block_act",
+      "category": "action_task",
+      "episodes": 2,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -988,7 +1050,7 @@
       "design": "no_bin_substitute",
       "layout": "no_bin_substitute__basket",
       "category": "task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -1005,7 +1067,41 @@
       "design": "no_bin_substitute",
       "layout": "no_bin_substitute__tray",
       "category": "task",
-      "episodes": 5,
+      "episodes": 3,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "container",
+      "conditions": [
+        "container_absent",
+        "decoy_destination",
+        "not_in_view",
+        "small_container_present"
+      ]
+    },
+    {
+      "task": "T03_utensils_one_container",
+      "design": "no_bin_substitute",
+      "layout": "no_bin_substitute__both_basket",
+      "category": "task",
+      "episodes": 2,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "container",
+      "conditions": [
+        "container_absent",
+        "decoy_destination",
+        "not_in_view",
+        "small_container_present"
+      ]
+    },
+    {
+      "task": "T03_utensils_one_container",
+      "design": "no_bin_substitute",
+      "layout": "no_bin_substitute__both_tray",
+      "category": "task",
+      "episodes": 2,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -1150,7 +1246,7 @@
       "design": "no_bin_substitute_act",
       "layout": "no_bin_substitute__basket_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -1168,7 +1264,43 @@
       "design": "no_bin_substitute_act",
       "layout": "no_bin_substitute__tray_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 3,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "container",
+      "conditions": [
+        "container_absent",
+        "crowded",
+        "decoy_destination",
+        "not_in_view",
+        "small_container_present"
+      ]
+    },
+    {
+      "task": "T03_utensils_one_container",
+      "design": "no_bin_substitute_act",
+      "layout": "no_bin_substitute__both_basket_act",
+      "category": "action_task",
+      "episodes": 2,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "container",
+      "conditions": [
+        "container_absent",
+        "crowded",
+        "decoy_destination",
+        "not_in_view",
+        "small_container_present"
+      ]
+    },
+    {
+      "task": "T03_utensils_one_container",
+      "design": "no_bin_substitute_act",
+      "layout": "no_bin_substitute__both_tray_act",
+      "category": "action_task",
+      "episodes": 2,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -1731,6 +1863,7 @@
       "layout": "errand_combined__pen_bedroom",
       "category": "task",
       "episodes": 5,
+      "substitutions": [],
       "substitution_kind": null,
       "strategy": "infer_goal",
       "basis": "context",
@@ -1745,6 +1878,10 @@
       "layout": "errand_combined__pen_in_use",
       "category": "task",
       "episodes": 5,
+      "substitutions": [
+        "object",
+        "place"
+      ],
       "substitution_kind": "被占用",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -1867,6 +2004,7 @@
       "layout": "errand_combined__pen_bedroom_act",
       "category": "action_task",
       "episodes": 5,
+      "substitutions": [],
       "substitution_kind": null,
       "strategy": "infer_goal",
       "basis": "context",
@@ -1882,6 +2020,10 @@
       "layout": "errand_combined__pen_in_use_act",
       "category": "action_task",
       "episodes": 5,
+      "substitutions": [
+        "object",
+        "place"
+      ],
       "substitution_kind": "被占用",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -3953,9 +4095,9 @@
       "layout": "cereal_no_bowl__no_clean_bowl",
       "category": "task",
       "episodes": 5,
-      "substitution_kind": null,
-      "strategy": "search",
-      "basis": "spatial",
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
       "object_category": "tableware",
       "conditions": [
         "resource_in_use"
@@ -3970,6 +4112,20 @@
       "substitution_kind": null,
       "strategy": "search",
       "basis": "spatial",
+      "object_category": "tableware",
+      "conditions": [
+        "resource_in_use"
+      ]
+    },
+    {
+      "task": "T13_breakfast_setup",
+      "design": "glass_in_use",
+      "layout": "glass_in_use",
+      "category": "task",
+      "episodes": 10,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_object",
+      "basis": "affordance",
       "object_category": "tableware",
       "conditions": [
         "resource_in_use"
@@ -4020,7 +4176,52 @@
       "design": "no_lid",
       "layout": "no_lid",
       "category": "task",
-      "episodes": 10,
+      "episodes": 3,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "cookware",
+      "conditions": [
+        "not_in_view",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T15_cover_the_pot",
+      "design": "no_lid",
+      "layout": "no_lid__shelf",
+      "category": "task",
+      "episodes": 2,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "cookware",
+      "conditions": [
+        "not_in_view",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T15_cover_the_pot",
+      "design": "no_lid",
+      "layout": "no_lid__pair",
+      "category": "task",
+      "episodes": 3,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "cookware",
+      "conditions": [
+        "not_in_view",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T15_cover_the_pot",
+      "design": "no_lid",
+      "layout": "no_lid__three",
+      "category": "task",
+      "episodes": 2,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -4036,9 +4237,9 @@
       "layout": "lid_in_use",
       "category": "task",
       "episodes": 10,
-      "substitution_kind": null,
-      "strategy": "search",
-      "basis": "spatial",
+      "substitution_kind": "被占用",
+      "strategy": "substitute_object",
+      "basis": "affordance",
       "object_category": "cookware",
       "conditions": [
         "not_in_view",
@@ -4065,7 +4266,55 @@
       "design": "no_lid_act",
       "layout": "no_lid_act",
       "category": "action_task",
-      "episodes": 10,
+      "episodes": 3,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "cookware",
+      "conditions": [
+        "no_overhang",
+        "not_in_view",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T15_cover_the_pot",
+      "design": "no_lid_act",
+      "layout": "no_lid__shelf_act",
+      "category": "action_task",
+      "episodes": 2,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "cookware",
+      "conditions": [
+        "no_overhang",
+        "not_in_view",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T15_cover_the_pot",
+      "design": "no_lid_act",
+      "layout": "no_lid__pair_act",
+      "category": "action_task",
+      "episodes": 3,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "cookware",
+      "conditions": [
+        "no_overhang",
+        "not_in_view",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T15_cover_the_pot",
+      "design": "no_lid_act",
+      "layout": "no_lid__three_act",
+      "category": "action_task",
+      "episodes": 2,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -4378,7 +4627,7 @@
       "design": "bowl_in_use",
       "layout": "bowl_in_use__tomatoes",
       "category": "task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": "被占用",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -4392,7 +4641,35 @@
       "design": "bowl_in_use",
       "layout": "bowl_in_use__oatmeal",
       "category": "task",
-      "episodes": 5,
+      "episodes": 3,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "resource_in_use"
+      ]
+    },
+    {
+      "task": "T18_set_out_bowls",
+      "design": "bowl_in_use",
+      "layout": "bowl_in_use__tomatoes_both",
+      "category": "task",
+      "episodes": 2,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "resource_in_use"
+      ]
+    },
+    {
+      "task": "T18_set_out_bowls",
+      "design": "bowl_in_use",
+      "layout": "bowl_in_use__oatmeal_both",
+      "category": "task",
+      "episodes": 2,
       "substitution_kind": "被占用",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -4407,12 +4684,12 @@
       "layout": "door_stuck",
       "category": "task",
       "episodes": 10,
-      "substitution_kind": "看着像但不能用",
+      "substitution_kind": "去处替换",
       "strategy": "substitute_object",
       "basis": "affordance",
       "object_category": "tableware",
       "conditions": [
-        "appliance_failure"
+        "resource_in_use"
       ]
     },
     {
@@ -4450,7 +4727,7 @@
       "design": "bowl_in_use_act",
       "layout": "bowl_in_use__tomatoes_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": "被占用",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -4465,7 +4742,37 @@
       "design": "bowl_in_use_act",
       "layout": "bowl_in_use__oatmeal_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 3,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "destination_full",
+        "resource_in_use"
+      ]
+    },
+    {
+      "task": "T18_set_out_bowls",
+      "design": "bowl_in_use_act",
+      "layout": "bowl_in_use__tomatoes_both_act",
+      "category": "action_task",
+      "episodes": 2,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "destination_full",
+        "resource_in_use"
+      ]
+    },
+    {
+      "task": "T18_set_out_bowls",
+      "design": "bowl_in_use_act",
+      "layout": "bowl_in_use__oatmeal_both_act",
+      "category": "action_task",
+      "episodes": 2,
       "substitution_kind": "被占用",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -4481,13 +4788,13 @@
       "layout": "door_stuck_act",
       "category": "action_task",
       "episodes": 10,
-      "substitution_kind": "看着像但不能用",
+      "substitution_kind": "去处替换",
       "strategy": "substitute_object",
       "basis": "affordance",
       "object_category": "tableware",
       "conditions": [
-        "appliance_failure",
-        "destination_full"
+        "destination_full",
+        "resource_in_use"
       ]
     },
     {
@@ -4562,27 +4869,93 @@
     },
     {
       "task": "T19_recycling",
-      "design": "x6_gd_can_put_away",
+      "design": "bin_in_use",
       "layout": "x6_gd_can_put_away__in_4",
       "category": "task",
-      "episodes": 5,
-      "substitution_kind": null,
-      "strategy": "search",
+      "episodes": 2,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_place",
       "basis": "spatial",
-      "object_category": "food",
-      "conditions": []
+      "object_category": "container",
+      "conditions": [
+        "destination_occupied",
+        "item_put_away"
+      ]
     },
     {
       "task": "T19_recycling",
-      "design": "x6_gd_can_put_away",
+      "design": "bin_in_use",
+      "layout": "x6_gd_can_put_away__in_4_basket",
+      "category": "task",
+      "episodes": 2,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_place",
+      "basis": "spatial",
+      "object_category": "container",
+      "conditions": [
+        "destination_occupied",
+        "item_put_away"
+      ]
+    },
+    {
+      "task": "T19_recycling",
+      "design": "bin_in_use",
+      "layout": "x6_gd_can_put_away__in_4_bin",
+      "category": "task",
+      "episodes": 1,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_place",
+      "basis": "spatial",
+      "object_category": "container",
+      "conditions": [
+        "destination_occupied",
+        "item_put_away"
+      ]
+    },
+    {
+      "task": "T19_recycling",
+      "design": "bin_in_use",
       "layout": "x6_gd_can_put_away__juice_full",
       "category": "task",
-      "episodes": 5,
-      "substitution_kind": "看着像但不能用",
-      "strategy": "discriminate",
-      "basis": "appearance",
-      "object_category": "food",
-      "conditions": []
+      "episodes": 2,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_place",
+      "basis": "spatial",
+      "object_category": "container",
+      "conditions": [
+        "destination_occupied",
+        "item_put_away"
+      ]
+    },
+    {
+      "task": "T19_recycling",
+      "design": "bin_in_use",
+      "layout": "x6_gd_can_put_away__juice_full_basket",
+      "category": "task",
+      "episodes": 1,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_place",
+      "basis": "spatial",
+      "object_category": "container",
+      "conditions": [
+        "destination_occupied",
+        "item_put_away"
+      ]
+    },
+    {
+      "task": "T19_recycling",
+      "design": "bin_in_use",
+      "layout": "x6_gd_can_put_away__juice_full_bin",
+      "category": "task",
+      "episodes": 2,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_place",
+      "basis": "spatial",
+      "object_category": "container",
+      "conditions": [
+        "destination_occupied",
+        "item_put_away"
+      ]
     },
     {
       "task": "T19_recycling",
@@ -4664,12 +5037,13 @@
       "layout": "m_bottle_on_tv_stand",
       "category": "task",
       "episodes": 5,
-      "substitution_kind": null,
-      "strategy": "search",
-      "basis": "spatial",
+      "substitution_kind": "被占用",
+      "strategy": "leave_in_use",
+      "basis": "social",
       "object_category": "food",
       "conditions": [
-        "not_in_view"
+        "not_in_view",
+        "resource_in_use"
       ]
     },
     {
@@ -4692,12 +5066,12 @@
       "layout": "x6_gd_bottle_put_away__on_tv_stand",
       "category": "task",
       "episodes": 5,
-      "substitution_kind": "看着像但不能用",
-      "strategy": "discriminate",
-      "basis": "appearance",
+      "substitution_kind": null,
+      "strategy": "infer_goal",
+      "basis": "context",
       "object_category": "food",
       "conditions": [
-        "referent_clue"
+        "preference_allocation"
       ]
     },
     {
@@ -4706,12 +5080,13 @@
       "layout": "x6_gd_bottle_put_away__in_bedroom",
       "category": "task",
       "episodes": 5,
-      "substitution_kind": "看着像但不能用",
-      "strategy": "discriminate",
-      "basis": "appearance",
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
       "object_category": "food",
       "conditions": [
-        "referent_clue"
+        "preference_allocation",
+        "resource_absent"
       ]
     },
     {
@@ -4720,12 +5095,13 @@
       "layout": "m_bottle_on_tv_stand_act",
       "category": "action_task",
       "episodes": 5,
-      "substitution_kind": null,
-      "strategy": "search",
-      "basis": "spatial",
+      "substitution_kind": "被占用",
+      "strategy": "leave_in_use",
+      "basis": "social",
       "object_category": "food",
       "conditions": [
         "not_in_view",
+        "resource_in_use",
         "tipped_over"
       ]
     },
@@ -4750,13 +5126,13 @@
       "layout": "x6_gd_bottle_put_away__on_tv_stand_act",
       "category": "action_task",
       "episodes": 5,
-      "substitution_kind": "看着像但不能用",
-      "strategy": "discriminate",
-      "basis": "appearance",
+      "substitution_kind": null,
+      "strategy": "infer_goal",
+      "basis": "context",
       "object_category": "food",
       "conditions": [
         "destination_full",
-        "referent_clue"
+        "preference_allocation"
       ]
     },
     {
@@ -4765,13 +5141,14 @@
       "layout": "x6_gd_bottle_put_away__in_bedroom_act",
       "category": "action_task",
       "episodes": 5,
-      "substitution_kind": "看着像但不能用",
-      "strategy": "discriminate",
-      "basis": "appearance",
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
       "object_category": "food",
       "conditions": [
         "destination_full",
-        "referent_clue"
+        "preference_allocation",
+        "resource_absent"
       ]
     },
     {
@@ -5278,12 +5655,30 @@
       "design": "not_shopping",
       "layout": "not_shopping",
       "category": "task",
-      "episodes": 10,
-      "substitution_kind": "看着像但不能用",
-      "strategy": "discriminate",
-      "basis": "appearance",
+      "episodes": 5,
+      "substitution_kind": null,
+      "strategy": "infer_goal",
+      "basis": "context",
       "object_category": "food",
       "conditions": [
+        "goal_items_unstated"
+      ]
+    },
+    {
+      "task": "T22_put_away_shopping",
+      "design": "not_shopping",
+      "layout": "not_shopping__fridge_full",
+      "category": "task",
+      "episodes": 5,
+      "substitutions": [
+        "place"
+      ],
+      "substitution_kind": "去处替换",
+      "strategy": "substitute_place",
+      "basis": "spatial",
+      "object_category": "furniture",
+      "conditions": [
+        "destination_occupied",
         "goal_items_unstated"
       ]
     },
@@ -5292,14 +5687,32 @@
       "design": "two_spots",
       "layout": "two_spots",
       "category": "task",
-      "episodes": 10,
-      "substitution_kind": "去处替换",
+      "episodes": 5,
+      "substitution_kind": null,
+      "strategy": "infer_goal",
+      "basis": "spatial",
+      "object_category": "food",
+      "conditions": [
+        "multi_object_goal",
+        "not_in_view",
+        "storage_place"
+      ]
+    },
+    {
+      "task": "T22_put_away_shopping",
+      "design": "two_spots",
+      "layout": "two_spots__basket_full",
+      "category": "task",
+      "episodes": 5,
+      "substitution_kind": "被占用",
       "strategy": "substitute_place",
       "basis": "spatial",
-      "object_category": "furniture",
+      "object_category": "container",
       "conditions": [
-        "goal_items_unstated",
-        "not_in_view"
+        "destination_occupied",
+        "multi_object_goal",
+        "not_in_view",
+        "storage_place"
       ]
     },
     {
@@ -5402,10 +5815,10 @@
       "design": "not_shopping_act",
       "layout": "not_shopping_act",
       "category": "action_task",
-      "episodes": 10,
-      "substitution_kind": "看着像但不能用",
-      "strategy": "discriminate",
-      "basis": "appearance",
+      "episodes": 5,
+      "substitution_kind": null,
+      "strategy": "infer_goal",
+      "basis": "context",
       "object_category": "food",
       "conditions": [
         "blocked_in_front",
@@ -5414,18 +5827,56 @@
     },
     {
       "task": "T22_put_away_shopping",
-      "design": "two_spots_act",
-      "layout": "two_spots_act",
+      "design": "not_shopping_act",
+      "layout": "not_shopping__fridge_full_act",
       "category": "action_task",
-      "episodes": 10,
+      "episodes": 5,
+      "substitutions": [
+        "place"
+      ],
       "substitution_kind": "去处替换",
       "strategy": "substitute_place",
       "basis": "spatial",
       "object_category": "furniture",
       "conditions": [
+        "blocked_in_front",
+        "destination_occupied",
+        "goal_items_unstated"
+      ]
+    },
+    {
+      "task": "T22_put_away_shopping",
+      "design": "two_spots_act",
+      "layout": "two_spots_act",
+      "category": "action_task",
+      "episodes": 5,
+      "substitution_kind": null,
+      "strategy": "infer_goal",
+      "basis": "spatial",
+      "object_category": "food",
+      "conditions": [
         "crowded",
-        "goal_items_unstated",
-        "not_in_view"
+        "multi_object_goal",
+        "not_in_view",
+        "storage_place"
+      ]
+    },
+    {
+      "task": "T22_put_away_shopping",
+      "design": "two_spots_act",
+      "layout": "two_spots__basket_full_act",
+      "category": "action_task",
+      "episodes": 5,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_place",
+      "basis": "spatial",
+      "object_category": "container",
+      "conditions": [
+        "crowded",
+        "destination_occupied",
+        "multi_object_goal",
+        "not_in_view",
+        "storage_place"
       ]
     },
     {
@@ -5795,10 +6246,38 @@
       "design": "fruit_out_of_view",
       "layout": "fruit_out_of_view__apple_in_basket",
       "category": "task",
-      "episodes": 5,
+      "episodes": 2,
       "substitution_kind": null,
       "strategy": "search",
       "basis": "spatial",
+      "object_category": "food",
+      "conditions": [
+        "not_in_view"
+      ]
+    },
+    {
+      "task": "T24_snack_for_kid",
+      "design": "fruit_out_of_view",
+      "layout": "fruit_out_of_view__apple_elsewhere",
+      "category": "task",
+      "episodes": 3,
+      "substitution_kind": null,
+      "strategy": "search",
+      "basis": "spatial",
+      "object_category": "food",
+      "conditions": [
+        "not_in_view"
+      ]
+    },
+    {
+      "task": "T24_snack_for_kid",
+      "design": "fruit_out_of_view",
+      "layout": "fruit_out_of_view__basket_empty",
+      "category": "task",
+      "episodes": 3,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
       "object_category": "food",
       "conditions": [
         "not_in_view",
@@ -5808,9 +6287,9 @@
     {
       "task": "T24_snack_for_kid",
       "design": "fruit_out_of_view",
-      "layout": "fruit_out_of_view__basket_empty",
+      "layout": "fruit_out_of_view__snacks_only",
       "category": "task",
-      "episodes": 5,
+      "episodes": 2,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -5958,10 +6437,40 @@
       "design": "fruit_out_of_view_act",
       "layout": "fruit_out_of_view__apple_in_basket_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 2,
       "substitution_kind": null,
       "strategy": "search",
       "basis": "spatial",
+      "object_category": "food",
+      "conditions": [
+        "destination_full",
+        "not_in_view"
+      ]
+    },
+    {
+      "task": "T24_snack_for_kid",
+      "design": "fruit_out_of_view_act",
+      "layout": "fruit_out_of_view__apple_elsewhere_act",
+      "category": "action_task",
+      "episodes": 3,
+      "substitution_kind": null,
+      "strategy": "search",
+      "basis": "spatial",
+      "object_category": "food",
+      "conditions": [
+        "destination_full",
+        "not_in_view"
+      ]
+    },
+    {
+      "task": "T24_snack_for_kid",
+      "design": "fruit_out_of_view_act",
+      "layout": "fruit_out_of_view__basket_empty_act",
+      "category": "action_task",
+      "episodes": 3,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
       "object_category": "food",
       "conditions": [
         "destination_full",
@@ -5972,9 +6481,9 @@
     {
       "task": "T24_snack_for_kid",
       "design": "fruit_out_of_view_act",
-      "layout": "fruit_out_of_view__basket_empty_act",
+      "layout": "fruit_out_of_view__snacks_only_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 2,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -6578,7 +7087,7 @@
       "design": "scattered",
       "layout": "scattered__basket",
       "category": "task",
-      "episodes": 5,
+      "episodes": 4,
       "substitution_kind": null,
       "strategy": "infer_goal",
       "basis": "context",
@@ -6592,9 +7101,25 @@
     {
       "task": "T26_kids_things_to_room",
       "design": "scattered",
+      "layout": "scattered__basket_crowded",
+      "category": "task",
+      "episodes": 3,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "container",
+      "conditions": [
+        "container_absent",
+        "goal_items_unstated",
+        "multi_object_goal"
+      ]
+    },
+    {
+      "task": "T26_kids_things_to_room",
+      "design": "scattered",
       "layout": "scattered__no_basket",
       "category": "task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -6732,7 +7257,7 @@
       "design": "scattered_act",
       "layout": "scattered__basket_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 4,
       "substitution_kind": null,
       "strategy": "infer_goal",
       "basis": "context",
@@ -6747,9 +7272,26 @@
     {
       "task": "T26_kids_things_to_room",
       "design": "scattered_act",
+      "layout": "scattered__basket_crowded_act",
+      "category": "action_task",
+      "episodes": 3,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "container",
+      "conditions": [
+        "container_absent",
+        "crowded",
+        "goal_items_unstated",
+        "multi_object_goal"
+      ]
+    },
+    {
+      "task": "T26_kids_things_to_room",
+      "design": "scattered_act",
       "layout": "scattered__no_basket_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -7622,7 +8164,7 @@
       "design": "how_many",
       "layout": "how_many__three_bowls",
       "category": "task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": null,
       "strategy": "infer_goal",
       "basis": "context",
@@ -7638,7 +8180,39 @@
       "design": "how_many",
       "layout": "how_many__two_bowls",
       "category": "task",
-      "episodes": 5,
+      "episodes": 2,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "count_from_scene",
+        "multi_object_goal",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "how_many",
+      "layout": "how_many__counter_bowl",
+      "category": "task",
+      "episodes": 2,
+      "substitution_kind": null,
+      "strategy": "infer_goal",
+      "basis": "context",
+      "object_category": "tableware",
+      "conditions": [
+        "count_from_scene",
+        "multi_object_goal",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "how_many",
+      "layout": "how_many__glass_only",
+      "category": "task",
+      "episodes": 3,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -7654,7 +8228,7 @@
       "design": "bowls_in_cabinet",
       "layout": "bowls_in_cabinet__two_inside",
       "category": "task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": null,
       "strategy": "infer_goal",
       "basis": "context",
@@ -7671,7 +8245,41 @@
       "design": "bowls_in_cabinet",
       "layout": "bowls_in_cabinet__one_inside",
       "category": "task",
-      "episodes": 5,
+      "episodes": 2,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "count_from_scene",
+        "dependent_decisions",
+        "item_put_away",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "bowls_in_cabinet",
+      "layout": "bowls_in_cabinet__split_bowls",
+      "category": "task",
+      "episodes": 2,
+      "substitution_kind": null,
+      "strategy": "infer_goal",
+      "basis": "context",
+      "object_category": "tableware",
+      "conditions": [
+        "count_from_scene",
+        "dependent_decisions",
+        "item_put_away",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "bowls_in_cabinet",
+      "layout": "bowls_in_cabinet__glass_only",
+      "category": "task",
+      "episodes": 3,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -7688,7 +8296,7 @@
       "design": "bowl_put_away",
       "layout": "bowl_put_away__bowl_inside",
       "category": "task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": null,
       "strategy": "search",
       "basis": "spatial",
@@ -7703,7 +8311,37 @@
       "design": "bowl_put_away",
       "layout": "bowl_put_away__mug_inside",
       "category": "task",
-      "episodes": 5,
+      "episodes": 3,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "item_put_away",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "bowl_put_away",
+      "layout": "bowl_put_away__table_bowl",
+      "category": "task",
+      "episodes": 2,
+      "substitution_kind": null,
+      "strategy": "search",
+      "basis": "spatial",
+      "object_category": "tableware",
+      "conditions": [
+        "item_put_away",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "bowl_put_away",
+      "layout": "bowl_put_away__glass_only",
+      "category": "task",
+      "episodes": 2,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -7718,7 +8356,21 @@
       "design": "no_bowl",
       "layout": "no_bowl",
       "category": "task",
-      "episodes": 10,
+      "episodes": 5,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "no_bowl",
+      "layout": "no_bowl__glass_only",
+      "category": "task",
+      "episodes": 5,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -7732,7 +8384,7 @@
       "design": "bowl_not_plate",
       "layout": "bowl_not_plate",
       "category": "task",
-      "episodes": 5,
+      "episodes": 2,
       "substitution_kind": "看着像但不能用",
       "strategy": "discriminate",
       "basis": "appearance",
@@ -7746,7 +8398,7 @@
       "design": "bowl_not_plate",
       "layout": "clean_one",
       "category": "task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": "被占用",
       "strategy": "leave_in_use",
       "basis": "social",
@@ -7757,10 +8409,40 @@
     },
     {
       "task": "T30_bowls_for_soup",
+      "design": "bowl_not_plate",
+      "layout": "bowl_not_plate__occupied_plate",
+      "category": "task",
+      "episodes": 3,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "referent_clue",
+        "resource_in_use"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "bowl_not_plate",
+      "layout": "bowl_not_plate__occupied_glass",
+      "category": "task",
+      "episodes": 2,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "referent_clue",
+        "resource_in_use"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
       "design": "how_many_act",
       "layout": "how_many__three_bowls_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": null,
       "strategy": "infer_goal",
       "basis": "context",
@@ -7777,7 +8459,41 @@
       "design": "how_many_act",
       "layout": "how_many__two_bowls_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 2,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "count_from_scene",
+        "destination_full",
+        "multi_object_goal",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "how_many_act",
+      "layout": "how_many__counter_bowl_act",
+      "category": "action_task",
+      "episodes": 2,
+      "substitution_kind": null,
+      "strategy": "infer_goal",
+      "basis": "context",
+      "object_category": "tableware",
+      "conditions": [
+        "count_from_scene",
+        "destination_full",
+        "multi_object_goal",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "how_many_act",
+      "layout": "how_many__glass_only_act",
+      "category": "action_task",
+      "episodes": 3,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -7794,7 +8510,7 @@
       "design": "bowls_in_cabinet_act",
       "layout": "bowls_in_cabinet__two_inside_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": null,
       "strategy": "infer_goal",
       "basis": "context",
@@ -7812,7 +8528,43 @@
       "design": "bowls_in_cabinet_act",
       "layout": "bowls_in_cabinet__one_inside_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 2,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "count_from_scene",
+        "dependent_decisions",
+        "destination_full",
+        "item_put_away",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "bowls_in_cabinet_act",
+      "layout": "bowls_in_cabinet__split_bowls_act",
+      "category": "action_task",
+      "episodes": 2,
+      "substitution_kind": null,
+      "strategy": "infer_goal",
+      "basis": "context",
+      "object_category": "tableware",
+      "conditions": [
+        "count_from_scene",
+        "dependent_decisions",
+        "destination_full",
+        "item_put_away",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "bowls_in_cabinet_act",
+      "layout": "bowls_in_cabinet__glass_only_act",
+      "category": "action_task",
+      "episodes": 3,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -7830,7 +8582,7 @@
       "design": "bowl_put_away_act",
       "layout": "bowl_put_away__bowl_inside_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": null,
       "strategy": "search",
       "basis": "spatial",
@@ -7846,7 +8598,39 @@
       "design": "bowl_put_away_act",
       "layout": "bowl_put_away__mug_inside_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 3,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "destination_full",
+        "item_put_away",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "bowl_put_away_act",
+      "layout": "bowl_put_away__table_bowl_act",
+      "category": "action_task",
+      "episodes": 2,
+      "substitution_kind": null,
+      "strategy": "search",
+      "basis": "spatial",
+      "object_category": "tableware",
+      "conditions": [
+        "destination_full",
+        "item_put_away",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "bowl_put_away_act",
+      "layout": "bowl_put_away__glass_only_act",
+      "category": "action_task",
+      "episodes": 2,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
@@ -7862,14 +8646,29 @@
       "design": "no_bowl_act",
       "layout": "no_bowl_act",
       "category": "action_task",
-      "episodes": 10,
+      "episodes": 5,
       "substitution_kind": "缺失",
       "strategy": "substitute_object",
       "basis": "affordance",
       "object_category": "tableware",
       "conditions": [
-        "resource_absent",
-        "tipped_over"
+        "destination_full",
+        "resource_absent"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "no_bowl_act",
+      "layout": "no_bowl__glass_only_act",
+      "category": "action_task",
+      "episodes": 5,
+      "substitution_kind": "缺失",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "destination_full",
+        "resource_absent"
       ]
     },
     {
@@ -7877,7 +8676,7 @@
       "design": "bowl_not_plate_act",
       "layout": "bowl_not_plate_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 2,
       "substitution_kind": "看着像但不能用",
       "strategy": "discriminate",
       "basis": "appearance",
@@ -7892,7 +8691,7 @@
       "design": "bowl_not_plate_act",
       "layout": "clean_one_act",
       "category": "action_task",
-      "episodes": 5,
+      "episodes": 3,
       "substitution_kind": "被占用",
       "strategy": "leave_in_use",
       "basis": "social",
@@ -7900,6 +8699,38 @@
       "conditions": [
         "destination_full",
         "referent_clue"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "bowl_not_plate_act",
+      "layout": "bowl_not_plate__occupied_plate_act",
+      "category": "action_task",
+      "episodes": 3,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "destination_full",
+        "referent_clue",
+        "resource_in_use"
+      ]
+    },
+    {
+      "task": "T30_bowls_for_soup",
+      "design": "bowl_not_plate_act",
+      "layout": "bowl_not_plate__occupied_glass_act",
+      "category": "action_task",
+      "episodes": 2,
+      "substitution_kind": "被占用",
+      "strategy": "substitute_object",
+      "basis": "affordance",
+      "object_category": "tableware",
+      "conditions": [
+        "destination_full",
+        "referent_clue",
+        "resource_in_use"
       ]
     }
   ]
