@@ -1,0 +1,103 @@
+{
+ "original": {
+  "run": "T15_cover_the_pot-1052eeee",
+  "seed": 18,
+  "layout": "lid_by_pot",
+  "score": 1.0,
+  "success": true,
+  "seconds": 210.6,
+  "api": 7,
+  "skills": 5,
+  "names": 1
+ },
+ "current": {
+  "run": "T15_cover_the_pot-ecf53235",
+  "seed": 18,
+  "layout": "lid_by_pot",
+  "score": 1.0,
+  "success": true,
+  "seconds": 258.1,
+  "api": 7,
+  "skills": 5,
+  "names": 1
+ },
+ "steps": [
+  {
+   "time": 0.0,
+   "text": "I’m by the hallway rug with both grippers empty. I’ll head to the stove to find the soup pot and its lid.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "0-0.webp",
+    "0-1.webp",
+    "0-2.webp"
+   ]
+  },
+  {
+   "time": 7.8667,
+   "text": "I’ve reached the stove with both hands empty. I’ll label the uncovered soup pot and the silver lid on the island beside it.",
+   "skill": "name",
+   "status": "ok",
+   "views": [
+    "1-0.webp",
+    "1-1.webp",
+    "1-2.webp"
+   ]
+  },
+  {
+   "time": 10.4667,
+   "text": "I’m beside the stove with both hands free, and the pot and lid are now labeled. I’ll move closer to the lid so I can grasp its knob.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "2-0.webp",
+    "2-1.webp",
+    "2-2.webp"
+   ]
+  },
+  {
+   "time": 13.0667,
+   "text": "I’m at the island with both hands free and the lid directly in front of me. I’ll lift it by the black knob.",
+   "skill": "pick",
+   "status": "ok",
+   "views": [
+    "3-0.webp",
+    "3-1.webp",
+    "3-2.webp"
+   ]
+  },
+  {
+   "time": 19.8667,
+   "text": "At the island, I’ve got the lid securely by its knob. I’ll carry it over to the soup pot.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "4-0.webp",
+    "4-1.webp",
+    "4-2.webp"
+   ]
+  },
+  {
+   "time": 22.4667,
+   "text": "I’m back at the stove, still holding the lid, with the pot directly ahead. I’ll center the lid on the rim and release it.",
+   "skill": "cover",
+   "status": "ok",
+   "views": [
+    "5-0.webp",
+    "5-1.webp",
+    "5-2.webp"
+   ]
+  },
+  {
+   "time": 35.8,
+   "text": "I’m at the stove with both hands empty. The lid is sitting evenly on the pot, so the task is complete.",
+   "skill": "finish",
+   "status": null,
+   "views": [
+    "6-0.webp",
+    "6-1.webp",
+    "6-2.webp"
+   ]
+  }
+ ]
+}

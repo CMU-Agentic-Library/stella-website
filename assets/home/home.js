@@ -1,3 +1,4 @@
+import { mountReruns } from './paired.js';
 import { mountStage } from './stage.js';
 import { mountDecision } from './decision.js?v=manual-door';
 import { zh, t, base, home, scene, catalog, episodes, previews, steps, situations, substitutions } from './content.js';
@@ -133,8 +134,9 @@ hero.insertAdjacentHTML(
       ${go(catalog('task-t15'), t('Explore T15', '查看 T15'))}</div>
       <p class="summary">${t('With no lid, the agent uses a plate to cover the same pot. Both runs earn full credit.', '锅盖缺失时，智能体改用能盖住锅口的盘子。两次实录都完成了同一目标，获得满分。')}</p>
       <div class="pair">${film('lid', true)}${film('plate', true)}</div>
-      <div class="note"><span>Isaac Sim · GPT-6.3 Astra + ReAct · ${t('Seed', '种子')} ${episodes.lid.seed} · ${t('Two recorded episodes, shown at accelerated speed.', '两次独立实录，视频经过加速。')}</span>
+      <div class="note"><span>Isaac Sim · GPT-6.3 Astra + ReAct · ${t('Seed', '种子')} ${episodes.lid.seed} · ${t('Original runs · Accelerated playback.', '原始实验 · 加速回放。')}</span>
       <a href="#scoring" class="out">${t('Why both score 1.0', '为什么都是满分')} ↓</a></div>
+      <details id="reruns" class="walkthrough"></details>
       <details id="skills" class="walkthrough">
         <summary>${t('See five key moments in the plate run', '用五个关键动作回看餐盘盖锅的过程')}</summary>
         <div class="timeline">
@@ -218,6 +220,7 @@ $('#showcase-slot').replaceWith(hero);
 route();
 window.addEventListener('hashchange', route);
 mountDecision($('#question'));
+mountReruns($('#reruns'));
 mountStage(hero, $('#skill-library'));
 
 const recordings = Object.entries(episodes).map(([key, row]) => ({ ...row, key }));
@@ -391,7 +394,7 @@ function onScroll() {
 }
 $('.language').addEventListener('click', () => {
   const link = $('.language');
-  link.hash = '#' + active;
+  link.hash = active === 'pipeline' && $('#reruns').open ? '#reruns' : '#' + active;
   const params = new URLSearchParams();
   if (active === 'scoring') {
     params.set('kitchen', kitchen);

@@ -1,0 +1,28 @@
+#reruns { scroll-margin-top: 92px; }
+#reruns + .walkthrough { margin-top: 0; border-top: 0; }
+.rr-toolbar, .rr-nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; font-size:14px; }
+.rr-toolbar { margin: 4px 0 18px; color:var(--muted); }
+.rr-toolbar div { display:flex; gap:6px; }
+#reruns button { font: 500 14px var(--ui); padding:8px 15px; border-radius:24px; border:1px solid var(--line); color:var(--ink); cursor:pointer; }
+#reruns button[aria-pressed=true] { background:var(--ink); color:var(--paper); border-color:var(--ink); }
+#reruns button:disabled { opacity:.38; cursor:default; }
+.rr-grid { display:grid; grid-template-columns:1.4fr 1fr; gap:clamp(16px,3vw,48px); align-items:start; margin-bottom:24px; }
+.rr-grid > div { min-width:0; }
+.rr-grid video { width:100%; display:block; aspect-ratio:16/9; background:var(--ink); border-radius:13px; }
+.rr-grid p, .rr-views a { font-size:13px; line-height:1.5; color:var(--muted); margin:8px 0; }
+.rr-views { display:grid; grid-template-columns: repeat(3,1fr); gap:10px; }
+.rr-views a { margin:10px 0 0; text-align:center; }
+.rr-views img { width:100%; aspect-ratio:16/9; object-fit:contain; border-radius:6px; display:block; background:var(--ink); margin-bottom:4px; }
+.rr-panel { border-radius:14px; padding:clamp(12px,1.5vw,24px); background:#fffcf6; border:1px solid var(--line); }
+.rr-panel table { width:100%; font-variant-numeric:tabular-nums; border-collapse:collapse; font-size:clamp(12px,1.1vw,16px); }
+.rr-panel th,.rr-panel td { text-align:right; padding:7px 0; }
+.rr-panel th { color:var(--muted); font-weight:500; border-bottom:1px solid var(--line); }
+.rr-panel tr > :first-child { text-align:left; }
+.rr-panel tbody tr:first-child { color:var(--accent); font-weight:600; }
+.rr-nav { padding:18px 0; border-top:1px solid var(--line); margin-top:20px; }
+.rr-panel strong { font:600 14px var(--mono); color:var(--accent); overflow-wrap:anywhere; }
+.rr-panel blockquote { line-height:1.55; margin:8px 0 0; font-size:16px; overflow-wrap:anywhere; }
+@media(max-width:820px){ .rr-grid { grid-template-columns:1fr; gap:10px; } .rr-panel table { font-size:14px; } }
+.rr-jumps { display:flex; gap:6px; flex-wrap:wrap; margin-top:12px; }
+#reruns .rr-jumps button { font-size:13px; padding:5px 10px; }
+#reruns button:hover:not(:disabled):not([aria-pressed=true]) { background:#f5e5c7; }

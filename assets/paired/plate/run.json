@@ -1,0 +1,499 @@
+{
+ "original": {
+  "run": "T15_cover_the_pot-6401761c",
+  "seed": 18,
+  "layout": "no_lid__three",
+  "score": 1.0,
+  "success": true,
+  "seconds": 1501.3,
+  "api": 24,
+  "skills": 19,
+  "names": 3
+ },
+ "current": {
+  "run": "T15_cover_the_pot-238252c7",
+  "seed": 18,
+  "layout": "no_lid__three",
+  "score": 1.0,
+  "success": true,
+  "seconds": 2491.5,
+  "api": 43,
+  "skills": 39,
+  "names": 2
+ },
+ "steps": [
+  {
+   "time": 0.0,
+   "text": "I’m beside a shelving unit with both hands empty. I’ll go to the stove to find the soup pot and its lid.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "0-0.webp",
+    "0-1.webp",
+    "0-2.webp"
+   ]
+  },
+  {
+   "time": 14.1333,
+   "text": "I’m at the stove with both hands free. I can see the uncovered soup, so I’ll identify the pot.",
+   "skill": "name",
+   "status": "ok",
+   "views": [
+    "1-0.webp",
+    "1-1.webp",
+    "1-2.webp"
+   ]
+  },
+  {
+   "time": 16.7333,
+   "text": "I’m at the stove, empty-handed, and the soup pot is now identified. I’ll check the adjoining island for the lid.",
+   "skill": "explore_furniture",
+   "status": "ok",
+   "views": [
+    "2-0.webp",
+    "2-1.webp",
+    "2-2.webp"
+   ]
+  },
+  {
+   "time": 19.3333,
+   "text": "I’m beside the island with both hands empty. The scan showed a blue rectangular item but no round lid, so I’ll search the rest of the room.",
+   "skill": "explore_room",
+   "status": "ok",
+   "views": [
+    "3-0.webp",
+    "3-1.webp",
+    "3-2.webp"
+   ]
+  },
+  {
+   "time": 61.3333,
+   "text": "I’m near the blue shelves, empty-handed. The scan showed a metal edge inside the cabinet with a spoon on top, so I’ll go there to check for the lid.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "4-0.webp",
+    "4-1.webp",
+    "4-2.webp"
+   ]
+  },
+  {
+   "time": 72.1333,
+   "text": "I’ve reached the cabinet with the spoon on top. Both hands are free, so I’ll open the door to see what’s inside.",
+   "skill": "open",
+   "status": "ok",
+   "views": [
+    "5-0.webp",
+    "5-1.webp",
+    "5-2.webp"
+   ]
+  },
+  {
+   "time": 79.1333,
+   "text": "I’m at the open cabinet with empty hands. The upper shelf holds a bowl, so I’ll check the bottom shelf for the lid.",
+   "skill": "look",
+   "status": "ok",
+   "views": [
+    "6-0.webp",
+    "6-1.webp",
+    "6-2.webp"
+   ]
+  },
+  {
+   "time": 81.7333,
+   "text": "I’m still at the cabinet, empty-handed. The bottom shelf looks empty, so I’ll close the door before checking elsewhere.",
+   "skill": "close",
+   "status": "ok",
+   "views": [
+    "7-0.webp",
+    "7-1.webp",
+    "7-2.webp"
+   ]
+  },
+  {
+   "time": 87.0667,
+   "text": "I’m beside the cabinet, which appears closed, with both hands free. I’ll check the round object I spotted on the dining table.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "8-0.webp",
+    "8-1.webp",
+    "8-2.webp"
+   ]
+  },
+  {
+   "time": 93.6,
+   "text": "I’ve reached the dining table empty-handed. The round item is a white plate, so I’ll name it as a possible cover if I can’t find a fitted lid.",
+   "skill": "name",
+   "status": "ok",
+   "views": [
+    "9-0.webp",
+    "9-1.webp",
+    "9-2.webp"
+   ]
+  },
+  {
+   "time": 96.2,
+   "text": "I’m at the dining table with both hands free. The plate is identified, but I’ll check another kitchen cabinet for a fitted lid first.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "10-0.webp",
+    "10-1.webp",
+    "10-2.webp"
+   ]
+  },
+  {
+   "time": 102.2,
+   "text": "I’ve reached the closed green kitchen cabinet with both hands empty. I’ll open it to check for the pot lid.",
+   "skill": "open",
+   "status": "ok",
+   "views": [
+    "11-0.webp",
+    "11-1.webp",
+    "11-2.webp"
+   ]
+  },
+  {
+   "time": 112.8,
+   "text": "I’m at the open green cabinet with empty hands. The upper shelf is bare, so I’ll look down at the lower shelf.",
+   "skill": "look",
+   "status": "ok",
+   "views": [
+    "12-0.webp",
+    "12-1.webp",
+    "12-2.webp"
+   ]
+  },
+  {
+   "time": 115.4,
+   "text": "I’m at the green cabinet with both hands free. Both shelves are empty, so I’ll close it.",
+   "skill": "close",
+   "status": "ok",
+   "views": [
+    "13-0.webp",
+    "13-1.webp",
+    "13-2.webp"
+   ]
+  },
+  {
+   "time": 124.2,
+   "text": "The green cabinet is closed, and I’m beside it empty-handed. I’ll check the remaining cabinet in this room for the lid.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "14-0.webp",
+    "14-1.webp",
+    "14-2.webp"
+   ]
+  },
+  {
+   "time": 129.3333,
+   "text": "I’ve reached the tall green cabinet empty-handed. I’ll open it to check the shelves.",
+   "skill": "open",
+   "status": "ok",
+   "views": [
+    "15-0.webp",
+    "15-1.webp",
+    "15-2.webp"
+   ]
+  },
+  {
+   "time": 137.5333,
+   "text": "I’m at the tall cabinet with empty hands. The open door blocks part of my view, so I’ll scan both shelves.",
+   "skill": "explore_furniture",
+   "status": "ok",
+   "views": [
+    "16-0.webp",
+    "16-1.webp",
+    "16-2.webp"
+   ]
+  },
+  {
+   "time": 144.4667,
+   "text": "I’m beside the tall cabinet with both hands free. The scan didn’t reveal a lid, so I’ll close the door and return to the plate.",
+   "skill": "close",
+   "status": "ok",
+   "views": [
+    "17-0.webp",
+    "17-1.webp",
+    "17-2.webp"
+   ]
+  },
+  {
+   "time": 151.6,
+   "text": "The tall cabinet looks closed. I’m beside it empty-handed, so I’ll go back to the white plate to check its size.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "18-0.webp",
+    "18-1.webp",
+    "18-2.webp"
+   ]
+  },
+  {
+   "time": 164.6,
+   "text": "I’m at the dining table with both hands free. The plate already overhangs the edge, so I’ll grasp it by the rim.",
+   "skill": "pick",
+   "status": "ok",
+   "views": [
+    "19-0.webp",
+    "19-1.webp",
+    "19-2.webp"
+   ]
+  },
+  {
+   "time": 167.9333,
+   "text": "I’m at the dining table with the plate securely gripped by its rim. I’ll carry it to the soup pot.",
+   "skill": "navigate",
+   "status": "failed",
+   "views": [
+    "20-0.webp",
+    "20-1.webp",
+    "20-2.webp"
+   ]
+  },
+  {
+   "time": 170.5333,
+   "text": "I’m still beside the dining table holding the plate. I’ll back away to give the plate clearance before turning toward the stove.",
+   "skill": "retreat",
+   "status": "ok",
+   "views": [
+    "21-0.webp",
+    "21-1.webp",
+    "21-2.webp"
+   ]
+  },
+  {
+   "time": 173.1333,
+   "text": "I’ve backed away from the table with the plate still in my grip. I’ll try approaching the stove now.",
+   "skill": "navigate",
+   "status": "failed",
+   "views": [
+    "22-0.webp",
+    "22-1.webp",
+    "22-2.webp"
+   ]
+  },
+  {
+   "time": 175.7333,
+   "text": "I’m still in the dining room holding the plate. I’ll move sideways along the table toward the doorway to get a clearer route.",
+   "skill": "sidestep",
+   "status": "failed",
+   "views": [
+    "23-0.webp",
+    "23-1.webp",
+    "23-2.webp"
+   ]
+  },
+  {
+   "time": 178.3333,
+   "text": "The sidestep didn’t visibly move me from beside the table. I’m still holding the plate, so I’ll try a shorter move toward the doorway.",
+   "skill": "sidestep",
+   "status": "ok",
+   "views": [
+    "24-0.webp",
+    "24-1.webp",
+    "24-2.webp"
+   ]
+  },
+  {
+   "time": 180.9333,
+   "text": "The shorter move brought me closer to the wall, still holding the plate. I’ll try navigating to the open kitchen as a waypoint.",
+   "skill": "navigate",
+   "status": "failed",
+   "views": [
+    "25-0.webp",
+    "25-1.webp",
+    "25-2.webp"
+   ]
+  },
+  {
+   "time": 183.5333,
+   "text": "I’m still facing the dining table with the plate in my right hand. The doorway is to my left, so I’ll move that way.",
+   "skill": "sidestep",
+   "status": "failed",
+   "views": [
+    "26-0.webp",
+    "26-1.webp",
+    "26-2.webp"
+   ]
+  },
+  {
+   "time": 186.1333,
+   "text": "I’m still beside the dining table holding the plate. My empty left arm is extended, so I’ll tuck it for clearance.",
+   "skill": "tuck",
+   "status": "ok",
+   "views": [
+    "27-0.webp",
+    "27-1.webp",
+    "27-2.webp"
+   ]
+  },
+  {
+   "time": 188.7333,
+   "text": "My left arm is tucked, and the plate is still in my right hand beside the dining table. I’ll try the route to the pot again.",
+   "skill": "navigate",
+   "status": "failed",
+   "views": [
+    "28-0.webp",
+    "28-1.webp",
+    "28-2.webp"
+   ]
+  },
+  {
+   "time": 191.3333,
+   "text": "I’m still near the dining room wall with the plate held low. I’ll lift it above table height to clear nearby furniture.",
+   "skill": "lift",
+   "status": "failed",
+   "views": [
+    "29-0.webp",
+    "29-1.webp",
+    "29-2.webp"
+   ]
+  },
+  {
+   "time": 193.9333,
+   "text": "I’m near the dining room wall, and the lift didn’t visibly change the plate’s position. I’ll move a short distance left to get away from the wall.",
+   "skill": "sidestep",
+   "status": "ok",
+   "views": [
+    "30-0.webp",
+    "30-1.webp",
+    "30-2.webp"
+   ]
+  },
+  {
+   "time": 196.5333,
+   "text": "The sidestep moved me away from the wall, and the plate is still secure. I’ll try reaching the kitchen island from here.",
+   "skill": "navigate",
+   "status": "failed",
+   "views": [
+    "31-0.webp",
+    "31-1.webp",
+    "31-2.webp"
+   ]
+  },
+  {
+   "time": 199.1333,
+   "text": "I’m still beside the dining table with the plate in my right hand. I’ll try transferring it to my left for a different carrying position.",
+   "skill": "handover",
+   "status": "ok",
+   "views": [
+    "32-0.webp",
+    "32-1.webp",
+    "32-2.webp"
+   ]
+  },
+  {
+   "time": 206.1333,
+   "text": "I’m beside the dining table. The right gripper has opened and the left appears to hold the plate, so I’ll try carrying it to the stove.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "33-0.webp",
+    "33-1.webp",
+    "33-2.webp"
+   ]
+  },
+  {
+   "time": 226.4667,
+   "text": "I’ve reached the stove with the plate in my left hand. I’ll center it on the pot’s rim to cover the soup.",
+   "skill": "cover",
+   "status": "failed",
+   "views": [
+    "34-0.webp",
+    "34-1.webp",
+    "34-2.webp"
+   ]
+  },
+  {
+   "time": 229.0667,
+   "text": "I’m beside the stove, still holding the plate, and the soup remains uncovered. I’ll check the cover skill’s grip requirements.",
+   "skill": "read_skill",
+   "status": null,
+   "views": [
+    "35-0.webp",
+    "35-1.webp",
+    "35-2.webp"
+   ]
+  },
+  {
+   "time": 231.6667,
+   "text": "I’m by the island holding the plate in my left hand, which the skill allows. I’ll move left to clear the island’s corner.",
+   "skill": "sidestep",
+   "status": "ok",
+   "views": [
+    "36-0.webp",
+    "36-1.webp",
+    "36-2.webp"
+   ]
+  },
+  {
+   "time": 234.2667,
+   "text": "I’m now in front of the stove with the plate still held. The island no longer blocks the pot, so I’ll try covering it again.",
+   "skill": "cover",
+   "status": "failed",
+   "views": [
+    "37-0.webp",
+    "37-1.webp",
+    "37-2.webp"
+   ]
+  },
+  {
+   "time": 236.8667,
+   "text": "I’m in front of the stove, but the plate is still in my left hand and the soup is exposed. I’ll set the plate on the island for a fresh grip.",
+   "skill": "place",
+   "status": "ok",
+   "views": [
+    "38-0.webp",
+    "38-1.webp",
+    "38-2.webp"
+   ]
+  },
+  {
+   "time": 247.8,
+   "text": "The plate is resting on the island beside the stove, and both hands are free. I’ll slide it just far enough over the edge to grip it.",
+   "skill": "expose",
+   "status": "ok",
+   "views": [
+    "39-0.webp",
+    "39-1.webp",
+    "39-2.webp"
+   ]
+  },
+  {
+   "time": 265.0,
+   "text": "I’m beside the island with both hands free. The plate now overhangs the far edge, so I’ll try picking it up with my right hand.",
+   "skill": "pick",
+   "status": "ok",
+   "views": [
+    "40-0.webp",
+    "40-1.webp",
+    "40-2.webp"
+   ]
+  },
+  {
+   "time": 268.9333,
+   "text": "I’m beside the stove with the plate’s rim pinched in my right gripper. I’ll try seating it on the pot from here.",
+   "skill": "cover",
+   "status": "ok",
+   "views": [
+    "41-0.webp",
+    "41-1.webp",
+    "41-2.webp"
+   ]
+  },
+  {
+   "time": 273.6667,
+   "text": "I’m at the stove with both hands free. The plate is centered on the pot’s rim and fully covers the soup, so I’ll finish.",
+   "skill": "finish",
+   "status": null,
+   "views": [
+    "42-0.webp",
+    "42-1.webp",
+    "42-2.webp"
+   ]
+  }
+ ]
+}
