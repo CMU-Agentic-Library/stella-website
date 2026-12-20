@@ -10,7 +10,7 @@ const read = (path) => readFileSync(file(path), 'utf8');
 test('Three contributions lead to the corresponding interactive sections', () => {
   const links = [...brief.matchAll(/href="#([^"]+)"><span>0\d/g)].map(m => m[1]);
   assert.deepEqual(links, ['pipeline', 'scoring', 'planning']);
-  for (const id of ['worlds', 'skill-graph']) assert.ok(brief.includes('href="#' + id + '"'));
+  for (const id of ['worlds', 'skill-library']) assert.ok(brief.includes('href="#' + id + '"'));
   for (const [, key] of (brief + horizon).matchAll(/href="#demo-([^"]+)"/g)) {
     assert.ok(episodes[key], key);
     assert.ok(existsSync(file('assets/demos/' + key + '.mp4')));
@@ -107,4 +107,17 @@ test('Skill pages, downloads, graph and method figures describe the same library
     assert.ok(read(dir + 'method.html').includes(label));
     assert.doesNotMatch(read(dir + 'catalog.html'), /the best the seed offers|旧版汇总|on one seed|in some seeds/i);
   }
+});
+
+test('The skill library leads to a single relation and every microwave position has a frame', () => {
+  assert.match(read('assets/home/stage.js'), /library\.after\(graph\)/);
+  const graph = read('assets/home/skill-map.js');
+  assert.match(graph, /class="skill-pair"/);
+  assert.doesNotMatch(graph, /graph-source|recordedExamples|depth-label|graph-tip/);
+  const slider = read('assets/home/decision.js');
+  const maximum = Number(slider.match(/type="range" min="0" max="(\d+)"/)[1]);
+  assert.equal(maximum, 24);
+  const frames = Array.from({length: maximum + 1}, (_, i) =>
+    readFileSync(file('assets/home/hinge/' + i + '.webp')).toString('base64'));
+  assert.equal(new Set(frames).size, frames.length);
 });

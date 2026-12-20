@@ -4,7 +4,7 @@ import { agentMark, agentName, home, t, episodes } from './content.js?v=paper-75
 import { stories } from './stories.js';
 import { missions, routeFor, taskStrip } from './missions.js?v=layout-2';
 import { missionTree, clipPath } from './forest.js';
-import { mountSkills } from './skill-map.js?v=paper-75';
+import { mountSkills } from './skill-map.js?v=kitchen-graph-1';
 import { fork } from './route.js?v=meals-v1';
 import { createSheets, pad } from './rubric.js?v=paper-75';
 
@@ -73,7 +73,7 @@ function showcase() {
      <button class="score-button" aria-haspopup="dialog" aria-expanded="false"></button>
     </div>
     <small class="seed-note"></small>
-    <a href="#skill-graph" class="down">${t('Skill graph', '技能关系图')} ↓</a>
+    <a href="#skill-library" class="down">${t('Skill library', '技能库')} ↓</a>
    </div>`;
   return el;
 }
@@ -93,7 +93,7 @@ export async function mountStage(stage, library) {
   graph.id = 'skill-graph';
   graph.setAttribute('aria-label', t('Skill graph', '技能关系图'));
   graph.innerHTML = '<div class="skills-view"></div>';
-  library.before(graph);
+  library.after(graph);
   const panel = graph.querySelector('.skills-view');
   const film = query('video'),
     original = query('.original'),
@@ -426,7 +426,7 @@ export async function mountStage(stage, library) {
   query('.next-run').onclick = () => move(1);
   query('.restart').onclick = () => focus(0, true);
   function changeSkill(verb, branch) {
-    skills?.(verb, undefined, branch);
+    skills?.(verb, branch);
   }
   function jumpTo(section, instant = false) {
     section.scrollIntoView({ behavior: paused() || instant ? 'instant' : 'auto', block: 'start' });
@@ -571,7 +571,7 @@ export async function mountStage(stage, library) {
     else if (box.top <= boundary && box.bottom > boundary)
       language.hash = graph.querySelector('h2 a')?.hash || '#skill-graph';
   });
-  mountSkills(panel, data, library)
+  mountSkills(panel, library)
     .then((show) => {
       skills = show;
       show(stories[key].graph);

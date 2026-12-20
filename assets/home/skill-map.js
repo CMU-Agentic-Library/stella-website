@@ -1,8 +1,6 @@
 import { bookmark } from './bookmark.js';
-import { home, t, episodes } from './content.js';
-import { tile } from './forest.js';
-import { drawing } from './skill-art.js';
-import { libraryMarkup, mountLibrary, prettyVerb } from './library.js?v=pages-1';
+import { home, t } from './content.js';
+import { libraryMarkup, mountLibrary } from './library.js?v=kitchen-graph-1';
 
 const kinds = {
   sequence: t('Sequence', '后续动作'),
@@ -13,265 +11,82 @@ const title = (edge) => {
   const s = edge.when[0].toUpperCase() + edge.when.slice(1);
   return t(s + (/[.!?]$/.test(s) ? '' : '.'), edge.zh);
 };
-const featured = (edges) =>
-  edges.find((e) => e.from === e.to) ?? edges.find((e) => e.kind === 'fallback') ?? edges[0];
-const still = (verb, image = `skills/${verb}`) =>
-  `<span class="action-still"><img alt="" width="288" height="180" loading="lazy" src="${home}${image}.webp"><b>/${prettyVerb(verb)}</b></span>`;
-function screen(shapes, count) {
-  return `<div class="skill-focus">
-   <div class="harness-intro">
-     <div class="research-label">${t('Executable Skill Harness', '可执行技能框架')}</div>
-     <h2>${t('How the agent selects skills', '智能体如何选择技能')}</h2>
-     <p>${t('The VLM selects each skill and supplies its arguments. The harness runs the skill in Isaac Sim and returns the result. Each of the 43 skill contracts lists the inputs, preconditions and effects.',
-       '视觉语言模型决定每一步调用哪项技能、传入哪些参数。技能框架在 Isaac Sim 中执行并返回结果。43 项技能的说明都列出了输入、执行条件和效果。')}</p>
-   </div>
-   <div class="graph-mast">
-    <div><strong>${t('Skill Graph', '技能关系图')}</strong><span>${shapes.length} ${t('skills', '项技能')} · ${count} ${t('relations', '条关系')}</span></div>
-    <a class="to-library" href="#skill-library">${t('Skill library', '技能库')} ↓</a>
-   </div>
-   <p class="graph-boundary">${t('The graph illustrates possible sequences, recovery steps and alternatives. In the ReAct runs, the model plans from the instruction, skill descriptions and visual feedback. A separate evaluator scores the final scene.',
-     '下图展示技能如何衔接，以及操作受阻时可以采取哪些补救或替代动作。在 ReAct 实验中，模型根据指令、技能说明和视觉反馈自行规划，技能图不指定执行顺序。独立评估器负责打分。')}</p>
-   <div class="traversal">
-     <div class="trail" aria-label="${t('Explored skills', '已探索路径')}" role="group"></div>
-     <button class="reset-path" hidden>↺ ${t('Start over', '回到起点')}</button>
-   </div>
-   <div class="graph-body">
-    <div class="inspect">
-      <h2><a></a></h2><h3></h3>
-      <div class="pair-art"></div>
-      <p class="edge-text"></p>
-      <div class="examples"></div>
-      <a class="graph-source" href="${home}traces/skills.json" target="_blank" rel="noopener">${t('Graph data', '关系数据')} ↗</a>
-    </div>
-    <div class="connections">
-     <svg class="wires" aria-hidden="true" preserveAspectRatio="none"></svg>
-     <i class="socket" aria-hidden="true"></i>
-     <div class="depth first"></div><div class="depth second"></div>
-    </div>
-   </div>
-   <div class="graph-tip">
-     <p>${t('Explore possible next actions. Select a branch to follow it.', '这里展示可选动作。点击分支，探索下一步。')}</p>
-     <a class="down" href="#project">${t('About STELLA', '了解 STELLA')} ↑</a>
-   </div>
- </div>`;
-}
 
-function recordedExamples(data) {
-  const unique = new Map();
-  for (const [key, events] of Object.entries(data.traces)) {
-    for (const [i, event] of events.entries()) {
-      const rows = unique.get(event.verb) ?? new Map();
-      if (!rows.has(key)) rows.set(key, { event, i });
-      unique.set(event.verb, rows);
-    }
-  }
-  return (verb) => {
-    const runs = unique.get(verb);
-    if (!runs) return '';
-    const heading = t('In the replays', '重演片段');
-    const links = [...runs.entries()].slice(0, 5).map(
-      ([
-        key,
-        { event, i },
-      ]) => `<a href="#demo-${key}" data-start="${event.start}" aria-label="${episodes[key].title} · /${verb} · ${t('Turn ', '回合 ')}${i + 1}">
-    <i style="${tile(event, data)}"></i><span>${episodes[key].title}</span></a>`,
-    );
-    return `<strong>${heading}</strong><div>${links.join('')}</div>`;
-  };
-}
-
-// Read geometry once after a layout change. No canvas loop or per-frame forces.
-function connect(host) {
-  const svg = host.querySelector('.wires');
-  let frame = 0;
-  function draw() {
-    frame = 0;
-    const box = host.getBoundingClientRect();
-    if (!box.width || !box.height) return;
-    const start = host.querySelector('.socket').getBoundingClientRect();
-    const selected = host.querySelector('.first .chosen');
-    if (!selected) return;
-    const middle = selected.getBoundingClientRect();
-    let lines = '';
-    for (const btn of host.querySelectorAll('button')) {
-      const source = btn.closest('.first') ? start : middle,
-        dest = btn.getBoundingClientRect();
-      const x = source.right - box.left,
-        y = source.top + source.height / 2 - box.top;
-      const u = dest.left - box.left,
-        v = dest.top + dest.height / 2 - box.top;
-      const m = x + (u - x) * 0.52;
-      lines += `<path class="${btn.classList.contains('chosen') ? 'lit' : ''}" pathLength="1" d="M${x} ${y}C${m} ${y} ${m} ${v} ${u} ${v}"/><circle cx="${u}" cy="${v}" r="2"/>`;
-    }
-    svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
-    svg.innerHTML = lines;
-  }
-  const schedule = () => {
-    if (!frame) frame = requestAnimationFrame(draw);
-  };
-  const watcher = new ResizeObserver(schedule);
-  for (const element of [host, ...host.querySelectorAll('.depth')]) watcher.observe(element);
-  document.fonts.ready.then(schedule);
-  return schedule;
-}
-
-export async function mountSkills(root, data, library) {
+export async function mountSkills(root, library) {
   const res = await fetch(home + 'traces/skills.json');
   if (!res.ok) throw new Error('Missing skill graph');
   const { skills, relations } = await res.json();
   const byName = new Map(skills.map((skill) => [skill.verb, skill]));
   const outgoing = new Map(skills.map((s) => [s.verb, relations.filter((edge) => edge.from === s.verb)]));
-  const examples = recordedExamples(data);
-  root.innerHTML = screen(skills, relations.length);
   library.innerHTML = libraryMarkup(skills);
-  const node = (sel) => root.querySelector(sel);
-  const first = node('.depth.first'),
-    second = node('.depth.second');
-  const explain = node('.edge-text'),
-    pair = node('.pair-art'),
-    trail = node('.trail');
-  const reset = node('.reset-path');
-  const link = node('h2 a');
-  const draw = connect(node('.connections'));
-  let path = [],
-    chosen,
-    hoverTimer;
-  const remember = (verb) => bookmark('#graph-' + verb, () => root.dataset.verb === verb);
-  const caption = (edge) => {
-    if (edge === undefined) return;
-    const code = document.createElement('b');
-    code.textContent = kinds[edge.kind] + ' · /' + edge.from + ' → /' + edge.to;
-    explain.replaceChildren(code, title(edge));
-    const identity = edge.from + ' ' + edge.to;
-    if (pair.dataset.for !== identity) {
-      pair.dataset.for = identity;
-      const plate = identity === 'pick expose';
-      pair.innerHTML =
-        still(edge.from, plate ? 'thumbs/counter' : undefined) +
-        '<i aria-hidden="true">→</i>' +
-        still(edge.to, plate ? 'thumbs/push' : undefined);
-    }
-  };
-  function follow(next, keyboard) {
-    const origin = first.getBoundingClientRect().y;
-    show(next.at(-1), next);
-    remember(next.at(-1));
-    if (keyboard) link.focus({ preventScroll: true });
-    if (origin < 0 || node('.graph-mast').getBoundingClientRect().top < 0) {
-      root.closest('#skill-graph').scrollIntoView({ block: 'start', behavior: 'instant' });
-    }
+  root.innerHTML = `
+    <div class="graph-heading">
+      <h2><a>${t('Skill graph', '技能关系图')}</a></h2>
+      <a class="out" href="#skill-library">${t('Skill library', '技能库')} ↑</a>
+    </div>
+    <p class="graph-boundary">${t(
+      'The graph shows how skills can work together. In ReAct, the model chooses each step from the instruction, skill descriptions and visual feedback. The graph does not prescribe a plan.',
+      '关系图展示技能之间的联系。在 ReAct 实验中，模型根据指令、技能说明和视觉反馈自主规划，关系图不指定执行顺序。',
+    )}</p>
+    <div class="relation">
+      <div class="skill-pair">
+        <span><img alt="" width="288" height="180" loading="lazy"><b></b></span>
+        <span aria-hidden="true">→</span>
+        <button><img alt="" width="288" height="180" loading="lazy"><b></b></button>
+      </div>
+      <div class="relation-copy">
+        <div aria-live="polite" aria-atomic="true"><strong></strong><p></p></div>
+        <div class="relation-controls">
+          <button aria-label="${t('Previous relation', '上一组关系')}">←</button>
+          <span></span>
+          <button aria-label="${t('Next relation', '下一组关系')}">→</button>
+        </div>
+      </div>
+    </div>`;
+  const find = (s) => root.querySelector(s);
+  const link = find('h2 a');
+  const controls = find('.relation-controls');
+  const next = find('.skill-pair button');
+  let edges, index;
+  function select(position) {
+    index = (position + edges.length) % edges.length;
+    const edge = edges[index];
+    const plate = edge.from === 'pick' && edge.to === 'expose';
+    const pair = find('.skill-pair');
+    [edge.from, edge.to].forEach((verb, i) => {
+      const node = pair.children[2 * i];
+      const label = byName.get(verb);
+      node.querySelector('img').src = home + (plate ? ['thumbs/counter', 'thumbs/push'][i] : 'skills/' + verb) + '.webp';
+      node.querySelector('b').textContent = verb;
+      node.title = t(label.title, label.zh);
+    });
+    next.setAttribute('aria-label', t('Explore ', '查看关联技能 ') + edge.to);
+    find('.relation-copy strong').textContent = kinds[edge.kind];
+    find('.relation-copy p').textContent = title(edge);
+    controls.hidden = edges.length === 1;
+    find('.relation-controls span').textContent = (index + 1) + ' / ' + edges.length;
   }
-  function branch(element, verb, level) {
-    const edges = outgoing.get(verb);
-    const choices = [];
-    element.innerHTML = `<div class="depth-label">${t('Level ', '第 ')}${level}${t('', ' 层')} <b>/${prettyVerb(verb)}</b></div>`;
-    const stack = document.createElement('div');
-    stack.className = 'link-stack';
-    element.append(stack);
-    for (const [kind, label] of Object.entries(kinds)) {
-      const group = edges.filter((edge) => edge.kind === kind);
-      if (!group.length) continue;
-      const column = document.createElement('div');
-      column.className = 'edge-group ' + kind;
-      const heading = document.createElement('span');
-      heading.textContent = label;
-      column.append(heading);
-      for (const edge of group) {
-        const button = document.createElement('button');
-        button.dataset.to = edge.to;
-        button.dataset.kind = edge.kind;
-        button.setAttribute('aria-label', label + ' · /' + edge.to + ' · ' + title(edge));
-        button.innerHTML =
-          drawing(edge.to) +
-          '<b>/' +
-          prettyVerb(edge.to) +
-          '</b><i>' +
-          (edge.from === edge.to ? '↻' : '→') +
-          '</i>';
-        column.append(button);
-        choices.push({ button, edge });
-        const inspect = () => {
-          clearTimeout(hoverTimer);
-          if (element === first) preview(edge, choices);
-          else {
-            for (const b of second.querySelectorAll('button')) b.classList.toggle('chosen', b === button);
-            caption(edge);
-            draw();
-          }
-        };
-        button.onpointerenter = (e) => {
-          if (e.pointerType !== 'mouse') return;
-          clearTimeout(hoverTimer);
-          hoverTimer = setTimeout(inspect, 110);
-        };
-        button.onpointerleave = () => clearTimeout(hoverTimer);
-        button.onfocus = () => {
-          if (button.matches(':focus-visible')) inspect();
-        };
-        button.onclick = () => {
-          clearTimeout(hoverTimer);
-          follow(
-            element === first ? [...path, edge.to] : [...path, chosen.to, edge.to],
-            button.matches(':focus-visible'),
-          );
-        };
-      }
-      stack.append(column);
-    }
-    return choices;
-  }
-  second.addEventListener('pointerleave', () => {
-    clearTimeout(hoverTimer);
-    if (!chosen || second.querySelector(':focus-visible')) return;
-    for (const b of second.querySelectorAll('button')) b.classList.remove('chosen');
-    caption(chosen);
-    draw();
-  });
-  function preview(edge, list) {
-    for (const { button, edge: item } of list) button.classList.toggle('chosen', item === edge);
-    if (chosen !== edge) branch(second, edge.to, path.length + 1);
-    chosen = edge;
-    caption(edge);
-    draw();
-  }
-  function show(verb, steps, preferred) {
+  function show(verb, preferred) {
     if (!byName.has(verb)) verb = 'pick';
-    path = steps ?? [verb];
-    clearTimeout(hoverTimer);
-    chosen = null;
     root.dataset.verb = verb;
-    link.textContent = '/' + verb;
     link.href = '#graph-' + verb;
-    link.parentElement.className = verb.length > 12 ? 'longest' : verb.length > 8 ? 'long' : '';
-    const skill = byName.get(verb);
-    node('.inspect h3').textContent = t(skill.title, skill.zh);
-    node('.examples').innerHTML = examples(verb);
     for (const b of library.querySelectorAll('button[data-verb]'))
       b.setAttribute('aria-pressed', b.dataset.verb === verb);
-    const choices = branch(first, verb, path.length);
-    const candidates = outgoing.get(verb);
-    preview(candidates.find((e) => e.to === preferred) ?? featured(candidates), choices);
-    trail.innerHTML =
-      `<span>${t('Path', '路径')}</span>` +
-      path
-        .map(
-          (v, i) =>
-            `<button data-depth="${i}" aria-current="${i === path.length - 1 ? 'step' : 'false'}">/${v}</button>`,
-        )
-        .join('');
-    trail.scrollLeft = trail.scrollWidth;
-    reset.hidden = path.length === 1;
+    const choices = outgoing.get(verb);
+    const first = choices.find(e => e.to === preferred) ?? choices.find(e => e.kind === 'fallback') ?? choices[0];
+    edges = [first, ...choices.filter(e => e !== first)];
+    select(0);
   }
-  trail.onclick = (e) => {
-    const item = e.target.closest('button');
-    if (item) follow(path.slice(0, Number(item.dataset.depth) + 1), item.matches(':focus-visible'));
-  };
-  reset.onclick = () => follow(path.slice(0, 1), reset.matches(':focus-visible'));
-  mountLibrary(library, byName, (verb) => {
+  function visit(verb) {
     show(verb);
-    remember(verb);
-    const instant =
-      document.body.classList.contains('paused') || matchMedia('(prefers-reduced-motion:reduce)').matches;
+    bookmark('#graph-' + verb, () => root.dataset.verb === verb);
+  }
+  controls.firstElementChild.onclick = () => select(index - 1);
+  controls.lastElementChild.onclick = () => select(index + 1);
+  next.onclick = () => visit(edges[index].to);
+  mountLibrary(library, byName, (verb) => {
+    visit(verb);
+    const instant = document.body.classList.contains('paused') || matchMedia('(prefers-reduced-motion:reduce)').matches;
     root.closest('#skill-graph').scrollIntoView({ block: 'start', behavior: instant ? 'instant' : 'smooth' });
     link.focus({ preventScroll: true });
   });

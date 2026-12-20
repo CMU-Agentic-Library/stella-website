@@ -1,7 +1,7 @@
-import { brief, horizon, method, results } from './research.js?v=paper-75';
+import { brief, horizon, method, results } from './research.js?v=kitchen-graph-1';
 import { mountReruns } from './paired.js?v=paper-75';
-import { mountStage } from './stage.js?v=paper-75';
-import { mountDecision } from './decision.js?v=layout-2';
+import { mountStage } from './stage.js?v=kitchen-graph-1';
+import { mountDecision } from './decision.js?v=kitchen-graph-1';
 import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=paper-75';
 import { setupFilms } from './player.js?v=paper-75';
 
@@ -17,7 +17,7 @@ const sections = [
   ['planning', t('Paired tasks', '配对评估')],
   ['gallery', t('Replays', '回放')],
   ['worlds', t('Homes', '住宅')],
-  ['skill-graph', t('Skills', '技能')],
+  ['skill-library', t('Skills', '技能')],
   ['method', t('Method', '方法')],
   ['results', t('Results', '结果')],
 ];
@@ -349,7 +349,7 @@ function onScroll() {
   if (id !== active) {
     active = id;
     const navId = {
-      'skill-library': 'skill-graph', question: 'planning',
+      'skill-graph': 'skill-library', question: 'planning',
       overview: 'project',
     }[id] || id;
     links.forEach((a) =>
@@ -362,7 +362,8 @@ function onScroll() {
 }
 $('.language').addEventListener('click', () => {
   const link = $('.language');
-  link.hash = active === 'gallery' ? '#run-' + $('#latest').dataset.run : '#' + active;
+  link.hash = active === 'gallery' ? '#run-' + $('#latest').dataset.run :
+    active === 'skill-graph' ? '#graph-' + $('.skills-view').dataset.verb : '#' + active;
   const params = new URLSearchParams();
   if (active === 'worlds' && $('#worlds .tabs button:last-child').getAttribute('aria-pressed') === 'true') {
     params.set('house', 'train');

@@ -15,8 +15,8 @@ export const brief = `
       <h2>TL;DR</h2>
       <p><strong>${t('STELLA tests when and how embodied VLM agents change their plans to carry out a user’s request.',
         'STELLA 评测具身视觉语言智能体能否根据实际情况调整计划，完成用户交代的任务。')}</strong></p>
-      <p>${t('The benchmark includes <a href="#worlds">5,490 simulated episodes</a> of long-horizon mobile manipulation and <a href="#skill-graph">43 executable robot skills</a>. For <a href="#planning">96 pairs of variants</a> in the test set, we keep the planning problem fixed and add a physical obstacle to one variant.',
-        '围绕长程移动操作，我们设计了 <a href="#worlds">5,490 个仿真任务实例</a>，提供 <a href="#skill-graph">43 项可执行的机器人技能</a>。测试集中有 <a href="#planning">96 对变体</a>。每对考查同一个规划问题，其中一个变体多了一道操作障碍。')}</p>
+      <p>${t('The benchmark includes <a href="#worlds">5,490 simulated episodes</a> of long-horizon mobile manipulation and <a href="#skill-library">43 executable robot skills</a>. For <a href="#planning">96 pairs of variants</a> in the test set, we keep the planning problem fixed and add a physical obstacle to one variant.',
+        '围绕长程移动操作，我们设计了 <a href="#worlds">5,490 个仿真任务实例</a>，提供 <a href="#skill-library">43 项可执行的机器人技能</a>。测试集中有 <a href="#planning">96 对变体</a>。每对考查同一个规划问题，其中一个变体多了一道操作障碍。')}</p>
       <p>${t('We score each outcome against the best solution available in that scene. A substitute can earn full credit when the preferred option is unavailable and less when it would have worked.',
         '评分取决于当前场景下的最佳可行方案。首选方案不可用时，合适的替代方案可以得满分。首选方案可用时，同样的替换可能只能得到部分分数。')}</p>
     </div>

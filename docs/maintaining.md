@@ -33,7 +33,7 @@ Check both languages when editing the comparison or scoring examples.
 - `#scoring` lets readers try the T15 rules. The choices illustrate possible outcomes and do not add observations to the results table.
 - `#planning` links to the decision to use a plate and the action that exposes its rim. The five substitution examples point to catalog variants.
 - `#overview` retains the 12-task replay. The project introduction is at `#project`.
-- `#skill-graph` shows possible skill relations. In the ReAct runs the model chooses the next call. The evaluator checks the scene independently of the graph.
+- `#skill-library` groups the skills by activity. Choosing a skill opens `#skill-graph`, which shows one relation at a time. In the ReAct runs the model chooses the next call. The evaluator checks the scene independently of the graph.
 
 ## Recordings and scores
 
@@ -58,8 +58,8 @@ The nine archive videos follow the archived turn timing. A new simulation execut
 For T27, selecting fresh parking poses changed the outcome of the first slide and grasp. For the reconstruction we prioritize the recorded base pose among available candidates and use the original search budget in candidates. The simulator still checks and executes each motion. The archive score describes the original experiment. The current planner can produce different results.
 
 The opening player combines separate scripted examples on a 30-minute timeline. Its language switch links to `#tree-m12/dinner/<elapsed seconds>`. The chapter index contains the task, layout, seed, playback rate, result and skill timestamps. Never pool these examples with the Astra scores or the continuous MuJoCo mission. The standalone skill animations are illustrations.
-The [breakfast interaction](https://cmu-agentic-library.github.io/stella-website/#question) uses a separate Blender reenactment of the manual door prototype.
-Its [25 transparent frames](../assets/home/hinge/) use the pot and lid from T07 `microwave_holds_pot`, seed 10.
+The [breakfast interaction](https://cmu-agentic-library.github.io/stella-website/#question) uses a Blender Cycles close-up of the microwave in the test kitchen.
+Its [25 full-scene frames](../assets/home/hinge/) show the pot and lid in the `microwave_holds_pot` layout.
 The hinge travels from 0 to 1.4 radians. The decision changes at frame 12.
 The original run used a button. The updated replay follows its timestamps with a pull handle and an extended search budget for the door movement. The rice-container reenactment uses the archived base pose and the logged candidate counts to reproduce the failed attempts.
 Both T15 recordings use seed 18 and retain simulator state across a client reconnect.

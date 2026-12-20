@@ -31,11 +31,11 @@ export function mountDecision(section) {
       ),
     },
   ];
-  const frame = (n) => home + 'hinge/' + n + '.webp?v=manual-door';
+  const frame = (n) => home + 'hinge/' + n + '.webp?v=kitchen-graph-1';
   section.innerHTML = `
   <div class="decision-inner">
    <div class="case-copy">
-    <div class="eyebrow">${t('Heat breakfast', '热早餐')} <small>${t('Blender · Manual door', 'Blender 重演 · 手拉门')}</small></div>
+    <div class="eyebrow">${t('Heat breakfast', '热早餐')} <small>${t('Interactive scene · Blender Cycles', '交互场景 · Blender Cycles')}</small></div>
     <h2 id="case-title"></h2>
     <p class="case-prompt"></p>
     <div class="fork">
@@ -49,7 +49,7 @@ export function mountDecision(section) {
     <a class="run-link" href="#demo-breakfast"></a></div></div>
    </div>
    <div class="appliance">
-    <button class="appliance-view"><img draggable="false" loading="lazy" alt="" src="${frame(0)}" width="1120" height="840"></button>
+    <button class="appliance-view"><img draggable="false" loading="lazy" alt="" src="${frame(0)}" width="1440" height="1080"></button>
     <div class="handle"><input type="range" min="0" max="24" step="1" value="0" aria-label="${t('Microwave door opening', '微波炉门开合程度')}"><button></button></div>
    </div>
   </div>`;
@@ -90,7 +90,7 @@ export function mountDecision(section) {
     const link = find('.run-link');
     link.dataset.start = cue.start;
     link.textContent =
-      t('Cycles replay · Pull handle', 'Cycles 重演 · 拉门') + ' · ' + (state ? '01:01' : '00:57') + ' ↗';
+      t('Watch the replay', '观看重演') + ' · ' + (state ? '01:01' : '00:57') + ' ↗';
   }
   function move() {
     preload();

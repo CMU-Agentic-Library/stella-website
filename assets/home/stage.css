@@ -220,11 +220,11 @@ main .decision {
   font-size: 15px;
 }
 .appliance {
-  background: radial-gradient(ellipse at 54% 44%, #fff, transparent 70%);
+  min-width: 0;
 }
 .fork img.door-thumb {
   background: linear-gradient(145deg, #f0eee8, #d5d1c9);
-  object-fit: contain;
+  object-fit: cover;
 }
 .appliance-view:active { cursor: grabbing; }
 .appliance-view {
@@ -233,7 +233,9 @@ main .decision {
   cursor: grab;
   display: flex;
   width: 100%;
-  filter: drop-shadow(0 16px 14px #25201027);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
 }
 .appliance-view img {
   width: 100%;
@@ -590,7 +592,7 @@ main .decision {
     grid-row: 4;
     width: 100%;
     max-width: 390px;
-    margin: 0 auto;
+    margin: 14px auto 0;
   }
   .handle {
     width: 95%;

@@ -33,8 +33,8 @@ export function libraryMarkup(skills) {
     <div class="library-top">
       <div>
         <h2 id="skill-collection-title">${t('Skill library', '技能库')}</h2>
-        <p>${t('All 43 skills are grouped by what the robot does.', '按机器人执行的动作，将 43 项技能分为五类。')}
-        <span class="for-mouse">${t('Hover to preview a skill. Click to see where it leads.', '悬停预览动作，点击查看下一步可选技能。')}</span>
+        <p>${t('The VLM chooses among 43 skills and supplies their arguments. The harness executes each call in Isaac Sim and returns feedback.', '视觉语言模型从 43 项技能中选择动作并给出参数。技能框架在 Isaac Sim 中执行动作，返回执行结果。')}
+        <span class="for-mouse">${t('Hover to preview a skill. Click to see related skills.', '悬停预览动作，点击查看关联技能。')}</span>
         <span class="for-finger">${t('Tap to preview. Tap again to see related skills.', '轻触预览动作，再点一次查看关联技能。')}</span></p>
       </div>
       <a class="out" href="${catalog('contracts')}">${t('Skill definitions', '技能定义')} ↗</a>
