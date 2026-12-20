@@ -2,42 +2,42 @@ import { base, t, zh } from './content.js?v=meals-v1';
 
 const contributions = [
   ['pipeline', t('Context-dependent functional adaptation', '情境中的功能适应'),
-    t('When should the robot change its plan?', '什么时候应该改变方案？')],
+    t('Objects, destinations and procedures', '物品、目的地与操作流程')],
   ['scoring', t('Feasibility-aware evaluation', '基于可行性的方案评估'),
-    t('Which solution best fits this scene?', '哪个方案最适合当前场景？')],
+    t('How the same choice earns different scores', '同一选择在不同场景中的得分')],
   ['planning', t('Paired evaluation of semantic adaptation and physical recovery', '语义适应与物理恢复的配对评估'),
-    t('Can the robot carry out its new plan?', '选对方案后，机器人能执行吗？')],
+    t('A comparison of 96 test pairs', '96 对测试变体')],
 ];
 
 export const brief = `
   <div class="brief">
     <div class="brief-copy">
       <h2>TL;DR</h2>
-      <p><strong>${t('STELLA evaluates whether embodied VLM agents know when and how to adapt.',
-        'STELLA 评测具身视觉语言智能体能否判断何时需要调整计划，以及如何调整。')}</strong></p>
-      <p>${t('STELLA provides <a href="#worlds">5,490 simulated episodes</a> of long-horizon mobile manipulation and <a href="#skill-graph">43 executable robot skills</a>. In the test set, <a href="#planning">96 pairs of variants</a> probe how agents choose alternatives, overcome physical obstacles and preserve user intent.',
-        'STELLA 提供 <a href="#worlds">5,490 个仿真任务实例</a>和 <a href="#skill-graph">43 项可执行的机器人技能</a>。测试集中的 <a href="#planning">96 对变体</a>考查智能体如何在长程移动操作中选择替代方案、克服操作障碍并实现用户的原始目标。')}</p>
-      <p>${t('Scoring rewards the best feasible solutions in each scene. An unnecessary substitution can earn less credit.',
-        '每个场景中最合适的可行方案都能获得满分。不必要的替换可能得分更低。')}</p>
+      <p><strong>${t('STELLA tests when and how embodied VLM agents change their plans to carry out a user’s request.',
+        'STELLA 评测具身视觉语言智能体能否根据实际情况调整计划，完成用户交代的任务。')}</strong></p>
+      <p>${t('The benchmark includes <a href="#worlds">5,490 simulated episodes</a> of long-horizon mobile manipulation and <a href="#skill-graph">43 executable robot skills</a>. For <a href="#planning">96 pairs of variants</a> in the test set, we keep the planning problem fixed and add a physical obstacle to one variant.',
+        '围绕长程移动操作，我们设计了 <a href="#worlds">5,490 个仿真任务实例</a>，提供 <a href="#skill-graph">43 项可执行的机器人技能</a>。测试集中有 <a href="#planning">96 对变体</a>。每对考查同一个规划问题，其中一个变体多了一道操作障碍。')}</p>
+      <p>${t('In T15, covering the pot with a plate earns 1.0 when the lid is missing and 0.6 when the matching lid sits beside the pot.',
+        '以 T15 为例，同样是用盘子盖锅，场景里没有锅盖时得 1.0 分，配套的锅盖就在锅边时得 0.6 分。')}</p>
     </div>
     <a class="brief-demo" href="#demo-breakfast" data-start="44.3">
       <img src="${base}hero/kitchen-island.webp?v=meals-v1" width="1920" height="1080" fetchpriority="high"
         alt="${t('MALO reaches for the oatmeal on the kitchen island.', 'MALO 伸手去拿厨房岛台上的燕麦粥。')}">
-      <span><i class="play"></i>${t('Watch MALO adapt', '看 MALO 如何调整计划')} <small>T07</small></span>
+      <span><i class="play"></i>${t('Heating breakfast', '加热早餐')} <small>T07</small></span>
     </a>
   </div>
   <nav class="contribution-index" aria-label="${t('Research contributions', '研究贡献')}">
-    ${contributions.map(([id, title, question], i) => `<a href="#${id}"><span>0${i + 1}</span><div>${title}<small>${question}</small></div></a>`).join('')}
+    ${contributions.map(([id, title, note], i) => `<a href="#${id}"><span>0${i + 1}</span><div>${title}<small>${note}</small></div></a>`).join('')}
   </nav>`;
 
 export const horizon = `
-  <div class="research-label">${t('Benchmark environments　/　Long-Horizon Embodied Agency', '评测环境　/　长程具身决策')}</div>
-  <h2>${t('What must the robot remember across rooms?', '跨房间执行任务时，机器人要记住什么？')}</h2>
-  <p class="summary">${t('The robot sees only part of the home at a time. In T24, the agent searches the kitchen and two dining tables for a snack. It has to keep track of where it has looked and remember where to deliver the apple it chooses.',
-    '机器人每次只能看到住宅的一部分。在 T24 中，智能体要在厨房和两张餐桌上寻找餐前点心。它需要记住已经找过的地方，选好苹果后，还要记得把它送到书房。')}</p>
+  <div class="research-label">${t('Benchmark environments', '评测环境')}</div>
+  <h2>${t('Long-horizon tasks across rooms', '跨房间的长程任务')}</h2>
+  <p class="summary">${t('In T24, the robot searches the kitchen and two dining tables, picks up an apple and takes it to the study. Only part of the home is visible at each step, so the agent needs to remember where it has already looked.',
+    '在 T24 中，机器人找遍厨房和两张餐桌，选了一颗苹果送到书房。每次只能看到家里的一小部分，智能体得记住哪些地方已经找过。')}</p>
   <div class="horizon-links">
-    <a href="#demo-snack">${t('Watch T24 from kitchen to study', '看 T24 从厨房到书房')} ↗</a>
-    <a href="#demo-plate" data-start="91.033">${t('Follow the plate search', '跟随机器人找盘子')} ↗</a>
+    <a href="#demo-snack">${t('T24 · Deliver an apple', 'T24 · 送苹果到书房')} ↗</a>
+    <a href="#demo-plate" data-start="91.033">${t('T15 · Find a plate', 'T15 · 寻找盘子')} ↗</a>
     <a href="#cycles-dinner">${t('12 independent Isaac Sim tasks', '12 项独立的 Isaac Sim 任务')} ↓</a>
     <a href="#overview">${t('Continuous MuJoCo mission', 'MuJoCo 连续任务')} ↓</a>
   </div>`;
@@ -53,10 +53,10 @@ const diagram = base + 'pipeline/' + (zh ? 'zh' : 'en');
 export const method = `
   <section class="page" id="method" aria-labelledby="method-title">
     <div class="research-label">${t('Method', '方法')}</div>
-    <div class="heading"><h2 id="method-title">${t('How STELLA works', 'STELLA 如何运行')}</h2>
+    <div class="heading"><h2 id="method-title">${t('How STELLA works', '评测流程')}</h2>
       <a class="out" href="${base}pipeline/STELLA-wide${zh ? '-zh' : ''}.pdf">${t('Method PDF', '方法图 PDF')} ↗</a></div>
-    <p class="summary">${t('An episode starts with a household request. The agent alternates between observation and action in Isaac Sim until it finishes or reaches its budget. The evaluator then checks what the robot achieved.',
-      '每个任务实例从一条家务指令开始。智能体在 Isaac Sim 中反复观察和执行动作，直到主动结束或用完预算。评估器随后检查机器人实际完成了什么。')}</p>
+    <p class="summary">${t('Given a household request, the agent chooses a skill and observes the result in Isaac Sim. It repeats this process until it stops or reaches the episode limit. The evaluator scores the final state.',
+      '收到家务指令后，智能体选择一项技能，观察它在 Isaac Sim 中的执行结果，再决定下一步。智能体主动结束或达到执行上限后，评估器根据场景的最终状态打分。')}</p>
     <figure class="method-figure">
       <div class="method-reader">
         <div class="tabs" role="group" aria-label="${t('Figure panels', '方法图分栏')}">
@@ -85,7 +85,7 @@ export const results = `
   <section class="page results-section" id="results" aria-labelledby="results-title">
     <div class="research-label">${t('Coming soon', '即将发布')}</div>
     <h2 id="results-title">${t('Benchmark results & more real-world evaluation', '基准测试结果与更多真机评测')}</h2>
-    <p class="summary">${t('The replay gallery shows nine individual runs. Full benchmark comparisons and additional evaluations on physical robots will be published here.',
-      '回放库里的 9 次实验展示了单个任务中的决策。完整的基准对比结果和更多真机评测将在这里发布。')}</p>
-    <a class="out" href="#scores">${t('Inspect the nine recorded scores', '查看 9 次实录的得分')} ↗</a>
+    <p class="summary">${t('The nine replays each show the score for a single episode.',
+      '上方 9 段回放分别列出了每次实验的得分。')}</p>
+    <a class="out" href="#scores">${t('View episode scores', '查看单次实验得分')} ↗</a>
   </section>`;
