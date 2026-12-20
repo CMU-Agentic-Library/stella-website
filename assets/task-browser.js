@@ -10,9 +10,9 @@
   const training = library.getElementById('task-n01');
   const home = document.querySelector('.mast .word');
   const names = (training && !zh ?
-    'Breakfast in bed|Rinsing cup|Desk bin|Tidy the room|Store blocks|Paint palette|Deliver oranges|Movie snacks|Send a parcel|Teddy’s bed|Catch a leak|Paperweight|Bath toy|Pencil holder|Pack a picnic|Roll dough|Pot stand|Craft box|Pack books|Tea party|Warm milk|Hand soap|Dish sponge|Hair clips|Sunny spot|Fruit salad|Winter clothes|Unpack a parcel|Return spices|School supplies' :
+    'Breakfast in bed|Rinsing cup|Desk bin|Tidy the room|Store blocks|Paint palette|Deliver oranges|Movie snacks|Send a parcel|Teddy’s bed|Catch a leak|Paperweight|Bath toy|Pencil holder|Pack a picnic|Roll dough|Pot stand|Craft box|Pack books|Tea party|Heat and serve breakfast|Hand soap|Dish sponge|Hair clips|Sunny spot|Fruit salad|Winter clothes|Unpack a parcel|Return spices|School supplies' :
     training ?
-    '床上早餐|漱口杯|书桌垃圾桶|整理房间|收纳积木|调色盘|送橘子|电影零食|寄包裹|小熊床|接漏水|压住作业本|洗澡玩具|收纳铅笔|准备野餐|擀饺子皮|垫锅|手工盒|装书搬家|玩具茶会|热奶瓶|补充洗手液|洗碗海绵|归还发卡|给花找阳光|水果沙拉|收冬衣|拆快递|归还调料|上学准备' :
+    '床上早餐|漱口杯|书桌垃圾桶|整理房间|收纳积木|调色盘|送橘子|电影零食|寄包裹|小熊床|接漏水|压住作业本|洗澡玩具|收纳铅笔|准备野餐|擀饺子皮|垫锅|手工盒|装书搬家|玩具茶会|加热早餐并送到餐桌|补充洗手液|洗碗海绵|归还发卡|给花找阳光|水果沙拉|收冬衣|拆快递|归还调料|上学准备' :
     zh ?
     '早餐读物|搭积木|收好厨具|准备饮品|文具准备|展示积木|加热早餐|擦拭台面|番茄料理|物品归位|收纳安排|整理物品|摆餐具|收好图书|盖汤锅|准备零食|藏物品|晚餐餐具|垃圾回收|归还瓶子|寻找用品|整理采购|捡起物品|送餐|招待客人|儿童物品|冷藏食品|床边水杯|清理餐桌|准备餐具' :
     'Breakfast reading|Toy tower|Kitchen tools|Drink station|Desk supplies|Block display|Heat breakfast|Wipe surfaces|Tomato dish|Put things away|Storage choices|Tidy up|Set the table|Store books|Cover the pot|Pack a snack|Hide objects|Dinner settings|Recycling|Return a bottle|Find supplies|Store groceries|Dropped items|Deliver food|Serve a guest|Kids’ things|Chill food|Bedside cup|Clear the table|Meal preparation').split('|');

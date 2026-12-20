@@ -1,5 +1,5 @@
-import { t, episodes, home } from './content.js?v=paper-75';
-import { chooserList } from './missions.js?v=layout-2';
+import { t, episodes, home } from './content.js?v=steaming-1';
+import { chooserList } from './missions.js?v=steaming-1';
 
 // Compact bilingual labels for the exact seeded layouts. Numeric values,
 // ordering, and checks come from benchmark/test/tasks.json at build time.
@@ -15,9 +15,10 @@ const captions = {
     '0.0': t('Neither', '都没用'),
   },
   breakfast: {
-    '1.0': t('Pot & lid stay', '锅和盖留在原处'),
-    0.6: t('Pot or lid moved', '移动了锅或盖'),
-    '0.0': t('Unfinished', '未完成'),
+    '1.0': t('Heated and served', '加热并送达'),
+    0.6: t('Heated', '已加热'),
+    0.3: t('Served cold', '只送达'),
+    '0.0': t('Neither', '均未完成'),
   },
   stack: { '1.0': t('Blocks stacked', '积木叠好'), '0.0': t('Not stacked', '没叠好') },
   fridge: {
@@ -55,14 +56,9 @@ const detail = {
     t('Use a plate even though the matching lid is available.', '有配套锅盖可用，却选择了餐盘。'),
   ],
   breakfast: [
-    t(
-      'Reach 40°C or more, switch both appliances off and keep the pot and lid within 10 cm of their original positions.',
-      '燕麦粥达到 40°C，两台电器均关闭，锅和锅盖离原位均不超过 10 厘米。',
-    ),
-    t(
-      'Heat to at least 40°C and switch both appliances off. If the pot or lid moves, the pot must stay off the floor.',
-      '加热达标并关好两台电器。如果挪动了锅或锅盖，锅不能落地。',
-    ),
+    t('Heat the food, serve the bowl on either dining table and switch both appliances off.', '加热达标，碗已放在任一餐桌上，两台设备均关闭。'),
+    t('The food heated, but delivery or shutdown is incomplete.', '加热达标，但未送达或设备未关闭。'),
+    t('The bowl was served without a valid heating cycle.', '碗已送达，食物未成功加热。'),
   ],
   stack: [
     t(

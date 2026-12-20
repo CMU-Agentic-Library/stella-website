@@ -1,5 +1,5 @@
-import { home, episodes, t } from './content.js';
-import { stories } from './stories.js';
+import { home, episodes, t } from './content.js?v=steaming-1';
+import { stories } from './stories.js?v=steaming-1';
 
 // These are editorial playlists. State, prompts and scores belong to individual
 // (task, variant, seed) recordings. The two T15 layouts share one story beat.

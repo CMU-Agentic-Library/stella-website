@@ -1,4 +1,4 @@
-import { base, home, t, episodes } from './content.js?v=paper-75';
+import { base, home, t, episodes } from './content.js?v=steaming-1';
 
 const $ = (selector) => document.querySelector(selector);
 const stamp = (seconds) => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
@@ -38,7 +38,7 @@ export function setupFilms() {
       video.pause();
       return;
     }
-    if (!video.hasAttribute('src')) video.src = home + video.dataset.preview + '.mp4?v=audit-5';
+    if (!video.hasAttribute('src')) video.src = home + video.dataset.preview + '.mp4?v=steaming-1';
     video.muted = true;
     video.play().catch(() => {
       /* A poster is always available when autoplay is denied. */
@@ -74,7 +74,7 @@ export function setupFilms() {
     (entries) => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting || !target.isConnected) continue;
-        target.poster = home + target.dataset.preview + '.webp?v=audit-5';
+        target.poster = home + target.dataset.preview + '.webp?v=steaming-1';
         posters.unobserve(target);
       }
     },
@@ -162,8 +162,8 @@ export function setupFilms() {
     strip.hidden = true;
     turnIndex = -1;
     transcript = [];
-    player.poster = home + key + '.webp?v=audit-5';
-    player.src = base + 'demos/' + key + '.mp4?v=audit-5';
+    player.poster = home + key + '.webp?v=steaming-1';
+    player.src = base + 'demos/' + key + '.mp4?v=steaming-1';
     player.setAttribute('aria-label', row.title);
     $('#episode-name').textContent = row.title;
     $('.facts').textContent = [
@@ -181,7 +181,7 @@ export function setupFilms() {
       link(player.src, t('Open MP4', '打开 MP4')),
     );
     $('.details p').textContent =
-      row.note +
+      key === 'breakfast' ? row.note : row.note +
       ' ' +
       t('Cycles reconstructs every camera view. The transcript and score are from the original run.', '所有视角均由 Cycles 重演，模型回复和得分来自原实验。');
     const list = $('.details ol');
@@ -194,7 +194,7 @@ export function setupFilms() {
     sync();
     if (autoplay) jump(start);
     try {
-      const response = await fetch(base + 'demos/' + key + '.json');
+      const response = await fetch(base + 'demos/' + key + '.json?v=steaming-1');
       if (!response.ok) return;
       const turns = await response.json();
       if (active !== key) return;

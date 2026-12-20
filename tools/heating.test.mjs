@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+
+const file = path => new URL('../' + path, import.meta.url);
+const json = path => JSON.parse(readFileSync(file(path), 'utf8'));
+const task = json('assets/t07/reference.json');
+
+test('Breakfast uses one goal and four discrete outcomes', () => {
+  assert.equal(task.instruction, 'Please heat up the food in the bowl and bring it to the dining table.');
+  assert.equal(Object.keys(task.v6_variants).length, 7);
+  for (const row of Object.values(task.variants)) {
+    assert.deepEqual(row.scoring.tiers.map(t => t.score), [1, .6, .3]);
+    assert.deepEqual(row.scoring.tiers[0].goal, task.goal);
+  }
+  const sample = json('assets/home/traces/scorecards.json').runs.breakfast;
+  assert.equal(sample.en, task.instruction);
+  assert.equal(sample.zh, task.instruction_zh);
+  assert.deepEqual(sample.tiers.map(t => t.score), [1, .6, .3]);
+});
+
+for (const [path, code, count, page] of [
+  ['renders/current-v6', 'T07', 15, 'catalog.html'],
+  ['training-renders', 'N21', 20, 'training/index.html'],
+]) {
+  test(code + ' has current Cycles views in both languages', () => {
+    const layouts = json('assets/' + path + '/manifest.json').layouts.filter(r => r.task === code);
+    assert.equal(layouts.length, count);
+    const pages = ['', 'zh/'].map(prefix => readFileSync(file(prefix + page), 'utf8'));
+    for (const {views, batch_id} of layouts) {
+      assert.equal(batch_id, 'steaming-v1');
+      assert.equal(views.length, 5);
+      for (const {path, sha256} of views) {
+        assert.equal(createHash('sha256').update(readFileSync(file(path))).digest('hex'), sha256);
+        for (const html of pages) assert.ok(html.includes(path + '?v=' + sha256.slice(0,9)), path);
+      }
+    }
+  });
+}
+
+test('Steam demonstration is a separate recorded reference run', () => {
+  const ref = json('assets/gt/steaming.json');
+  const agent = json('assets/paired/breakfast/run.json');
+  assert.notEqual(ref.seed, agent.current.seed);
+  assert.equal(ref.variant, agent.current.layout);
+  assert.equal(ref.score.score, 1);
+  assert.equal(ref.final_state.heating_source.oatmeal, 'kitchen_stove');
+  assert.ok(ref.steps.every(step => step.status === 'ok'));
+  const verbs = ref.steps.map(s => s.action.contract);
+  assert.ok(verbs.indexOf('cover') >= 0 && verbs.indexOf('cover') < verbs.indexOf('heat'));
+  assert.ok(verbs.lastIndexOf('uncover') > verbs.indexOf('heat'));
+  assert.equal(verbs.at(-1), 'place');
+  for (const ext of ['mp4', 'webp']) assert.ok(statSync(file('assets/gt/steaming.' + ext)).size > 0);
+});
+
+test('Microwave demonstration heats only after the door closes', () => {
+  const ref = json('assets/gt/microwave.json');
+  assert.equal(ref.score.score, 1);
+  assert.equal(ref.final_state.heating_source.oatmeal, 'kitchen_microwave');
+  const verbs = ref.steps.map(s => s.action.contract);
+  assert.ok(verbs.indexOf('close') > verbs.indexOf('place'));
+  assert.ok(verbs.indexOf('heat') > verbs.indexOf('close'));
+  assert.ok(verbs.lastIndexOf('open') > verbs.indexOf('heat'));
+  assert.equal(verbs.at(-1), 'place');
+  for (const ext of ['mp4', 'webp']) assert.ok(statSync(file('assets/gt/microwave.' + ext)).size > 0);
+});

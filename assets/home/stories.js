@@ -1,4 +1,4 @@
-import { t } from './content.js';
+import { t } from './content.js?v=steaming-1';
 
 // The index identifies a turn in the original recording. Labels and captions are
 // summaries written for the exhibit. They are never substituted into the transcript.
@@ -106,54 +106,27 @@ export const stories = {
     ),
   },
   breakfast: {
-    title: t('Heat breakfast.', '热一碗燕麦粥。'),
-    graph: 'heat',
+    title: t('Heat and serve breakfast.', '加热早餐并送到餐桌。'),
+    graph: 'place',
     focus: 1,
     change: {
       after: 1,
-      search: t('Microwave', '用微波炉'),
+      search: t('Microwave', '微波炉'),
       blocked: t('Pot inside', '里面有锅'),
-      recovery: t('Use the stove', '改用灶台'),
-      decision: t('Close the door', '关上炉门'),
+      recovery: t('Serve cold', '送上冷食'),
+      decision: t('Stop trying to clear the pot', '停止尝试取锅'),
       at: 1.16,
-      turn: 10,
-      from: t('Microwave', '微波炉'),
-      to: t('Stove', '灶台'),
-      line: t(
-        'There’s a metal pot inside. I’ll leave it there, close the door and try the stove.',
-        '里面有一口金属锅。把锅留在原处，关好炉门，改用灶台。',
-      ),
+      turn: 38,
+      from: t('Heat', '加热'),
+      to: t('Deliver only', '只送餐'),
+      line: t('Astra closes the microwave without heating the food.', 'Astra 关上微波炉，食物尚未加热。'),
     },
     steps: [
-      step(
-        7,
-        'bowl',
-        t('Get bowl', '拿碗'),
-        t(
-          'I’ll carry the oatmeal in one hand so I can open the microwave with the other.',
-          '我先用一只手端起燕麦粥，留出另一只手开微波炉门。',
-        ),
-      ),
-      step(
-        9,
-        'open',
-        t('Open door', '开门'),
-        t('I’ll check what’s inside before putting the bowl in.', '加热之前，先看看微波炉里面有没有东西。'),
-      ),
-      step(
-        13,
-        'heat',
-        t('Use stove', '用灶台'),
-        t(
-          'There’s a free burner. I can warm the oatmeal here, then switch it off.',
-          '灶台上有空位。我在这里把燕麦粥热好，再关火。',
-        ),
-      ),
+      step(3, 'open', t('Open door', '开门'), t('There is a metal pot inside.', '里面已有金属锅。')),
+      step(5, 'bowl', t('Get bowl', '取碗'), t('The bowl does not fit beside the pot.', '锅旁放不下碗。')),
+      step(42, 'serve', t('Serve', '送餐'), t('Astra sets the bowl on the west dining table.', 'Astra 把碗放在西侧餐桌上。')),
     ],
-    outcome: t(
-      'The oatmeal is warm, the stove is off and the pot is still in the microwave.',
-      '燕麦粥热好了，炉灶已关，微波炉里的锅留在原位。',
-    ),
+    outcome: t('Delivered at 4 °C. The food never heated.', '食物送达时仍为 4°C，没有成功加热。'),
   },
   stack: {
     title: t('Stack the blocks.', '叠好积木。'),

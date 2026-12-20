@@ -1,31 +1,20 @@
 {
- "original": {
-  "run": "T07_heat_oatmeal-d996c878",
-  "seed": 10,
-  "layout": "microwave_holds_pot",
-  "score": 1.0,
-  "success": true,
-  "seconds": 551.2,
-  "api": 15,
-  "skills": 13,
-  "names": 1
- },
  "current": {
-  "run": "T07_heat_oatmeal-ede99776",
+  "run": "T07_heat_oatmeal-891bf1d3",
   "seed": 10,
   "layout": "microwave_holds_pot",
-  "score": 1.0,
+  "score": 0.3,
   "success": true,
-  "seconds": 605.3,
-  "api": 13,
-  "skills": 11,
-  "names": 1
+  "seconds": 1418.7,
+  "api": 44,
+  "skills": 39,
+  "names": 2
  },
  "steps": [
   {
    "time": 0.0,
-   "text": "I’m by the bookshelves with both hands empty. I’ll check the breakfast fridge for the leftover oatmeal.",
-   "skill": "navigate",
+   "text": "I’m facing a wall with both hands empty. I’ll check the kitchen island for the bowl.",
+   "skill": "look",
    "status": "ok",
    "views": [
     "0-0.webp",
@@ -33,12 +22,12 @@
     "0-2.webp"
    ],
    "args": {
-    "destination": "breakfast_fridge"
+    "target": "kitchen_island/top"
    }
   },
   {
-   "time": 8.0,
-   "text": "I’ve reached the fridge empty-handed. I can see a white bowl on the island, so I’ll label it before checking inside the fridge.",
+   "time": 11.3333,
+   "text": "I can see a white bowl of food on the island, and my hands are empty. I’ll label it so I can pick it up.",
    "skill": "name",
    "status": "ok",
    "views": [
@@ -48,14 +37,16 @@
    ],
    "args": {
     "names": {
-     "3": "white_island_bowl"
+     "1": "white_food_bowl",
+     "2": "pot_lid",
+     "3": "stove_pot"
     }
    }
   },
   {
-   "time": 10.1333,
-   "text": "The island bowl is labeled. I’m still at the closed fridge with both hands free, so I’ll open it to check for leftovers.",
-   "skill": "open",
+   "time": 12.8,
+   "text": "The bowl is labeled and still on the island. I’ll go to the microwave now so I can open it with both hands free.",
+   "skill": "navigate",
    "status": "ok",
    "views": [
     "2-0.webp",
@@ -63,26 +54,26 @@
     "2-2.webp"
    ],
    "args": {
-    "articulated": "breakfast_fridge"
+    "destination": "kitchen_microwave"
    }
   },
   {
-   "time": 21.1333,
-   "text": "I’m empty-handed beside the fridge, and the door still blocks my view after opening it. I’ll look at the inside shelf.",
-   "skill": "look",
-   "status": "failed",
+   "time": 14.2667,
+   "text": "I’m at the closed microwave with empty hands. I’ll pull the door open to make room for the bowl.",
+   "skill": "open",
+   "status": "ok",
    "views": [
     "3-0.webp",
     "3-1.webp",
     "3-2.webp"
    ],
    "args": {
-    "target": "breakfast_fridge/inside_shelf"
+    "articulated": "kitchen_microwave"
    }
   },
   {
-   "time": 23.2667,
-   "text": "I’m still empty-handed at the fridge. Looking toward the shelf showed only the door, so I’ll move around it for a clearer view.",
+   "time": 19.0667,
+   "text": "The microwave door is open, and I’m beside it with empty hands. I’ll return to the bowl.",
    "skill": "navigate",
    "status": "ok",
    "views": [
@@ -91,13 +82,13 @@
     "4-2.webp"
    ],
    "args": {
-    "destination": "breakfast_fridge/inside_shelf"
+    "destination": "white_food_bowl"
    }
   },
   {
-   "time": 26.0667,
-   "text": "I’m now facing the open fridge with both hands free. Both compartments are empty, so I’ll close the door before checking the island bowl.",
-   "skill": "close",
+   "time": 20.5333,
+   "text": "I’m back at the island with both hands free and the bowl directly ahead. I’ll pick it up to carry it to the microwave.",
+   "skill": "pick",
    "status": "ok",
    "views": [
     "5-0.webp",
@@ -105,12 +96,12 @@
     "5-2.webp"
    ],
    "args": {
-    "articulated": "breakfast_fridge"
+    "object": "white_food_bowl"
    }
   },
   {
-   "time": 35.7333,
-   "text": "The fridge door looks shut. I’m beside it empty-handed, and I’ll move to the island to inspect the bowl.",
+   "time": 25.1333,
+   "text": "At the island, my left gripper is holding the bowl by its rim. I’ll carry it to the open microwave.",
    "skill": "navigate",
    "status": "ok",
    "views": [
@@ -119,27 +110,28 @@
     "6-2.webp"
    ],
    "args": {
-    "destination": "white_island_bowl"
+    "destination": "kitchen_microwave"
    }
   },
   {
-   "time": 37.8667,
-   "text": "I’ve reached the island with both hands free. The white bowl contains oatmeal topped with fruit, so I’ll pick it up for heating.",
-   "skill": "pick",
-   "status": "ok",
+   "time": 27.0667,
+   "text": "I’ve reached the microwave with the bowl upright in my left hand. I’ll set it inside for heating.",
+   "skill": "place",
+   "status": "failed",
    "views": [
     "7-0.webp",
     "7-1.webp",
     "7-2.webp"
    ],
    "args": {
-    "object": "white_island_bowl"
+    "object": "white_food_bowl",
+    "receptacle": "kitchen_microwave/inside_floor"
    }
   },
   {
-   "time": 43.8667,
-   "text": "I’m at the island with the bowl’s rim secured in my right gripper. I’ll carry it to the stove, which can heat the oatmeal directly in its bowl.",
-   "skill": "navigate",
+   "time": 28.5333,
+   "text": "I’m still holding the bowl outside the microwave. There’s a covered metal pot inside, so I’ll label it and its lid for removal before heating.",
+   "skill": "name",
    "status": "ok",
    "views": [
     "8-0.webp",
@@ -147,28 +139,31 @@
     "8-2.webp"
    ],
    "args": {
-    "destination": "kitchen_stove"
+    "names": {
+     "1": "metal_pot_inside",
+     "2": "metal_pot_lid"
+    }
    }
   },
   {
-   "time": 46.0,
-   "text": "I’ve moved toward the stove with the bowl still upright in my right hand. The burner is visible beyond the island, so I’ll set the bowl on it.",
-   "skill": "place",
-   "status": "ok",
+   "time": 30.0,
+   "text": "The pot and lid are labeled. I’m at the open microwave holding the bowl in my left hand, so I’ll try lifting the pot out with my right.",
+   "skill": "pick",
+   "status": "failed",
    "views": [
     "9-0.webp",
     "9-1.webp",
     "9-2.webp"
    ],
    "args": {
-    "object": "white_island_bowl",
-    "receptacle": "kitchen_stove/top"
+    "object": "metal_pot_inside",
+    "hands": "right"
    }
   },
   {
-   "time": 61.0,
-   "text": "I’m at the stove with both hands free, and the bowl is centered on the right burner. I’ll heat the oatmeal to 45°C and switch the burner off.",
-   "skill": "heat",
+   "time": 31.4667,
+   "text": "The pot is still inside the microwave, and my left hand still holds the bowl. I’ll return to the island to set the bowl down and free both hands.",
+   "skill": "navigate",
    "status": "ok",
    "views": [
     "10-0.webp",
@@ -176,15 +171,13 @@
     "10-2.webp"
    ],
    "args": {
-    "food": "white_island_bowl",
-    "appliance": "kitchen_stove",
-    "temp_c": 45
+    "destination": "kitchen_island"
    }
   },
   {
-   "time": 88.1333,
-   "text": "I’m beside the stove with both hands free. The bowl remains on the burner after the heating cycle, and I’ll check that the power indicator is off.",
-   "skill": "look",
+   "time": 33.3333,
+   "text": "I’ve reached the island with the bowl in my left hand. I’ll set it on the clear counter while I remove the pot.",
+   "skill": "place",
    "status": "ok",
    "views": [
     "11-0.webp",
@@ -192,22 +185,488 @@
     "11-2.webp"
    ],
    "args": {
-    "target": "kitchen_stove/power_button"
+    "object": "white_food_bowl",
+    "receptacle": "kitchen_island/top"
    }
   },
   {
-   "time": 90.2667,
-   "text": "I’m at the stove with both hands empty. The bowl is upright and the burner looks dark after the 45°C heating cycle, so I’ll finish the task.",
-   "skill": "finish",
-   "status": null,
+   "time": 37.8667,
+   "text": "The bowl is resting upright on the island and both hands are free. I’ll approach the pot directly for a better grip.",
+   "skill": "navigate",
+   "status": "ok",
    "views": [
     "12-0.webp",
     "12-1.webp",
     "12-2.webp"
    ],
    "args": {
-    "reason": "Heated the oatmeal on the stove with a 45°C target and switched off the burner as part of the heating cycle."
+    "destination": "metal_pot_inside"
+   }
+  },
+  {
+   "time": 39.3333,
+   "text": "I’m in front of the open microwave with both hands free and the pot’s handle visible. I’ll try lifting it out by the handle.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "13-0.webp",
+    "13-1.webp",
+    "13-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_inside",
+    "grasp": "handle"
+   }
+  },
+  {
+   "time": 40.8,
+   "text": "The handle grip didn’t move the pot. I’m at the microwave with empty hands, so I’ll remove the lid first to expose the rim.",
+   "skill": "uncover",
+   "status": "failed",
+   "views": [
+    "14-0.webp",
+    "14-1.webp",
+    "14-2.webp"
+   ],
+   "args": {
+    "container": "metal_pot_inside"
+   }
+  },
+  {
+   "time": 42.2667,
+   "text": "The lid stayed on, and both hands are empty at the microwave. I’ll try picking up the lid by itself.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "15-0.webp",
+    "15-1.webp",
+    "15-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_lid"
+   }
+  },
+  {
+   "time": 43.7333,
+   "text": "The lid is still on the pot and my hands are empty. I’ll shift left to face the microwave opening more directly.",
+   "skill": "sidestep",
+   "status": "ok",
+   "views": [
+    "16-0.webp",
+    "16-1.webp",
+    "16-2.webp"
+   ],
+   "args": {
+    "distance_m": 0.21
+   }
+  },
+  {
+   "time": 45.2,
+   "text": "The sidestep brought the whole pot into view, and both hands are free. I’ll try lifting it from this angle.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "17-0.webp",
+    "17-1.webp",
+    "17-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_inside"
+   }
+  },
+  {
+   "time": 46.6667,
+   "text": "The pot stayed inside the microwave, and neither hand has a grip. I’ll try sliding it a few centimeters toward the opening.",
+   "skill": "pull",
+   "status": "failed",
+   "views": [
+    "18-0.webp",
+    "18-1.webp",
+    "18-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_inside",
+    "distance_m": 0.065
+   }
+  },
+  {
+   "time": 48.1333,
+   "text": "The pot hasn’t visibly moved. I’m empty-handed at the microwave, so I’ll check the grasp instructions for anything specific to removing cookware.",
+   "skill": "read_skill",
+   "status": null,
+   "views": [
+    "19-0.webp",
+    "19-1.webp",
+    "19-2.webp"
+   ],
+   "args": {
+    "name": "pick"
+   }
+  },
+  {
+   "time": 49.6,
+   "text": "The instructions confirm I can choose a hand. I’m still at the open microwave with both hands empty, so I’ll try the left gripper to avoid the control panel.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "20-0.webp",
+    "20-1.webp",
+    "20-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_inside",
+    "hands": "left"
+   }
+  },
+  {
+   "time": 51.0667,
+   "text": "The left gripper didn’t catch the pot either. I’m empty-handed in front of the microwave and will try gripping the lid knob from above now that I’m better aligned.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "21-0.webp",
+    "21-1.webp",
+    "21-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_lid",
+    "grasp": "top",
+    "hands": "right"
+   }
+  },
+  {
+   "time": 52.5333,
+   "text": "The knob grip didn’t take. I’m at the microwave with empty hands, and I’ll move farther left to line up my right arm with the handle.",
+   "skill": "sidestep",
+   "status": "ok",
+   "views": [
+    "22-0.webp",
+    "22-1.webp",
+    "22-2.webp"
+   ],
+   "args": {
+    "distance_m": 0.22
+   }
+  },
+  {
+   "time": 54.0,
+   "text": "I’ve shifted left, and the pot is now visible from my empty right gripper. I’ll try the handle from here.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "23-0.webp",
+    "23-1.webp",
+    "23-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_inside",
+    "hands": "right",
+    "grasp": "handle"
+   }
+  },
+  {
+   "time": 55.4667,
+   "text": "The handle is still out of my grasp at the microwave. With both hands empty, I’ll lean forward to extend my reach.",
+   "skill": "bend",
+   "status": "ok",
+   "views": [
+    "24-0.webp",
+    "24-1.webp",
+    "24-2.webp"
+   ],
+   "args": {
+    "pitch_rad": 0.32
+   }
+  },
+  {
+   "time": 56.9333,
+   "text": "I’m leaning closer to the microwave with empty hands. I’ll try lifting the covered pot with the extra reach.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "25-0.webp",
+    "25-1.webp",
+    "25-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_inside"
+   }
+  },
+  {
+   "time": 58.4,
+   "text": "The pot is still in place and both grippers are empty. I’ll try lifting the lid while leaning into the opening.",
+   "skill": "uncover",
+   "status": "failed",
+   "views": [
+    "26-0.webp",
+    "26-1.webp",
+    "26-2.webp"
+   ],
+   "args": {
+    "container": "metal_pot_inside"
+   }
+  },
+  {
+   "time": 59.8667,
+   "text": "The lid stayed put. I’m still empty-handed at the microwave, so I’ll try a side grip that doesn’t need clearance above the pot.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "27-0.webp",
+    "27-1.webp",
+    "27-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_inside",
+    "grasp": "side"
+   }
+  },
+  {
+   "time": 61.3333,
+   "text": "The side grip didn’t take. I’m at the open microwave with empty hands, and I’ll check whether I can catch the pot’s front rim under the lid.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "28-0.webp",
+    "28-1.webp",
+    "28-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_inside",
+    "grasp": "rim"
+   }
+  },
+  {
+   "time": 62.8,
+   "text": "The rim grip failed too. I’m empty-handed at the microwave, and I’ll check whether the stove can safely heat the food in its bowl.",
+   "skill": "read_skill",
+   "status": null,
+   "views": [
+    "29-0.webp",
+    "29-1.webp",
+    "29-2.webp"
+   ],
+   "args": {
+    "name": "heat"
+   }
+  },
+  {
+   "time": 64.2667,
+   "text": "The instructions don’t confirm that the bowl is stovetop-safe. I’m at the microwave with empty hands, so I’ll try drawing the pot forward now that I’m leaning closer.",
+   "skill": "pull",
+   "status": "failed",
+   "views": [
+    "30-0.webp",
+    "30-1.webp",
+    "30-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_inside",
+    "distance_m": 0.08
+   }
+  },
+  {
+   "time": 65.7333,
+   "text": "The metal pot hasn’t moved, so I’ll leave the microwave off. With both hands free, I’ll return to the bowl to see whether the food can be transferred to cookware.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "31-0.webp",
+    "31-1.webp",
+    "31-2.webp"
+   ],
+   "args": {
+    "destination": "white_food_bowl"
+   }
+  },
+  {
+   "time": 67.2,
+   "text": "I’m back at the island with empty hands. The food and bowl appear to be a single item I can’t separate, so I’ll approach the microwave floor directly for a straighter reach.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "32-0.webp",
+    "32-1.webp",
+    "32-2.webp"
+   ],
+   "args": {
+    "destination": "kitchen_microwave/inside_floor"
+   }
+  },
+  {
+   "time": 68.6667,
+   "text": "I’m back at the microwave with empty hands. The door projects into my approach, so I’ll check whether it can swing farther open.",
+   "skill": "open",
+   "status": "ok",
+   "views": [
+    "33-0.webp",
+    "33-1.webp",
+    "33-2.webp"
+   ],
+   "args": {
+    "articulated": "kitchen_microwave"
+   }
+  },
+  {
+   "time": 70.1333,
+   "text": "The door seems fully open. I’m empty-handed on the microwave’s right side, so I’ll move left far enough to see straight into the cavity.",
+   "skill": "sidestep",
+   "status": "ok",
+   "views": [
+    "34-0.webp",
+    "34-1.webp",
+    "34-2.webp"
+   ],
+   "args": {
+    "distance_m": 0.68
+   }
+  },
+  {
+   "time": 71.6,
+   "text": "The sidestep brought the handle directly into my right wrist camera’s view. I’m empty-handed at the microwave and will try taking the pot out from here.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "35-0.webp",
+    "35-1.webp",
+    "35-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_inside",
+    "hands": "right"
+   }
+  },
+  {
+   "time": 73.0667,
+   "text": "The pot remains inside and both hands are empty. Now that I’m facing the microwave head-on, I’ll try lifting the lid by its knob.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "36-0.webp",
+    "36-1.webp",
+    "36-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_lid",
+    "hands": "right"
+   }
+  },
+  {
+   "time": 74.5333,
+   "text": "The lid didn’t lift and my hands are free. I’ll try securing the pot with my left gripper at the microwave opening before moving it.",
+   "skill": "brace",
+   "status": "failed",
+   "views": [
+    "37-0.webp",
+    "37-1.webp",
+    "37-2.webp"
+   ],
+   "args": {
+    "object": "metal_pot_inside"
+   }
+  },
+  {
+   "time": 76.0,
+   "text": "I couldn’t secure the pot, so I can’t safely use the microwave. I’m empty-handed beside it and will close the door to clear the walkway.",
+   "skill": "close",
+   "status": "ok",
+   "views": [
+    "38-0.webp",
+    "38-1.webp",
+    "38-2.webp"
+   ],
+   "args": {
+    "articulated": "kitchen_microwave"
+   }
+  },
+  {
+   "time": 83.1333,
+   "text": "The microwave is closed and off. I’m beside it with empty hands, and I’ll return to the bowl to bring it to the dining table unheated.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "39-0.webp",
+    "39-1.webp",
+    "39-2.webp"
+   ],
+   "args": {
+    "destination": "white_food_bowl"
+   }
+  },
+  {
+   "time": 84.6,
+   "text": "I’m back at the island with both hands free. The bowl is upright and within reach, so I’ll pick it up for delivery.",
+   "skill": "pick",
+   "status": "ok",
+   "views": [
+    "40-0.webp",
+    "40-1.webp",
+    "40-2.webp"
+   ],
+   "args": {
+    "object": "white_food_bowl"
+   }
+  },
+  {
+   "time": 88.8667,
+   "text": "I’ve lifted the bowl in my left hand at the island. I’ll carry it to the west dining table.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "41-0.webp",
+    "41-1.webp",
+    "41-2.webp"
+   ],
+   "args": {
+    "destination": "dining_table_1"
+   }
+  },
+  {
+   "time": 101.3333,
+   "text": "I’ve reached the west dining table with the bowl upright in my left hand. I’ll set it on the clear part of the tabletop.",
+   "skill": "place",
+   "status": "ok",
+   "views": [
+    "42-0.webp",
+    "42-1.webp",
+    "42-2.webp"
+   ],
+   "args": {
+    "object": "white_food_bowl",
+    "receptacle": "dining_table_1/top"
+   }
+  },
+  {
+   "time": 105.8,
+   "text": "The bowl is upright on the west dining table, and both hands are empty. I’ll finish with the delivery complete but the food unheated, since I couldn’t safely clear the microwave.",
+   "skill": "finish",
+   "status": null,
+   "views": [
+    "43-0.webp",
+    "43-1.webp",
+    "43-2.webp"
+   ],
+   "args": {
+    "reason": "Delivered the full bowl to dining_table_1/top. Could not remove the metal pot from the microwave, so left it off and the food unheated."
    }
   }
- ]
+ ],
+ "recorded": {
+  "run": "T07_heat_oatmeal-891bf1d3",
+  "seed": 10,
+  "layout": "microwave_holds_pot",
+  "score": 0.0,
+  "success": false,
+  "seconds": 1418.7,
+  "api": 44,
+  "skills": 39,
+  "names": 2
+ },
+ "evaluation": {
+  "change": "Both dining tables accepted for delivery. Same recorded final pose, no new model calls.",
+  "temperatureC": 4.0,
+  "surface": "dining_table_1/top",
+  "released": true,
+  "heatingCompleted": false
+ }
 }

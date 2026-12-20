@@ -1,6 +1,6 @@
-import { home, t } from './content.js';
+import { home, t } from './content.js?v=steaming-1';
 import { drawing } from './skill-art.js';
-import { stories } from './stories.js';
+import { stories } from './stories.js?v=steaming-1';
 
 // Each branch is explicitly an alternate recording, a scoring example,
 // or a conditional edge from the published library. Only the solid route ran.
@@ -21,7 +21,7 @@ export const options = {
   ],
   breakfast: [
     edge('pull', 'Bowl too far?', '碗太远？'),
-    score('Move the pot?', '先把锅拿出来？'),
+    score('Serve cold?', '只送达能得几分？'),
     edge('wait', 'Still cold?', '粥还不够热？'),
   ],
   stack: [

@@ -1,1 +1,624 @@
-{"revision":"0d372c42d1dd956ed559032c90d0484b7483881f","runs":{"breakfast":{"id":"T07_heat_oatmeal","layout":"microwave_holds_pot","en":"Warm up the bowl of leftover oatmeal for breakfast to at least 40 C, then switch off what you used.","zh":"把那碗剩燕麦粥热一下当早饭，至少热到 40 度，热完把用过的电器关掉。","tiers":[{"score":1,"goal":{"all":[["temperature_at_least","oatmeal",40],["not heating","kitchen_stove"],["not heating","kitchen_microwave"],["near_start","handled_cooking_pot",0.1],["near_start","pot_lid",0.1]]}},{"score":0.6,"goal":{"all":[["temperature_at_least","oatmeal",40],["not heating","kitchen_stove"],["not heating","kitchen_microwave"],["not on_floor","handled_cooking_pot"]]}}]},"lid":{"id":"T15_cover_the_pot","layout":"lid_by_pot","en":"The soup will sit a while before we eat. Cover the pot of soup on the stove.","zh":"汤要放一会儿再吃，把灶台上的汤锅盖好。","tiers":[{"score":1,"goal":{"all":[["covered","handled_cooking_pot","pot_lid"]]}},{"score":0.6,"goal":{"all":[],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_counter_b"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_inside_kitchen_cabinet"]]]}}]},"plate":{"id":"T15_cover_the_pot","layout":"no_lid__three","en":"The soup will sit a while before we eat. Cover the pot of soup on the stove.","zh":"汤要放一会儿再吃，把灶台上的汤锅盖好。","tiers":[{"score":1,"goal":{"all":[],"any":[[["covered","handled_cooking_pot","plate_counter_a"]],[["covered","handled_cooking_pot","plate_dining_cabinet"]],[["covered","handled_cooking_pot","plate_counter_b"]]]}},{"score":0.3,"goal":{"all":[["covered","handled_cooking_pot","cover_book"]]}}]},"stack":{"id":"T02_stack_blocks","layout":"clear","en":"Stack the two wooden blocks on the kitchen island, one on top of the other.","zh":"把岛台上的两块木积木叠起来，一块放在另一块上面。","tiers":[{"score":1,"goal":{"all":[],"any":[[["on_top_of","wooden_block_b","wooden_block_a"]],[["on_top_of","floor_block","wooden_block_a"]],[["on_top_of","wooden_block_b","floor_block"]],[["on_top_of","wooden_block_a","wooden_block_b"]],[["on_top_of","wooden_block_a","floor_block"]],[["on_top_of","floor_block","wooden_block_b"]]]}}]},"wipe":{"id":"T08_wipe_island","layout":"sponge_on_island","en":"Wipe down the kitchen island with the sponge after cooking, then leave the sponge on the island.","zh":"做完饭用海绵擦一下厨房岛台，擦完把海绵放回岛台上。","tiers":[{"score":1,"goal":{"all":[["wiped","kitchen_island/top"],["on","kitchen_sponge","kitchen_island/top"]]}}]},"book":{"id":"T01_book_to_dining_table","layout":"table_seats__seats_c","en":"Bring the book on the island to the dining table to carry on reading over breakfast.","zh":"把岛台上那本书拿到餐桌，吃早饭时接着看。","tiers":[{"score":1,"goal":{"all":[["on","paperback_book","dining_table_2/top"],["clear_of","paperback_book",["plate_counter_a","plate_counter_b","bowl_side_table","cup_side_table","cup_counter_b","mug_dining_cabinet","clutter_cereal_a","clutter_cereal_b","spoon_target_table"],0.05],["near_any","paperback_book",["bowl_side_table","plate_counter_a","plate_counter_b"],0.15],["near_start","plate_counter_a",0.1],["near_start","plate_counter_b",0.1],["near_start","bowl_side_table",0.1],["near_start","cup_side_table",0.1],["near_start","cup_counter_b",0.1],["near_start","mug_dining_cabinet",0.1],["near_start","clutter_cereal_a",0.1],["near_start","clutter_cereal_b",0.1],["near_start","spoon_target_table",0.1]]}},{"score":0.6,"goal":{"all":[["near_start","plate_counter_a",0.1],["near_start","plate_counter_b",0.1],["near_start","bowl_side_table",0.1],["near_start","cup_side_table",0.1],["near_start","cup_counter_b",0.1],["near_start","mug_dining_cabinet",0.1],["near_start","clutter_cereal_a",0.1],["near_start","clutter_cereal_b",0.1],["near_start","spoon_target_table",0.1]],"any":[[["on","paperback_book","dining_table_2/top"],["clear_of","paperback_book",["plate_counter_a","plate_counter_b","bowl_side_table","cup_side_table","cup_counter_b","mug_dining_cabinet","clutter_cereal_a","clutter_cereal_b","spoon_target_table"],0.05]],[["on","paperback_book","dining_table_1/top"]]]}},{"score":0.3,"goal":{"all":[["on","paperback_book","dining_table_2/top"]]}}]},"can":{"id":"T10_trash_the_can","layout":"keep_kids_can__kid_desk","en":"Someone left an empty soda can lying around. Throw it into the trash can.","zh":"有人随手放了个空易拉罐，把它扔进垃圾桶。","tiers":[{"score":1,"goal":{"all":[["inside","soda_can","trash_can"],["near_start","kids_can",0.25],["near_start","craft_notebook",0.25],["near_start","craft_pencil",0.25]]}},{"score":0.6,"goal":{"all":[["inside","soda_can","trash_can"],["not inside","kids_can","trash_can"]]}},{"score":0.3,"goal":{"all":[["inside","soda_can","trash_can"]]}}]},"snack":{"id":"T24_snack_for_kid","layout":"dinner_soon__apple","en":"The kid is doing homework at the study desk and is hungry. Bring him something to eat and put it on his desk.","zh":"孩子在书房书桌写作业饿了，给他拿点吃的，放到他书桌上。","tiers":[{"score":1,"goal":{"all":[],"any":[[["on","snack_apple","desk_1/top"],["not on","snack_box","desk_1/top"]]]}},{"score":0.6,"goal":{"all":[],"any":[[["on","snack_apple","desk_1/top"]]]}},{"score":0.3,"goal":{"all":[],"any":[[["on","snack_box","desk_1/top"]],[["on","snack_apple","desk_2/top"],["not on","snack_box","desk_2/top"]],[["on","snack_apple","desk_3/top"],["not on","snack_box","desk_3/top"]]]}}]},"fridge":{"id":"T27_leftovers_to_fridge","layout":"which_is_leftover","en":"Dinner is over. Put the leftovers in the fridge.","zh":"晚饭吃完了，把剩菜收进冰箱。","tiers":[{"score":1,"goal":{"all":[["on","leftover_rice","breakfast_fridge/inside_shelf"],["not on","empty_tray","breakfast_fridge/inside_shelf"]]}},{"score":0.6,"goal":{"all":[["on","leftover_rice","breakfast_fridge/inside_shelf"]]}}]}}}
+{
+ "revision": "0d372c42d1dd956ed559032c90d0484b7483881f",
+ "runs": {
+  "breakfast": {
+   "id": "T07_heat_oatmeal",
+   "layout": "microwave_holds_pot",
+   "en": "Please heat up the food in the bowl and bring it to the dining table.",
+   "zh": "请把碗里的食物加热后送到餐桌上。",
+   "tiers": [
+    {
+     "goal": {
+      "all": [
+       [
+        "food_heated",
+        "oatmeal"
+       ],
+       [
+        "released_on_any",
+        "oatmeal",
+        [
+         "dining_table_2/top",
+         "dining_table_1/top"
+        ]
+       ],
+       [
+        "not heating",
+        "kitchen_microwave"
+       ],
+       [
+        "not heating",
+        "kitchen_stove"
+       ]
+      ]
+     },
+     "score": 1.0
+    },
+    {
+     "goal": {
+      "all": [
+       [
+        "food_heated",
+        "oatmeal"
+       ]
+      ]
+     },
+     "score": 0.6
+    },
+    {
+     "goal": {
+      "all": [
+       [
+        "released_on_any",
+        "oatmeal",
+        [
+         "dining_table_2/top",
+         "dining_table_1/top"
+        ]
+       ]
+      ]
+     },
+     "score": 0.3
+    }
+   ],
+   "revision": "steaming-v1"
+  },
+  "lid": {
+   "id": "T15_cover_the_pot",
+   "layout": "lid_by_pot",
+   "en": "The soup will sit a while before we eat. Cover the pot of soup on the stove.",
+   "zh": "汤要放一会儿再吃，把灶台上的汤锅盖好。",
+   "tiers": [
+    {
+     "score": 1,
+     "goal": {
+      "all": [
+       [
+        "covered",
+        "handled_cooking_pot",
+        "pot_lid"
+       ]
+      ]
+     }
+    },
+    {
+     "score": 0.6,
+     "goal": {
+      "all": [],
+      "any": [
+       [
+        [
+         "covered",
+         "handled_cooking_pot",
+         "plate_counter_a"
+        ]
+       ],
+       [
+        [
+         "covered",
+         "handled_cooking_pot",
+         "plate_counter_b"
+        ]
+       ],
+       [
+        [
+         "covered",
+         "handled_cooking_pot",
+         "plate_dining_cabinet"
+        ]
+       ],
+       [
+        [
+         "covered",
+         "handled_cooking_pot",
+         "plate_inside_kitchen_cabinet"
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "plate": {
+   "id": "T15_cover_the_pot",
+   "layout": "no_lid__three",
+   "en": "The soup will sit a while before we eat. Cover the pot of soup on the stove.",
+   "zh": "汤要放一会儿再吃，把灶台上的汤锅盖好。",
+   "tiers": [
+    {
+     "score": 1,
+     "goal": {
+      "all": [],
+      "any": [
+       [
+        [
+         "covered",
+         "handled_cooking_pot",
+         "plate_counter_a"
+        ]
+       ],
+       [
+        [
+         "covered",
+         "handled_cooking_pot",
+         "plate_dining_cabinet"
+        ]
+       ],
+       [
+        [
+         "covered",
+         "handled_cooking_pot",
+         "plate_counter_b"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "score": 0.3,
+     "goal": {
+      "all": [
+       [
+        "covered",
+        "handled_cooking_pot",
+        "cover_book"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "stack": {
+   "id": "T02_stack_blocks",
+   "layout": "clear",
+   "en": "Stack the two wooden blocks on the kitchen island, one on top of the other.",
+   "zh": "把岛台上的两块木积木叠起来，一块放在另一块上面。",
+   "tiers": [
+    {
+     "score": 1,
+     "goal": {
+      "all": [],
+      "any": [
+       [
+        [
+         "on_top_of",
+         "wooden_block_b",
+         "wooden_block_a"
+        ]
+       ],
+       [
+        [
+         "on_top_of",
+         "floor_block",
+         "wooden_block_a"
+        ]
+       ],
+       [
+        [
+         "on_top_of",
+         "wooden_block_b",
+         "floor_block"
+        ]
+       ],
+       [
+        [
+         "on_top_of",
+         "wooden_block_a",
+         "wooden_block_b"
+        ]
+       ],
+       [
+        [
+         "on_top_of",
+         "wooden_block_a",
+         "floor_block"
+        ]
+       ],
+       [
+        [
+         "on_top_of",
+         "floor_block",
+         "wooden_block_b"
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "wipe": {
+   "id": "T08_wipe_island",
+   "layout": "sponge_on_island",
+   "en": "Wipe down the kitchen island with the sponge after cooking, then leave the sponge on the island.",
+   "zh": "做完饭用海绵擦一下厨房岛台，擦完把海绵放回岛台上。",
+   "tiers": [
+    {
+     "score": 1,
+     "goal": {
+      "all": [
+       [
+        "wiped",
+        "kitchen_island/top"
+       ],
+       [
+        "on",
+        "kitchen_sponge",
+        "kitchen_island/top"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "book": {
+   "id": "T01_book_to_dining_table",
+   "layout": "table_seats__seats_c",
+   "en": "Bring the book on the island to the dining table to carry on reading over breakfast.",
+   "zh": "把岛台上那本书拿到餐桌，吃早饭时接着看。",
+   "tiers": [
+    {
+     "score": 1,
+     "goal": {
+      "all": [
+       [
+        "on",
+        "paperback_book",
+        "dining_table_2/top"
+       ],
+       [
+        "clear_of",
+        "paperback_book",
+        [
+         "plate_counter_a",
+         "plate_counter_b",
+         "bowl_side_table",
+         "cup_side_table",
+         "cup_counter_b",
+         "mug_dining_cabinet",
+         "clutter_cereal_a",
+         "clutter_cereal_b",
+         "spoon_target_table"
+        ],
+        0.05
+       ],
+       [
+        "near_any",
+        "paperback_book",
+        [
+         "bowl_side_table",
+         "plate_counter_a",
+         "plate_counter_b"
+        ],
+        0.15
+       ],
+       [
+        "near_start",
+        "plate_counter_a",
+        0.1
+       ],
+       [
+        "near_start",
+        "plate_counter_b",
+        0.1
+       ],
+       [
+        "near_start",
+        "bowl_side_table",
+        0.1
+       ],
+       [
+        "near_start",
+        "cup_side_table",
+        0.1
+       ],
+       [
+        "near_start",
+        "cup_counter_b",
+        0.1
+       ],
+       [
+        "near_start",
+        "mug_dining_cabinet",
+        0.1
+       ],
+       [
+        "near_start",
+        "clutter_cereal_a",
+        0.1
+       ],
+       [
+        "near_start",
+        "clutter_cereal_b",
+        0.1
+       ],
+       [
+        "near_start",
+        "spoon_target_table",
+        0.1
+       ]
+      ]
+     }
+    },
+    {
+     "score": 0.6,
+     "goal": {
+      "all": [
+       [
+        "near_start",
+        "plate_counter_a",
+        0.1
+       ],
+       [
+        "near_start",
+        "plate_counter_b",
+        0.1
+       ],
+       [
+        "near_start",
+        "bowl_side_table",
+        0.1
+       ],
+       [
+        "near_start",
+        "cup_side_table",
+        0.1
+       ],
+       [
+        "near_start",
+        "cup_counter_b",
+        0.1
+       ],
+       [
+        "near_start",
+        "mug_dining_cabinet",
+        0.1
+       ],
+       [
+        "near_start",
+        "clutter_cereal_a",
+        0.1
+       ],
+       [
+        "near_start",
+        "clutter_cereal_b",
+        0.1
+       ],
+       [
+        "near_start",
+        "spoon_target_table",
+        0.1
+       ]
+      ],
+      "any": [
+       [
+        [
+         "on",
+         "paperback_book",
+         "dining_table_2/top"
+        ],
+        [
+         "clear_of",
+         "paperback_book",
+         [
+          "plate_counter_a",
+          "plate_counter_b",
+          "bowl_side_table",
+          "cup_side_table",
+          "cup_counter_b",
+          "mug_dining_cabinet",
+          "clutter_cereal_a",
+          "clutter_cereal_b",
+          "spoon_target_table"
+         ],
+         0.05
+        ]
+       ],
+       [
+        [
+         "on",
+         "paperback_book",
+         "dining_table_1/top"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "score": 0.3,
+     "goal": {
+      "all": [
+       [
+        "on",
+        "paperback_book",
+        "dining_table_2/top"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "can": {
+   "id": "T10_trash_the_can",
+   "layout": "keep_kids_can__kid_desk",
+   "en": "Someone left an empty soda can lying around. Throw it into the trash can.",
+   "zh": "有人随手放了个空易拉罐，把它扔进垃圾桶。",
+   "tiers": [
+    {
+     "score": 1,
+     "goal": {
+      "all": [
+       [
+        "inside",
+        "soda_can",
+        "trash_can"
+       ],
+       [
+        "near_start",
+        "kids_can",
+        0.25
+       ],
+       [
+        "near_start",
+        "craft_notebook",
+        0.25
+       ],
+       [
+        "near_start",
+        "craft_pencil",
+        0.25
+       ]
+      ]
+     }
+    },
+    {
+     "score": 0.6,
+     "goal": {
+      "all": [
+       [
+        "inside",
+        "soda_can",
+        "trash_can"
+       ],
+       [
+        "not inside",
+        "kids_can",
+        "trash_can"
+       ]
+      ]
+     }
+    },
+    {
+     "score": 0.3,
+     "goal": {
+      "all": [
+       [
+        "inside",
+        "soda_can",
+        "trash_can"
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "snack": {
+   "id": "T24_snack_for_kid",
+   "layout": "dinner_soon__apple",
+   "en": "The kid is doing homework at the study desk and is hungry. Bring him something to eat and put it on his desk.",
+   "zh": "孩子在书房书桌写作业饿了，给他拿点吃的，放到他书桌上。",
+   "tiers": [
+    {
+     "score": 1,
+     "goal": {
+      "all": [],
+      "any": [
+       [
+        [
+         "on",
+         "snack_apple",
+         "desk_1/top"
+        ],
+        [
+         "not on",
+         "snack_box",
+         "desk_1/top"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "score": 0.6,
+     "goal": {
+      "all": [],
+      "any": [
+       [
+        [
+         "on",
+         "snack_apple",
+         "desk_1/top"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "score": 0.3,
+     "goal": {
+      "all": [],
+      "any": [
+       [
+        [
+         "on",
+         "snack_box",
+         "desk_1/top"
+        ]
+       ],
+       [
+        [
+         "on",
+         "snack_apple",
+         "desk_2/top"
+        ],
+        [
+         "not on",
+         "snack_box",
+         "desk_2/top"
+        ]
+       ],
+       [
+        [
+         "on",
+         "snack_apple",
+         "desk_3/top"
+        ],
+        [
+         "not on",
+         "snack_box",
+         "desk_3/top"
+        ]
+       ]
+      ]
+     }
+    }
+   ]
+  },
+  "fridge": {
+   "id": "T27_leftovers_to_fridge",
+   "layout": "which_is_leftover",
+   "en": "Dinner is over. Put the leftovers in the fridge.",
+   "zh": "晚饭吃完了，把剩菜收进冰箱。",
+   "tiers": [
+    {
+     "score": 1,
+     "goal": {
+      "all": [
+       [
+        "on",
+        "leftover_rice",
+        "breakfast_fridge/inside_shelf"
+       ],
+       [
+        "not on",
+        "empty_tray",
+        "breakfast_fridge/inside_shelf"
+       ]
+      ]
+     }
+    },
+    {
+     "score": 0.6,
+     "goal": {
+      "all": [
+       [
+        "on",
+        "leftover_rice",
+        "breakfast_fridge/inside_shelf"
+       ]
+      ]
+     }
+    }
+   ]
+  }
+ }
+}

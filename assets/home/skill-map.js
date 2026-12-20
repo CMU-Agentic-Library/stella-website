@@ -1,7 +1,7 @@
 import { bookmark } from './bookmark.js';
 import { home, t } from './content.js';
 import { drawing } from './skill-art.js';
-import { libraryMarkup, mountLibrary, prettyVerb } from './library.js?v=kitchen-graph-1';
+import { libraryMarkup, mountLibrary, prettyVerb } from './library.js?v=steaming-1';
 
 const kinds = {
   sequence: t('Sequence', '后续动作'),

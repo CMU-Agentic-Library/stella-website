@@ -1,7 +1,7 @@
-import { base, t, episodes } from './content.js?v=paper-75';
+import { base, t, episodes } from './content.js?v=steaming-1';
 
 const labels = {
-  breakfast: t('Heat the oatmeal', '加热燕麦粥'),
+  breakfast: t('Heat and serve breakfast', '加热并送餐'),
   book: t('Bring the book', '把书送到餐桌'),
   stack: t('Stack the blocks', '叠积木'),
   wipe: t('Wipe the island', '擦厨房岛台'),
@@ -39,7 +39,28 @@ export function mountReruns(root) {
         <div class="rr-views"></div>
       </div>
     </div>
-    <p class="rr-info">${t('Cycles replay · Isaac Sim camera inputs · Skill calls include retries and exclude naming.', 'Cycles 跟拍 · Isaac Sim 相机输入 · 技能调用含重试，不计命名。')} <span></span></p>`;
+    <p class="rr-info">${t('Cycles replay · Isaac Sim camera inputs · Skill calls include retries and exclude naming.', 'Cycles 跟拍 · Isaac Sim 相机输入 · 技能调用含重试，不计命名。')} <span></span></p>
+    <details id="steam-reference" hidden>
+      <summary>${t('Two ways to serve a hot breakfast', '两种加热送餐方式')} <span>${t('Reference runs', '参考解法')} · Isaac Sim / Cycles</span></summary>
+      <div class="steam-demo">
+        ${[
+          ['steaming', t('Steamer', '隔水蒸制'),
+            t('The microwave is occupied. MALO sets the bowl on the rack, covers the pot and heats it on the cooktop.',
+              '微波炉被占用。MALO 把碗放上蒸架，盖好锅盖后打开电磁炉。')],
+          ['microwave', t('Microwave', '微波炉'),
+            t('In this layout the microwave is empty. MALO closes the door, heats the food and takes the bowl to the table.',
+              '这个布局中的微波炉是空的。MALO 关门加热，再把碗取出送到餐桌。')],
+        ].map(([file, title, description]) => `
+          <div>
+            <video controls playsinline muted preload="none" aria-label="${title}" poster="${base}gt/${file}.webp" src="${base}gt/${file}.mp4"></video>
+            <h3>${title} <span>1.0</span></h3>
+            <p>${description}</p>
+            <a href="${base}gt/${file}.json" target="_blank" rel="noopener">${t('Recorded actions and score','实际动作与评分')} ↗</a>
+          </div>`).join('')}
+      </div>
+      <p class="steam-caption">${t('Scripted reference runs in two separate layouts. Both finish with the bowl on the table and the appliances off. Astra’s run is shown above.',
+        '两段视频分别回放不同布局下的参考动作。两次都完成了加热、送达和关机。上方是 Astra 的独立实验。')}</p>
+    </details>`;
   const find = (s) => root.querySelector(s);
   const video = find('video');
   const keys = [...root.querySelectorAll('[data-key]')];
@@ -61,7 +82,7 @@ export function mountReruns(root) {
     const names = [t('Head', '头部'), t('Left wrist', '左腕'), t('Right wrist', '右腕')];
     find('.rr-views').replaceChildren(...step.views.map((name, j) => {
       const a = document.createElement('a');
-      a.href = path + name;
+      a.href = path + name + '?v=steaming-1';
       a.target = '_blank';
       a.rel = 'noopener';
       const img = new Image();
@@ -77,15 +98,27 @@ export function mountReruns(root) {
     video.currentTime = steps[i].time + 0.01;
     show(i);
   }
+  const references = [...root.querySelectorAll('#steam-reference video')];
+  const players = [video, ...references];
+  for (const player of players) player.onplay = () => {
+    for (const other of players) if (other !== player) other.pause();
+  };
   video.ontimeupdate = () => {
     if (steps) show(steps.findLastIndex((s) => s.time <= video.currentTime + 0.001));
   };
   prev.onclick = () => seek(turn - 1);
   next.onclick = () => seek(turn + 1);
   async function load(key) {
+    const reference = find('#steam-reference');
+    reference.hidden = key !== 'breakfast';
+    reference.open = false;
+    reference.ontoggle = () => {
+      if (reference.open) video.pause();
+      else references.forEach((v) => v.pause());
+    };
     current = root.dataset.run = key;
     find('.rr-case h3').textContent = labels[key];
-    find('.rr-info span').textContent = episodes[key].task === 'T15'
+    find('.rr-info span').textContent = key === 'breakfast' ? episodes[key].body + ' ' + episodes[key].note : episodes[key].task === 'T15'
       ? t('The home layout and navigation behavior in this recording differ from the current simulator.', '这段录像中的住宅布局和导航方式与当前仿真环境有差异。') : '';
     video.setAttribute('aria-label', labels[key]);
     turn = steps = null;
@@ -94,8 +127,8 @@ export function mountReruns(root) {
     const tab = find('[aria-pressed="true"]'), bar = tab.parentElement;
     bar.scrollLeft = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
     video.pause();
-    video.poster = path + 'start.webp';
-    video.src = path + 'follow.mp4?v=audit-5';
+    video.poster = path + 'start.webp?v=steaming-1';
+    video.src = path + 'follow.mp4?v=steaming-1';
     find('.rr-metrics').replaceChildren();
     find('.rr-args').hidden = true;
     prev.disabled = next.disabled = true;
@@ -107,7 +140,7 @@ export function mountReruns(root) {
     find('.rr-contact div').replaceChildren();
     find('blockquote').textContent = find('b').textContent = find('strong').textContent = '';
     try {
-      const response = await fetch(path + 'run.json?v=audit-5');
+      const response = await fetch(path + 'run.json?v=steaming-1');
       if (!response.ok) throw new Error('Recording unavailable');
       const run = await response.json();
       if (current !== key) return;
@@ -187,5 +220,5 @@ export function mountReruns(root) {
   addEventListener('hashchange', selectRun);
   selectRun();
   if (!current) load(cases[0]);
-  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting) video.pause();}).observe(root);
+  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting) { players.forEach((v) => v.pause()); }}).observe(root);
 }

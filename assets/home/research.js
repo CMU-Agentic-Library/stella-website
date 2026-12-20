@@ -1,4 +1,4 @@
-import { base, t, zh } from './content.js?v=paper-75';
+import { base, t, zh } from './content.js?v=steaming-1';
 
 const contributions = [
   ['pipeline', t('Context-dependent functional adaptation', '情境中的功能适应'),
@@ -21,7 +21,7 @@ export const brief = `
         '评分取决于当前场景下的最佳可行方案。首选方案不可用时，合适的替代方案可以得满分。首选方案可用时，同样的替换可能只能得到部分分数。')}</p>
     </div>
     <a class="brief-demo" href="#run-breakfast">
-      <img src="${base}hero/kitchen-island.webp?v=meals-v1" width="1920" height="1080" fetchpriority="high"
+      <img src="${base}hero/kitchen-island.webp?v=steaming-1" width="1920" height="1080" fetchpriority="high"
         alt="${t('MALO reaches for the oatmeal on the kitchen island.', 'MALO 伸手去拿厨房岛台上的燕麦粥。')}">
       <span><i class="play"></i>${t('Heating breakfast', '加热早餐')}</span>
     </a>

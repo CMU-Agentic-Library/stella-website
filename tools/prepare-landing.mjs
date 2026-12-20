@@ -109,7 +109,7 @@ try {
     'fridge-revise': ['film/miss', 1.95],
     'plate-end': ['film/seal'],
     'lid-end': ['film/lid-on'],
-    'breakfast-end': ['film/heat'],
+    'breakfast-end': ['film/serve'],
     'can-end': ['film/discard'],
     'stack-end': ['film/stack'],
     'fridge-end': ['film/edge'],
@@ -139,7 +139,7 @@ try {
         const verb = call.split('(')[0];
         const time = start + (end - start) * 0.72;
         const path = join(root, String(cell).padStart(4, '0') + '.png');
-        ff('-ss', time, '-i', video, '-vf', crop + ',scale=128:94', '-frames:v', 1, path);
+        ff('-ss', time, '-i', video, '-vf', key === 'breakfast' ? 'scale=168:94,crop=128:94' : crop + ',scale=128:94', '-frames:v', 1, path);
         traces[key].push({ verb, start, cell: cell++ });
       }
       console.log(key, rows.length);

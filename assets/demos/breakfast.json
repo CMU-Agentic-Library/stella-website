@@ -1,92 +1,266 @@
 [
  {
   "start": 0.0,
-  "end": 9.1,
-  "text": "I’m empty-handed by a bookcase. I’ll head to the breakfast fridge to look for the leftover oatmeal.",
-  "call": "navigate(destination=\"breakfast_fridge\")"
+  "end": 11.3333,
+  "text": "I’m facing a wall with both hands empty. I’ll check the kitchen island for the bowl.",
+  "call": "look(target=\"kitchen_island/top\")"
  },
  {
-  "start": 9.1,
-  "end": 14.867,
-  "text": "I’ve reached the fridge empty-handed. I’ll label the gray bowl on the island so I can distinguish it from anything inside the fridge.",
-  "call": "name(names={\"2\": \"gray_island_bowl\"})"
+  "start": 11.3333,
+  "end": 12.8,
+  "text": "I can see a white bowl of food on the island, and my hands are empty. I’ll label it so I can pick it up.",
+  "call": "name(names={\"1\": \"white_food_bowl\", \"2\": \"pot_lid\", \"3\": \"stove_pot\"})"
  },
  {
-  "start": 14.867,
-  "end": 21.267,
-  "text": "I’m at the closed fridge with both hands free. The island bowl is labeled, and I’ll open the fridge to check the shelf.",
-  "call": "open(articulated=\"breakfast_fridge\")"
- },
- {
-  "start": 21.267,
-  "end": 26.967,
-  "text": "I’m beside the fridge with both hands free. The door swung toward me and blocks my view, so I’ll look directly at the inside shelf.",
-  "call": "look(target=\"breakfast_fridge/inside_shelf\")"
- },
- {
-  "start": 26.967,
-  "end": 32.3,
-  "text": "I’m empty-handed at the fridge, and looking down still shows only the door. I’ll move around it to get a view of the shelf.",
-  "call": "navigate(destination=\"breakfast_fridge/inside_shelf\")"
- },
- {
-  "start": 32.3,
-  "end": 39.3,
-  "text": "I’m facing the open fridge with both hands free. The shelf is clearly empty, so I’ll close the door before checking the island.",
-  "call": "close(articulated=\"breakfast_fridge\")"
- },
- {
-  "start": 39.3,
-  "end": 44.3,
-  "text": "The fridge is closed, and I’m beside it empty-handed. I’ll go to the gray bowl on the island to check its contents.",
-  "call": "navigate(destination=\"gray_island_bowl\")"
- },
- {
-  "start": 44.3,
-  "end": 51.967,
-  "text": "I’ve reached the island empty-handed. The gray bowl contains oatmeal, and the spoon is outside it, so I’ll pick up just the bowl for the microwave.",
-  "call": "pick(object=\"gray_island_bowl\", hands=\"right\")"
- },
- {
-  "start": 51.967,
-  "end": 57.133,
-  "text": "At the island, I’ve lifted the bowl in my right hand. I’ll carry it to the microwave, leaving the spoon on the counter.",
+  "start": 12.8,
+  "end": 14.2667,
+  "text": "The bowl is labeled and still on the island. I’ll go to the microwave now so I can open it with both hands free.",
   "call": "navigate(destination=\"kitchen_microwave\")"
  },
  {
-  "start": 57.133,
-  "end": 61.833,
-  "text": "I’ve reached the microwave with the oatmeal steady in my right hand. I’ll use my free hand to open the door.",
+  "start": 14.2667,
+  "end": 19.0667,
+  "text": "I’m at the closed microwave with empty hands. I’ll pull the door open to make room for the bowl.",
   "call": "open(articulated=\"kitchen_microwave\")"
  },
  {
-  "start": 61.833,
-  "end": 68.4,
-  "text": "I’m holding the oatmeal at the open microwave. There’s a metal pot inside, so I’ll leave the microwave off and close its door before checking the stove.",
+  "start": 19.0667,
+  "end": 20.5333,
+  "text": "The microwave door is open, and I’m beside it with empty hands. I’ll return to the bowl.",
+  "call": "navigate(destination=\"white_food_bowl\")"
+ },
+ {
+  "start": 20.5333,
+  "end": 25.1333,
+  "text": "I’m back at the island with both hands free and the bowl directly ahead. I’ll pick it up to carry it to the microwave.",
+  "call": "pick(object=\"white_food_bowl\")"
+ },
+ {
+  "start": 25.1333,
+  "end": 27.0667,
+  "text": "At the island, my left gripper is holding the bowl by its rim. I’ll carry it to the open microwave.",
+  "call": "navigate(destination=\"kitchen_microwave\")"
+ },
+ {
+  "start": 27.0667,
+  "end": 28.5333,
+  "text": "I’ve reached the microwave with the bowl upright in my left hand. I’ll set it inside for heating.",
+  "call": "place(object=\"white_food_bowl\", receptacle=\"kitchen_microwave/inside_floor\")"
+ },
+ {
+  "start": 28.5333,
+  "end": 30.0,
+  "text": "I’m still holding the bowl outside the microwave. There’s a covered metal pot inside, so I’ll label it and its lid for removal before heating.",
+  "call": "name(names={\"1\": \"metal_pot_inside\", \"2\": \"metal_pot_lid\"})"
+ },
+ {
+  "start": 30.0,
+  "end": 31.4667,
+  "text": "The pot and lid are labeled. I’m at the open microwave holding the bowl in my left hand, so I’ll try lifting the pot out with my right.",
+  "call": "pick(object=\"metal_pot_inside\", hands=\"right\")"
+ },
+ {
+  "start": 31.4667,
+  "end": 33.3333,
+  "text": "The pot is still inside the microwave, and my left hand still holds the bowl. I’ll return to the island to set the bowl down and free both hands.",
+  "call": "navigate(destination=\"kitchen_island\")"
+ },
+ {
+  "start": 33.3333,
+  "end": 37.8667,
+  "text": "I’ve reached the island with the bowl in my left hand. I’ll set it on the clear counter while I remove the pot.",
+  "call": "place(object=\"white_food_bowl\", receptacle=\"kitchen_island/top\")"
+ },
+ {
+  "start": 37.8667,
+  "end": 39.3333,
+  "text": "The bowl is resting upright on the island and both hands are free. I’ll approach the pot directly for a better grip.",
+  "call": "navigate(destination=\"metal_pot_inside\")"
+ },
+ {
+  "start": 39.3333,
+  "end": 40.8,
+  "text": "I’m in front of the open microwave with both hands free and the pot’s handle visible. I’ll try lifting it out by the handle.",
+  "call": "pick(object=\"metal_pot_inside\", grasp=\"handle\")"
+ },
+ {
+  "start": 40.8,
+  "end": 42.2667,
+  "text": "The handle grip didn’t move the pot. I’m at the microwave with empty hands, so I’ll remove the lid first to expose the rim.",
+  "call": "uncover(container=\"metal_pot_inside\")"
+ },
+ {
+  "start": 42.2667,
+  "end": 43.7333,
+  "text": "The lid stayed on, and both hands are empty at the microwave. I’ll try picking up the lid by itself.",
+  "call": "pick(object=\"metal_pot_lid\")"
+ },
+ {
+  "start": 43.7333,
+  "end": 45.2,
+  "text": "The lid is still on the pot and my hands are empty. I’ll shift left to face the microwave opening more directly.",
+  "call": "sidestep(distance_m=0.21)"
+ },
+ {
+  "start": 45.2,
+  "end": 46.6667,
+  "text": "The sidestep brought the whole pot into view, and both hands are free. I’ll try lifting it from this angle.",
+  "call": "pick(object=\"metal_pot_inside\")"
+ },
+ {
+  "start": 46.6667,
+  "end": 48.1333,
+  "text": "The pot stayed inside the microwave, and neither hand has a grip. I’ll try sliding it a few centimeters toward the opening.",
+  "call": "pull(object=\"metal_pot_inside\", distance_m=0.065)"
+ },
+ {
+  "start": 48.1333,
+  "end": 49.6,
+  "text": "The pot hasn’t visibly moved. I’m empty-handed at the microwave, so I’ll check the grasp instructions for anything specific to removing cookware.",
+  "call": "read_skill(name=\"pick\")"
+ },
+ {
+  "start": 49.6,
+  "end": 51.0667,
+  "text": "The instructions confirm I can choose a hand. I’m still at the open microwave with both hands empty, so I’ll try the left gripper to avoid the control panel.",
+  "call": "pick(object=\"metal_pot_inside\", hands=\"left\")"
+ },
+ {
+  "start": 51.0667,
+  "end": 52.5333,
+  "text": "The left gripper didn’t catch the pot either. I’m empty-handed in front of the microwave and will try gripping the lid knob from above now that I’m better aligned.",
+  "call": "pick(object=\"metal_pot_lid\", grasp=\"top\", hands=\"right\")"
+ },
+ {
+  "start": 52.5333,
+  "end": 54.0,
+  "text": "The knob grip didn’t take. I’m at the microwave with empty hands, and I’ll move farther left to line up my right arm with the handle.",
+  "call": "sidestep(distance_m=0.22)"
+ },
+ {
+  "start": 54.0,
+  "end": 55.4667,
+  "text": "I’ve shifted left, and the pot is now visible from my empty right gripper. I’ll try the handle from here.",
+  "call": "pick(object=\"metal_pot_inside\", hands=\"right\", grasp=\"handle\")"
+ },
+ {
+  "start": 55.4667,
+  "end": 56.9333,
+  "text": "The handle is still out of my grasp at the microwave. With both hands empty, I’ll lean forward to extend my reach.",
+  "call": "bend(pitch_rad=0.32)"
+ },
+ {
+  "start": 56.9333,
+  "end": 58.4,
+  "text": "I’m leaning closer to the microwave with empty hands. I’ll try lifting the covered pot with the extra reach.",
+  "call": "pick(object=\"metal_pot_inside\")"
+ },
+ {
+  "start": 58.4,
+  "end": 59.8667,
+  "text": "The pot is still in place and both grippers are empty. I’ll try lifting the lid while leaning into the opening.",
+  "call": "uncover(container=\"metal_pot_inside\")"
+ },
+ {
+  "start": 59.8667,
+  "end": 61.3333,
+  "text": "The lid stayed put. I’m still empty-handed at the microwave, so I’ll try a side grip that doesn’t need clearance above the pot.",
+  "call": "pick(object=\"metal_pot_inside\", grasp=\"side\")"
+ },
+ {
+  "start": 61.3333,
+  "end": 62.8,
+  "text": "The side grip didn’t take. I’m at the open microwave with empty hands, and I’ll check whether I can catch the pot’s front rim under the lid.",
+  "call": "pick(object=\"metal_pot_inside\", grasp=\"rim\")"
+ },
+ {
+  "start": 62.8,
+  "end": 64.2667,
+  "text": "The rim grip failed too. I’m empty-handed at the microwave, and I’ll check whether the stove can safely heat the food in its bowl.",
+  "call": "read_skill(name=\"heat\")"
+ },
+ {
+  "start": 64.2667,
+  "end": 65.7333,
+  "text": "The instructions don’t confirm that the bowl is stovetop-safe. I’m at the microwave with empty hands, so I’ll try drawing the pot forward now that I’m leaning closer.",
+  "call": "pull(object=\"metal_pot_inside\", distance_m=0.08)"
+ },
+ {
+  "start": 65.7333,
+  "end": 67.2,
+  "text": "The metal pot hasn’t moved, so I’ll leave the microwave off. With both hands free, I’ll return to the bowl to see whether the food can be transferred to cookware.",
+  "call": "navigate(destination=\"white_food_bowl\")"
+ },
+ {
+  "start": 67.2,
+  "end": 68.6667,
+  "text": "I’m back at the island with empty hands. The food and bowl appear to be a single item I can’t separate, so I’ll approach the microwave floor directly for a straighter reach.",
+  "call": "navigate(destination=\"kitchen_microwave/inside_floor\")"
+ },
+ {
+  "start": 68.6667,
+  "end": 70.1333,
+  "text": "I’m back at the microwave with empty hands. The door projects into my approach, so I’ll check whether it can swing farther open.",
+  "call": "open(articulated=\"kitchen_microwave\")"
+ },
+ {
+  "start": 70.1333,
+  "end": 71.6,
+  "text": "The door seems fully open. I’m empty-handed on the microwave’s right side, so I’ll move left far enough to see straight into the cavity.",
+  "call": "sidestep(distance_m=0.68)"
+ },
+ {
+  "start": 71.6,
+  "end": 73.0667,
+  "text": "The sidestep brought the handle directly into my right wrist camera’s view. I’m empty-handed at the microwave and will try taking the pot out from here.",
+  "call": "pick(object=\"metal_pot_inside\", hands=\"right\")"
+ },
+ {
+  "start": 73.0667,
+  "end": 74.5333,
+  "text": "The pot remains inside and both hands are empty. Now that I’m facing the microwave head-on, I’ll try lifting the lid by its knob.",
+  "call": "pick(object=\"metal_pot_lid\", hands=\"right\")"
+ },
+ {
+  "start": 74.5333,
+  "end": 76.0,
+  "text": "The lid didn’t lift and my hands are free. I’ll try securing the pot with my left gripper at the microwave opening before moving it.",
+  "call": "brace(object=\"metal_pot_inside\")"
+ },
+ {
+  "start": 76.0,
+  "end": 83.1333,
+  "text": "I couldn’t secure the pot, so I can’t safely use the microwave. I’m empty-handed beside it and will close the door to clear the walkway.",
   "call": "close(articulated=\"kitchen_microwave\")"
  },
  {
-  "start": 68.4,
-  "end": 73.967,
-  "text": "I’m beside the closed microwave with the bowl in my right hand. The display reads 0:00, and I’ll carry the oatmeal to the stove.",
-  "call": "navigate(destination=\"kitchen_stove\")"
+  "start": 83.1333,
+  "end": 84.6,
+  "text": "The microwave is closed and off. I’m beside it with empty hands, and I’ll return to the bowl to bring it to the dining table unheated.",
+  "call": "navigate(destination=\"white_food_bowl\")"
  },
  {
-  "start": 73.967,
-  "end": 83.067,
-  "text": "I’ve reached the stove with the bowl in my right hand. The burner is clear, so I’ll set the bowl on it.",
-  "call": "place(object=\"gray_island_bowl\", receptacle=\"kitchen_stove/top\")"
+  "start": 84.6,
+  "end": 88.8667,
+  "text": "I’m back at the island with both hands free. The bowl is upright and within reach, so I’ll pick it up for delivery.",
+  "call": "pick(object=\"white_food_bowl\")"
  },
  {
-  "start": 83.067,
-  "end": 92.867,
-  "text": "I’m at the stove with both hands free, and the bowl is centered on the burner. I’ll reheat the leftovers to 74 °C for food safety, then switch off the burner.",
-  "call": "heat(food=\"gray_island_bowl\", appliance=\"kitchen_stove\", temp_c=74)"
+  "start": 88.8667,
+  "end": 101.3333,
+  "text": "I’ve lifted the bowl in my left hand at the island. I’ll carry it to the west dining table.",
+  "call": "navigate(destination=\"dining_table_1\")"
  },
  {
-  "start": 92.867,
-  "end": 100.4,
-  "text": "I’m at the stove with both hands free. The heating cycle finished without an error and switched off the burner, so I’ll mark the task complete.",
-  "call": "finish(reason=\"Reheated the oatmeal to 74 °C, above the requested 40 °C, and switched off the stove.\")"
+  "start": 101.3333,
+  "end": 105.8,
+  "text": "I’ve reached the west dining table with the bowl upright in my left hand. I’ll set it on the clear part of the tabletop.",
+  "call": "place(object=\"white_food_bowl\", receptacle=\"dining_table_1/top\")"
+ },
+ {
+  "start": 105.8,
+  "end": 107.2667,
+  "text": "The bowl is upright on the west dining table, and both hands are empty. I’ll finish with the delivery complete but the food unheated, since I couldn’t safely clear the microwave.",
+  "call": "finish(reason=\"Delivered the full bowl to dining_table_1/top. Could not remove the metal pot from the microwave, so left it off and the food unheated.\")"
  }
 ]

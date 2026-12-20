@@ -35,7 +35,12 @@ for (const [file, layouts, episodes] of [['catalog.html', 574, 2490], ['training
 test('T23 and T24 keep distinct routes even when step counts match', () => {
   const rows = index('catalog.html');
   const variants = Object.entries(rows).filter(([, row]) => row.alternatives.length);
-  assert.equal(variants.length, 16);
+  assert.equal(variants.filter(([name]) => !name.startsWith('T07/')).length, 16);
+  const steam = variants.filter(([name]) => name.startsWith('T07/'));
+  assert.equal(steam.length, 7);
+  for (const [, row] of steam) {
+    assert.ok(row.alternatives.some(({steps}) => JSON.stringify(steps).includes('steamer')));
+  }
   // Both empty-basket routes now use the orange for every seed.
   for (const suffix of ['', '_act']) {
     const layout = 'fruit_out_of_view__basket_empty' + suffix;

@@ -53,7 +53,6 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/) or see the [contributor guide](doc
 
 | Episode | Seed | Task score | Skill calls | Model calls |
 | --- | ---: | ---: | ---: | ---: |
-| [T07 · Switch to the stove](https://cmu-agentic-library.github.io/stella-website/#demo-breakfast) | 10 | 1.0 | 13 | 15 |
 | [T15 · Use the pot lid](https://cmu-agentic-library.github.io/stella-website/#demo-lid) | 18 | 1.0 | 5 | 7 |
 | [T15 · Use a plate instead](https://cmu-agentic-library.github.io/stella-website/#demo-plate) | 18 | 1.0 | 19 | 24 |
 | [T02 · Stack two blocks](https://cmu-agentic-library.github.io/stella-website/#demo-stack) | 10 | 1.0 | 5 | 8 |
@@ -83,13 +82,15 @@ See the [recording notes](docs/maintaining.md#recordings-and-scores) for playbac
 |---|---:|---:|---:|---:|---:|---:|
 | [T01 · Deliver the book](https://cmu-agentic-library.github.io/stella-website/#run-book) | 10 | 0.6 | 0.6 | 7 | 9 | 715.9 |
 | [T02 · Stack the blocks](https://cmu-agentic-library.github.io/stella-website/#run-stack) | 10 | 1.0 | 1.0 | 6 | 9 | 252.8 |
-| [T07 · Heat the oatmeal](https://cmu-agentic-library.github.io/stella-website/#run-breakfast) | 10 | 1.0 | 1.0 | 11 | 13 | 605.3 |
+| [T07 · Heat and serve breakfast](https://cmu-agentic-library.github.io/stella-website/#run-breakfast) | 10 | — | 0.3 | 39 | 44 | 1418.7 |
 | [T08 · Wipe the island](https://cmu-agentic-library.github.io/stella-website/#run-wipe) | 10 | 1.0 | 1.0 | 5 | 7 | 300.7 |
 | [T10 · Discard the empty can](https://cmu-agentic-library.github.io/stella-website/#run-can) | 10 | 1.0 | 1.0 | 10 | 12 | 1801.0 |
 | [T15 · Lid available](https://cmu-agentic-library.github.io/stella-website/#run-lid) | 18 | 1.0 | 1.0 | 5 | 7 | 258.1 |
 | [T15 · Lid missing](https://cmu-agentic-library.github.io/stella-website/#run-plate) | 18 | 1.0 | 1.0 | 39 | 43 | 2491.5 |
 | [T24 · Deliver a snack](https://cmu-agentic-library.github.io/stella-website/#run-snack) | 10 | 1.0 | 1.0 | 14 | 17 | 1834.5 |
 | [T27 · Store the leftovers](https://cmu-agentic-library.github.io/stella-website/#run-fridge) | 10 | 0.0 | 1.0 | 37 | 40 | 1399.4 |
+
+On [T07](https://cmu-agentic-library.github.io/stella-website/#run-breakfast), the updated task requires delivery. Astra served the bowl cold on the west dining table. The run initially scored 0.0 with only the east table enabled. Rechecking the recorded pose with both dining tables enabled gives 0.3. Earlier heat-only scores are not comparable.
 
 On [T27](https://cmu-agentic-library.github.io/stella-website/#run-fridge), the agent pulled the box closer on turn 32 and lifted it on turn 33 after nine failed grasps. It put the box on the refrigerator shelf and closed the door. The [original trial](https://cmu-agentic-library.github.io/stella-website/#demo-fridge) ended with the box still on the table. These two trials alone cannot explain the change in outcome.
 

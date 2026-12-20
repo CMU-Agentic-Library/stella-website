@@ -1,0 +1,202 @@
+{
+ "task_id": "T07_heat_oatmeal",
+ "seed": 18,
+ "variant": "microwave_works",
+ "profile": "gt",
+ "score": {
+  "tier": "best",
+  "level": "ideal",
+  "score": 1.0,
+  "D": 1,
+  "heating_source": {
+   "oatmeal": "kitchen_microwave"
+  }
+ },
+ "final_state": {
+  "base": [
+   3.785,
+   4.964,
+   105.0
+  ],
+  "held": [
+   null,
+   null
+  ],
+  "oatmeal": {
+   "pos": [
+    3.617,
+    5.603,
+    0.893
+   ],
+   "yaw_deg": -137.5,
+   "on": "dining_table_2/top"
+  },
+  "heating_source": {
+   "oatmeal": "kitchen_microwave"
+  },
+  "temp_c": {
+   "oatmeal": 36.3
+  }
+ },
+ "goal": {
+  "all": [
+   {
+    "atom": "food_heated(oatmeal)",
+    "holds": true,
+    "detail": "kitchen_microwave"
+   },
+   {
+    "atom": "released_on_any(oatmeal, ['dining_table_2/top', 'dining_table_1/top'])",
+    "holds": true,
+    "detail": "dining_table_2/top"
+   },
+   {
+    "atom": "not heating(kitchen_microwave)",
+    "holds": true,
+    "detail": "on False"
+   },
+   {
+    "atom": "not heating(kitchen_stove)",
+    "holds": true,
+    "detail": "on False"
+   }
+  ],
+  "any": []
+ },
+ "steps": [
+  {
+   "time": 0.0,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "kitchen_microwave"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 1.467,
+   "action": {
+    "contract": "open",
+    "args": {
+     "articulated": "kitchen_microwave"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 8.667,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "oatmeal"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 10.133,
+   "action": {
+    "contract": "pick",
+    "args": {
+     "object": "oatmeal"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 15.4,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "kitchen_microwave/inside_floor"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 16.867,
+   "action": {
+    "contract": "place",
+    "args": {
+     "object": "oatmeal",
+     "receptacle": "kitchen_microwave/inside_floor"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 23.067,
+   "action": {
+    "contract": "close",
+    "args": {
+     "articulated": "kitchen_microwave"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 29.933,
+   "action": {
+    "contract": "heat",
+    "args": {
+     "appliance": "kitchen_microwave",
+     "food": "oatmeal",
+     "temp_c": 40
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 34.4,
+   "action": {
+    "contract": "open",
+    "args": {
+     "articulated": "kitchen_microwave"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 39.667,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "oatmeal"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 41.133,
+   "action": {
+    "contract": "pick",
+    "args": {
+     "object": "oatmeal"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 46.867,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "dining_table_2/top"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 51.8,
+   "action": {
+    "contract": "place",
+    "args": {
+     "object": "oatmeal",
+     "receptacle": "dining_table_2/top"
+    }
+   },
+   "status": "ok"
+  }
+ ]
+}

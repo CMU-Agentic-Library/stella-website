@@ -41,3 +41,18 @@
   #latest .rr-toolbar button{flex:none;padding:8px 12px;font-size:13px;border-radius:10px}
   .rr-metrics dt{font-size:12px}
 }
+
+#steam-reference { margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; background: #fffaf0; }
+#steam-reference summary { padding: 16px 20px; cursor: pointer; font-weight: 650; }
+#steam-reference summary span { display: inline-block; font-size: .78em; color: var(--muted); margin-inline-start: 8px; }
+.steam-demo { display: grid; gap: 24px; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; padding: 0 20px 16px; }
+.steam-demo video { width: 100%; aspect-ratio: 16/9; border-radius: 12px; background: #252321; }
+.steam-demo p,.steam-demo a { font-size: 15px; line-height: 1.5; }
+.steam-demo a { text-decoration: underline; }
+@media (max-width: 780px) {
+  .steam-demo { grid-template-columns: 1fr; gap: 12px; }
+}
+
+.steam-demo h3 { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 0; font-size: 19px; }
+.steam-demo h3 span { font-size: .85em; color: #775601; }
+#steam-reference .steam-caption { font-size: 13px; color: var(--muted); margin: 0 20px 18px; }

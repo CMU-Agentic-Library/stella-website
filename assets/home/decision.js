@@ -1,34 +1,25 @@
-import { agentMark, agentName, home, t } from './content.js';
+import { agentMark, agentName, home, t } from './content.js?v=steaming-1';
 
-// The viewer controls the hinge. Once the pot becomes visible, switch to
-// the public response immediately following the open() action.
+// This is an editorial summary of the recorded run. The transcript is in the player.
 export function mountDecision(section) {
   const cues = [
     {
-      start: 57.133,
+      start: 14.27,
       label: t('Pull to open', '拉开炉门'),
       title: t('What’s inside?', '微波炉里有什么？'),
-      prompt: t(
-        'Can the robot heat the oatmeal here? Drag the handle to the left to look inside.',
-        '这碗燕麦粥能用微波炉加热吗？向左拖动把手，看看里面有什么。',
-      ),
-      copy: t(
-        'I’m holding the oatmeal. My other hand is free to open the door.',
-        '我正端着燕麦粥，可以用另一只手打开微波炉。',
-      ),
+      prompt: t('Drag the handle to see what Astra found when it opened the microwave.',
+        '向左拖动把手，看看 Astra 打开微波炉时发现了什么。'),
+      copy: t('Astra found the food on the island and checked the microwave before picking up the bowl.',
+        'Astra 在岛台发现了食物，取碗前先检查了微波炉。'),
     },
     {
-      start: 61.833,
+      start: 39.33,
       label: t('Close the door', '关上炉门'),
-      title: t('A change of plan', '换个办法热早餐'),
-      prompt: t(
-        'A metal pot leaves no room for the bowl. The agent switches to the stove to heat the oatmeal.',
-        '金属锅占了微波炉，放不下粥碗。智能体改用灶台，把燕麦粥热好。',
-      ),
-      copy: t(
-        'There’s a metal pot inside. I’ll leave it in place and check the stove.',
-        '里面有一口金属锅。先把门关好，带着粥去看灶台。',
-      ),
+      title: t('An occupied microwave', '微波炉被占用了'),
+      prompt: t('The metal pot blocks the bowl. A steamer is also available, but Astra keeps trying to move the pot.',
+        '金属锅挡住了放碗的位置。厨房里还有蒸锅，Astra 却一直尝试把这口锅移出来。'),
+      copy: t('The pot stayed put. Astra served the food cold and earned partial credit for delivery.',
+        '锅没能取出。Astra 把冷食送到了餐桌上，获得送达的部分分数。'),
     },
   ];
   const frame = (n) => home + 'hinge/' + n + '.webp?v=kitchen-graph-1';
@@ -39,11 +30,11 @@ export function mountDecision(section) {
     <h2 id="case-title"></h2>
     <p class="case-prompt"></p>
     <div class="fork">
-    <a href="#demo-breakfast" data-start="44.3"><img width="288" height="180" loading="lazy" src="${home}thumbs/bowl.webp?v=meals-v1" alt=""><b>/pick</b><span>${t('Oatmeal', '燕麦粥')}</span></a>
+    <a href="#demo-breakfast" data-start="14.27"><img width="288" height="180" loading="lazy" class="door-thumb" src="${frame(0)}" alt=""><b>/open</b><span>${t('Microwave', '微波炉')}</span></a>
     <i>→</i>
-    <a href="#demo-breakfast" data-start="57.133"><img width="288" height="180" loading="lazy" class="door-thumb" src="${frame(0)}" alt=""><b>/open</b><span>${t('Microwave', '微波炉')}</span></a>
+    <a href="#demo-breakfast" data-start="20.53"><img width="288" height="180" loading="lazy" src="${home}thumbs/bowl.webp?v=steaming-1" alt=""><b>/pick</b><span>${t('Food bowl', '食物碗')}</span></a>
     <i>→</i>
-    <a href="#demo-breakfast" data-start="83.067"><img width="288" height="180" loading="lazy" src="${home}thumbs/heat.webp?v=meals-v1" alt=""><b>/heat</b><span>${t('Stove', '灶台')}</span></a>
+    <a href="#demo-breakfast" data-start="101.33"><img width="288" height="180" loading="lazy" src="${home}thumbs/serve.webp" alt=""><b>/place</b><span>${t('Dining table', '餐桌')}</span></a>
     </div>
     <div class="voice">${agentMark}<div><b>${agentName}</b><p aria-live="polite"></p>
     <a class="run-link" href="#demo-breakfast"></a></div></div>
@@ -90,7 +81,7 @@ export function mountDecision(section) {
     const link = find('.run-link');
     link.dataset.start = cue.start;
     link.textContent =
-      t('Watch the replay', '观看重演') + ' · ' + (state ? '01:01' : '00:57') + ' ↗';
+      t('Watch the replay', '观看重演') + ' · ' + (state ? '00:39' : '00:14') + ' ↗';
   }
   function move() {
     preload();

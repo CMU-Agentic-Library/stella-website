@@ -1,12 +1,12 @@
 import { openMission } from './opening.js';
 import { bookmark } from './bookmark.js';
-import { agentMark, agentName, home, t, episodes } from './content.js?v=paper-75';
-import { stories } from './stories.js';
-import { missions, routeFor, taskStrip } from './missions.js?v=layout-2';
-import { missionTree, clipPath } from './forest.js?v=sequence-1';
-import { mountSkills } from './skill-map.js?v=sequence-1';
-import { fork } from './route.js?v=meals-v1';
-import { createSheets, pad } from './rubric.js?v=paper-75';
+import { agentMark, agentName, home, t, episodes } from './content.js?v=steaming-1';
+import { stories } from './stories.js?v=steaming-1';
+import { missions, routeFor, taskStrip } from './missions.js?v=steaming-1';
+import { missionTree, clipPath } from './forest.js?v=steaming-1';
+import { mountSkills } from './skill-map.js?v=steaming-1';
+import { fork } from './route.js?v=steaming-1';
+import { createSheets, pad } from './rubric.js?v=steaming-1';
 
 const cycle = missions.flatMap((m) => m.parts);
 const arrow =
@@ -120,7 +120,7 @@ export async function mountStage(stage, library) {
     opening = null;
   }
   const get = async (path) => {
-    const res = await fetch(home + 'traces/' + path + '.json');
+    const res = await fetch(home + 'traces/' + path + '.json?v=steaming-1');
     if (!res.ok) throw new Error(path);
     return res.json();
   };
@@ -187,7 +187,7 @@ export async function mountStage(stage, library) {
     playing = true;
     started = performance.now();
     if (!finished) {
-      const path = clipPath(opening ?? current(), size) + '.mp4?v=audit-5';
+      const path = clipPath(opening ?? current(), size) + '.mp4?v=steaming-1';
       if (film.getAttribute('src') !== path) film.src = path;
       const start = seek != null;
       if (start) {
@@ -264,7 +264,7 @@ export async function mountStage(stage, library) {
     finished = true;
     changed = !!stories[key].change;
     film.classList.remove('ready');
-    query('.poster').src = home + 'traces/' + key + '-end.webp?v=audit-5';
+    query('.poster').src = home + 'traces/' + key + '-end.webp?v=steaming-1';
     query('.poster').alt = t('Illustration of the recorded outcome', '录像结果的 Blender 示意');
     const r = episodes[key];
     verdict.innerHTML = '<b>' + r.score + '</b> ' + t('Score', '得分') + ' ↗';
@@ -320,13 +320,13 @@ export async function mountStage(stage, library) {
     query('.next-run').setAttribute('aria-label', t('Next step', '下一步'));
     if (introduce) {
       opening = openMission(viewport, key, () => focus(0, true));
-      query('.poster').src = clipPath(opening) + '.webp?v=audit-5';
+      query('.poster').src = clipPath(opening) + '.webp?v=steaming-1';
       query('.poster').alt = opening.label;
       narrate(step.turn, routeFor(key).line, 'plan');
       resume();
       return;
     }
-    query('.poster').src = pivot ? home + 'traces/' + key + '-revise.webp?v=audit-5' : clipPath(step) + '.webp?v=audit-5';
+    query('.poster').src = pivot ? home + 'traces/' + key + '-revise.webp?v=steaming-1' : clipPath(step) + '.webp?v=steaming-1';
     query('.poster').alt = step.label;
     if (pivot) branch();
     else narrate(step.turn, step.line, i > 0 ? 'act' : 'plan');
@@ -461,7 +461,7 @@ export async function mountStage(stage, library) {
     const choose = () => query('.missions').click();
     try {
       const isTree = kind === 'tree';
-      if (isTree) landingLoad ??= import('./chapters.js?v=sequence-1').then(({ createDinner }) => createDinner());
+      if (isTree) landingLoad ??= import('./chapters.js?v=steaming-1').then(({ createDinner }) => createDinner());
       else replayLoad ??= import('./m12/view.js?v=sequence-1').then(({ createPlayer }) => createPlayer(choose, show));
       const player = await (isTree ? landingLoad : replayLoad);
       if (continuous !== kind || token !== request) return;

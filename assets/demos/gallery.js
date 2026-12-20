@@ -106,7 +106,7 @@
       turns=loaded;
       syncTurn();
       const highlight = {
-        'demo-breakfast': [10, local('Switch to the stove', '改用灶台')],
+        'demo-breakfast': [10, local('Breakfast arrives cold', '送到了，但还是冷的')],
         'demo-lid': [5, local('Place the lid', '盖上锅盖')],
         'demo-plate': [16, local('Consider a plate', '考虑用盘子代替锅盖')]
       }[link.id] || [Number(link.dataset.cue), link.dataset.action];

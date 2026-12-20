@@ -1,7 +1,7 @@
-import { episodes, home, modelCalls, t } from './content.js';
-import { stories } from './stories.js';
-import { routeFor } from './missions.js';
-import { pad } from './rubric.js';
+import { episodes, home, modelCalls, t } from './content.js?v=steaming-1';
+import { stories } from './stories.js?v=steaming-1';
+import { routeFor } from './missions.js?v=steaming-1';
+import { pad } from './rubric.js?v=steaming-1';
 import { drawing } from './skill-art.js';
 
 export const clipPath = (step, dir = 'film') => home + dir + '/' + step.film;
@@ -159,7 +159,7 @@ function createFork(branch, wires, run, change, go) {
     return { el, wire: line(wires, 'fork-stem') };
   };
   const [before, after] =
-    run === 'fridge' ? ['pick', 'expose'] : run === 'breakfast' ? ['open', 'heat'] : ['look', 'cover'];
+    run === 'fridge' ? ['pick', 'expose'] : run === 'breakfast' ? ['open', 'place'] : ['look', 'cover'];
   const first = plan(change.search, before, () => go(run, 0));
   const revised = plan(change.recovery, after, () => go(run, change.after, 'revise'));
   return { joint, replay, first, revised, wire: line(wires, 'trunk') };

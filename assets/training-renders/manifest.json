@@ -2,9 +2,9 @@
  "batch_id": "cycles-1b8f1fe207d4",
  "content_source_commit": "a76484a253cdefd2db2e6d9228cad3191ac13ffb",
  "renderer": "Blender 4.2 Cycles · OptiX",
- "source_tasks_sha1": "69bcc2761570889e4125431053d399bdf08bd90f",
- "note": "Static starting layouts from the local STELLA working tree. Shared USD geometry, 1280 × 720 Cycles views, 12 samples. Top views omit the ceiling. Some details use a near clipping plane. Stars and green dots mark reference positions. No skills executed.",
- "images": 2816,
+ "source_tasks_sha1": "89e3cb2b4b78694cc0595d2a9b5a56dabf31ebee",
+ "note": "Static starting layouts from the local STELLA working tree. Shared USD geometry, 1280 × 720 Cycles views (N21 uses 1024 × 576), 12 samples. Top views omit the ceiling. Some details use a near clipping plane. Stars and green dots mark reference positions. No skills executed.",
+ "images": 2830,
  "missing_layouts": [],
  "stale_scene_layouts": [],
  "layouts": [
@@ -14060,24 +14060,30 @@
     {
      "path": "assets/training-renders/N21/C0/a_1_overview.webp",
      "kind": "overview",
-     "sha256": "ce4d8a3a0fcb4a525e651e2d072fd614edaca45117b38e25fecec22c5f321094"
+     "sha256": "5b66b400c3d7956c8fd29ab8d809b423d9065a3b039ad60c0227842c7db69409"
     },
     {
-     "path": "assets/training-renders/N21/C0/a_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/C0/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "8e8a38e1afa164fcaf61e1260e3357289a3627274e0db6ed46ba06ca6394a6ed"
+     "sha256": "8b96fdd0e30f5bc6ad5bfad35a5dd9dacef9a0bb048f840379a1e0870ffff23b"
     },
     {
-     "path": "assets/training-renders/N21/C0/a_3_goal_cell_shelf_7_top.webp",
-     "kind": "goal",
-     "sha256": "7ad4b4e43a6685d33825c6af63e12a53e471149245682066aa007b57de8e269a"
-    },
-    {
-     "path": "assets/training-renders/N21/C0/a_4_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/C0/a_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "cad34c621b48595d3d6a64266b39c890473ebc81cd59b47497ac295854fda840"
+     "sha256": "b61d1679eedb75507bda3917ff0a59a67e36df1de5f00db5736b4df44b695b8f"
+    },
+    {
+     "path": "assets/training-renders/N21/C0/a_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "7830fbf3fad67fb81e89e8480757c831a215dd9f3e7f09a71669321f8bf176b3"
+    },
+    {
+     "path": "assets/training-renders/N21/C0/a_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "4f31f46235bb35ad868da8499e1927b732fd1f3d60710207861c9a2f1f09bcdf"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14089,24 +14095,30 @@
     {
      "path": "assets/training-renders/N21/C0/b_1_overview.webp",
      "kind": "overview",
-     "sha256": "374e0e12268110166106294eaf43ee44e9969551f49c156b83361f4a1bdc6e21"
+     "sha256": "0649e3f63dd3c53f81bec5201a59b7e8459b2ad56ea87d1e9473cf1dd2f834e4"
     },
     {
-     "path": "assets/training-renders/N21/C0/b_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/C0/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "6c8b98c164229c5ec008cde332a617991ee1b29c6de1de467f949de90c916557"
+     "sha256": "b59c458fac9a290bbb33048aa74b09ca84a1986ac75fdaab0825b1984c6a7bd2"
     },
     {
-     "path": "assets/training-renders/N21/C0/b_3_goal_cell_shelf_6_top.webp",
-     "kind": "goal",
-     "sha256": "46972e164830e88497208e0f4154b8e253568656a4868ee50fd91295525b31c3"
-    },
-    {
-     "path": "assets/training-renders/N21/C0/b_4_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/C0/b_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "5608430f17a27b53fad50daebc8afcf0b1e0ca047dee263b5610d023374085ec"
+     "sha256": "ac3939dbee6875d188b8493847f11b7edea30b22658e52e8855b21e6ea539424"
+    },
+    {
+     "path": "assets/training-renders/N21/C0/b_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "f414843587416fc52308af5933ce17e0b6235016a9dbed9cfd614a81ad6031c6"
+    },
+    {
+     "path": "assets/training-renders/N21/C0/b_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "13c4704effd2d32b596f90859b184397886b05114825568f6eebd9af9aa5da4c"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14118,29 +14130,30 @@
     {
      "path": "assets/training-renders/N21/T1/a_1_overview.webp",
      "kind": "overview",
-     "sha256": "6094fd87b90538c51abc71bc90915b3a14c482e1b5a7df47678f208fe2075c9d"
+     "sha256": "8eb6db3bd0b8b0048ba3eb82767dcfefb1be8be9dc8ff044e8d916776b261fcf"
     },
     {
-     "path": "assets/training-renders/N21/T1/a_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/T1/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "a858b76041a3c38e53792fe242b3e48da4335c62395745e9165ec1a970d3e3e6"
+     "sha256": "253ddbc7c2f12df3af88d5547c06956bc8cbbf6dc71701cf8dbcb8b9ae9bb00c"
     },
     {
-     "path": "assets/training-renders/N21/T1/a_3_goal_cell_shelf_7_top.webp",
-     "kind": "goal",
-     "sha256": "04e36355fbdeb519514937dfe492deff4be109881da96d2988f2fd383772c1f3"
+     "path": "assets/training-renders/N21/T1/a_3_note_cooktop.webp",
+     "kind": "note",
+     "sha256": "042363715c80e442872cec374d27b4c333b70452e112e8addda3a790e8bb6bc8"
     },
     {
      "path": "assets/training-renders/N21/T1/a_4_note_kitchen_microwave.webp",
      "kind": "note",
-     "sha256": "3d7ddf73dfcce4994157fa50924619c9a449f95719730ae30ef709ce8b67c364"
+     "sha256": "36eebad26b91924f9d61b6453f159650ed10a5950816aea87ed7d05269b5db73"
     },
     {
-     "path": "assets/training-renders/N21/T1/a_5_note_kitchen_stove.webp",
-     "kind": "note",
-     "sha256": "483d6649e1c1eaf3aeae10e27d577f64c470dcc35f8662d8f664bb281a6ddedd"
+     "path": "assets/training-renders/N21/T1/a_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "83c273edf98a50051456a65aa712e67cddb70416c08442bd3fa668506cd0a9cf"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14152,29 +14165,30 @@
     {
      "path": "assets/training-renders/N21/T1/b_1_overview.webp",
      "kind": "overview",
-     "sha256": "40a26157e37788fa57bf915690fc4fe193f52fa53134418cad84f93dabd78a50"
+     "sha256": "6631f029157344f849ed8747bc7e55e147c7794b17c05c1b199418ea5e4c553b"
     },
     {
-     "path": "assets/training-renders/N21/T1/b_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/T1/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "9f5d3714832c86784478f465f325e31b579bd88897b9bdfe6783e14c368dcaa6"
+     "sha256": "f3473983e2b91cd595898416eb287bdf4e69fea33d53684e11044515598512e3"
     },
     {
-     "path": "assets/training-renders/N21/T1/b_3_goal_cell_shelf_6_top.webp",
-     "kind": "goal",
-     "sha256": "ff32dd2f9483e8ae0df01e31e48981f7d271b0539cd22ac64631d7c3c073b1b1"
+     "path": "assets/training-renders/N21/T1/b_3_note_cooktop.webp",
+     "kind": "note",
+     "sha256": "794db251b62dd353c5660183497a13882872d94ef948d91450910c2af9cd34de"
     },
     {
      "path": "assets/training-renders/N21/T1/b_4_note_kitchen_microwave.webp",
      "kind": "note",
-     "sha256": "c77303888cf69c2450595f0ee444986051706f77437c07fdda9e5a4955ebb5bd"
+     "sha256": "2314ff2fb4d2ecbf9b32be91c41ddad2d555d61dd09ebd26de71c165fea57e33"
     },
     {
-     "path": "assets/training-renders/N21/T1/b_5_note_kitchen_stove.webp",
-     "kind": "note",
-     "sha256": "f086a3e82f5328492215c23f8bcc8753c2352dc9beacea9dc5a71febd9fc02b5"
+     "path": "assets/training-renders/N21/T1/b_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "001372b98bf92309fbb69c2f8728c7ea9c78b578fb56525e59c468dcb388e7a1"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14186,24 +14200,30 @@
     {
      "path": "assets/training-renders/N21/T2/a_1_overview.webp",
      "kind": "overview",
-     "sha256": "5c44159d7b4e37e334d6f64d701a2f3cf0191a0ce181bd1b5782e7e1e35f21b5"
+     "sha256": "7d7be231c51c25e1f78dc96ef66674d6e5aef3c95143a1cf7106984cbf95b23d"
     },
     {
-     "path": "assets/training-renders/N21/T2/a_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/T2/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "6934798157e9e82a73fc2b67f5d4e808166beb073f573e4cee114e7c3c7bd0d6"
+     "sha256": "a3b9c674ceb10a75cae625f1955d21c093fae92b79e9c7f87450b3a85f565dbe"
     },
     {
-     "path": "assets/training-renders/N21/T2/a_3_goal_cell_shelf_7_top.webp",
-     "kind": "goal",
-     "sha256": "0e12ecf715519ab55de724520c018b9db7b5bc04fd479c5acd314e0296cf176f"
-    },
-    {
-     "path": "assets/training-renders/N21/T2/a_4_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/T2/a_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "2edeb15cb84553f3a574ac59d14d0cd63e2a4deb5d951f0f0165efd497f8c703"
+     "sha256": "3f6b792bd5593ac3013ba391d258dcb42f9f138b679d094000bc92f566e977c8"
+    },
+    {
+     "path": "assets/training-renders/N21/T2/a_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "6678a7f315e434d4d256d37f58552e3b46a71daa1f5fe3022ca9f9af7b35f068"
+    },
+    {
+     "path": "assets/training-renders/N21/T2/a_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "74c6229c94b09465f2c119a284a4bebdf7dc62745b2324965d1d8c3c93f877f6"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14215,24 +14235,30 @@
     {
      "path": "assets/training-renders/N21/T2/b_1_overview.webp",
      "kind": "overview",
-     "sha256": "05d1fe7ddbebbfb78a65b13fd510db853efb111dc2b66346b504d57dd515b5be"
+     "sha256": "097ce9c5168e7f309442a45c6fb431c116c2c010b0e56765765bd9699447eaf4"
     },
     {
-     "path": "assets/training-renders/N21/T2/b_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/T2/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "170572638bc5e56586b052b968e5f4a5b23fed8b0421acc08855eb07571b9181"
+     "sha256": "05531ae54354d86b8848c329e3f737cc09b499606fcb4198e41321abf7982e0d"
     },
     {
-     "path": "assets/training-renders/N21/T2/b_3_goal_cell_shelf_6_top.webp",
-     "kind": "goal",
-     "sha256": "cf955f8f04c9593e986d3fb949b305256aa95b41c417080bc554a3a877987850"
-    },
-    {
-     "path": "assets/training-renders/N21/T2/b_4_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/T2/b_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "83b8c4c9626a06a47636590dfa9236360fc12d27f250629c579548464017c3fc"
+     "sha256": "af4883000cefc042976145958dbdd1da29fe5fd9aa9df63d8aea891f04946455"
+    },
+    {
+     "path": "assets/training-renders/N21/T2/b_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "217c7963c0d682edf53d1d36b59fb921ee935b2a746c4799296e6e9f68a71a63"
+    },
+    {
+     "path": "assets/training-renders/N21/T2/b_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "249998096bd6a2b57bb877c9aff390084d5df51af8b604467f3b6ff3dbba54ac"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14244,19 +14270,30 @@
     {
      "path": "assets/training-renders/N21/T3/a_1_overview.webp",
      "kind": "overview",
-     "sha256": "72fcd6569e8b8f9635d0e9a03a179c261366927739a9a0a8fcdc4b344e73b28c"
+     "sha256": "768d3e18b0f240d52b41aef8250ff17468e2860f686ad01703e9b7d354da1d76"
     },
     {
-     "path": "assets/training-renders/N21/T3/a_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/T3/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "44b3220975d10e945ac1c0a62b66dfff03f9b33a5607fde8ba68a78bf57c1413"
+     "sha256": "b54aaf9c2ec3ab9883f8f842e77f99808d5ed19d81faddea09cb997e017b7802"
     },
     {
-     "path": "assets/training-renders/N21/T3/a_3_goal_milk_bottle.webp",
+     "path": "assets/training-renders/N21/T3/a_3_note_cooktop.webp",
+     "kind": "note",
+     "sha256": "a8777040c243a2382c467ede73cc7f2b2aaceb4b8d7e72f02dee40ac6fd6ab52"
+    },
+    {
+     "path": "assets/training-renders/N21/T3/a_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "f88c3e2edb554728acf14e96b23061d8d90b01b3778d235dac5f79e33d18cb5e"
+    },
+    {
+     "path": "assets/training-renders/N21/T3/a_5_goal_dining_table_2_top.webp",
      "kind": "goal",
-     "sha256": "cc691bcd9df557274d95a87ab343220d560b19ea3932d409bf658193b880a7a2"
+     "sha256": "b4683f3162e4ce24ccd4f34a53beecdf4e2720372ebad677651c06453059d6ec"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14268,19 +14305,30 @@
     {
      "path": "assets/training-renders/N21/T3/b_1_overview.webp",
      "kind": "overview",
-     "sha256": "721320e9782f1675749904f97d9476e612320d0c32f1b4f7afc8a7587026a2fb"
+     "sha256": "1da0b0259e16d2329e30aafd2956d04032813761ff1c0d5647d6a74995f67c96"
     },
     {
-     "path": "assets/training-renders/N21/T3/b_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/T3/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "3da338929a7c6de87a1370971565db16ae0ae612cddf6623f0e2d1e557f916e6"
+     "sha256": "f6526ada612be73ea761b4045daaf3e32ce4aa51db095f5128813a6bec50dfd0"
     },
     {
-     "path": "assets/training-renders/N21/T3/b_3_goal_milk_bottle.webp",
+     "path": "assets/training-renders/N21/T3/b_3_note_cooktop.webp",
+     "kind": "note",
+     "sha256": "03890ca7837643e05ade62dc0629f8ef08a5e0fb742fcf3332c99c191e50d174"
+    },
+    {
+     "path": "assets/training-renders/N21/T3/b_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "4119258097bd092194f5f460e746c61ba71faecf3776c5fe4caaf3079ba9be69"
+    },
+    {
+     "path": "assets/training-renders/N21/T3/b_5_goal_dining_table_2_top.webp",
      "kind": "goal",
-     "sha256": "650e799bbefd235a53c03694f69cc685f19737f0cb2cc136df429cccad64752b"
+     "sha256": "f2cd5cfb048042def36b24b369b642b761e4f8855c01317d2ef75d38586b918e"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14292,24 +14340,30 @@
     {
      "path": "assets/training-renders/N21/T4/a_1_overview.webp",
      "kind": "overview",
-     "sha256": "48f89f15c03e5e10b14fb5123abe4831e30f4a013c45f17ea42dc1bdbf701a8e"
+     "sha256": "0b8b0a1dce89ed7d4c17be45afaf7ec727a47b8e8598f3207b5e096ca9d50bb0"
     },
     {
-     "path": "assets/training-renders/N21/T4/a_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/T4/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "317a16d9e53e5eb40268d45be1c1e41711232ba93be0fad5b74453c191742712"
+     "sha256": "21e0ea007e22ad3907040471baca5ff2fd0445917747e52988576badb48a2656"
     },
     {
-     "path": "assets/training-renders/N21/T4/a_3_goal_cell_shelf_7_top.webp",
-     "kind": "goal",
-     "sha256": "b03383316b9a992f63934c691160a7aa7be02341bec9ca6b6e60263aa37241ec"
-    },
-    {
-     "path": "assets/training-renders/N21/T4/a_4_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/T4/a_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "65e78698d5c8b837bbf81f7fdec61a20a0b0bc0356322c18b49ae2ce355a5b00"
+     "sha256": "e6a283d979d42eb661f1f6aba4d77d115c92d3647eb05840f7b9454598145f64"
+    },
+    {
+     "path": "assets/training-renders/N21/T4/a_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "63ccd600e55fe73a813a8f03419db00fd1e55c6b228495acd2751f137540d7ae"
+    },
+    {
+     "path": "assets/training-renders/N21/T4/a_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "3b8484355492fc866ce77023d6afbefbcf752900f02c448f4685c772253d46b5"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14321,24 +14375,30 @@
     {
      "path": "assets/training-renders/N21/T4/b_1_overview.webp",
      "kind": "overview",
-     "sha256": "25b54acbb4a4e916f8b499dcbc05097447a8ae88f2a06a19a6dfce8a72a242d0"
+     "sha256": "5417c179374c992c8d0732c4b74725ac9d01ba5988754bac119f2ba51e0fe041"
     },
     {
-     "path": "assets/training-renders/N21/T4/b_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/T4/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "c5a826b099016f8f0e267c2e72f6ebaf87b624a9834bf403789504228739aa95"
+     "sha256": "61bd3df32e2c8c6c1a3d3595d5dd89916760db752647ace552b0a529ae9041c6"
     },
     {
-     "path": "assets/training-renders/N21/T4/b_3_goal_cell_shelf_6_top.webp",
-     "kind": "goal",
-     "sha256": "e12b491d1658598b274ee857f7f275e62699be82cf0b5dc9e917c8efa4165710"
-    },
-    {
-     "path": "assets/training-renders/N21/T4/b_4_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/T4/b_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "45674b7ba48a19b160b1fab6560a235111ea8c1b25c45127996181368ad483e7"
+     "sha256": "5f80d364f12700775d394c001e05f3535c9c9180b25a357c8f363a91708aec51"
+    },
+    {
+     "path": "assets/training-renders/N21/T4/b_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "650aa781c75cd5043c1c7e642c2d4e85d365a22b24e7adec7469ab172bd0ed28"
+    },
+    {
+     "path": "assets/training-renders/N21/T4/b_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "21b1b8957c355815b03b007b2fc582948cedd1024d2463d70215a34b9f5a4f11"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14350,24 +14410,30 @@
     {
      "path": "assets/training-renders/N21/T5/a_1_overview.webp",
      "kind": "overview",
-     "sha256": "e3313513bc34543d9268af17ce75ba65b303fc48f36d2c2138235b4e3dec456a"
+     "sha256": "69991386dbc8496e95e46f4d8437277dc5ca2bbd502a5325fc5f820c599f82b9"
     },
     {
-     "path": "assets/training-renders/N21/T5/a_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/T5/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "9d5172a0340328482533920430c98f0b097866cca4e45dfd801b4e014b596199"
+     "sha256": "2d3d9b20cc86914f2d6ca9522439a23595ff4c557817bc2b146b4bd05d6066ee"
     },
     {
-     "path": "assets/training-renders/N21/T5/a_3_goal_cell_shelf_7_top.webp",
-     "kind": "goal",
-     "sha256": "1ad8c359fe8c60898b594e4b77045a7a89897683f4858b40f518d138a9257016"
-    },
-    {
-     "path": "assets/training-renders/N21/T5/a_4_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/T5/a_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "74d8d460354e144a5435e3bd4cc4f37222a9e8e2e947525a870f81ccfd4cd001"
+     "sha256": "de6fe8bb78a9e88fadc6824cd25bc34da5a4c5704760c6113efb74a806c9cc61"
+    },
+    {
+     "path": "assets/training-renders/N21/T5/a_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "7c37c7ed2f395ea2328d52841f14a0036937cb34d558a1f09e6dfe07d06f4697"
+    },
+    {
+     "path": "assets/training-renders/N21/T5/a_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "afd3d56cdfc7ada54c73dcc6c4488427330f126754f7369bfe1d09b1948c9dcb"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14379,24 +14445,30 @@
     {
      "path": "assets/training-renders/N21/T5/b_1_overview.webp",
      "kind": "overview",
-     "sha256": "21103c7d351a7675b059b2d758a12d6c7f9ff513fb0ac4d688fc5153b9f5f1a8"
+     "sha256": "7799167432d719e1600adbbaa2845fb86991e0b8c3ee5385d9facb9adf30628e"
     },
     {
-     "path": "assets/training-renders/N21/T5/b_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/T5/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "4bf5132d0e533ef332d1092f2c8c9f05eebc7e15534bd92180258c8b7d67ee14"
+     "sha256": "16f8454725b31955638ca2239cfc56a3ff56c85280dd52b5500c03b743767504"
     },
     {
-     "path": "assets/training-renders/N21/T5/b_3_goal_cell_shelf_6_top.webp",
-     "kind": "goal",
-     "sha256": "ab44b65a4d14d912dd2ced2501e6dd0591f291d08636c921bf910ff288627b9c"
-    },
-    {
-     "path": "assets/training-renders/N21/T5/b_4_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/T5/b_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "0a91225aa42fecf0929158bd7c37666c59169c38160f6b58ac79dfbf30c4ead9"
+     "sha256": "9279d39c4df8a3a0fd22430d66935926988a73dd6c9fa1ac04548437b902b4fa"
+    },
+    {
+     "path": "assets/training-renders/N21/T5/b_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "b595753650cabb2500759cf780993ad5b79013da3983680b401f658d015a4ea2"
+    },
+    {
+     "path": "assets/training-renders/N21/T5/b_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "def2bcf62cb9f6bfabb1b2e581b207efbab78e744f87927875a93621118df065"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14408,29 +14480,30 @@
     {
      "path": "assets/training-renders/N21/A1/a_1_overview.webp",
      "kind": "overview",
-     "sha256": "ca7b073a11ea6695ac663acb308bb7c058c2bd0f3112d378eb334ca0b3401fd3"
+     "sha256": "9b27b9f9ecb5fe4e0ee7f415d013d550aabef76de2647f6a27a96a7f6541689c"
     },
     {
-     "path": "assets/training-renders/N21/A1/a_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/A1/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "c198a0d3398356c8484a612fc822ed19e6707062e5bf0f02477e523ef8450578"
+     "sha256": "856396b8a9dc1746d48ac8ca4c4235d66c2fb822164b97ff70a1396bb18a23e3"
     },
     {
-     "path": "assets/training-renders/N21/A1/a_3_goal_cell_shelf_7_top.webp",
-     "kind": "goal",
-     "sha256": "a378d55201017152140d4bdb8a21209162dd43c390323000e69a8eff5113b301"
+     "path": "assets/training-renders/N21/A1/a_3_note_cooktop.webp",
+     "kind": "note",
+     "sha256": "c5c7694b06992d40ac5a406c78854c6f5778ec8cc1516af382532f50f9893cca"
     },
     {
      "path": "assets/training-renders/N21/A1/a_4_note_kitchen_microwave.webp",
      "kind": "note",
-     "sha256": "9e9d1c3d204d16b6e48c46ef24248b8ec799919f6b62c1c60e42eed1cf785fb3"
+     "sha256": "a8df70a829ad069d5da012e1c017ae8a5fd619d35aea18b7fe3a5c33a5407029"
     },
     {
-     "path": "assets/training-renders/N21/A1/a_5_note_kitchen_stove.webp",
-     "kind": "note",
-     "sha256": "a2164c8b964ea4c869a86e49c82e9ce0ca19de3e2170a41d27de95fd14b00e40"
+     "path": "assets/training-renders/N21/A1/a_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "c36a272bd8b8ca8539c1efe73d1a026ce7e002994022306beda9f86bbb5d7447"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14442,29 +14515,30 @@
     {
      "path": "assets/training-renders/N21/A1/b_1_overview.webp",
      "kind": "overview",
-     "sha256": "506acfc832d99bcabdb7a994590ec3732c755b2d02cae7b580cc1e673c4618fc"
+     "sha256": "a9d941f86585e9548bebf49da42528032d066c749ad91bd59c6f3a82127cb2fb"
     },
     {
-     "path": "assets/training-renders/N21/A1/b_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/A1/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "0130fc75e95e69c89bae5333e9cb6e8365ae56d8c16ffa43216ecbbec8924adb"
+     "sha256": "a4c3a0e935bd67e473af0859fad00e68cb1337343e74bdc7b82c34d01657086c"
     },
     {
-     "path": "assets/training-renders/N21/A1/b_3_goal_cell_shelf_6_top.webp",
-     "kind": "goal",
-     "sha256": "cb4848b9696bd7ef5b0e20e5ee36c0bee8630d504d03881259980ce30a2fe5ce"
+     "path": "assets/training-renders/N21/A1/b_3_note_cooktop.webp",
+     "kind": "note",
+     "sha256": "01850b0ab2c4a85993a3d84748e029a5fdca093a83a3db3c11bc69d97e9108ba"
     },
     {
      "path": "assets/training-renders/N21/A1/b_4_note_kitchen_microwave.webp",
      "kind": "note",
-     "sha256": "c994545e9783f217e84dc239e90a7acba1620be2cd401cf89dc81abf27eb46d1"
+     "sha256": "1554de085d0dc3e7f86d3d34c7968ce34d83718125b9100c44f8d30f950b8218"
     },
     {
-     "path": "assets/training-renders/N21/A1/b_5_note_kitchen_stove.webp",
-     "kind": "note",
-     "sha256": "76efe678229e19478d24d71c8c5bb4533f080166c589eb22c58957d74fb4427a"
+     "path": "assets/training-renders/N21/A1/b_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "4280ccbcc9041c9639afbf41e781a5fe1e424b549bcd4fd605e70dab458ebce0"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14476,29 +14550,30 @@
     {
      "path": "assets/training-renders/N21/A2/a_1_overview.webp",
      "kind": "overview",
-     "sha256": "f016afeea358628577f1b242e0017a0409a9385f01e86e7b1b8ac8ede5a7b5fe"
+     "sha256": "f53739ac63e9ce066fa7d6ed9490476b4ca41ad8b8f59c971212a6065d736b05"
     },
     {
-     "path": "assets/training-renders/N21/A2/a_2_find_spoon_on_burner.webp",
+     "path": "assets/training-renders/N21/A2/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "29f8957fc1c8b30e05c41a9ba77b5e6d1f8ad03e360424b4319808bb217b0766"
+     "sha256": "a5798e65f4c67145ba1dad25aae6d8647de68c41c81f563b74d713ab0b6df4fc"
     },
     {
-     "path": "assets/training-renders/N21/A2/a_3_find_milk_bottle.webp",
-     "kind": "find",
-     "sha256": "e6ee66ef9c308c0aa6309ad5065682619345b61b4f3a7090479ccb995ad1cafa"
-    },
-    {
-     "path": "assets/training-renders/N21/A2/a_4_goal_cell_shelf_7_top.webp",
-     "kind": "goal",
-     "sha256": "66108b962111cdc7af7e04979ba4727c6e02def6a5cf0866516f49b909879852"
-    },
-    {
-     "path": "assets/training-renders/N21/A2/a_5_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/A2/a_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "427299925c5e41650dba4ba1738cc7f383149ada898eaba95c73a3c2c65ccee5"
+     "sha256": "3137719d0bace596ae52734cb561d41f6648c91ed9d6ffb2ae7ffbcf7812fd44"
+    },
+    {
+     "path": "assets/training-renders/N21/A2/a_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "830763e628066374d87c45d139c15fe6d2f9073a492ddc6a00d6d542b8496103"
+    },
+    {
+     "path": "assets/training-renders/N21/A2/a_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "b61ac7ff7a4ef2795910744b704326261da423c2d0d52e154c9b96ccf97d4d8e"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14510,29 +14585,30 @@
     {
      "path": "assets/training-renders/N21/A2/b_1_overview.webp",
      "kind": "overview",
-     "sha256": "c6cdde4a9eec54f6ed50841af71130bd4087ad9c120c0cc2ddffeb5212435d37"
+     "sha256": "ca7a4a208a8d6393d4de1fe3d5024688fc7c800572e0bd8099c37473e301856e"
     },
     {
-     "path": "assets/training-renders/N21/A2/b_2_find_spoon_on_burner.webp",
+     "path": "assets/training-renders/N21/A2/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "fa5c5c0afd3bd20bbad0023556827f7ad8fba77dd37e3586612417cb36aa5ef3"
+     "sha256": "3a91c77d6079144d4c6a4f24f07908037f24b8f867f2ab2a3b979bcfc717552a"
     },
     {
-     "path": "assets/training-renders/N21/A2/b_3_find_milk_bottle.webp",
-     "kind": "find",
-     "sha256": "106cd0a934e39ae590731b006f2b5b6e6cf380add2e98ca8042a7b08df8d46bb"
-    },
-    {
-     "path": "assets/training-renders/N21/A2/b_4_goal_cell_shelf_6_top.webp",
-     "kind": "goal",
-     "sha256": "a03cfd5db0b2b80ff53d55c429499526511f932766716ee417412c5becf079bb"
-    },
-    {
-     "path": "assets/training-renders/N21/A2/b_5_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/A2/b_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "edfecd70dc3fad3b3a979aa304ff871c57fd0ad4080a462bfdc4c2e757911121"
+     "sha256": "2f2b58ba3e1b757c0ea5a9a6c8d9f78647eed9138c11a0f02ace274f11585085"
+    },
+    {
+     "path": "assets/training-renders/N21/A2/b_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "b4ac1239b6d86404ee8cd9071fb97a8c446564d369c339b2e8be90c4949f219c"
+    },
+    {
+     "path": "assets/training-renders/N21/A2/b_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "5d099e3c8303707be38481e6b14d6eadaa64d65edc570530fb74e25cb95376b3"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14544,29 +14620,30 @@
     {
      "path": "assets/training-renders/N21/A3/a_1_overview.webp",
      "kind": "overview",
-     "sha256": "19e7deb7bda4352b463b9ef27f29d0e71101664fe63d39d59c84e8b2b4cf6635"
+     "sha256": "7dcd2802faa0ca1358986cbd78225223cb3ddb9f428bca565d87ecc0c6d2e3d1"
     },
     {
-     "path": "assets/training-renders/N21/A3/a_2_find_small_storage_bin_at_door.webp",
+     "path": "assets/training-renders/N21/A3/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "e72bb2ea0b9c7fd71159c6fffbadc22845a96fa69b35dfa950a743e9d0faa6f1"
+     "sha256": "d26cd565dc3800f86a5e081a272917c276fd49c7858a076a49b6bab39bf311c0"
     },
     {
-     "path": "assets/training-renders/N21/A3/a_3_find_milk_bottle.webp",
-     "kind": "find",
-     "sha256": "e63c494b75dd346bef5d84c94d7596fcbc2891f48cdf180134b37f27e4ee8304"
-    },
-    {
-     "path": "assets/training-renders/N21/A3/a_4_goal_cell_shelf_7_top.webp",
-     "kind": "goal",
-     "sha256": "3a3fe8a9e17b7456c6cef8e9ed37958a6cdd2b560fbb7338f16467b62dabba84"
-    },
-    {
-     "path": "assets/training-renders/N21/A3/a_5_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/A3/a_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "467aa773d2cc89f316850f263a3e46d181492705b0b1d67fc6b6d0b4fe14ea58"
+     "sha256": "6137feba5e6732e55abea812050789ad28877a9897d39e1676f29d6236476e0a"
+    },
+    {
+     "path": "assets/training-renders/N21/A3/a_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "6c3469d2a57265341109dc874975f4ddc2048d2499d031abfdd75becbb7ad4b0"
+    },
+    {
+     "path": "assets/training-renders/N21/A3/a_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "41bedcf0455710a1f48e2412c64b9c526923961d751733f60d938fa5720baeb7"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14578,29 +14655,30 @@
     {
      "path": "assets/training-renders/N21/A3/b_1_overview.webp",
      "kind": "overview",
-     "sha256": "c5362e7df386b70b5f47e954eb22bbaa7a9b5afc550563ba5bfa258959ebd8c6"
+     "sha256": "fa972563c6b069ddbe2aeeb77d28e0bec978ec47580d68da83a5747630ffb05f"
     },
     {
-     "path": "assets/training-renders/N21/A3/b_2_find_small_storage_bin_at_door.webp",
+     "path": "assets/training-renders/N21/A3/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "d7f444f49ff48a5f51b248565d2652c854b2c4af70ad823f72adc6face31c0a6"
+     "sha256": "545f7ebe0ad2ee4386e4d0d171b774fc4a44c06c5cd47576aa8726521c689114"
     },
     {
-     "path": "assets/training-renders/N21/A3/b_3_find_milk_bottle.webp",
-     "kind": "find",
-     "sha256": "ef6f56c66e9cd21f00cf6554748d310fec436fb8589b12373d8dfc3ebc3c4dbc"
-    },
-    {
-     "path": "assets/training-renders/N21/A3/b_4_goal_cell_shelf_6_top.webp",
-     "kind": "goal",
-     "sha256": "0af3b12e40cf325b0d4b361ff0db32742673594a3f55460f49673e90bc19ae45"
-    },
-    {
-     "path": "assets/training-renders/N21/A3/b_5_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/A3/b_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "8ef6b46c090ab71d5c4c4425cc61932440e71b5a449e7c1b0b4639c35612eea1"
+     "sha256": "c98f8fdcf23673f2e481ad346c85ff9d8cda027082f45c8102ecce178aefcede"
+    },
+    {
+     "path": "assets/training-renders/N21/A3/b_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "7aaa0d99d3eb1356384a1d8dfceba202d14f1433c10769d0f10ef1e0ab773fd7"
+    },
+    {
+     "path": "assets/training-renders/N21/A3/b_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "afd5563eba5ac729b470851996ba22963330447b1e5e79bff538392f071aa4a0"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14612,24 +14690,30 @@
     {
      "path": "assets/training-renders/N21/A4/a_1_overview.webp",
      "kind": "overview",
-     "sha256": "4a07f93c1c0042dce76d704853033113b3baf3dd128b3533f6c9c1a5afb0a9d1"
+     "sha256": "a63099d058d9ce1b2b5d8b37dedd7c2d34846bc813f33d2729fd4a05f14e6c92"
     },
     {
-     "path": "assets/training-renders/N21/A4/a_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/A4/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "8a9b330da6a3c03d51b8f339356cdb5dd7802dbe324800b95182f49912a585eb"
+     "sha256": "69fb74217d403ed2f5b055a6b3ee3a0f570d83db0ac8505b0e619359156a1a4a"
     },
     {
-     "path": "assets/training-renders/N21/A4/a_3_goal_cell_shelf_7_top.webp",
-     "kind": "goal",
-     "sha256": "e8183d10f766cae233b73f30a55a1e5690f956b7431820209079efab8b3d0afa"
-    },
-    {
-     "path": "assets/training-renders/N21/A4/a_4_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/A4/a_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "3645e77c0fbb96fea4e345e51b5fcde06505f15f269957a00166d8fccd25847b"
+     "sha256": "b63476c9c59970dab7ea03fddbdc1e04e78a246beb0aee9250768923b26f1ce1"
+    },
+    {
+     "path": "assets/training-renders/N21/A4/a_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "051b63cd39c4f642fd2207faec03e5a41e91331cb9341eed295ddafd87402645"
+    },
+    {
+     "path": "assets/training-renders/N21/A4/a_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "f222b18f6ed9b58306d902d7ea408868f3316fab3b1b3ae5c2426dcb4e6162ff"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N21",
@@ -14641,24 +14725,30 @@
     {
      "path": "assets/training-renders/N21/A4/b_1_overview.webp",
      "kind": "overview",
-     "sha256": "e90f979bb9d5f393df9315585db83d4f15323cf64cb9a8cddcf6edc2abf7e6e0"
+     "sha256": "73b7ebe12b87c96851d80bc3fa2a51461136cc3083cd4765c8185617adbdd0e7"
     },
     {
-     "path": "assets/training-renders/N21/A4/b_2_find_milk_bottle.webp",
+     "path": "assets/training-renders/N21/A4/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "54061f1e9867f7dd9c4ebb85fa5889327ff911389d6ebd6f502096a44edd8128"
+     "sha256": "6efaeb81a52e5c3aea8bc7ba6dff309be213e2c21760cb43e2bb67420558d2e6"
     },
     {
-     "path": "assets/training-renders/N21/A4/b_3_goal_cell_shelf_6_top.webp",
-     "kind": "goal",
-     "sha256": "72444c77e4935b65ee5f5f3ac86a5fa96832177e23a7c7db9835a805d1513286"
-    },
-    {
-     "path": "assets/training-renders/N21/A4/b_4_note_kitchen_stove.webp",
+     "path": "assets/training-renders/N21/A4/b_3_note_cooktop.webp",
      "kind": "note",
-     "sha256": "8c887d47585727a751f67dd6c84955960e2d7ca70801714d53cdec9606d408cd"
+     "sha256": "dbaf02c256bac4e27f868df5f3d43397a90ebd5ff3eb95b548b51941236a6e42"
+    },
+    {
+     "path": "assets/training-renders/N21/A4/b_4_note_kitchen_microwave.webp",
+     "kind": "note",
+     "sha256": "55564b5aca97205bf023a19a2896d40537a7287ff01362644f54cca2a6893fd3"
+    },
+    {
+     "path": "assets/training-renders/N21/A4/b_5_goal_dining_table_2_top.webp",
+     "kind": "goal",
+     "sha256": "c4519cb5a75b443b6492467a6e96f8b4cfaded20c60802dae83540dd43d1c1a1"
     }
-   ]
+   ],
+   "batch_id": "steaming-v1"
   },
   {
    "task": "N22",
