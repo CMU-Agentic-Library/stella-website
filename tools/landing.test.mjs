@@ -36,3 +36,14 @@ test('the replay precedes the paper and the only Astra gallery precedes the home
     assert.ok(read('assets/home/chapters.js').includes(heading));
   }
 });
+
+test('dinner preview sheets cover every chapter and every logged action', () => {
+  function size(file) {
+    const bytes = readFileSync(new URL('assets/home/chapters/' + file, root));
+    assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8 ');
+    return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+  }
+  const actions = chapters.reduce((count, row) => count + row.steps.length, 0);
+  assert.deepEqual(size('stills.webp'), [320 * 4, 180 * chapters.length]);
+  assert.deepEqual(size('actions.webp'), [160 * 10, 90 * Math.ceil(actions / 10)]);
+});

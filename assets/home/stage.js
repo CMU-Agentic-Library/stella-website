@@ -461,7 +461,7 @@ export async function mountStage(stage, library) {
     const choose = () => query('.missions').click();
     try {
       const isTree = kind === 'tree';
-      if (isTree) landingLoad ??= import('./chapters.js?v=layout-2').then(({ createDinner }) => createDinner());
+      if (isTree) landingLoad ??= import('./chapters.js?v=night-1').then(({ createDinner }) => createDinner());
       else replayLoad ??= import('./m12/view.js').then(({ createPlayer }) => createPlayer(choose, show));
       const player = await (isTree ? landingLoad : replayLoad);
       if (continuous !== kind || token !== request) return;

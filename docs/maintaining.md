@@ -58,6 +58,9 @@ The nine archive videos follow the archived turn timing. A new simulation execut
 For T27, selecting fresh parking poses changed the outcome of the first slide and grasp. For the reconstruction we prioritize the recorded base pose among available candidates and use the original search budget in candidates. The simulator still checks and executes each motion. The archive score describes the original experiment. The current planner can produce different results.
 
 The opening player combines separate scripted examples on a 30-minute timeline. Its language switch links to `#tree-m12/dinner/<elapsed seconds>`. The chapter index contains the task, layout, seed, playback rate, result and skill timestamps. Never pool these examples with the Astra scores or the continuous MuJoCo mission. The standalone skill animations are illustrations.
+
+After changing chapter videos or timing, run `python3 tools/dinner-stills.py` with FFmpeg installed. Check the four selected timestamps per chapter in `SCENES`. The first supplies the chapter thumbnail. The other three appear on hover. The script also captures one frame halfway through each skill for the timeline and skill menu.
+
 The [breakfast interaction](https://cmu-agentic-library.github.io/stella-website/#question) uses a Blender Cycles close-up of the microwave in the test kitchen.
 Its [25 full-scene frames](../assets/home/hinge/) show the pot and lid in the `microwave_holds_pot` layout.
 The hinge travels from 0 to 1.4 radians. The decision changes at frame 12.

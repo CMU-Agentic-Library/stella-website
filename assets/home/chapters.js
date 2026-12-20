@@ -1,4 +1,4 @@
-import { home, zh, t, agentMark } from './content.js';
+import { home, zh, t } from './content.js';
 import { clock, pad } from './m12/sequence.js';
 
 // The chapter files are independent reference executions. Only playback time is shared.
@@ -23,97 +23,91 @@ const name = row => zh ? row.zh : row.title;
 const id = row => row.task.slice(0,3);
 const src = row => home+'chapters/'+id(row);
 const at = (rows,sec) => Math.max(0,rows.findLastIndex(r=>r.start<=sec));
-const headline = t('Can a robot change its plan and still meet the goal?', '条件变了，机器人能否换个办法达成目标？');
-
 export async function createDinner() {
   const response = await fetch(home+'chapters/index.json');
   if (!response.ok) throw new Error('Dinner chapters unavailable');
   const rows = await response.json();
-  let total=0;
+  const headline = t('Change the plan. Keep the goal.', '改变计划，目标不变。');
+  const [lead, goal] = headline.split(zh ? /(?<=，)/ : /(?<=\.) /);
+  let total=0, actions=0;
   for (const row of rows) {
     row.start=total;
+    row.firstAction=actions;
+    actions+=row.steps.length;
     total+=row.duration;
   }
   const element = document.createElement('div');
-  element.className='showcase mt-tree dinner';
+  // Each cell is the midpoint of a logged skill, in playback order.
+  const columns=10, lines=Math.ceil(actions/columns);
+  function still(n) {
+    return (n%columns)*100/(columns-1)+'% '+Math.floor(n/columns)*100/(lines-1)+'%';
+  }
+  element.style.setProperty('--action-sheet',columns*100+'% '+lines*100+'%');
+  const scene = (i) => `<span class="chapter-still" style="--row:${i * 100 / (rows.length-1)}%"></span>`;
+  element.className='dinner';
   element.innerHTML=`
-    <div class="storyboard">
-      <div class="tree-root">
-        <h1>${headline}</h1>
-        <p>${t('STELLA tests whether a robot can choose the best substitute when its first choice is unavailable.', '首选方案行不通时，STELLA 评测机器人能否选出最合适的替代方案。')}</p>
-        <label class="mt-pick missions mt-missions"><span>${t('Dinner for everyone','为全家准备晚餐')}</span>${chevron}<select aria-label="${t('Choose a chapter','选择章节')}"></select></label>
-      </div>
-      <div class="reader">
-        <div class="reasoning">
-          <div class="agent-face" aria-hidden="true">${agentMark}</div>
-          <div class="comment"><div class="speaker-line"><b>${t('Reference plan','参考方案')}</b></div>
-            <p class="reason"></p></div>
+    <div class="opening-grid">
+      <div class="opening-copy">
+        <div class="opening-kicker">${t('Adaptive robot planning', '机器人自适应规划')}</div>
+        <h1>${lead}<span>${goal}</span></h1>
+        <p>${t('A full shelf. A missing pot lid. Can a robot find another way to do what you asked?', '书架满了，锅盖找不到了。机器人能否换个办法，完成你交代的事？')}</p>
+        <div class="opening-links">
+          <button class="mt-watch">${svg('M4 12h4c5 0 5-7 10-7h2m-3-3 3 3-3 3M8 12c5 0 5 7 10 7h2m-3-3 3 3-3 3')}${t('See a fallback','看替代方案')}</button>
+          <a href="#project">${t('About STELLA','项目介绍')} ↓</a>
         </div>
-        <div class="controls">
+      </div>
+      <div class="opening-screen">
+        <div class="chapter-heading">
+          <span class="mt-motion"></span>
+          <label class="chapter-select">
+            <b class="chapter-node"></b>${chevron}
+            <select aria-label="${t('Jump to task','跳到任务')}"></select>
+          </label>
           <button class="back-run" aria-label="${t('Previous chapter','上一章')}">${arrow}</button>
-          <label class="mt-pick mt-current"><span></span>${chevron}<select aria-label="${t('Jump to task','跳到任务')}"></select></label>
           <button class="next-run" aria-label="${t('Next chapter','下一章')}">${arrow}</button>
         </div>
-      </div>
-      <div class="mt-crown">
-        <svg class="dinner-wires" aria-hidden="true"><path/><path/><path/></svg>
-        <button class="chapter-node"></button>
-        <div class="adjacent"></div>
-        <div class="mt-film">
-          <div class="mt-shot">
-            <video muted playsinline preload="metadata" aria-label="${t('Isaac Sim reference replay','Isaac Sim 参考动作回放')}"></video>
-            <button type="button" class="mt-toggle"></button>
-            <button type="button" class="mt-full" aria-label="${t('Full screen','全屏')}">${svg('M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5')}</button>
+        <div class="mt-shot">
+          <video muted playsinline preload="metadata" aria-label="${t('Isaac Sim reference replay','Isaac Sim 参考动作回放')}"></video>
+          <button type="button" class="mt-toggle"></button>
+          <button type="button" class="mt-full" aria-label="${t('Full screen','全屏')}">${svg('M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5')}</button>
+          <details class="skill-log">
+            <summary><i aria-hidden="true">›_</i><span class="mt-action"></span>${chevron}</summary>
+            <div role="group" aria-label="${t('Jump to a skill','跳到技能')}"></div>
+          </details>
+        </div>
+        <div class="mt-meter">
+          <button type="button" class="mt-reset" aria-label="${t('From the beginning','从头重播')}">${svg('M3 11a9 9 0 1 1 2.4 7.3M3 5v6h6M12 7v5l3 2')}</button>
+          <span class="mt-clock"></span>
+          <div class="film-time"><div class="film-line"></div><div class="film-ticks"></div>
+            <input type="range" aria-label="${t('Dinner timeline','晚餐演示进度')}" min="0" max="${total}" step="1" value="0"><output hidden><i class="step-still"></i><span></span></output>
           </div>
-          <span class="mt-action"></span>
-          <span class="mt-motion"></span>
+          <label class="film-speed"><span></span>${chevron}<select aria-label="${t('Playback speed','播放速度')}">${[1,2,4,8,12,16].map(x=>`<option value="${x}">${x}×</option>`).join('')}</select></label>
         </div>
-        <div class="skill-log">
-          <header><b>›_　${t('Skills','技能序列')}</b><span></span></header>
-          <div role="group" aria-label="${t('Jump to a skill','跳到技能')}"></div>
-        </div>
+        <div class="plan-note"><span>${t('Reference plan','参考方案')}</span><p class="reason"></p></div>
       </div>
     </div>
-    <div class="mt-footer">
-      <div class="mt-meter">
-        <button type="button" class="mt-reset" aria-label="${t('From the beginning','从头重播')}">${svg('M3 11a9 9 0 1 1 2.4 7.3M3 5v6h6M12 7v5l3 2')}</button>
-        <span class="mt-clock"></span>
-        <div class="mt-track"><div class="mt-track-bg"><i></i></div><div class="mt-ticks"></div>
-          <input type="range" aria-label="${t('Dinner timeline','晚餐演示进度')}" min="0" max="${total}" step="1" value="0"><output hidden></output>
-        </div>
-        <label class="mt-pick mt-speed"><span></span>${chevron}<select aria-label="${t('Playback speed','播放速度')}">${[1,2,4,8,12,16].map(x=>`<option value="${x}">${x}×</option>`).join('')}</select></label>
-        <button class="mt-watch">${svg('M5 21v-9q0-5 6-5h6m-3-3 3 3-3 3M5 12q0 4 5 4h7m-3-3 3 3-3 3')}<b>${t('See a fallback','看替代方案')}</b></button>
+    <div class="chapter-shelf">
+      <div class="shelf-heading"><strong>${t('Dinner for everyone','为全家准备晚餐')}</strong>
+        <span>${rows.length} ${t('chapters','章')} · ${clock(total)}</span>
       </div>
-      <div class="mt-meta"><span>Isaac Sim · Blender Cycles</span>
-        <small>${t('12 reference runs with assisted carrying. The scene resets between tasks.', '12 段参考动作连播，使用辅助持物，每项任务开始时重置场景。')}</small>
-        <a href="#project">${t('About STELLA','项目介绍')} ↓</a>
+      <div class="chapter-strip" role="group" aria-label="${t('Dinner chapters','晚餐演示章节')}">
+        ${rows.map((row,i)=>`<button aria-label="${pad(i+1)} · ${name(row)} · ${clock(row.start)}">${scene(i)}<b>${pad(i+1)}</b>
+          <span class="scene-preview" aria-hidden="true">${scene(i)}<strong>${name(row)}</strong><time>${clock(row.start)}</time></span>
+        </button>`).join('')}
+      </div>
+      <div class="film-meta"><span>Isaac Sim · Blender Cycles</span>
+        <small>${t('Reference runs use assisted carrying. Each chapter starts in a separate scene.', '参考演示使用辅助持物，每章从独立场景开始。')}</small>
       </div>
     </div>`;
   const q=s=>element.querySelector(s);
-  const video=q('video'), slider=q('input'), rate=q('.mt-speed select'), log=q('.skill-log div');
-  const menus=[q('.mt-missions select'),q('.mt-current select')];
+  const video=q('video'), slider=q('input'), rate=q('.film-speed select'), log=q('.skill-log div');
+  const menu=q('.chapter-select select'), strip=q('.chapter-strip');
   let index=-1, step=-1, enabled=false, paused=false, blocked=false, ended=false, dragging=false;
   const note=q('.mt-toggle');
   const label=()=> {
     note.innerHTML='<span class="'+(video.paused?'play':'pause')+'"></span>';
     note.setAttribute('aria-label',video.paused?t('Play','播放'):t('Pause','暂停'));
   };
-  const wires=()=>{
-    const crown=q('.mt-crown'), root=crown.getBoundingClientRect();
-    if(!root.width) return;
-    // Reserve the space below the video for the horizontal skill log on narrow screens.
-    const style=getComputedStyle(crown);
-    const below=q('.adjacent').offsetWidth?0:q('.skill-log').offsetHeight+parseFloat(style.rowGap);
-    const height=root.height-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)-below;
-    q('.mt-film').style.maxWidth=Math.floor(Math.max(0,height)*16/9)+'px';
-    const paths=q('.dinner-wires').children;
-    ['.adjacent','.mt-film','.skill-log'].forEach((s,i)=>{
-      const b=q(s).getBoundingClientRect();
-      const x=b.left-root.left+b.width/2, y=b.top-root.top;
-      paths[i].setAttribute('d',b.width?`M${root.width/2} 0 C${root.width/2} ${y*.55} ${x} ${y*.32} ${x} ${y}`:'');
-    });
-  };
-  new ResizeObserver(wires).observe(q('.mt-crown'));
   function sync(active,hold) {
     enabled=active; paused=hold;
     if(!enabled || paused || dragging || ended || blocked) video.pause();
@@ -127,20 +121,24 @@ export async function createDinner() {
     const now=row.start+video.currentTime;
     slider.value=Math.floor(now);
     q('.mt-clock').textContent=clock(now)+' / '+clock(total);
-    q('.mt-track').style.setProperty('--progress',100*now/total+'%');
+    q('.film-time').style.setProperty('--progress',100*now/total+'%');
     const n=at(row.steps,video.currentTime);
     if(n===step)return;
     step=n;
     const action=row.steps[step].skill;
     q('.mt-action').textContent=action;
-    q('.skill-log header span').textContent=(step+1)+' / '+row.steps.length;
+    q('.skill-log summary').setAttribute('aria-label',t('Skill sequence','技能序列')+' · '+action+' · '+(step+1)+' / '+row.steps.length);
     [...log.children].forEach((button,i)=>button.setAttribute('aria-current',String(i===step)));
+    if(q('.skill-log').open) centerStep();
+  }
+  function centerStep() {
     const button=log.children[step];
+    if(!button)return;
     log.scrollTop=button.offsetTop-(log.clientHeight-button.offsetHeight)/2;
-    log.scrollLeft=button.offsetLeft-(log.clientWidth-button.offsetWidth)/2;
   }
   function load(i,offset=0) {
     ended=false;blocked=false;step=-1;
+    tip.hidden=true;
     const row=rows[i];
     if(i!==index) {
       index=i;
@@ -148,25 +146,24 @@ export async function createDinner() {
       video.src=src(row)+'.mp4?v=audit-5';
       video.defaultPlaybackRate=video.playbackRate=Number(rate.value);
       q('.chapter-node').textContent=name(row);
-      q('.mt-motion').textContent=t('Chapter ','第 ')+pad(i+1)+t(' · ',' 章 · ')+clock(row.duration);
+      q('.mt-motion').textContent=pad(i+1)+' / '+rows.length;
       q('.reason').textContent=notes[id(row)];
-      q('.mt-current span').textContent=pad(i+1)+' / '+rows.length;
-      menus.forEach(m=>m.value=String(i));
+      menu.value=String(i);
       q('.back-run').disabled=i===0;
       q('.next-run').disabled=i===rows.length-1;
-      const alt=i===rows.length-1?i-1:i+1;
-      const target=rows[alt];
-      const jump=document.createElement('button');
-      jump.innerHTML=`<small>${alt>i?t('Up next','下一章'):t('Previous','上一章')}</small><img alt="" src="${src(target)}.webp?v=audit-5"><b>${name(target)}</b>`;
-      jump.onclick=()=>load(alt);
-      q('.adjacent').replaceChildren(jump);
-      log.replaceChildren(...row.steps.map(s=>{
+      [...strip.children].forEach((button,j)=>button.setAttribute('aria-current',String(i===j)));
+      log.replaceChildren(...row.steps.map((s,j)=>{
         const b=document.createElement('button');
-        b.innerHTML='<time>'+clock(row.start+s.start)+'</time><span>'+s.skill+'</span>';
-        b.onclick=()=>load(i,s.start+.01);
+        b.innerHTML='<i class="step-still" aria-hidden="true"></i><time>'+clock(row.start+s.start)+'</time><span>'+s.skill+'</span>';
+        b.firstElementChild.style.backgroundPosition=still(row.firstAction+j);
+        b.onclick=()=>{
+          load(i,s.start+.01);
+          list.open=false;
+          list.querySelector('summary').focus({preventScroll:true});
+        };
         return b;
       }));
-      requestAnimationFrame(wires);
+
     }
     video.currentTime=offset;
     tick();sync(enabled,paused);
@@ -180,32 +177,50 @@ export async function createDinner() {
     const i=choices[(choices.indexOf(index)+1)%choices.length];
     load(i,Math.max(0,rows[i].steps.find(s=>s.skill==='pick').start-1.5));
   };
-  q('.mt-ticks').innerHTML=rows.slice(1).map(r=>`<i style="left:${100*r.start/total}%"></i>`).join('');
-  menus.forEach(menu=>{
-    rows.forEach((r,i)=>menu.add(new Option(pad(i+1)+' · '+name(r),i)));
-    menu.onchange=()=>load(Number(menu.value));
+  q('.film-ticks').innerHTML=rows.slice(1).map(r=>`<i style="left:${100*r.start/total}%"></i>`).join('');
+  rows.forEach((r,i)=>{
+    menu.add(new Option(pad(i+1)+' · '+name(r),i));
+    strip.children[i].onclick=()=>load(i);
   });
+  menu.onchange=()=>load(Number(menu.value));
+  const list=q('.skill-log');
+  list.ontoggle=()=>{if(list.open)centerStep();};
+  element.addEventListener('pointerdown',e=>{if(!list.contains(e.target))list.open=false;});
+  list.onkeydown=e=>{if(e.key==='Escape'){list.open=false;list.querySelector('summary').focus();}};
   q('.mt-watch').onclick=nextFallback;
   q('.back-run').onclick=()=>load(index-1);
   q('.next-run').onclick=()=>load(index+1);
-  q('.chapter-node').onclick=()=>load(index);
   q('.mt-reset').onclick=()=>load(0);
   rate.value='4';
   rate.onchange=()=>{
-    q('.mt-speed span').textContent=rate.value+'×';
+    q('.film-speed span').textContent=rate.value+'×';
     video.defaultPlaybackRate=video.playbackRate=Number(rate.value);
   };
   rate.onchange();
+  const tip=q('output');
+  function preview(sec) {
+    const row=rows[at(rows,sec)];
+    const action=at(row.steps,sec-row.start);
+    tip.firstElementChild.style.backgroundPosition=still(row.firstAction+action);
+    tip.lastElementChild.textContent=clock(sec)+' · '+row.steps[action].skill;
+    tip.style.left=Math.max(0,Math.min(100,sec/total*100))+'%';
+    tip.hidden=false;
+  }
+  slider.onpointermove=e=>{
+    if(dragging || e.pointerType!=='mouse')return;
+    const box=slider.getBoundingClientRect();
+    preview(Math.max(0,Math.min(total,(e.clientX-box.left)/box.width*total)));
+  };
+  slider.onpointerleave=()=>{if(!dragging)tip.hidden=true;};
   slider.oninput=()=>{
     dragging=true;video.pause();
     const sec=Number(slider.value);
     q('.mt-clock').textContent=clock(sec)+' / '+clock(total);
-    q('.mt-track').style.setProperty('--progress',100*sec/total+'%');
-    const tip=q('output');
-    tip.hidden=false;tip.textContent=clock(sec)+' · '+name(rows[at(rows,sec)]);
+    q('.film-time').style.setProperty('--progress',100*sec/total+'%');
+    preview(sec);
   };
-  slider.onchange=()=>{dragging=false;q('output').hidden=true;jump(Number(slider.value));};
-  slider.onpointercancel=()=>{dragging=false;q('output').hidden=true;tick();sync(enabled,paused);};
+  slider.onchange=()=>{dragging=false;tip.hidden=true;jump(Number(slider.value));};
+  slider.onpointercancel=()=>{dragging=false;tip.hidden=true;tick();sync(enabled,paused);};
   video.ontimeupdate=tick;
   video.onplay=video.onpause=label;
   video.onended=()=>{
