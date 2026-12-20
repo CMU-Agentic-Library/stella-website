@@ -1,7 +1,7 @@
-import { brief, horizon, method, results } from './research.js?v=research-1';
+import { brief, horizon, method, results } from './research.js?v=research-2';
 import { mountReruns } from './paired.js?v=meals-v1';
 import { mountChapters } from './chapters.js?v=meals-v1';
-import { mountStage } from './stage.js?v=research-1';
+import { mountStage } from './stage.js?v=research-2';
 import { mountDecision } from './decision.js?v=meals-v1';
 import { zh, t, base, home, scene, catalog, episodes, previews, steps, situations, substitutions } from './content.js?v=meals-v1';
 import { setupFilms } from './player.js?v=meals-v1';
@@ -15,7 +15,7 @@ const sections = [
   ['project', t('Overview', '概览')],
   ['pipeline', t('T15', 'T15 对比')],
   ['scoring', t('Scoring', '评分')],
-  ['planning', t('Adaptation', '分层适应')],
+  ['planning', t('Paired tasks', '配对评估')],
   ['worlds', t('Homes', '住宅')],
   ['skill-graph', t('Skills', '技能')],
   ['method', t('Method', '方法')],
@@ -32,7 +32,7 @@ const group = (name, labels) =>
 const hero = $('.hero');
 const taxonomy = `
       <div class="taxonomy">
-        <div><h3>${t('Five reasons to switch', '五类替换情境')}</h3>
+        <div><h3>${t('Functional substitution in five situations', '功能替换的五种情境')}</h3>
         <p class="summary">${t('A substitute works when it serves the same purpose under the constraints of the scene. Choose a scene to inspect the task and scoring rules.', '功能替换的关键是找到在当前条件下仍能实现原目标的物品、位置或做法。点击实例可查看任务和评分规则。')}</p>
         ${go(catalog('taxonomy-guide'), t('Browse the taxonomy', '查看分类说明'))}</div>
         <div class="situations">${substitutions.map(([path, shot, title, body]) =>
@@ -43,9 +43,29 @@ const taxonomy = `
 
 const planning = `
     <section id="planning" class="page">
-      <div class="research-label">03　/　${t('Hierarchical Adaptation', '分层适应')}</div>
-      <h2>${t('Change the plan or adjust the action?', '该调整动作，还是改变方案？')}</h2>
-      <p class="summary">${t('The plate run contains two decisions. First the agent chooses a different object to achieve the goal. Then it solves a grasping problem so that plan can continue. Watch both moments in the same recording.', '盘子盖锅的实录包含两次不同层次的决策。先换一种物品达成目标，再解决抓取困难，继续执行选好的方案。点击片段，对比同一段实录中的两个时刻。')}</p>
+      <div class="research-label">03　/　${t('Paired evaluation of semantic adaptation and physical recovery', '语义适应与物理恢复的配对评估')}</div>
+      <h2>${t('Change the plan or adjust the action?', '该改方案，<wbr>还是调整动作？')}</h2>
+      <p class="summary">${t('The test set contains 96 pairs of variants. Each pair asks the agent to solve the same planning problem. One variant adds a physical obstacle, so we can examine whether an agent that chooses a suitable alternative can also execute it.',
+        '测试集包含 96 对变体。每对都要求智能体解决同一个规划问题，其中一个变体还增加了操作障碍，用来考查智能体选对方案后能否顺利执行。')}</p>
+      <div class="matched-example">
+        <div class="heading"><h3>${t('T15 · Same missing lid, different grasp', 'T15 · 都缺锅盖，<wbr>抓取条件不同')}</h3>
+          ${go(catalog('twin-guide'), t('Pairing guide', '配对说明'))}</div>
+        <div class="matched-layouts">
+          <a href="catalog.html?layout=no_lid#t15-no_lid">
+            <img loading="lazy" alt="" src="${scene('t15/no_lid/2_find_plate_counter_a')}">
+            <strong>${t('Task-Level Adaptation', '任务层适应')} ↗</strong>
+            <p>${t('Choose a plate to cover the pot. The rim already extends over the edge.', '选择盘子代替锅盖。盘沿伸出台面，可以直接抓取。')}</p>
+          </a>
+          <a href="catalog.html?layout=no_lid_act#t15-no_lid_act">
+            <img loading="lazy" alt="" src="${scene('t15/no_lid_act/2_find_plate_counter_a')}">
+            <strong>${t('Action + Task', '动作与任务复合')} ↗</strong>
+            <p>${t('The plate still works, but the gripper cannot get under its rim. Slide it to expose the rim before grasping.', '盘子依然适用，但完全平放在台面上。先把盘沿推出台面，再抓取。')}</p>
+          </a>
+        </div>
+        <p class="fine">${t('Paired layouts · Seed 10. Object positions and robot starting poses can vary within a pair.', '配对布局 · 种子 10。同一对变体中，物体位置和机器人起点可以不同。')}</p>
+      </div>
+      <h3>${t('Two decisions in one recorded run', '同一次实录中的两层决策')}</h3>
+      <p class="summary">${t('Watch the original T15 plate run on seed 18. Semantic adaptation changes what the robot uses. Physical recovery changes how it grasps the chosen object.', '回看种子 18 的 T15 盘子盖锅实录。语义适应解决“用什么”的问题，物理恢复解决“怎样抓取选好的物品”的问题。')}</p>
       <div class="levels">
         <a href="#demo-plate" data-start="${episodes.plate.cues[0][0]}">
           <img loading="lazy" alt="" src="${home}step-132.webp">
@@ -135,10 +155,11 @@ hero.insertAdjacentHTML(
       ${brief}
     </section>
     <section id="pipeline" class="page">
-      <div class="research-label">01　/　${t('Functional Substitution', '功能替换')}　·　T15</div>
+      <div class="research-label">01　/　${t('A benchmark for context-dependent functional adaptation', '情境中的功能适应评测基准')}　·　T15</div>
       <div class="heading"><h2>${t('“Cover the pot of soup on the stove.”', '“把灶台上的汤锅盖好。”')}</h2>
       ${go(catalog('task-t15'), t('Explore T15', '查看 T15'))}</div>
-      <p class="summary">${t('The request specifies a goal and leaves the choice of cover to the agent. With the same instruction and seed, compare what happens when the lid is available and when it is missing. Both solutions earn full credit.', '指令要求盖好汤锅，具体用什么由智能体决定。保持指令和随机种子相同，对比有锅盖和缺少锅盖时的两次选择。两种方案都达成目标，获得满分。')}</p>
+      <p class="summary">${t('STELLA tests whether a robot can preserve the user’s intent by changing the object, destination or procedure as the scene demands. Here the user asks for covered soup. Compare two runs with the same instruction and seed, one with a lid and one without.',
+        'STELLA 考查机器人能否根据环境约束调整使用的物品、目的地或操作流程，同时保留用户的原始意图。在这里，用户只要求盖好汤锅。两次实录使用相同的指令和随机种子，一次有锅盖，另一次没有。')}</p>
       <div class="pair">${film('lid', true)}${film('plate', true)}</div>
       <div class="note"><span>Isaac Sim · GPT-6.3 Astra + ReAct · ${t('Seed', '种子')} ${episodes.lid.seed} · ${t('Original runs · Accelerated Cycles reenactments.', '原始实验 · 按原始指令序列重演，Cycles 加速回放。')}</span>
       <a href="#scoring" class="out">${t('Why both score 1.0', '为什么都是满分')} ↓</a></div>
@@ -155,9 +176,9 @@ hero.insertAdjacentHTML(
       ${taxonomy}
     </section>
     <section id="scoring" class="page">
-      <div class="research-label">02　/　${t('Feasibility-Aware Evaluation', '基于可行性的评估')}</div>
+      <div class="research-label">02　/　${t('Feasibility-aware evaluation of solution quality', '基于可行性的方案质量评估')}</div>
       <h2>${t('When does a plate earn full credit?', '盘子盖锅能拿满分吗？')}</h2>
-      <p class="summary">${t('STELLA scores the outcome against the feasible options in the starting scene. A layout can credit several solutions. Keep “Use a plate” selected and switch the lid’s availability to see why the same action earns different scores.', 'STELLA 根据初始场景中可行的方案评价结果。同一布局可以认可多种解法。选中“用盘子”，切换锅盖的三种状态，就能看到同样用盘子盖锅，得分为什么会变化。')}</p>
+      <p class="summary">${t('Each layout ranks outcomes according to the resources and constraints in the starting scene. Several solutions can share the top score. Keep “Use a plate” selected and switch the lid’s availability to see when substitution earns full credit.', '每种布局根据初始场景的可用资源和约束设置评分档位。多种合理方案可以同获满分。选中“用盘子”，切换锅盖的三种状态，就能看到同样用盘子盖锅，得分为什么会变化。')}</p>
       ${group(
         t('Kitchen setup', '厨房条件'),
         situations.map((s) => s.name),

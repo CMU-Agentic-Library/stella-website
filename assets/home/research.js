@@ -1,23 +1,24 @@
 import { base, t, zh } from './content.js?v=meals-v1';
 
 const contributions = [
-  ['pipeline', t('Functional substitution', '功能替换')],
-  ['scoring', t('Feasibility-aware evaluation', '基于可行性的评估')],
-  ['planning', t('Hierarchical adaptation', '分层适应')],
-  ['worlds', t('Long-horizon embodied agency', '长程具身决策')],
-  ['skill-graph', t('Executable skill harness', '可执行技能框架')],
+  ['pipeline', t('Context-dependent functional adaptation', '情境中的功能适应'),
+    t('When should the robot change its plan?', '什么时候应该改变方案？')],
+  ['scoring', t('Feasibility-aware evaluation', '基于可行性的方案评估'),
+    t('Which solution best fits this scene?', '哪个方案最适合当前场景？')],
+  ['planning', t('Paired evaluation of semantic adaptation and physical recovery', '语义适应与物理恢复的配对评估'),
+    t('Can the robot carry out its new plan?', '选对方案后，机器人能执行吗？')],
 ];
 
 export const brief = `
   <div class="brief">
     <div class="brief-copy">
       <h2>TL;DR</h2>
-      <p><strong>${t('What we test', '研究目标')}</strong>
-        ${t('When a tool is missing, a container is full or a destination is occupied, can a robot guided by a vision-language model (VLM) adapt its plan and still achieve the user’s goal?',
-             '首选工具不在、容器已满、目的地被占用时，视觉语言智能体能否根据眼前的环境调整计划，仍然完成用户的目标？')}</p>
-      <p><strong>${t('What we provide', '我们提供什么')}</strong>
-        ${t('STELLA pairs 43 executable robot skills with 5,490 episodes across two simulated homes. Agents navigate between rooms, handle objects and revise long-horizon plans. Scoring rewards the best feasible outcome in each scene.',
-             'STELLA 提供家庭任务评测基准和 43 项可执行的机器人技能。两套仿真住宅中的 5,490 个任务实例考查跨房间探索、物体操作与自适应规划。每个场景按可行方案分档评分。')}</p>
+      <p><strong>${t('STELLA evaluates whether embodied VLM agents know when and how to adapt.',
+        'STELLA 评测具身视觉语言智能体能否判断何时需要调整计划，以及如何调整。')}</strong></p>
+      <p>${t('STELLA provides <a href="#worlds">5,490 simulated episodes</a> of long-horizon mobile manipulation and <a href="#skill-graph">43 executable robot skills</a>. In the test set, <a href="#planning">96 pairs of variants</a> probe how agents choose alternatives, overcome physical obstacles and preserve user intent.',
+        'STELLA 提供 <a href="#worlds">5,490 个仿真任务实例</a>和 <a href="#skill-graph">43 项可执行的机器人技能</a>。测试集中的 <a href="#planning">96 对变体</a>考查智能体如何在长程移动操作中选择替代方案、克服操作障碍并实现用户的原始目标。')}</p>
+      <p>${t('Scoring rewards the best feasible solutions in each scene. An unnecessary substitution can earn less credit.',
+        '每个场景中最合适的可行方案都能获得满分。不必要的替换可能得分更低。')}</p>
     </div>
     <a class="brief-demo" href="#demo-breakfast" data-start="44.3">
       <img src="${base}hero/kitchen-island.webp?v=meals-v1" width="1920" height="1080" fetchpriority="high"
@@ -26,11 +27,11 @@ export const brief = `
     </a>
   </div>
   <nav class="contribution-index" aria-label="${t('Research contributions', '研究贡献')}">
-    ${contributions.map(([id, title], i) => `<a href="#${id}"><span>0${i + 1}</span>${title}</a>`).join('')}
+    ${contributions.map(([id, title, question], i) => `<a href="#${id}"><span>0${i + 1}</span><div>${title}<small>${question}</small></div></a>`).join('')}
   </nav>`;
 
 export const horizon = `
-  <div class="research-label">04　/　${t('Long-Horizon Embodied Agency', '长程具身决策')}</div>
+  <div class="research-label">${t('Benchmark environments　/　Long-Horizon Embodied Agency', '评测环境　/　长程具身决策')}</div>
   <h2>${t('What must the robot remember across rooms?', '跨房间执行任务时，机器人要记住什么？')}</h2>
   <p class="summary">${t('The robot sees only part of the home at a time. In T24, the agent searches the kitchen and two dining tables for a snack. It has to keep track of where it has looked and remember where to deliver the apple it chooses.',
     '机器人每次只能看到住宅的一部分。在 T24 中，智能体要在厨房和两张餐桌上寻找餐前点心。它需要记住已经找过的地方，选好苹果后，还要记得把它送到书房。')}</p>

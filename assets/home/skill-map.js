@@ -20,7 +20,7 @@ const still = (verb, image = `skills/${verb}`) =>
 function screen(shapes, revision, count) {
   return `<div class="skill-focus">
    <div class="harness-intro">
-     <div class="research-label">05　/　${t('Executable Skill Harness', '可执行技能框架')}</div>
+     <div class="research-label">${t('Executable Skill Harness', '可执行技能框架')}</div>
      <h2>${t('Who chooses the next skill?', '下一步调用什么技能，由谁决定？')}</h2>
      <p>${t('The VLM chooses the skill, its arguments and the order of execution. Each of the 43 skills has a contract describing its inputs, preconditions and effects. The harness executes one call in Isaac Sim and returns feedback for the next decision.',
        '视觉语言模型自主选择技能、参数和执行顺序。43 项技能都有明确的契约，说明输入、执行前提和效果。技能框架每次在 Isaac Sim 中执行一次调用，返回反馈供模型决定下一步。')}</p>

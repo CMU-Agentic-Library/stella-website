@@ -82,7 +82,7 @@ main .research-label {
 .brief-demo:hover span { background: var(--accent); }
 .contribution-index {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   border-top: 1px solid var(--line);
   padding: 18px 0 22px;
   text-align: left;
@@ -95,8 +95,46 @@ main .research-label {
   font-size: clamp(15px, 1.2vw, 18px);
   font-weight: 550;
   line-height: 1.32;
-  text-wrap: balance;
+  text-wrap: pretty;
 }
+.contribution-index a:last-child { padding-right: 0; }
+.contribution-index small {
+  display: block;
+  margin-top: 6px;
+  font-size: .9em;
+  font-weight: 400;
+  color: var(--muted);
+}
+.brief-copy a {
+  color: var(--ink);
+  font-weight: 550;
+  text-decoration: underline #dea843;
+  text-underline-offset: 3px;
+}
+.brief-copy a:hover { color: var(--accent); }
+.matched-example {
+  margin: 30px 0 38px;
+  padding: clamp(14px, 2vw, 30px);
+  background: #efece3;
+  border-radius: 14px;
+}
+.matched-layouts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2vw, 30px);
+  margin-top: 20px;
+}
+.matched-layouts img {
+  width: 100%;
+  aspect-ratio: 2.25;
+  object-fit: cover;
+  object-position: 50% 42%;
+  border-radius: 9px;
+  margin-bottom: 12px;
+}
+.matched-layouts strong { font-weight: 600; }
+.matched-layouts a:hover strong { color: var(--accent); }
+.matched-layouts p { font-size: 16px; color: var(--muted); margin-top: 5px; }
 .contribution-index a:first-child { padding-left: 0; }
 .contribution-index a + a { border-left: 1px solid var(--line); }
 .contribution-index span,
@@ -230,6 +268,9 @@ main .taxonomy {
   .contribution-index a + a { border: none; }
   .contribution-index a::after { content: '↓'; margin-left: auto; color: var(--accent); }
   .horizon-links { flex-direction: column; }
+  .matched-layouts { grid-template-columns: 1fr; gap: 20px; }
+  .matched-layouts img { margin-bottom: 7px; }
+  .contribution-index small { margin-top: 3px; }
   .method-steps { grid-template-columns: 1fr; }
   .method-steps p { margin-top: 4px; }
   .results-section h2 { font-size: clamp(29px, 7.6vw, 36px); }

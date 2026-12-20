@@ -4,6 +4,12 @@
 
 **Can a robot change its plan and still achieve the user's goal?** STELLA evaluates adaptive planning in long-horizon mobile manipulation. Vision-language agents use [43 robot skills](https://cmu-agentic-library.github.io/stella-website/#skill-library) across [60 tasks, 549 variants and 5,490 episodes](https://cmu-agentic-library.github.io/stella-website/#worlds) in separate training and test homes.
 
+## Research contributions
+
+1. **Context-dependent functional adaptation.** Agents choose objects, destinations and procedures that preserve user intent as constraints change. [Compare two T15 runs](https://cmu-agentic-library.github.io/stella-website/#pipeline).
+2. **Feasibility-aware evaluation of solution quality.** Each layout ranks outcomes according to available resources and constraints. Multiple solutions may earn full credit. [Try the scoring rules](https://cmu-agentic-library.github.io/stella-website/#scoring).
+3. **Paired evaluation of semantic adaptation and physical recovery.** In each of [96 pairs of test variants](https://cmu-agentic-library.github.io/stella-website/#planning), one variant adds a manipulation prerequisite to the same planning problem. Both use the same harness of 43 composable robot skills.
+
 ## One request, two plans
 
 > The soup will sit a while before we eat. Cover the pot of soup on the stove.
