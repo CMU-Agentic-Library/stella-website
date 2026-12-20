@@ -77,10 +77,10 @@ def sync(page, data, check):
     old = page.read_text(encoding="utf-8")
     body = re.sub(r'<script id="gt-routes" type="application/json">.*?</script>', "", old)
     body, n = re.subn(r'<script src="([^"]*task-browser.js)(?:\?[^"]*)?"></script>',
-                      lambda m: tag + f'<script src="{m[1]}?v=gt-2"></script>', body)
+                      lambda m: tag + f'<script src="{m[1]}?v=pages-1"></script>', body)
     if n != 1:
         raise ValueError(f"Missing browser script in {page}")
-    body = re.sub(r'task-browser.css\?v=[^"]+', 'task-browser.css?v=gt-2', body)
+    body = re.sub(r'task-browser.css\?v=[^"]+', 'task-browser.css?v=pages-1', body)
     if check and old != body:
         raise SystemExit(f"Regenerate the GT index for {page}")
     if body != old:

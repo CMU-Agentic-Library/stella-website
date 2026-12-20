@@ -3,7 +3,8 @@ export const t = (en, cn) => (zh ? cn : en);
 export const base = zh ? '../assets/' : 'assets/';
 export const home = base + 'home/';
 export const scene = (path) => base + 'renders/current-v6/' + path + '.webp';
-export const catalog = (anchor = 'tasks') => 'catalog.html#' + anchor;
+export const catalog = (anchor = 'tasks') =>
+  (/^(contracts$|contract_|skills-)/.test(anchor) ? 'skills.html#' : 'catalog.html#') + anchor;
 
 // STELLA names the benchmark. The captions paraphrase the evaluated agent.
 export const modelCalls = new Set(['name', 'read_skill', 'finish']);

@@ -74,7 +74,7 @@ export const method = `
         '图中以 T15 种子 10 的参考计划为例。上方双视频是种子 18 的智能体实录，实际调用次数可能与参考计划不同。')}</figcaption>
     </figure>
     <div class="method-steps">${panels.map(([key, title, body], i) => `
-      <a href="catalog.html?panel=${key}#pipeline">
+      <a href="method.html?panel=${key}">
         <span>(${'abcd'[i]})</span><h3>${title} ↗</h3><p>${body}</p>
       </a>`).join('')}
     </div>

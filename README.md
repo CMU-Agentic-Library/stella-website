@@ -29,7 +29,9 @@ The [Skill Graph](https://cmu-agentic-library.github.io/stella-website/#skill-gr
 
 ## From tasks to evaluation
 
-[Explore the method figure](https://cmu-agentic-library.github.io/stella-website/#method) to see how scene construction, skill contracts, adaptive planning and evaluation fit together. The T15 reference plans in the figure use seed 10. The two recorded runs above use seed 18.
+[Task explorer](https://cmu-agentic-library.github.io/stella-website/catalog.html) · [Robot skills](https://cmu-agentic-library.github.io/stella-website/skills.html)
+
+[Explore the method figure](https://cmu-agentic-library.github.io/stella-website/method.html) to see how scene construction, skill contracts, adaptive planning and evaluation fit together. The T15 reference plans in the figure use seed 10. The two recorded runs above use seed 18.
 
 [Episode replays](https://cmu-agentic-library.github.io/stella-website/#gallery) show individual outcomes. [Full benchmark results and more real-world evaluation](https://cmu-agentic-library.github.io/stella-website/#results) are coming soon.
 

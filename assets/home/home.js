@@ -1,8 +1,8 @@
-import { brief, horizon, method, results } from './research.js?v=dinner-7';
+import { brief, horizon, method, results } from './research.js?v=pages-1';
 import { mountReruns } from './paired.js?v=dinner-7';
-import { mountStage } from './stage.js?v=dinner-7';
+import { mountStage } from './stage.js?v=pages-1';
 import { mountDecision } from './decision.js?v=meals-v1';
-import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=meals-v1';
+import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=pages-1';
 import { setupFilms } from './player.js?v=dinner-7';
 
 const $ = (selector) => document.querySelector(selector);
@@ -32,7 +32,7 @@ const hero = $('.hero');
 const taxonomy = `
       <div class="taxonomy">
         <div><h3>${t('Functional substitution in five situations', '功能替换的五种情境')}</h3>
-        <p class="summary">${t('A tool may be missing, too small or already in use. Sometimes the robot needs to find another place to put something. Each example links to the scene and its scoring rules.', '工具可能找不到、尺寸不合适，或是正用在别处。有时物品本身没问题，得换个地方放。点击各个例子可查看场景和评分规则。')}</p>
+        <p class="summary">${t('Should the robot look for the preferred object, use a substitute, or change the destination? Explore five scenes and their scoring rules.', '继续寻找首选物品、改用替代物，还是换个目的地？点击这五个场景，看看每种选择如何评分。')}</p>
         ${go(catalog('taxonomy-guide'), t('Browse the taxonomy', '查看分类说明'))}</div>
         <div class="situations">${substitutions.map(([path, shot, title, body]) =>
           `<a href="${catalog(path.replace('/', '-'))}"><img width="96" height="62" loading="lazy" alt="" src="${scene(path + '/' + shot)}"><div><strong>${title}</strong><p>${body}</p></div><span>${path.slice(0,3).toUpperCase()} ${arrow}</span></a>`
@@ -79,21 +79,33 @@ const planning = `
           <span>${t('Watch the grasp', '查看抓取过程')} ↗</span></div>
         </a>
       </div>
-      <p class="fine">${t('Control variants keep the preferred option available. Task-Level Adaptation variants call for a different object, destination or procedure. Action + Task variants also require a local adjustment.', '对照组保留可用的首选方案。任务层适应要求换用其他物品、改换目的地或调整操作流程。复合变体还需要处理局部操作障碍。')}</p>
+      <div class="variant-comparison">
+        <h3>${t('T01 · Breakfast reading', 'T01 · 早餐读物')}</h3>
+        <p>${t('The goal stays the same across three variants. Bring the guest the right book for breakfast.', '三个变体的目标相同，都是把客人早餐时想读的书送到餐桌上。')}</p>
+        <div class="variant-links">
+          <a href="${catalog('t01-overhang_ready')}"><strong>${t('Control', '对照组')} ↗</strong>
+            ${t('The guest specifies the book on the kitchen island.', '客人明确指定厨房岛台上的书。')}</a>
+          <a href="${catalog('t01-which_book')}"><strong>${t('Task-Level Adaptation', '任务层适应')} ↗</strong>
+            ${t('Use the clue about watching TV to identify the book.', '根据客人昨晚看电视时翻过这本书的线索，找到正确的书。')}</a>
+          <a href="${catalog('t01-which_book_act')}"><strong>${t('Action + Task', '动作与任务结合')} ↗</strong>
+            ${t('Find the same book, then clear a space on the table for it.', '找到同一本书，再在餐桌上腾出位置放书。')}</a>
+        </div>
+      </div>
       <p class="next-example"><a href="#question">${t('T07 · Open the microwave', 'T07 · 打开微波炉')} ↓</a><a href="#run-breakfast">${t('T07 · New agent run', 'T07 · 查看复测')} ↗</a></p>
     </section>`;
 
 const explore = go(catalog(), t('Task explorer', '任务库'));
 const route = () => {
-  const aliases = { '#archive':'#gallery', '#reruns':'#run-lid', '#cycles-dinner':'#overview', '#mission-guide':'#overview', '#m12-views':'#overview' };
+  const aliases = { '#metrics':'#scoring', '#adaptation':'#planning', '#archive':'#gallery', '#reruns':'#run-lid', '#cycles-dinner':'#overview', '#mission-guide':'#overview', '#m12-views':'#overview' };
   if (aliases[location.hash]) history.replaceState(history.state, '', aliases[location.hash]);
   // Preserve published catalog links, including the variant, layout and language.
   if (
-    /^#(tasks$|task-|t\d\d-|contracts$|contract_|skills-|taxonomy-|adaptation|metrics|figure-|scoring-guide|route-length|twin-guide|variants-and-seeds|dataset-switch)/i.test(
+    /^#(tasks$|task-|t\d\d-|contracts$|contract_|skills-|taxonomy-|figure-|scoring-guide|route-length|twin-guide|variants-and-seeds|dataset-switch)/i.test(
       location.hash,
     )
   ) {
-    location.replace('catalog.html' + location.search + location.hash);
+    const target = location.hash.startsWith('#figure-') ? 'method.html' : catalog(location.hash.slice(1)).split('#')[0];
+    location.replace(target + location.search + location.hash);
     return;
   }
   if (location.hash === '#skills' && $('#skills')) $('#skills').open = true;
@@ -183,9 +195,9 @@ hero.insertAdjacentHTML(
       </div>
       <p class="fine">${t('This example assumes the cover fits. Each layout has its own scoring rules, and several solutions can earn full credit. The evaluator awards the highest tier the final state satisfies, or zero if none apply.', '这里假设所选物品能盖住锅口。每种布局都有自己的评分规则，多种方案可以同获满分。评估器根据最终状态取符合条件的最高分，未达到任何一档则记零分。')}</p>
       <div class="evaluation">
-        <div><strong>${t('Success rate', '成功率')}</strong>${t('Share of episodes with a positive score.', '得分大于零的任务实例占比。')}</div>
-        <div><strong>${t('Task score', '任务得分')}</strong>${t('1.0 for the best feasible outcome. Some layouts also award 0.6 or 0.3.', '当前布局下最合适的结果得 1.0 分。部分布局还设有 0.6 或 0.3 分档。')}</div>
-        <div><strong>${t('Efficiency', '效率')}</strong>${t('Elapsed time, skill calls and model calls are reported separately from the score.', '单独统计执行耗时、技能调用和模型调用次数，三者不影响任务得分。')}</div>
+        <div><strong>${t('Success rate ↑', '成功率 ↑')}</strong>${t('Share of episodes that earn a positive score, including partial credit.', '得分大于零的任务实例占比，部分得分也算成功。')}</div>
+        <div><strong>${t('Task score ↑', '任务得分 ↑')}</strong>${t('Mean across all episodes, including failures. The best feasible outcome earns 1.0, partial credit is 0.6 or 0.3, and failure earns 0.', '所有任务实例的平均分，包含失败。最佳可行结果得 1.0 分，部分达成得 0.6 或 0.3 分，失败得 0 分。')}</div>
+        <div><strong>${t('Efficiency ↓', '效率指标 ↓')}</strong>${t('Median time in seconds per episode. Skill calls and VLM calls are each averaged over episodes.', '耗时取各局的中位数，单位为秒。技能调用次数和模型调用次数分别取每局平均值。')}</div>
       </div>
     </section>
     ${planning}

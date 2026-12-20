@@ -1,4 +1,4 @@
-import { catalog, home, t } from './content.js';
+import { catalog, home, t } from './content.js?v=pages-1';
 import { drawing } from './skill-art.js';
 
 const families = [

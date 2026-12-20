@@ -92,6 +92,7 @@
   function filter() {
     const group=groups.find(g=>g.key===selector.value);
     history.replaceState(null,'','#'+(group?.id || 'contracts'));
+    syncLanguage();
     render(group);
   }
   search.addEventListener('input',filter);
@@ -104,20 +105,16 @@
     e.preventDefault();
     if (a.hash !== location.hash) history.pushState(null,'',a.hash);
     go(a.hash.slice(1));
+    syncLanguage();
   });
+  // Keep the current skill or family when switching languages.
+  const language = document.querySelector('.language');
+  function syncLanguage() {
+    language.hash = location.hash;
+  }
+  window.addEventListener('hashchange', syncLanguage);
+  language.addEventListener('click', syncLanguage);
   render();
   go(location.hash.slice(1));
+  syncLanguage();
 })();
-
-const tabs = [...document.querySelectorAll('.mast nav a')];
-const sections = tabs.map(a => document.getElementById(a.hash.slice(1)));
-function highlightSection() {
-  const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3;
-  const selected = atEnd ? sections.length - 1 : Math.max(0, sections.findLastIndex(section => section.getBoundingClientRect().top < 130));
-  tabs.forEach((a,i) => {
-    if (i === selected) a.setAttribute('aria-current','location');
-    else a.removeAttribute('aria-current');
-  });
-}
-window.addEventListener('scroll',highlightSection,{passive:true});
-highlightSection();

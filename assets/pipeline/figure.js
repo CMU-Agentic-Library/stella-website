@@ -8,25 +8,30 @@
       panels[i].hidden = i !== index;
     });
   }
-  tabs.forEach((button, i) => button.addEventListener('click', () => select(i)));
-  const initial = new URL(location.href);
-  const requested = tabs.findIndex(button => button.dataset.panel === initial.searchParams.get('panel'));
-  if (requested >= 0) {
-    select(requested);
-    initial.searchParams.delete('panel');
-    history.replaceState(null, '', initial);
-  }
-  // Retain the current figure and subpanel when switching languages after scrolling.
   const language = document.querySelector('.language');
-  language.addEventListener('click', () => {
-    const rect = root.getBoundingClientRect();
-    const line = Math.min(innerHeight / 2, 320);
-    if (rect.top > line || rect.bottom < line) return;
-    const target = new URL(language.href);
-    target.hash = 'pipeline';
-    target.searchParams.set('panel', root.querySelector('[aria-pressed=true]').dataset.panel);
-    language.href = target.href;
-  });
+  function openPanel(index, updateURL) {
+    select(index);
+    const panel = tabs[index].dataset.panel;
+    const url = new URL(location.href);
+    const alternate = new URL(language.href);
+    alternate.searchParams.set('panel', panel);
+    language.href = alternate.href;
+    if (updateURL) {
+      url.hash = '';
+      url.searchParams.set('panel', panel);
+      history.replaceState(null, '', url);
+    }
+  }
+  tabs.forEach((button, i) => button.addEventListener('click', () => openPanel(i, true)));
+  function restore() {
+    const param = new URLSearchParams(location.search).get('panel');
+    const key = location.hash.startsWith('#figure-') ? location.hash.slice(8) : param;
+    const index = tabs.findIndex(button => button.dataset.panel === key);
+    openPanel(index < 0 ? tabs.findIndex(button => button.dataset.panel === 'plan') : index, false);
+  }
+  restore();
+  document.documentElement.classList.remove('selecting-panel');
+  window.addEventListener('hashchange', restore);
 
   const dialog = root.querySelector('dialog');
   const scroll = dialog.querySelector('.pipeline-scroll');

@@ -17,15 +17,15 @@ test('Three contributions lead to the corresponding interactive sections', () =>
   }
 });
 
-test('Method links resolve to matching bilingual catalog panels and figures', () => {
-  const links = [...method.matchAll(/catalog.html\?panel=(\w+)#pipeline/g)].map(m => m[1]);
+test('Method links resolve to matching bilingual method panels and figures', () => {
+  const links = [...method.matchAll(/method\.html\?panel=(\w+)/g)].map(m => m[1]);
   assert.deepEqual(links, ['homes', 'skills', 'plan', 'score']);
   for (const lang of ['en', 'zh']) {
     const dir = lang === 'zh' ? 'zh/' : '';
-    const catalog = read(dir + 'catalog.html');
+    const page = read(dir + 'method.html');
     assert.ok(read(dir + 'index.html').includes('research.css'));
     for (const key of links) {
-      assert.ok(catalog.includes('data-panel="' + key + '"'));
+      assert.ok(page.includes('data-panel="' + key + '"'));
       assert.ok(existsSync(file('assets/pipeline/' + lang + '-' + key + '.webp')));
     }
     assert.ok(existsSync(file('assets/pipeline/' + lang + '.webp')));
@@ -53,6 +53,30 @@ test('T15 compares two variants with the lid missing and a different grasp prere
     assert.ok(home.includes('catalog.html?layout=' + variant + '#t15-' + variant));
     for (const lang of ['', 'zh/']) {
       assert.ok(read(lang + 'catalog.html').includes('id="t15-' + variant + '"'));
+    }
+  }
+});
+
+test('Each catalog page has just its own browser, in both languages', () => {
+  for (const dir of ['', 'zh/']) {
+    const skills = read(dir + 'skills.html');
+    const figure = read(dir + 'method.html');
+    const tasks = read(dir + 'catalog.html');
+    const train = read(dir + 'training/index.html');
+    for (const [page, section] of [[skills, 'contracts'], [figure, 'pipeline'], [tasks, 'tasks'], [train, 'tasks']]) {
+      assert.deepEqual([...page.matchAll(/<section [^>]*id="(tasks|contracts|pipeline)"/g)].map(m => m[1]), [section]);
+      assert.doesNotMatch(page, /class="(brief|paper-intro)"|id="(metrics|adaptation)"/);
+      const nav = page.match(/<nav [^>]+>(.*?)<\/nav>/)[1];
+      assert.equal(nav.match(/aria-current="page"/g).length, 1);
+      assert.ok(nav.includes('skills.html') && nav.includes('method.html'));
+    }
+    assert.equal(skills.match(/class="contract-card"/g).length, 43);
+    assert.ok(figure.includes('href="./#scoring"'));
+    assert.ok(figure.includes('href="skills.html#contract_025"'));
+    assert.ok(skills.includes('id="contract_025"'));
+    for (const key of ['overhang_ready', 'which_book', 'which_book_act']) {
+      assert.ok(read('assets/home/home.js').includes("catalog('t01-" + key + "')"));
+      assert.ok(tasks.includes('id="t01-' + key + '"'));
     }
   }
 });

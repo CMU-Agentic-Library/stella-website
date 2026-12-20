@@ -16,14 +16,10 @@ bun tools/preview.mjs
 node --test tools/*.test.mjs
 ```
 
-1. Open [T29 at the desk decision](http://127.0.0.1:4173/#tree-m12/deep/T29/choice).
-   The desk is occupied, so T25 moves ahead of T24.
-2. Select **Compare runs** and switch to **Fully stocked**.
-   The player should stay on T29 and show the clear desk in that recording.
-3. Select T24 and switch back to **Desk occupied**.
-   T24 should move from step 3 to step 8.
-   Switch back to the tree and check that the playback position is preserved.
-4. Check the [Chinese page](http://127.0.0.1:4173/zh/) and a [legacy task link](http://127.0.0.1:4173/#task-t15).
+1. Open the [dinner replay](http://127.0.0.1:4173/#overview). Jump to T15 and switch languages. Playback should resume at the same point.
+2. Open [scoring in the method figure](http://127.0.0.1:4173/method.html?panel=score). The first visible panel should show the T15 score table.
+3. Open [pick](http://127.0.0.1:4173/skills.html#contract_025) and change languages. Check that the same skill stays selected.
+4. In the [task explorer](http://127.0.0.1:4173/catalog.html#tasks), select T01 and a variant. Check the training split and the [legacy T15 link](http://127.0.0.1:4173/#task-t15).
 
 GitHub Pages serves the root of `main` under `/stella-website/`.
 Use relative asset paths and keep `.nojekyll` in the root.
@@ -123,6 +119,10 @@ node tools/prepare-m12-tree.mjs "$M12_RUNS" --check
 The final command checks frame counts, keyframes, image sheets and timing against the original logs without writing files.
 On localhost the comparison player can use the full-resolution `follow.mp4` files.
 Git excludes these optional masters.
+
+### Reference pages
+
+[Robot skills](../skills.html) and [How STELLA works](../method.html) each have a separate page in both languages. Link directly to the appropriate document to avoid loading task data. The legacy catalog redirects for skill, method and evaluation links run before the task template is parsed.
 
 ### Task catalogs
 

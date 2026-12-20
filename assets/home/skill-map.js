@@ -2,7 +2,7 @@ import { bookmark } from './bookmark.js';
 import { home, t, episodes } from './content.js';
 import { tile } from './forest.js';
 import { drawing } from './skill-art.js';
-import { libraryMarkup, mountLibrary, prettyVerb } from './library.js?v=meals-v1';
+import { libraryMarkup, mountLibrary, prettyVerb } from './library.js?v=pages-1';
 
 const kinds = {
   sequence: t('Sequence', '后续动作'),

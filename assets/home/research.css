@@ -295,3 +295,21 @@ main .taxonomy {
   }
   .method-panel img { width: 100%; height: auto; }
 }
+
+.variant-comparison { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--line); }
+.variant-comparison p { margin: 6px 0 16px; color: var(--muted); }
+.variant-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.variant-links a {
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: #efede5;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.variant-links strong { display: block; color: var(--ink); font-weight: 600; margin-bottom: 5px; }
+.variant-links a:is(:hover,:focus-visible) { background: #ffefb4; }
+@media(max-width: 740px) {
+  .variant-links { grid-template-columns: 1fr; }
+  .variant-links a { padding: 12px 14px; }
+}

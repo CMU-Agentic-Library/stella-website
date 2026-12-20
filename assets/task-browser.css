@@ -110,13 +110,11 @@ body.catalog-view {
   --green: #805215;
   --pale: #fff0bc;
 }
-body.catalog-view::before,
-.catalog-view main > .paper-intro,
-.catalog-view main > :is(#overview, #simulation, #demos):not(:target, :has(:target)),
-.catalog-view .catalog-heading .sec-num {display: none}
+body.catalog-view::before {display: none}
 .catalog-view .mast {background: #f7f5f0f5}
-.catalog-view #tasks {margin-top: 0; padding-top: 32px}
-.catalog-view #pipeline {margin-top: 54px}
+.catalog-view :is(#tasks, #pipeline, #contracts) {margin-top: 0; padding-top: 32px}
+html:has(.catalog-view) {scroll-behavior:auto}
+.selecting-panel .pipeline-story {visibility:hidden}
 .catalog-view .catalog-context {margin: -4px 0 20px; font-size: 15px; color: var(--muted)}
 .catalog-view .catalog-context a {color: var(--green); font-weight: 550}
 .catalog-view .splits a[aria-current] {background: var(--ink); border-color: var(--ink)}
