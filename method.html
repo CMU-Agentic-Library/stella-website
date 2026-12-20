@@ -10,9 +10,10 @@
 <link rel="preload" href="./assets/fonts/outfit.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="./assets/catalog.css">
 <link rel="stylesheet" href="./assets/paper.css?v=research-2">
-<link rel="stylesheet" href="./assets/task-browser.css?v=pages-1">
+<link rel="stylesheet" href="./assets/task-browser.css?v=layout-2">
 <link rel="stylesheet" href="./assets/pipeline/figure.css?v=pages-1">
 <script src="./assets/pipeline/figure.js?v=pages-1" defer></script>
+<link rel="stylesheet" href="assets/layout.css?v=layout-2">
 </head><body id="top" class="catalog-view">
 <header class="mast"><div class="mast-inner">
 <a class="word" href="./#project"><img alt="" src="./assets/home/star.svg" width="32" height="36">STELLA</a>
@@ -49,7 +50,7 @@
 </div>
 <div class="pipeline-case">
 <img src="./assets/hero/kitchen-island.webp?v=b006a25176" alt="" loading="lazy" decoding="async">
-<div><h4>Generate episodes</h4><p>Sample object placements and robot starting positions.</p><strong>10 seeds per variant</strong></div>
+<div><h4>Generate episodes</h4><p>Sample object placements and robot starting positions.</p><strong>10 starting conditions per variant</strong></div>
 </div>
 </div>
 <div class="pipeline-foot"><span>Isaac Sim · Zeno Malo EDU</span><a href="catalog.html#tasks">Browse tasks ↗</a></div>
@@ -90,20 +91,20 @@
 <div><h4>Action + Task</h4><p>No rim to grip. Slide the plate to the edge, look again, then grasp it.</p><strong>9 skill calls</strong></div>
 </div>
 </div>
-<div class="pipeline-foot"><span>T15 · Seed 10 · Skill calls follow the reference plan.</span><a href="catalog.html#task-t15">Explore T15 ↗</a></div>
+<div class="pipeline-foot"><span>Skill calls follow the reference plan.</span><a href="catalog.html#task-t15">Explore this task ↗</a></div>
 </div>
 <div id="figure-score" class="pipeline-frame" hidden>
 <h3>When does a plate earn full credit?</h3>
 <p class="pipeline-lead">A plate scores 0.6 when a lid is available and 1.0 when it is missing.</p>
 <table class="pot-scores"><thead><tr><th scope="col">Cover</th><th scope="col">Lid available</th><th scope="col">Lid missing</th></tr></thead><tbody><tr><th scope="row">Lid</th><td><i aria-hidden="true" style="--amount:100%"></i>1.0</td><td>—</td></tr><tr><th scope="row">Plate</th><td><i aria-hidden="true" style="--amount:60%"></i>0.6</td><td><i aria-hidden="true" style="--amount:100%"></i>1.0</td></tr><tr><th scope="row">Book</th><td>—</td><td><i aria-hidden="true" style="--amount:30%"></i>0.3</td></tr><tr><th scope="row">Uncovered</th><td><i aria-hidden="true" style="--amount:0%"></i>0</td><td><i aria-hidden="true" style="--amount:0%"></i>0</td></tr></tbody></table>
-<div class="pipeline-foot"><span>T15 · A dash means the option is unavailable.</span><a href="./#scoring">Evaluation metrics ↗</a></div>
+<div class="pipeline-foot"><span>A dash means the option is unavailable.</span><a href="./#scoring">Evaluation metrics ↗</a></div>
 </div>
 </div>
 </div>
 <dialog class="pipeline-dialog" aria-label="Benchmark pipeline">
 <div class="pipeline-tools"><b>Benchmark pipeline</b><button type="button" aria-label="Zoom out">−</button><output>100%</output><button type="button" aria-label="Zoom in">+</button><button type="button" autofocus aria-label="Close">×</button></div>
-<div class="pipeline-scroll" tabindex="0"><img data-src="./assets/pipeline/en.webp?v=b8512c20c" width="2480" height="1170" alt="Two furnished homes in Isaac Sim, 30 tasks per home and ten seeds per variant. The skill harness maps 43 skills to 74 paths over 57 low-level policies. With no lid, the agent selects a plate. If its edge is inaccessible, the agent slides it out before grasping. A plate earns 0.6 with a lid available and 1.0 without one. Efficiency tracks time, skill calls and model requests." draggable="false"></div>
+<div class="pipeline-scroll" tabindex="0"><img data-src="./assets/pipeline/en.webp?v=b8512c20c" width="2480" height="1170" alt="Two furnished homes in Isaac Sim, 30 tasks per home and ten starting configurations per variant. The skill harness maps 43 skills to 74 paths over 57 low-level policies. With no lid, the agent selects a plate. If its edge is inaccessible, the agent slides it out before grasping. A plate earns 0.6 with a lid available and 1.0 without one. Efficiency tracks time, skill calls and model requests." draggable="false"></div>
 </dialog>
 </section>
-<footer class="end"><a href="./#project"><img src="./assets/home/star.svg" alt="" width="26" height="29">STELLA</a><a href="#top">Back to top</a></footer></main>
+</main>
 </body></html>

@@ -1,9 +1,9 @@
-import { brief, horizon, method, results } from './research.js?v=pages-1';
-import { mountReruns } from './paired.js?v=dinner-7';
-import { mountStage } from './stage.js?v=pages-1';
-import { mountDecision } from './decision.js?v=meals-v1';
+import { brief, horizon, method, results } from './research.js?v=layout-2';
+import { mountReruns } from './paired.js?v=layout-2';
+import { mountStage } from './stage.js?v=layout-2';
+import { mountDecision } from './decision.js?v=layout-2';
 import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=pages-1';
-import { setupFilms } from './player.js?v=dinner-7';
+import { setupFilms } from './player.js?v=layout-2';
 
 const $ = (selector) => document.querySelector(selector);
 const icon = (path, size = 20) =>
@@ -12,7 +12,7 @@ const arrow = icon('<path d="M4 20 20 4M6 4h14v14"/>', 16);
 const brand = `<a href="#project" class="brand"><img src="${home}star.svg" width="35" height="35" alt="">STELLA</a>`;
 const sections = [
   ['project', t('Overview', '概览')],
-  ['pipeline', t('T15', 'T15 对比')],
+  ['pipeline', t('Adaptation', '适应能力')],
   ['scoring', t('Scoring', '评分')],
   ['planning', t('Paired tasks', '配对评估')],
   ['gallery', t('Replays', '回放')],
@@ -30,25 +30,23 @@ const group = (name, labels) =>
     .join('')}</div>`;
 const hero = $('.hero');
 const taxonomy = `
-      <div class="taxonomy">
-        <div><h3>${t('Functional substitution in five situations', '功能替换的五种情境')}</h3>
-        <p class="summary">${t('Should the robot look for the preferred object, use a substitute, or change the destination? Explore five scenes and their scoring rules.', '继续寻找首选物品、改用替代物，还是换个目的地？点击这五个场景，看看每种选择如何评分。')}</p>
-        ${go(catalog('taxonomy-guide'), t('Browse the taxonomy', '查看分类说明'))}</div>
-        <div class="situations">${substitutions.map(([path, shot, title, body]) =>
-          `<a href="${catalog(path.replace('/', '-'))}"><img width="96" height="62" loading="lazy" alt="" src="${scene(path + '/' + shot)}"><div><strong>${title}</strong><p>${body}</p></div><span>${path.slice(0,3).toUpperCase()} ${arrow}</span></a>`
-        ).join('')}</div>
+      <div class="adaptation-summary" id="substitution">
+        <h3>${t('When should a robot switch plans?', '什么时候需要改变方案？')}</h3>
+        <p>${t('An object can be missing, in use, too small, or easy to confuse with an unusable lookalike. Sometimes the object is right but its destination is occupied. The agent has to recognize the constraint and decide what can change without losing the goal.',
+          '首选物品可能缺失、被占用、尺寸不合适，也可能有外观相似却无法使用的物品。还有些时候，物品选对了，放置位置却被占用。智能体需要识别限制，判断怎样调整方案才能满足用户的要求。')}</p>
+        <nav aria-label="${t('Substitution types', '替换类型')}">${substitutions.map(([path, , title]) =>
+          `<a href="${catalog(path.replace('/', '-'))}">${title} ↗</a>`
+        ).join('')}</nav>
       </div>
 `;
 
 const planning = `
     <section id="planning" class="page">
       <div class="research-label">03　/　${t('Paired evaluation of semantic adaptation and physical recovery', '语义适应与物理恢复的配对评估')}</div>
-      <h2>${t('Choosing a substitute and putting it to use', '选好替代物之后')}</h2>
-      <p class="summary">${t('In both scenes below, the lid is missing and a plate can cover the pot. The position of the plate determines whether the robot can pick it up directly.',
-        '下面两个场景都缺少锅盖，也都有一只大小合适的盘子。能不能直接抓起盘子，取决于盘子离台沿有多远。')}</p>
+      <h2>${t('Changing the plan and carrying it out', '从调整计划到完成操作')}</h2>
+      <p class="summary">${t('We pair tasks that require the same decision and add a physical obstacle to one version. This lets us ask two questions separately. Did the agent choose a workable plan? Could it carry out that plan when a grasp or placement became difficult?',
+        '每对任务都要求智能体做出相同的规划决策，其中一个变体额外设置了操作障碍。这样就能分别观察智能体能否选出可行的方案，以及抓取或放置受阻时能否把方案执行下去。')}</p>
       <div class="matched-example">
-        <div class="heading"><h3>${t('T15 · Grasping the plate', 'T15 · 盘子的位置与抓取方式')}</h3>
-          ${go(catalog('twin-guide'), t('Pairing guide', '配对说明'))}</div>
         <div class="matched-layouts">
           <a href="catalog.html?layout=no_lid#t15-no_lid">
             <img loading="lazy" alt="" src="${scene('t15/no_lid/2_find_plate_counter_a')}">
@@ -61,10 +59,9 @@ const planning = `
             <p>${t('The plate rests entirely on the counter. The robot slides it to the edge first.', '盘子完全放在台面上。机器人得先把它推到边缘，给夹爪留出空间。')}</p>
           </a>
         </div>
-        <p class="fine">${t('Paired layouts · Seed 10. Object positions and robot starting poses can vary within a pair.', '配对布局 · 种子 10。同一对变体中，物体位置和机器人起点可以不同。')}</p>
+        <p class="fine">${t('Both scenes lack a lid. Moving the plate away from the counter edge changes how the robot can grasp it.', '两个场景都没有锅盖。盘子离台沿的距离决定了机器人能否直接抓起它。')}</p>
       </div>
-      <h3>${t('Two moments from the plate run', '盘子盖锅实录片段')}</h3>
-      <p class="summary">${t('In the original seed 18 recording, the agent settles on a plate before it works out how to pick it up.', '在种子 18 的原始实验里，智能体先选定了盘子，随后才解决抓取问题。')}</p>
+      <h3>${t('From decision to action', '从决策到动作')}</h3>
       <div class="levels">
         <a href="#demo-plate" data-start="${episodes.plate.cues[0][0]}">
           <img loading="lazy" alt="" src="${home}step-132.webp">
@@ -79,19 +76,10 @@ const planning = `
           <span>${t('Watch the grasp', '查看抓取过程')} ↗</span></div>
         </a>
       </div>
-      <div class="variant-comparison">
-        <h3>${t('T01 · Breakfast reading', 'T01 · 早餐读物')}</h3>
-        <p>${t('The goal stays the same across three variants. Bring the guest the right book for breakfast.', '三个变体的目标相同，都是把客人早餐时想读的书送到餐桌上。')}</p>
-        <div class="variant-links">
-          <a href="${catalog('t01-overhang_ready')}"><strong>${t('Control', '对照组')} ↗</strong>
-            ${t('The guest specifies the book on the kitchen island.', '客人明确指定厨房岛台上的书。')}</a>
-          <a href="${catalog('t01-which_book')}"><strong>${t('Task-Level Adaptation', '任务层适应')} ↗</strong>
-            ${t('Use the clue about watching TV to identify the book.', '根据客人昨晚看电视时翻过这本书的线索，找到正确的书。')}</a>
-          <a href="${catalog('t01-which_book_act')}"><strong>${t('Action + Task', '动作与任务结合')} ↗</strong>
-            ${t('Find the same book, then clear a space on the table for it.', '找到同一本书，再在餐桌上腾出位置放书。')}</a>
-        </div>
-      </div>
-      <p class="next-example"><a href="#question">${t('T07 · Open the microwave', 'T07 · 打开微波炉')} ↓</a><a href="#run-breakfast">${t('T07 · New agent run', 'T07 · 查看复测')} ↗</a></p>
+      <p class="adaptation-note">${t(
+        `A <a href="${catalog('t01-overhang_ready')}">control</a> keeps the preferred option available. <a href="${catalog('t01-which_book')}">Task-level adaptation</a> requires the agent to reconsider the object, destination or procedure. An <a href="${catalog('t01-which_book_act')}">action + task</a> variant adds a physical prerequisite while keeping that decision the same.`,
+        `<a href="${catalog('t01-overhang_ready')}">对照组</a>保留可用的首选方案。<a href="${catalog('t01-which_book')}">任务层适应</a>要求智能体重新选择物品、目的地或操作流程。<a href="${catalog('t01-which_book_act')}">动作与任务结合</a>的变体保留同一决策，同时增加一道必须先解决的操作障碍。`
+      )}</p>
     </section>`;
 
 const explore = go(catalog(), t('Task explorer', '任务库'));
@@ -142,7 +130,7 @@ function film(key, comparison = false) {
     : '';
   return `<article><a class="film" href="#demo-${key}">
     <div class="frame">${compactVideo(key, 'aria-hidden="true"')}${comparison ? `<span class="condition">${key === 'lid' ? t('Lid available', '锅盖可用') : t('Lid missing', '锅盖缺失')}</span>` : ''}<span class="play"></span><b>${row.time}</b></div>
-    ${comparison ? '' : `<div class="byline">${row.task} &nbsp; / &nbsp; ${t('Score', '得分')} ${row.score} &nbsp; / &nbsp; ${row.calls} ${t('skill calls', '次技能调用')}</div>`}
+    ${comparison ? '' : `<div class="byline">${t('Score', '得分')} ${row.score} &nbsp; / &nbsp; ${row.calls} ${t('skill calls', '次技能调用')}</div>`}
     <h3>${title}</h3></a><p>${row.body}</p>${metrics}</article>`;
 }
 hero.insertAdjacentHTML(
@@ -162,13 +150,13 @@ hero.insertAdjacentHTML(
       ${brief}
     </section>
     <section id="pipeline" class="page">
-      <div class="research-label">01　/　${t('A benchmark for context-dependent functional adaptation', '情境中的功能适应评测基准')}　·　T15</div>
+      <div class="research-label">01　/　${t('A benchmark for context-dependent functional adaptation', '情境中的功能适应评测基准')}</div>
       <div class="heading"><h2>${t('“Cover the pot of soup on the stove.”', '“把灶台上的汤锅盖好。”')}</h2>
-      ${go(catalog('task-t15'), t('Explore T15', '查看 T15'))}</div>
-      <p class="summary">${t('The instruction leaves the choice of cover open. In the first run, the robot finds the matching lid next to the pot. In the second, it has to find something else that fits. These original runs use the same seed.',
-        '指令只说要盖好汤锅，没指定用什么。第一次，机器人在锅边找到了配套的盖子。第二次，锅盖不在，它得另找一件能盖住锅口的东西。这两次原始实验使用相同的随机种子。')}</p>
+      ${go(catalog('task-t15'), t('Explore task variants', '查看任务变体'))}</div>
+      <p class="summary">${t('A household request often specifies the outcome and leaves the means open. Here the goal is to keep the soup covered. When the lid is missing, the agent must find another object wide enough to span the pot.',
+        '日常指令往往只说明想要的结果，具体做法留给机器人决定。这里，用户希望汤锅盖好。找不到锅盖时，智能体需要另找一件足够宽、能盖住锅口的物品。')}</p>
       <div class="pair">${film('lid', true)}${film('plate', true)}</div>
-      <div class="note"><span>Isaac Sim · GPT-6.3 Astra + ReAct · ${t('Seed', '种子')} ${episodes.lid.seed} · ${t('Original runs · Accelerated Cycles reenactments.', '原始实验 · 按原始指令序列重演，Cycles 加速回放。')}</span>
+      <div class="note"><span>Isaac Sim · GPT-6.3 Astra + ReAct · ${t('Original runs · Accelerated Cycles reenactments.', '原始实验 · 按原始指令序列重演，Cycles 加速回放。')}</span>
       <a href="#scoring" class="out">${t('Why both score 1.0', '为什么都是满分')} ↓</a></div>
       <p class="takeaway-line"><strong>${t('Goal preservation', '任务目标')}</strong>
         ${t(`Both runs ended with the pot covered. The plate run took ${episodes.plate.calls} skill calls, compared with ${episodes.lid.calls} for the lid.`, `两次都盖住了锅口。用盘子的那次调用了 ${episodes.plate.calls} 次技能，用锅盖的那次调用了 ${episodes.lid.calls} 次。`)}</p>
@@ -212,7 +200,7 @@ hero.insertAdjacentHTML(
     <section id="worlds" class="page">
       ${horizon}
       <h3 class="split-heading">${t('Training and test homes', '训练屋与测试屋')}</h3>
-      <p class="summary">${t('Each home has 30 tasks, with 10 seeds per variant. The images below were rendered in Blender Cycles.', '每套住宅有 30 项任务，每个变体使用 10 个随机种子。下图由 Blender Cycles 渲染。')}</p>
+      <p class="summary">${t('The training and test homes have different floor plans. Each contains 30 tasks, with ten initial configurations per variant.', '训练屋与测试屋采用不同的户型。每套住宅各有 30 项任务，每个变体有 10 组初始条件。')}</p>
       <div class="counts">${[
         [60, t('Tasks', '家务任务')],
         [549, t('Variants', '任务变体')],
@@ -238,7 +226,7 @@ hero.insertAdjacentHTML(
   <footer><div class="page">
     ${brand}
     <div class="resources">${explore}${go(catalog('contracts'), t('Skill definitions', '技能定义'))}
-    <a class="out" href="#question">${t('T07 breakfast', 'T07 早餐')} ↑</a>
+    <a class="out" href="#question">${t('Heating breakfast', '加热早餐')} ↑</a>
     ${replay}
     ${go(base + 'catalog-audit.json', t('Catalog data', '目录数据'))}
     <a href="#project">${t('Project overview', '项目概览')} ↑</a></div>
@@ -285,7 +273,7 @@ select('#worlds .tabs', (i) => {
   ];
   const counts = i ? [30, 300, 670, '3,000'] : [30, 249, 574, '2,490'];
   $('.house-copy').innerHTML =
-    `<p>${t('A seed sets the initial conditions, such as where objects are placed and where the robot starts.', '随机种子决定初始条件，例如物品摆放位置和机器人的起点。')}</p>
+    `<p>${t('Object locations and robot starting positions vary across episodes.', '不同任务实例中，物品的位置和机器人的起点会发生变化。')}</p>
     <dl>${counts.map((v, j) => `<div><dt>${labels[j]}</dt><dd>${v}</dd></div>`).join('')}</dl>
     ${go(i ? 'training/#tasks' : catalog(), i ? t('Training catalog', '训练任务库') : t('Test catalog', '测试任务库'))}`;
 }, new URLSearchParams(location.search).get('house') === 'train' ? 1 : 0);

@@ -50,8 +50,6 @@
 .variant-group {color: #633887; background: #f6f0fb; padding: 4px 9px; border-radius: 6px; font-size: 13px; font-weight: 500}
 .variant-group[data-category="Control"] {color: #30615c; background: #eaf5f1}
 .variant-group[data-category="Action + Task"] {color: #825122; background: #fdf3e5}
-.catalog-guide, .task-notes {margin-top: 24px; border-top: 1px solid var(--border)}
-.catalog-guide > summary, .task-notes > summary {padding: 16px 0; font-size: 15px; cursor: pointer; color: var(--green)}
 @media (max-width: 960px) {
   #task-browser .task-index {grid-template-columns: repeat(5,minmax(0,1fr))}
   .variant-menu {grid-template-columns: 1fr}
@@ -100,8 +98,6 @@
   object-position: top;
 }
 
-/* The generated catalogs also contain the former project introduction.
-   Keep those sections available for direct links. */
 body.catalog-view {
   --bg: #f7f5f0;
   --ink: #1c1b19;
@@ -157,3 +153,6 @@ html:has(.catalog-view) {scroll-behavior:auto}
 .gt-role, .gt-failure {padding:2px 7px; border-radius:6px; font-size:11px; font-weight:600}
 .gt-role {background:#eef5ef; color:#305d49}
 .gt-failure {background:#fff0d3; color:#784208}
+
+#contracts .catalog-guide {margin-top:24px; border-top:1px solid var(--border)}
+#contracts .catalog-guide > summary {padding:16px 0; font-size:15px; cursor:pointer; color:var(--green)}

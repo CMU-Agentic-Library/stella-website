@@ -165,10 +165,9 @@ export function setupFilms() {
     player.poster = home + key + '.webp?v=audit-5';
     player.src = base + 'demos/' + key + '.mp4?v=audit-5';
     player.setAttribute('aria-label', row.title);
-    $('#episode-name').textContent = row.task + ' · ' + row.title;
+    $('#episode-name').textContent = row.title;
     $('.facts').textContent = [
       'GPT-6.3 Astra · ReAct',
-      'Seed ' + row.seed,
       t('Score ', '得分 ') + row.score + ' / 1.0',
       row.calls + t(' skill calls', ' 次技能调用'),
       row.turns + t(' model calls', ' 次模型调用'),

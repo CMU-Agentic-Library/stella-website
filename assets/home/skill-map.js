@@ -74,7 +74,7 @@ function recordedExamples(data) {
         key,
         { event, i },
       ]) => `<a href="#demo-${key}" data-start="${event.start}" aria-label="${episodes[key].title} · /${verb} · ${t('Turn ', '回合 ')}${i + 1}">
-    <i style="${tile(event, data)}"></i><span>${episodes[key].task}${key === 'lid' ? t(' · lid', ' · 盖') : key === 'plate' ? t(' · plate', ' · 盘') : ''}</span></a>`,
+    <i style="${tile(event, data)}"></i><span>${episodes[key].title}</span></a>`,
     );
     return `<strong>${heading}</strong><div>${links.join('')}</div>`;
   };

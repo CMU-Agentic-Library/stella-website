@@ -21,7 +21,6 @@
 #latest button:hover:not(:disabled):not([aria-pressed=true]) { background:#f5e5c7; }
 
 #latest .rr-toolbar > div { flex-wrap:wrap; gap:8px; }
-#latest .rr-toolbar small { font:600 .9em var(--mono); margin-right:4px; }
 #latest .rr-case { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
 #latest .rr-case h3 { font-size:clamp(19px, 1.65vw, 25px); }
 .rr-contact { margin-top:12px; font-size:14px; }
@@ -30,7 +29,6 @@
 #latest { margin:26px 0 0; }
 .rr-args:not([hidden]) { display:block; margin-top:6px; font:13px/1.5 var(--mono); overflow-wrap:anywhere; }
 .results-section .out + .out { margin-left:24px; }
-.rr-case small {color:var(--muted);font:13px var(--mono)}
 .rr-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0;font-variant-numeric:tabular-nums}
 .rr-metrics dt{color:var(--muted);font-size:13px}
 .rr-metrics dd{margin:3px 0;font-weight:600;font-size:clamp(17px,1.35vw,24px)}

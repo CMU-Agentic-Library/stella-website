@@ -14,7 +14,7 @@ const labels = {
 
 export function mountReruns(root) {
   const cases = Object.keys(labels);
-  const buttons = cases.map(key => `<button type="button" data-key="${key}"><small>${episodes[key].task}</small> ${labels[key]}</button>`).join('');
+  const buttons = cases.map(key => `<button type="button" data-key="${key}">${labels[key]}</button>`).join('');
   root.innerHTML = `
     <div class="rr-toolbar">
       <div role="group" aria-label="${t('Choose a recording', '选择录像')}">${buttons}</div>
@@ -31,7 +31,7 @@ export function mountReruns(root) {
         </details>
       </div>
       <div class="rr-panel">
-        <div class="rr-case"><h3></h3><small></small></div>
+        <div class="rr-case"><h3></h3></div>
         <dl class="rr-metrics"></dl>
         <div class="rr-nav"><button aria-label="${t('Previous turn', '上一轮')}">←</button><b></b><button aria-label="${t('Next turn', '下一轮')}">→</button></div>
         <strong></strong><code class="rr-args" hidden></code>
@@ -84,10 +84,9 @@ export function mountReruns(root) {
   next.onclick = () => seek(turn + 1);
   async function load(key) {
     current = root.dataset.run = key;
-    find('.rr-case h3').textContent = episodes[key].task + ' · ' + labels[key];
-    find('.rr-case small').textContent = t('Seed ', '种子 ') + episodes[key].seed;
+    find('.rr-case h3').textContent = labels[key];
     find('.rr-info span').textContent = episodes[key].task === 'T15'
-      ? t('T15 predates the latest home and navigation updates.', 'T15 录制于最近一次住宅和导航更新之前。') : '';
+      ? t('The pot-covering replay predates the latest home and navigation updates.', '盖锅实验录制于最近一次住宅和导航更新之前。') : '';
     video.setAttribute('aria-label', labels[key]);
     turn = steps = null;
     path = base + 'paired/' + key + '/';

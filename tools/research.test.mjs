@@ -34,8 +34,9 @@ test('Method links resolve to matching bilingual method panels and figures', () 
 });
 
 test('Reference plans, recorded examples and forthcoming results stay distinct', () => {
-  assert.match(method, /reference plans for T15, seed 10/);
-  assert.ok(method.includes('agent runs on seed ' + episodes.lid.seed));
+  assert.match(method, /reference plan/);
+  assert.match(method, /actions chosen by the agent in separate runs/);
+  assert.doesNotMatch(brief + horizon + method, /\bT\d{2}\b|\bseeds?\b/i);
   assert.equal(Object.keys(episodes).length, 9);
   assert.match(results, /Coming soon/);
   assert.ok(results.includes('href="#scores"'));
@@ -67,6 +68,9 @@ test('Each catalog page has just its own browser, in both languages', () => {
       assert.deepEqual([...page.matchAll(/<section [^>]*id="(tasks|contracts|pipeline)"/g)].map(m => m[1]), [section]);
       assert.doesNotMatch(page, /class="(brief|paper-intro)"|id="(metrics|adaptation)"/);
       const nav = page.match(/<nav [^>]+>(.*?)<\/nav>/)[1];
+      assert.ok(page.includes('assets/layout.css'));
+      if (section === 'tasks') assert.doesNotMatch(page, /class="catalog-guide"/);
+      assert.doesNotMatch(page, /VARIANT ATLAS|class="t01-source"|<footer class="end"/);
       assert.equal(nav.match(/aria-current="page"/g).length, 1);
       assert.ok(nav.includes('skills.html') && nav.includes('method.html'));
     }

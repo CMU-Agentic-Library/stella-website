@@ -19,7 +19,6 @@
   const empty = document.createElement('p');
   empty.className = 'empty';
   list.append(empty);
-  const guide = document.querySelector('.catalog-guide');
   const dialog = document.querySelector('.t01-lightbox');
   const text = (en, cn) => zh ? cn : en;
   const tasks = new Map();
@@ -40,13 +39,14 @@
   for (const link of list.querySelectorAll('.task-index a')) {
     const id = link.hash.slice(1);
     const source = library.getElementById(id);
-    const title = source.querySelector('.t01-intro h3').textContent.trim();
+    const title = source.querySelector('.task-title').textContent.trim();
     const task = {id, link, source, title, number: link.textContent.trim(), variants: []};
     const name = names[Number(task.number.slice(1))-1] || title;
-    link.append(el('span', name));
+    task.name = name;
+    link.replaceChildren(el('span', name));
     task.keywords = [task.number, name, title].join(' ').toLowerCase();
     link.title = title;
-    link.setAttribute('aria-label', task.number + ' · ' + title);
+    link.setAttribute('aria-label', name + ' · ' + title);
     tasks.set(id, task);
     for (const jump of source.querySelectorAll('.t01-jump a')) {
       const key = jump.hash.slice(1);
@@ -162,8 +162,12 @@
     const controls = el('div', '', 'gt-controls');
     const download = el('button', text('Download JSON', '下载 JSON'), 'gt-download');
     const select = el('select');
-    select.setAttribute('aria-label', text('Reference seed', '参考序列种子'));
-    for (const seed of entry.seeds) select.add(new Option('Seed ' + seed, seed));
+    select.setAttribute('aria-label', text('Initial conditions', '初始条件'));
+    entry.seeds.forEach((seed, i) => {
+      const label = seed === entry.sample ? text('Shown scene', '图示场景') : text('Setup ', '初始条件 ') + (i + 1);
+      select.add(new Option(label, seed));
+    });
+    select.hidden = entry.seeds.length === 1;
     select.value = initialVariant === variant.id && entry.seeds.includes(gtSeed) &&
       (!initialLayout || initialLayout === layout) ? gtSeed : entry.sample;
     const bar = el('div', '', 'gt-bar');
@@ -173,11 +177,8 @@
     const note = el('p', '', 'gt-note');
     if (entry.alternatives.length) {
       note.textContent = text(
-        'Steps vary by seed. Scene images show seed ' + entry.sample + '.',
-        '步骤随种子变化。场景图固定展示种子 ' + entry.sample + '。');
-    } else if (entry.seeds.length > 1) {
-      note.textContent = text('All ' + entry.seeds.length + ' seeds share this sequence.',
-        '该布局的 ' + entry.seeds.length + ' 个种子共用此序列。');
+        'The sequence depends on the starting conditions. Images stay on the original setup.',
+        '参考步骤随初始条件变化。图片始终展示原始场景。');
     }
     if (note.textContent) bar.after(note);
     if (sample.some(s => manualDoor(s) && microwaveActions[s.skill])) {
@@ -232,14 +233,16 @@
   }
 
   function showCard(v) {
-    const about = el('details', '', 'task-notes');
-    about.append(el('summary', text('Task overview and image guide', '任务概览与读图说明')));
-    for (const note of v.task.source.querySelectorAll('.t01-intro,.t01-evidence-note,.tw-placement-legend,.t01-source')) {
-      about.append(note.cloneNode(true));
-    }
     const card = v.card.cloneNode(true);
+    // Keep identifiers in the data and downloads. Use descriptive names in the browser.
+    for (const label of card.querySelectorAll('.t01-vid,.t01-layout-count,.t01-view-label span,.t01-layout-tabs span')) label.remove();
+    const strip = value => value.replace(/\s*·\s*(?:Seed|种子)\s*\d+/gi, '');
+    for (const caption of card.querySelectorAll('figcaption, .t01-zoom, .t01-zoom img')) {
+      for (const node of caption.childNodes) if (node.nodeType === Node.TEXT_NODE) node.textContent = strip(node.textContent);
+      for (const attr of ['aria-label', 'alt']) if (caption.hasAttribute(attr)) caption.setAttribute(attr, strip(caption.getAttribute(attr)));
+    }
     for (const panel of card.querySelectorAll('[data-layout-panel]')) mountSequence(panel, v);
-    slot.append(card, about);
+    slot.append(card);
   }
 
   let activeTask;
@@ -264,7 +267,7 @@
     trail.replaceChildren();
     crumb(text('All tasks', '全部任务'), task && 'tasks');
     if (task) {
-      crumb(task.number, variant && task.id);
+      crumb(task.name, variant && task.id);
       if (variant) {
         crumb(text('Variant ', '变体 ') + variant.number);
         showCard(variant);
@@ -285,12 +288,6 @@
     const task = variant?.task || tasks.get(id);
     if (task || !id || id === 'tasks' || id === 'dataset-switch') {
       render(task, variant, move && !!id && id !== 'dataset-switch');
-    } else {
-      const target = document.getElementById(id);
-      if (target && guide.contains(target)) {
-        guide.open = true;
-        target.scrollIntoView({block:'start'});
-      }
     }
   }
   browser.addEventListener('click', event => {

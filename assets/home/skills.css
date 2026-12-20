@@ -1,6 +1,5 @@
 /* Explore two hops of the published graph at a time. Changing the root
    never changes the episode, its objectives, or its final score. */
-main { --skill-gutter: 4.7vw; --skill-width: 2000px; }
 .graph-stage {
   --wire: #cfcbbc;
   --skill-ink: #151b14;
@@ -15,11 +14,6 @@ main { --skill-gutter: 4.7vw; --skill-width: 2000px; }
 .graph-stage [hidden],
 .skill-preview[hidden] {
   display: none !important;
-}
-.skills-view, main .all-skills {
-  margin-inline: auto;
-  width: calc(100% - 2 * var(--skill-gutter));
-  max-width: var(--skill-width);
 }
 .skills-view {
   margin: auto;
@@ -237,7 +231,9 @@ main { --skill-gutter: 4.7vw; --skill-width: 2000px; }
   font: 450 clamp(9px, 0.67em, 17px)/1.2 var(--mono);
   border-top-right-radius: 0.33em;
   padding: 0.21em 0.32em;
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .graph-source {
   display: inline-block;
@@ -578,7 +574,6 @@ main .all-skills {
   }
 }
 @media (max-width: 1150px) {
-  main { --skill-gutter: 3.8vw; }
   .inspect h2.long {
     font-size: 2.55em;
   }
@@ -646,7 +641,6 @@ main .all-skills {
   }
 }
 @media (max-width: 780px), (max-aspect-ratio: 106/100) {
-  main { --skill-gutter: 4.5%; }
   .graph-stage {
     font-size: clamp(13px, 1.92vw, 16px);
   }

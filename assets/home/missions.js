@@ -76,11 +76,10 @@ export function taskStrip(host, key, jump) {
     strip.dataset.sequence = parts.join('.');
     strip.innerHTML = parts
       .map((id) => {
-        const s = stories[id],
-          r = episodes[id];
+        const s = stories[id];
         const text = s.title.replace(/[.。]$/, '');
-        return `<button type="button" class="task-leaf" data-run="${id}" aria-label="${r.task} · ${s.title}">
-        <span><small>${r.task}</small><strong>${text}</strong><b>${chapterNames[id]}</b></span>
+        return `<button type="button" class="task-leaf" data-run="${id}" aria-label="${s.title}">
+        <span><strong>${text}</strong><b>${chapterNames[id]}</b></span>
       </button>`;
       })
       .join('');
@@ -102,20 +101,20 @@ export function chooserList(key) {
       cover = story.steps[story.focus];
     return `<button data-run="${id}" aria-pressed="${key === id}">
        <img width="288" height="180" src="${home}thumbs/${cover.film}.webp?v=meals-v1" alt="">
-       <span><small>${id === 'lid' ? t('Other layout · ', '另一种布局 · ') : ''}${r.task} · ${r.turns} ${t('turns', '回合')}</small><b>${r.title}</b></span>
+       <span><small>${id === 'lid' ? t('Other layout · ', '另一种布局 · ') : ''}${r.turns} ${t('turns', '回合')}</small><b>${r.title}</b></span>
       </button>`;
   };
   const continuous = `<a class="m12-option" href="#mission-m12/deep"><i class="mt-preview" aria-hidden="true"></i><span><small>M12 · MuJoCo · ${t("3 recorded runs", "3 段实录")}</small><b>${t("Dinner for everyone", "为全家准备晚餐")}</b><span>${t("Follow 12 tasks in one home. Watch the plan change as the robot works.", "一个场景连续完成 12 项任务。跟着实录看机器人如何调整计划。")}</span></span><strong>↗</strong></a>`;
   return `${continuous}
     <details class="motion-sample">
-      <summary>${t('Book pickup at 1× speed', '原速看取书、搬运与收臂')} <span>T26 · 01:16</span></summary>
+      <summary>${t('Book pickup at 1× speed', '原速看取书、搬运与收臂')} <span>01:16</span></summary>
       <video controls muted playsinline preload="none" data-src="${home}m12/motion.mp4" aria-label="${t('MuJoCo follow camera, unscored', 'MuJoCo 原速跟拍，不计分')}"></video>
     </details>
     <p class="series-note">${t('The stories below connect independent recordings. The robot starts fresh for each task and earns a separate score.', '下面的故事把独立的录像串在一起。机器人每次从该任务的初始状态开始，每项任务单独计分。')}</p>
    <div class="series">${missions
      .map(
        (m) => `<section>
-    <h3><button data-mission="${m.parts[0]}">${m.title} <span>▷</span></button></h3><p class="goal">${m.goal}</p><div class="sheet-list">${m.parts.map(thumb).join('')}${m === dinner ? `<div class="compare-layout">${thumb('lid')}<small>${t('The same request with a lid nearby. Compare the two T15 scoring rules.', '同样是盖好汤锅，锅盖就在旁边时，T15 的得分条件也会跟着变。')}</small></div>` : ''}</div>
+    <h3><button data-mission="${m.parts[0]}">${m.title} <span>▷</span></button></h3><p class="goal">${m.goal}</p><div class="sheet-list">${m.parts.map(thumb).join('')}${m === dinner ? `<div class="compare-layout">${thumb('lid')}<small>${t('The same request with a lid nearby. Compare how each layout is scored.', '同样是盖好汤锅，锅盖就在旁边时，得分条件也会跟着变。')}</small></div>` : ''}</div>
     </section>`,
      )
      .join('')}</div>`;

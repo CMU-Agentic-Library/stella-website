@@ -17,13 +17,13 @@ export const brief = `
         'STELLA 评测具身视觉语言智能体能否根据实际情况调整计划，完成用户交代的任务。')}</strong></p>
       <p>${t('The benchmark includes <a href="#worlds">5,490 simulated episodes</a> of long-horizon mobile manipulation and <a href="#skill-graph">43 executable robot skills</a>. For <a href="#planning">96 pairs of variants</a> in the test set, we keep the planning problem fixed and add a physical obstacle to one variant.',
         '围绕长程移动操作，我们设计了 <a href="#worlds">5,490 个仿真任务实例</a>，提供 <a href="#skill-graph">43 项可执行的机器人技能</a>。测试集中有 <a href="#planning">96 对变体</a>。每对考查同一个规划问题，其中一个变体多了一道操作障碍。')}</p>
-      <p>${t('In T15, covering the pot with a plate earns 1.0 when the lid is missing and 0.6 when the matching lid sits beside the pot.',
-        '以 T15 为例，同样是用盘子盖锅，场景里没有锅盖时得 1.0 分，配套的锅盖就在锅边时得 0.6 分。')}</p>
+      <p>${t('We score each outcome against the best solution available in that scene. A substitute can earn full credit when the preferred option is unavailable and less when it would have worked.',
+        '评分取决于当前场景下的最佳可行方案。首选方案不可用时，合适的替代方案可以得满分。首选方案可用时，同样的替换可能只能得到部分分数。')}</p>
     </div>
     <a class="brief-demo" href="#run-breakfast">
       <img src="${base}hero/kitchen-island.webp?v=meals-v1" width="1920" height="1080" fetchpriority="high"
         alt="${t('MALO reaches for the oatmeal on the kitchen island.', 'MALO 伸手去拿厨房岛台上的燕麦粥。')}">
-      <span><i class="play"></i>${t('Heating breakfast', '加热早餐')} <small>T07</small></span>
+      <span><i class="play"></i>${t('Heating breakfast', '加热早餐')}</span>
     </a>
   </div>
   <nav class="contribution-index" aria-label="${t('Research contributions', '研究贡献')}">
@@ -33,11 +33,11 @@ export const brief = `
 export const horizon = `
   <div class="research-label">${t('Benchmark environments', '评测环境')}</div>
   <h2>${t('Long-horizon tasks across rooms', '跨房间的长程任务')}</h2>
-  <p class="summary">${t('In the original T24 run, the robot searches the kitchen and two dining tables, picks up an apple and takes it to the study. Only part of the home is visible at each step, so the agent needs to remember where it has already looked.',
-    '在 T24 的原始实验中，机器人找遍厨房和两张餐桌，选了一颗苹果送到书房。每次只能看到家里的一小部分，智能体得记住哪些地方已经找过。')}</p>
+  <p class="summary">${t('The robot sees only part of the home at a time. To complete a request across rooms, it must remember where it has looked, return to useful objects and revise its route as it learns what is available.',
+    '机器人每次只能看到住宅的一部分。要跨房间完成任务，它需要记住已经搜索过的位置，返回发现有用物品的地方，并根据新观察调整路线。')}</p>
   <div class="horizon-links">
-    <a href="#run-snack">${t('T24 · Bring a snack', 'T24 · 送点心')} ↗</a>
-    <a href="#demo-plate" data-start="91.033">${t('T15 · Find a plate', 'T15 · 寻找盘子')} ↗</a>
+    <a href="#run-snack">${t('Bring a snack', '送点心')} ↗</a>
+    <a href="#demo-plate" data-start="91.033">${t('Find a plate', '寻找盘子')} ↗</a>
     <a href="#overview">${t('Watch all 12 tasks', '观看 12 项任务')} ↑</a>
   </div>`;
 
@@ -69,9 +69,9 @@ export const method = `
       </div>
       <a class="method-wide" href="${diagram}.webp" target="_blank" rel="noopener">
         <img loading="lazy" src="${diagram}.webp" width="4960" height="2340"
-          alt="${t('The STELLA pipeline from simulation and skill design through T15 planning to evaluation. Open the full resolution figure.', '从场景构建、技能设计到 T15 自适应规划与评估的完整流程，点击查看原图。')}"></a>
-      <figcaption>${t('The figure uses reference plans for T15, seed 10. The paired videos above show agent runs on seed 18. Reference call counts and recorded calls can differ.',
-        '图中以 T15 种子 10 的参考计划为例。上方双视频是种子 18 的智能体实录，实际调用次数可能与参考计划不同。')}</figcaption>
+          alt="${t('The STELLA pipeline from simulation and skill design through planning to evaluation. Open the full resolution figure.', '从场景构建、技能设计到自适应规划与评估的完整流程，点击查看原图。')}"></a>
+      <figcaption>${t('The figure shows a reference plan. The videos show the actions chosen by the agent in separate runs, so the number of skill calls can differ.',
+        '方法图展示参考方案。视频记录了智能体在独立实验中选择的动作，技能调用次数可能与参考方案不同。')}</figcaption>
     </figure>
     <div class="method-steps">${panels.map(([key, title, body], i) => `
       <a href="method.html?panel=${key}">

@@ -1,0 +1,31 @@
+/* The same column aligns the research sections, media controls and reference pages. */
+:root { --site-width: min(91%, 1320px); }
+.top .bar, .showcase.dinner, main > .page, .skills-view, footer .page,
+.catalog-view > main, .catalog-view .mast-inner {
+  width: var(--site-width);
+  min-width: 0;
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: 0;
+}
+.catalog-view > main { padding-bottom: clamp(40px, 6vw, 100px); }
+.catalog-view #pipeline { max-width: none; }
+.catalog-view #task-browser .task-index a { justify-content: center; text-align: center; }
+@media (max-width: 480px) {
+  :root { --site-width: calc(100% - 32px); }
+}
+
+/* Size the grid by the space needed for a task name. */
+#task-browser .task-index { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+#task-browser .task-index a { padding: 12px 8px; }
+#task-browser .task-index a span { min-width: 0; overflow-wrap: anywhere; text-wrap: balance; }
+@media (max-width: 960px) {
+  #task-browser .task-index { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  #task-browser .task-index { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 360px) {
+  .top .bar .tools { gap: 4px; }
+  .top .bar .brand { font-size: 14px; }
+}

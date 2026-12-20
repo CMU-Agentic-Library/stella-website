@@ -46,7 +46,7 @@ export async function createDinner() {
       <div class="reader">
         <div class="reasoning">
           <div class="agent-face" aria-hidden="true">${agentMark}</div>
-          <div class="comment"><div class="speaker-line"><b>${t('Reference plan','参考方案')}</b><span class="mt-state"></span></div>
+          <div class="comment"><div class="speaker-line"><b>${t('Reference plan','参考方案')}</b></div>
             <p class="reason"></p></div>
         </div>
         <div class="controls">
@@ -138,7 +138,6 @@ export async function createDinner() {
     const button=log.children[step];
     log.scrollTop=button.offsetTop-(log.clientHeight-button.offsetHeight)/2;
     log.scrollLeft=button.offsetLeft-(log.clientWidth-button.offsetWidth)/2;
-    q('.mt-state').textContent=t('Seed ','种子 ')+row.seed;
   }
   function load(i,offset=0) {
     ended=false;blocked=false;step=-1;
@@ -148,7 +147,7 @@ export async function createDinner() {
       video.poster=src(row)+'.webp?v=audit-5';
       video.src=src(row)+'.mp4?v=audit-5';
       video.defaultPlaybackRate=video.playbackRate=Number(rate.value);
-      q('.chapter-node').textContent=id(row)+'　'+name(row);
+      q('.chapter-node').textContent=name(row);
       q('.mt-motion').textContent=t('Chapter ','第 ')+pad(i+1)+t(' · ',' 章 · ')+clock(row.duration);
       q('.reason').textContent=notes[id(row)];
       q('.mt-current span').textContent=pad(i+1)+' / '+rows.length;
@@ -158,7 +157,7 @@ export async function createDinner() {
       const alt=i===rows.length-1?i-1:i+1;
       const target=rows[alt];
       const jump=document.createElement('button');
-      jump.innerHTML=`<small>${alt>i?t('Up next','下一章'):t('Previous','上一章')} · ${id(target)}</small><img alt="" src="${src(target)}.webp?v=audit-5"><b>${name(target)}</b>`;
+      jump.innerHTML=`<small>${alt>i?t('Up next','下一章'):t('Previous','上一章')}</small><img alt="" src="${src(target)}.webp?v=audit-5"><b>${name(target)}</b>`;
       jump.onclick=()=>load(alt);
       q('.adjacent').replaceChildren(jump);
       log.replaceChildren(...row.steps.map(s=>{

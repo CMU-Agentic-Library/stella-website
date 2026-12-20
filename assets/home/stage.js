@@ -2,11 +2,11 @@ import { openMission } from './opening.js';
 import { bookmark } from './bookmark.js';
 import { agentMark, agentName, home, t, episodes } from './content.js';
 import { stories } from './stories.js';
-import { missions, routeFor, taskStrip } from './missions.js?v=meals-v1';
+import { missions, routeFor, taskStrip } from './missions.js?v=layout-2';
 import { missionTree, clipPath } from './forest.js';
-import { mountSkills } from './skill-map.js?v=pages-1';
+import { mountSkills } from './skill-map.js?v=layout-2';
 import { fork } from './route.js?v=meals-v1';
-import { createSheets, pad } from './rubric.js?v=astra-4';
+import { createSheets, pad } from './rubric.js?v=layout-2';
 
 const cycle = missions.flatMap((m) => m.parts);
 const arrow =
@@ -234,7 +234,7 @@ export async function mountStage(stage, library) {
     original.dataset.start = e.start;
     original.setAttribute(
       'aria-label',
-      episodes[key].task + ' · ' + t('Cycles replay at ', '重演 ') + numberTime(e.start),
+      episodes[key].title + ' · ' + t('Cycles replay at ', '重演 ') + numberTime(e.start),
     );
     original.textContent = 'Astra · ' + numberTime(e.start) + ' ↗';
     query('.position').textContent = t('Turn ', '回合 ') + pad(turn + 1) + ' / ' + pad(events.length);
@@ -351,7 +351,7 @@ export async function mountStage(stage, library) {
     viewport.dataset.episode = key;
     taskStrip(viewport, key, jumpTask);
     query('.skill-count').textContent =
-      `${r.task} · ${r.calls}${t(' skill calls', ' 次技能调用')} · Seed ${r.seed}`;
+      `${r.calls}${t(' skill calls', ' 次技能调用')}`;
     query('.seed-note').textContent = t(
       'Blender reenactments · Tasks scored separately',
       'Blender 重演 · 各项任务独立计分',
@@ -375,7 +375,7 @@ export async function mountStage(stage, library) {
     query('.tape').innerHTML = events
       .map(
         ({ start, verb }, i) =>
-          `<a href="#demo-${key}" data-start="${start}" aria-label="${r.task} · ${i + 1} /${verb}" data-caption="${pad(i + 1)} /${verb}"></a>`,
+          `<a href="#demo-${key}" data-start="${start}" aria-label="${r.title} · ${i + 1} /${verb}" data-caption="${pad(i + 1)} /${verb}"></a>`,
       )
       .join('');
     focus(start);
@@ -461,7 +461,7 @@ export async function mountStage(stage, library) {
     const choose = () => query('.missions').click();
     try {
       const isTree = kind === 'tree';
-      if (isTree) landingLoad ??= import('./chapters.js?v=dinner-7').then(({ createDinner }) => createDinner());
+      if (isTree) landingLoad ??= import('./chapters.js?v=layout-2').then(({ createDinner }) => createDinner());
       else replayLoad ??= import('./m12/view.js').then(({ createPlayer }) => createPlayer(choose, show));
       const player = await (isTree ? landingLoad : replayLoad);
       if (continuous !== kind || token !== request) return;

@@ -1,5 +1,5 @@
 import { t, episodes, home } from './content.js';
-import { chooserList } from './missions.js';
+import { chooserList } from './missions.js?v=layout-2';
 
 // Compact bilingual labels for the exact seeded layouts. Numeric values,
 // ordering, and checks come from benchmark/test/tasks.json at build time.
@@ -209,11 +209,11 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
        ${runs
          .map(
            ([key, row]) => `<div class="result-row">
-          <a href="#demo-${key}" aria-label="${t('Play', '播放')} ${row.task} · ${row.title}">
+          <a href="#demo-${key}" aria-label="${t('Play', '播放')} ${row.title}">
             <img src="${home}${key}.webp" alt="" width="64" height="36"><span class="play"></span>
           </a>
-          <button type="button" data-result="${key}" aria-label="${row.task} · ${row.title} · ${row.calls} ${t('skill calls', '次技能调用')} · ${t('Score', '得分')} ${row.score} · ${t('See scoring rules', '查看评分依据')}">
-            <span class="result-name"><small>${row.task}</small> ${row.title}</span>
+          <button type="button" data-result="${key}" aria-label="${row.title} · ${row.calls} ${t('skill calls', '次技能调用')} · ${t('Score', '得分')} ${row.score} · ${t('See scoring rules', '查看评分依据')}">
+            <span class="result-name">${row.title}</span>
             <span class="result-calls">${row.calls}</span>
             <span class="result-value"><i style="--earned:${row.score}"></i>${row.score}</span>
           </button>
@@ -241,7 +241,7 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
       t('How this run is scored', '这次任务如何计分'),
       `
      <div class="grade-header">
-      <div><small>${row.task} · ${t('Seed', '种子')} ${row.seed} · ${row.turns} ${t('turns', '回合')} · ${row.calls} ${t('skill calls', '次技能调用')}</small>
+      <div><small>${row.turns} ${t('turns', '回合')} · ${row.calls} ${t('skill calls', '次技能调用')}</small>
       <p>${t(record.en, record.zh)}</p></div>
       <div class="grade-total"><b>${row.score}</b><span>${t('Recorded score', '录像得分')}</span></div>
      </div>

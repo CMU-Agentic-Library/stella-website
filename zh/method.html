@@ -10,9 +10,10 @@
 <link rel="preload" href="../assets/fonts/outfit.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="../assets/catalog.css">
 <link rel="stylesheet" href="../assets/paper.css?v=research-2">
-<link rel="stylesheet" href="../assets/task-browser.css?v=pages-1">
+<link rel="stylesheet" href="../assets/task-browser.css?v=layout-2">
 <link rel="stylesheet" href="../assets/pipeline/figure.css?v=pages-1">
 <script src="../assets/pipeline/figure.js?v=pages-1" defer></script>
+<link rel="stylesheet" href="../assets/layout.css?v=layout-2">
 </head><body id="top" class="catalog-view">
 <header class="mast"><div class="mast-inner">
 <a class="word" href="./#project"><img alt="" src="../assets/home/star.svg" width="32" height="36">STELLA</a>
@@ -49,7 +50,7 @@
 </div>
 <div class="pipeline-case">
 <img src="../assets/hero/kitchen-island.webp?v=b006a25176" alt="" loading="lazy" decoding="async">
-<div><h4>生成评测场景</h4><p>调整物品摆放和机器人起点。</p><strong>每个变体 10 个种子</strong></div>
+<div><h4>生成评测场景</h4><p>调整物品摆放和机器人起点。</p><strong>每个变体有 10 种初始条件</strong></div>
 </div>
 </div>
 <div class="pipeline-foot"><span>Isaac Sim · Zeno Malo EDU</span><a href="catalog.html#tasks">浏览任务 ↗</a></div>
@@ -90,13 +91,13 @@
 <div><h4>动作 + 任务</h4><p>盘子平放在台面上。先把盘沿移出台面，再观察并抓取。</p><strong>9 次技能调用</strong></div>
 </div>
 </div>
-<div class="pipeline-foot"><span>T15 · 种子 10 · 调用次数取自参考方案。</span><a href="catalog.html#task-t15">查看测试任务 T15 ↗</a></div>
+<div class="pipeline-foot"><span>调用次数取自参考方案。</span><a href="catalog.html#task-t15">查看这项任务 ↗</a></div>
 </div>
 <div id="figure-score" class="pipeline-frame" hidden>
 <h3>什么时候用盘子能得满分？</h3>
 <p class="pipeline-lead">用盘子盖锅，有锅盖时得 0.6 分，没有锅盖时得 1.0 分。</p>
 <table class="pot-scores"><thead><tr><th scope="col">覆盖物</th><th scope="col">有锅盖</th><th scope="col">无锅盖</th></tr></thead><tbody><tr><th scope="row">锅盖</th><td><i aria-hidden="true" style="--amount:100%"></i>1.0</td><td>—</td></tr><tr><th scope="row">盘子</th><td><i aria-hidden="true" style="--amount:60%"></i>0.6</td><td><i aria-hidden="true" style="--amount:100%"></i>1.0</td></tr><tr><th scope="row">书</th><td>—</td><td><i aria-hidden="true" style="--amount:30%"></i>0.3</td></tr><tr><th scope="row">未盖上</th><td><i aria-hidden="true" style="--amount:0%"></i>0</td><td><i aria-hidden="true" style="--amount:0%"></i>0</td></tr></tbody></table>
-<div class="pipeline-foot"><span>T15 · 横线表示该选项不可用。</span><a href="./#scoring">查看评测指标 ↗</a></div>
+<div class="pipeline-foot"><span>横线表示该选项不可用。</span><a href="./#scoring">查看评测指标 ↗</a></div>
 </div>
 </div>
 </div>
@@ -105,5 +106,5 @@
 <div class="pipeline-scroll" tabindex="0"><img data-src="../assets/pipeline/zh.webp?v=5d1643452" width="2480" height="1170" alt="两套仿真住宅各有 30 个任务，每个变体有 10 个种子。 43 项技能通过 74 条策略路径调用 57 个底层策略。 没有锅盖时改用盘子。若盘沿没有伸出台面，先把盘子推到边缘。 有锅盖时用盘子盖锅得 0.6 分，没有锅盖时得 1.0 分。效率包括耗时、技能调用与模型请求。" draggable="false"></div>
 </dialog>
 </section>
-<footer class="end"><a href="./#project"><img src="../assets/home/star.svg" alt="" width="26" height="29">STELLA</a><a href="#top">返回顶部</a></footer></main>
+</main>
 </body></html>

@@ -35,7 +35,7 @@ export function mountDecision(section) {
   section.innerHTML = `
   <div class="decision-inner">
    <div class="case-copy">
-    <div class="eyebrow"><span>T07</span> ${t('Heat breakfast', '热早餐')} <small>${t('Blender · Manual door', 'Blender 重演 · 手拉门')}</small></div>
+    <div class="eyebrow">${t('Heat breakfast', '热早餐')} <small>${t('Blender · Manual door', 'Blender 重演 · 手拉门')}</small></div>
     <h2 id="case-title"></h2>
     <p class="case-prompt"></p>
     <div class="fork">
