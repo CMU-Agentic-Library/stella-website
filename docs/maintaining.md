@@ -142,3 +142,9 @@ The T07 handle images show a separate prototype check and a replay of its saved 
 The original microwave uses a door key. The download preserves the benchmark calls in `steps`
 and keeps the prototype actions in `manual_door_preview`. These annotations do not contribute
 calls, scores or recorded results.
+
+### Wall clearance in follow videos
+
+In earlier simulations the wall finish extended beyond the collision surface. A close-up in each affected passage reconstructs the original physical boundary from the shell. The camera cut changes the view and the visible wall profile. It preserves the measured robot transforms. Head and wrist inputs, model responses, task scores and timestamps remain unchanged. These recordings predate the new wall colliders.
+
+[Frame ranges](../assets/home/clearance.json) identify each cut in the full videos. The [previous release](https://github.com/CMU-Agentic-Library/stella-website/tree/4541926e0301f57be65f19b5afd26b01b107f98e/assets) retains the original views. The microwave and return-to-stove shorts also use new camera angles to avoid blocked views.

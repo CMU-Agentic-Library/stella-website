@@ -12,13 +12,13 @@ export async function mountChapters(root) {
     <div class="research-label">STELLA　/　Isaac Sim + Blender Cycles</div>
     <div class="cinema-heading"><h2>${t('Twelve tasks around dinner','晚餐前后的十二件事')}</h2>
     <span>${chapters.length} ${t('chapters','章')} · ${stamp(length)}</span></div>
-    <p class="summary">${t('Watch MALO follow the reference plan for each task. Each chapter starts from a fresh layout. Long sequences are sped up.','MALO 按各任务的参考步骤执行。每章使用独立的初始布局，较长的片段经过加速。')}</p>
+    <p class="summary">${t('Watch MALO follow the reference plan for each task. Each chapter starts from a fresh layout. Long sequences are sped up. Near-wall close-ups show the original collision boundary.','MALO 按各任务的参考步骤执行。每章使用独立的初始布局，较长的片段经过加速。靠墙特写按当时的碰撞边界重建。')}</p>
     <div class="cinema-body">
       <div><video controls playsinline preload="none" aria-label="${t('Dinner preparation','晚餐准备')}"></video>
       <div class="cinema-bar"><strong></strong><span></span></div>
       <div class="cinema-steps"></div></div>
       <div class="cinema-list" role="group" aria-label="${t('Chapters','章节')}">
-        ${chapters.map((r,i)=>`<button type="button" data-chapter="${i}"><span>${pad(i+1)}</span><img loading="lazy" decoding="async" width="80" height="45" src="${home}chapters/${r.task.slice(0,3)}.webp?v=meals-v1" alt=""><b>${title(r)}</b><small>${stamp(r.duration)}</small></button>`).join('')}
+        ${chapters.map((r,i)=>`<button type="button" data-chapter="${i}"><span>${pad(i+1)}</span><img loading="lazy" decoding="async" width="80" height="45" src="${home}chapters/${r.task.slice(0,3)}.webp?v=audit-5" alt=""><b>${title(r)}</b><small>${stamp(r.duration)}</small></button>`).join('')}
       </div>
     </div>
     <p class="fine">${t('Scripted demonstrations with assisted carrying. The original MuJoCo mission and Astra evaluations are shown separately.','本片按脚本执行，使用辅助持物。原版 MuJoCo 连续任务与 Astra 测评另行展示。')}</p>`;
@@ -31,8 +31,8 @@ export async function mountChapters(root) {
     const row=chapters[i]; index=i;
     const stem = home+'chapters/'+row.task.slice(0,3);
     const rate=video.playbackRate;
-    video.poster=stem+'.webp?v=meals-v1';
-    video.src=stem+'.mp4?v=meals-v1';
+    video.poster=stem+'.webp?v=audit-5';
+    video.src=stem+'.mp4?v=audit-5';
     video.defaultPlaybackRate=rate;
     video.playbackRate=rate;
     root.querySelector('.cinema-bar strong').textContent = row.task.slice(0,3)+' · '+title(row)+(row.success ? '' : t(' · incomplete',' · 未完成'));

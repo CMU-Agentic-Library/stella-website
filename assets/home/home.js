@@ -1,10 +1,10 @@
 import { brief, horizon, method, results } from './research.js?v=astra-4';
-import { mountReruns } from './paired.js?v=astra-4';
-import { mountChapters } from './chapters.js?v=meals-v1';
-import { mountStage } from './stage.js?v=astra-4';
+import { mountReruns } from './paired.js?v=audit-5';
+import { mountChapters } from './chapters.js?v=audit-5';
+import { mountStage } from './stage.js?v=audit-5';
 import { mountDecision } from './decision.js?v=meals-v1';
 import { zh, t, base, home, scene, catalog, episodes, previews, steps, situations, substitutions } from './content.js?v=meals-v1';
-import { setupFilms } from './player.js?v=meals-v1';
+import { setupFilms } from './player.js?v=audit-5';
 
 const $ = (selector) => document.querySelector(selector);
 const icon = (path, size = 20) =>
@@ -237,8 +237,8 @@ hero.insertAdjacentHTML(
         '每局沿用原来的种子与布局，Astra 根据 Isaac Sim 返回的新画面重新决定动作。跟拍视频用 Blender Cycles 重建本次记录的姿态。切换轮次可查看相机输入和模型的公开回复。')}</p>
       <div id="latest"></div>
       <div id="archive">
-      <div class="heading"><h3>${t('Original recordings', '原始实验录像')}</h3><a href="#scores" class="out">${t('Original scores', '原始实验得分')} ↗</a></div>
-      <p class="summary">${t('These videos reenact the earlier action logs in the updated home. Responses, timing and scores come from those earlier runs. T27 prioritizes the original grasp positions.', '下方视频在新版住宅中重演早期的动作记录。回复、耗时与得分来自原始实验。T27 重演优先使用原来的抓取站位。')}</p>
+      <div class="heading"><h3>${t('Earlier runs', '早期实验回放')}</h3><a href="#scores" class="out">${t('Original scores', '原始实验得分')} ↗</a></div>
+      <p class="summary">${t('These videos reenact the earlier action logs in the updated home. Responses, timing and scores come from those earlier runs. T27 prioritizes the original grasp positions. Close-ups near walls show the collision boundary used in the replay.', '下方视频在新版住宅中重演早期的动作记录。回复、耗时与得分来自原始实验。T27 重演优先使用原来的抓取站位。靠墙特写按重演时的碰撞边界重建。')}</p>
       <div class="filters">${group(t('Filter episodes', '筛选任务'), [t('Highlights', '精选'), t('Recordings', '全部录像'), t('Scenes', '场景预览')])}
         <label>${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>', 18)}
         <input type="search" aria-label="${t('Search episodes', '搜索演示')}" placeholder="${t('Task or keyword', '任务编号或关键词')}"></label>

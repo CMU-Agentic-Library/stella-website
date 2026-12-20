@@ -1,0 +1,338 @@
+{
+  "originalCommit": "4541926e0301f57be65f19b5afd26b01b107f98e",
+  "description": "Follow-camera cutaways show a reconstruction of the recorded collision boundary. Frame ranges are zero-based, end exclusive. Poses, agent inputs and scores are unchanged.",
+  "videos": {
+    "assets/home/chapters/T08.mp4": {
+      "fps": 15,
+      "frames": 1410,
+      "ranges": [
+        [
+          273,
+          291
+        ]
+      ]
+    },
+    "assets/home/chapters/T10.mp4": {
+      "fps": 15,
+      "frames": 2025,
+      "ranges": [
+        [
+          434,
+          462
+        ],
+        [
+          942,
+          963
+        ],
+        [
+          1211,
+          1233
+        ],
+        [
+          1247,
+          1266
+        ],
+        [
+          1594,
+          1612
+        ]
+      ]
+    },
+    "assets/home/chapters/T15.mp4": {
+      "fps": 15,
+      "frames": 2325,
+      "ranges": [
+        [
+          91,
+          110
+        ],
+        [
+          567,
+          586
+        ],
+        [
+          1698,
+          1745
+        ]
+      ]
+    },
+    "assets/home/chapters/T18.mp4": {
+      "fps": 15,
+      "frames": 3450,
+      "ranges": [
+        [
+          399,
+          450
+        ],
+        [
+          783,
+          815
+        ],
+        [
+          1492,
+          1511
+        ],
+        [
+          1754,
+          1782
+        ],
+        [
+          2761,
+          2781
+        ]
+      ]
+    },
+    "assets/home/chapters/T24.mp4": {
+      "fps": 15,
+      "frames": 1605,
+      "ranges": [
+        [
+          40,
+          61
+        ],
+        [
+          1104,
+          1127
+        ],
+        [
+          1309,
+          1329
+        ],
+        [
+          1552,
+          1582
+        ]
+      ]
+    },
+    "assets/paired/book/follow.mp4": {
+      "fps": 15,
+      "frames": 1355,
+      "ranges": [
+        [
+          370,
+          387
+        ],
+        [
+          459,
+          517
+        ],
+        [
+          660,
+          680
+        ],
+        [
+          831,
+          850
+        ]
+      ]
+    },
+    "assets/paired/can/follow.mp4": {
+      "fps": 15,
+      "frames": 3415,
+      "ranges": [
+        [
+          219,
+          239
+        ],
+        [
+          802,
+          819
+        ],
+        [
+          1203,
+          1235
+        ],
+        [
+          1424,
+          1441
+        ],
+        [
+          1581,
+          1599
+        ],
+        [
+          2591,
+          2610
+        ]
+      ]
+    },
+    "assets/paired/fridge/follow.mp4": {
+      "fps": 15,
+      "frames": 2567,
+      "ranges": [
+        [
+          180,
+          200
+        ]
+      ]
+    },
+    "assets/paired/plate/follow.mp4": {
+      "fps": 15,
+      "frames": 4144,
+      "ranges": [
+        [
+          403,
+          426
+        ],
+        [
+          1359,
+          1379
+        ],
+        [
+          1470,
+          1503
+        ],
+        [
+          2378,
+          2395
+        ],
+        [
+          3236,
+          3253
+        ]
+      ]
+    },
+    "assets/paired/snack/follow.mp4": {
+      "fps": 15,
+      "frames": 3506,
+      "ranges": [
+        [
+          580,
+          600
+        ],
+        [
+          689,
+          710
+        ],
+        [
+          728,
+          746
+        ],
+        [
+          939,
+          956
+        ],
+        [
+          1793,
+          1815
+        ],
+        [
+          3223,
+          3246
+        ],
+        [
+          3328,
+          3349
+        ],
+        [
+          3439,
+          3469
+        ]
+      ]
+    },
+    "assets/demos/book.mp4": {
+      "fps": 30,
+      "frames": 1898,
+      "ranges": [
+        [
+          715,
+          793
+        ],
+        [
+          835,
+          868
+        ],
+        [
+          910,
+          944
+        ]
+      ]
+    },
+    "assets/demos/can.mp4": {
+      "fps": 30,
+      "frames": 2049,
+      "ranges": [
+        [
+          81,
+          154
+        ],
+        [
+          200,
+          236
+        ],
+        [
+          488,
+          522
+        ],
+        [
+          599,
+          632
+        ],
+        [
+          933,
+          968
+        ]
+      ]
+    },
+    "assets/demos/fridge.mp4": {
+      "fps": 30,
+      "frames": 9296,
+      "ranges": [
+        [
+          484,
+          518
+        ]
+      ]
+    },
+    "assets/demos/plate.mp4": {
+      "fps": 30,
+      "frames": 5070,
+      "ranges": [
+        [
+          607,
+          641
+        ],
+        [
+          4275,
+          4309
+        ],
+        [
+          4327,
+          4385
+        ]
+      ]
+    },
+    "assets/demos/snack.mp4": {
+      "fps": 30,
+      "frames": 3257,
+      "ranges": [
+        [
+          309,
+          343
+        ],
+        [
+          1703,
+          1739
+        ],
+        [
+          1766,
+          1800
+        ],
+        [
+          2493,
+          2529
+        ]
+      ]
+    },
+    "assets/home/chapters/T22.mp4": {
+      "fps": 15,
+      "frames": 3705,
+      "ranges": [
+        [
+          2503,
+          2521
+        ]
+      ]
+    }
+  }
+}

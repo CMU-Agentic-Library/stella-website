@@ -189,7 +189,7 @@ export async function mountStage(stage, library) {
     playing = true;
     started = performance.now();
     if (!finished) {
-      const path = clipPath(opening ?? current(), size) + '.mp4?v=meals-v1';
+      const path = clipPath(opening ?? current(), size) + '.mp4?v=audit-5';
       if (film.getAttribute('src') !== path) film.src = path;
       const start = seek != null;
       if (start) {
@@ -267,7 +267,7 @@ export async function mountStage(stage, library) {
     finished = true;
     changed = !!stories[key].change;
     film.classList.remove('ready');
-    query('.poster').src = home + 'traces/' + key + '-end.webp?v=meals-v1';
+    query('.poster').src = home + 'traces/' + key + '-end.webp?v=audit-5';
     query('.poster').alt = t('Illustration of the recorded outcome', '录像结果的 Blender 示意');
     const r = episodes[key];
     verdict.innerHTML = '<b>' + r.score + '</b> ' + t('Score', '得分') + ' ↗';
@@ -323,13 +323,13 @@ export async function mountStage(stage, library) {
     query('.next-run').setAttribute('aria-label', t('Next step', '下一步'));
     if (introduce) {
       opening = openMission(viewport, key, () => focus(0, true));
-      query('.poster').src = clipPath(opening) + '.webp?v=meals-v1';
+      query('.poster').src = clipPath(opening) + '.webp?v=audit-5';
       query('.poster').alt = opening.label;
       narrate(step.turn, routeFor(key).line, 'plan');
       resume();
       return;
     }
-    query('.poster').src = pivot ? home + 'traces/' + key + '-revise.webp?v=meals-v1' : clipPath(step) + '.webp?v=meals-v1';
+    query('.poster').src = pivot ? home + 'traces/' + key + '-revise.webp?v=audit-5' : clipPath(step) + '.webp?v=audit-5';
     query('.poster').alt = step.label;
     if (pivot) branch();
     else narrate(step.turn, step.line, i > 0 ? 'act' : 'plan');

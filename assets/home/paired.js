@@ -27,10 +27,11 @@ export function mountReruns(root, gallery = false) {
         <div class="rr-jumps"></div><div class="rr-views"></div>
         <p>${t('Accelerated Cycles replay above. Open the head and wrist views to inspect the Isaac Sim inputs for this turn.', '上方是本次轨迹的 Cycles 加速跟拍。点击下方头部和双腕画面，可查看本轮 Isaac Sim 相机输入。')}</p>
         <details class="rr-contact" hidden>
-          <summary>${t('Where the arm clips the wall', '查看机械臂穿墙的片段')}</summary>
-          <p>${t('The wall finish extends past the collision surface. At these timestamps the arm or gripper overlaps the finish. The replay keeps the measured poses.',
-            '墙面装饰层比碰撞边界更靠近机器人。以下时刻，机械臂或夹爪与装饰层重叠。回放保留了仿真记录的姿态。')}</p>
+          <summary>${t('Check the wall clearance', '查看机械臂与墙面的间距')}</summary>
+          <p>${t('In the original replay, the arm crossed the decorative wall surface. These close-ups show the collision boundary used during the run. Robot poses and camera inputs are unchanged.',
+            '原回放中，机械臂穿过了墙面装饰层。这几处特写按实验当时的碰撞边界重建墙面，机器人姿态和相机输入保持原样。')}</p>
           <div></div>
+          <a class="out" target="_blank" rel="noopener">${t('Compare the original replay','对照原始回放')} ↗</a>
         </details>
       </div>
       <div class="rr-panel">
@@ -107,7 +108,7 @@ export function mountReruns(root, gallery = false) {
     keys.forEach((el) => el.setAttribute('aria-pressed', el.dataset.key === key));
     video.pause();
     video.poster = path + 'start.webp';
-    video.src = path + 'follow.mp4';
+    video.src = path + 'follow.mp4?v=audit-5';
     find('tbody').replaceChildren();
     find('.rr-args').hidden = true;
     prev.disabled = next.disabled = true;
@@ -119,7 +120,7 @@ export function mountReruns(root, gallery = false) {
     find('.rr-contact div').replaceChildren();
     find('blockquote').textContent = find('b').textContent = find('strong').textContent = '';
     try {
-      const response = await fetch(path + 'run.json');
+      const response = await fetch(path + 'run.json?v=audit-5');
       if (!response.ok) throw new Error('Recording unavailable');
       const run = await response.json();
       if (current !== key) return;
@@ -131,6 +132,7 @@ export function mountReruns(root, gallery = false) {
       });
       steps = run.steps;
       if (run.wallOverlapSeconds?.length) {
+        find('.rr-contact a').href = 'https://github.com/CMU-Agentic-Library/stella-website/blob/4541926e0301f57be65f19b5afd26b01b107f98e/assets/paired/' + key + '/follow.mp4';
         contact.hidden = false;
         for (const time of run.wallOverlapSeconds) {
           const btn = document.createElement('button');

@@ -94,3 +94,5 @@ On [T27](https://cmu-agentic-library.github.io/stella-website/#run-fridge), the 
 ### T15 reruns
 
 Open [the comparison](https://cmu-agentic-library.github.io/stella-website/#reruns) for two independent GPT-6.3 Astra + ReAct runs on seed 18. The original recordings and scores remain available. The new videos are accelerated Cycles reconstructions from measured poses. Per-turn thumbnails show the Isaac Sim head and wrist inputs alongside the agent's public responses. Skill counts include failed calls and retries and exclude naming. Each condition was run once per version, with changes to the scene, navigation and GPU load.
+
+[Replay notes](docs/maintaining.md#wall-clearance-in-follow-videos) document the close-ups at wall boundaries and link to the original footage.
