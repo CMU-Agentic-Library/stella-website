@@ -19,11 +19,18 @@ const still = (verb, image = `skills/${verb}`) =>
   `<span class="action-still"><img alt="" width="288" height="180" loading="lazy" src="${home}${image}.webp"><b>/${prettyVerb(verb)}</b></span>`;
 function screen(shapes, revision, count) {
   return `<div class="skill-focus">
+   <div class="harness-intro">
+     <div class="research-label">05　/　${t('Executable Skill Harness', '可执行技能框架')}</div>
+     <h2>${t('Who chooses the next skill?', '下一步调用什么技能，由谁决定？')}</h2>
+     <p>${t('The VLM chooses the skill, its arguments and the order of execution. Each of the 43 skills has a contract describing its inputs, preconditions and effects. The harness executes one call in Isaac Sim and returns feedback for the next decision.',
+       '视觉语言模型自主选择技能、参数和执行顺序。43 项技能都有明确的契约，说明输入、执行前提和效果。技能框架每次在 Isaac Sim 中执行一次调用，返回反馈供模型决定下一步。')}</p>
+   </div>
    <div class="graph-mast">
     <div><strong>${t('Skill Graph', '技能关系图')}</strong><span>${shapes.length} ${t('skills', '项技能')} · ${count} ${t('relations', '条关系')}</span></div>
     <a class="to-library" href="#skill-library">${t('Skill library', '技能库')} ↓</a>
    </div>
-   <p class="graph-boundary">${t('The Skill Graph maps possible sequences, recovery steps and alternatives. In the ReAct recordings, the VLM uses the instruction, skill descriptions and visual feedback to choose each call and its arguments. The graph is a reference for readers. A separate evaluator checks the final scene.', '技能图展示技能的衔接、失败恢复和替代关系。在 ReAct 实录中，视觉语言模型根据任务指令、技能说明和视觉反馈自主选择技能与参数。技能图不替模型选择动作，也不参与评分。')}</p>
+   <p class="graph-boundary">${t('Explore possible sequences, recovery steps and alternatives below. This graph is a guide for readers. In the ReAct runs, the agent uses the instruction, skill descriptions and visual feedback to plan. A separate evaluator scores the outcome.',
+     '下图供读者探索技能间的衔接、失败恢复和替代关系。在 ReAct 实验中，模型依据指令、技能说明与视觉反馈规划。技能图不指定动作顺序，结果由独立评估器打分。')}</p>
    <div class="traversal">
      <div class="trail" aria-label="${t('Explored skills', '已探索路径')}" role="group"></div>
      <button class="reset-path" hidden>↺ ${t('Start over', '回到起点')}</button>

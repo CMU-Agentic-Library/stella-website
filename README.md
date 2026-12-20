@@ -21,6 +21,12 @@ Both [T15 runs](https://cmu-agentic-library.github.io/stella-website/#pipeline) 
 
 The [Skill Graph](https://cmu-agentic-library.github.io/stella-website/#skill-graph) illustrates possible sequences, recovery steps and alternatives. In the ReAct recordings the VLM selects each call and its arguments. The evaluator checks the resulting scene against the layout's scoring tiers.
 
+## From tasks to evaluation
+
+[Explore the method figure](https://cmu-agentic-library.github.io/stella-website/#method) to see how scene construction, skill contracts, adaptive planning and evaluation fit together. The T15 reference plans in the figure use seed 10. The two recorded runs above use seed 18.
+
+[Episode replays](https://cmu-agentic-library.github.io/stella-website/#gallery) show individual outcomes. [Full benchmark results and more real-world evaluation](https://cmu-agentic-library.github.io/stella-website/#results) are coming soon.
+
 ## Continuous demonstration
 
 **[Follow a 12-task dinner mission](https://cmu-agentic-library.github.io/stella-website/#tree-m12/deep/T29)** · [Compare three runs](https://cmu-agentic-library.github.io/stella-website/#mission-m12/deep/T29)

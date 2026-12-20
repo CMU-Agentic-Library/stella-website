@@ -1,6 +1,7 @@
+import { brief, horizon, method, results } from './research.js?v=research-1';
 import { mountReruns } from './paired.js?v=meals-v1';
 import { mountChapters } from './chapters.js?v=meals-v1';
-import { mountStage } from './stage.js?v=meals-v1';
+import { mountStage } from './stage.js?v=research-1';
 import { mountDecision } from './decision.js?v=meals-v1';
 import { zh, t, base, home, scene, catalog, episodes, previews, steps, situations, substitutions } from './content.js?v=meals-v1';
 import { setupFilms } from './player.js?v=meals-v1';
@@ -11,18 +12,17 @@ const icon = (path, size = 20) =>
 const arrow = icon('<path d="M4 20 20 4M6 4h14v14"/>', 16);
 const brand = `<a href="#project" class="brand"><img src="${home}star.svg" width="35" height="35" alt="">STELLA</a>`;
 const sections = [
-  ['project', t('Overview', '项目概览')],
+  ['project', t('Overview', '概览')],
   ['pipeline', t('T15', 'T15 对比')],
   ['scoring', t('Scoring', '评分')],
-  ['planning', t('Adaptive Planning', '自适应规划')],
-  ['question', t('Breakfast', '早餐示例')],
-  ['cycles-dinner', t('Dinner', '晚餐')],
-  ['overview', t('M12', 'M12')],
+  ['planning', t('Adaptation', '分层适应')],
+  ['worlds', t('Homes', '住宅')],
   ['skill-graph', t('Skills', '技能')],
-  ['gallery', t('Episodes', '任务回放')],
-  ['worlds', t('Homes', '住宅环境')],
+  ['method', t('Method', '方法')],
+  ['gallery', t('Replays', '回放')],
+  ['results', t('Results', '结果')],
 ];
-const replay = `<a href="#overview" class="out">${t('12-task replay', '12 项任务回放')} ↑</a>`;
+const replay = `<a href="#overview" class="out">${t('M12 mission', 'M12 连续任务')} ↑</a>`;
 const navLinks = sections.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('');
 const go = (href, label) => `<a class="out" href="${href}">${label} ${arrow}</a>`;
 const group = (name, labels) =>
@@ -30,11 +30,22 @@ const group = (name, labels) =>
     .map((text, i) => `<button type="button" aria-pressed="${i === 0}">${text}</button>`)
     .join('')}</div>`;
 const hero = $('.hero');
+const taxonomy = `
+      <div class="taxonomy">
+        <div><h3>${t('Five reasons to switch', '五类替换情境')}</h3>
+        <p class="summary">${t('A substitute works when it serves the same purpose under the constraints of the scene. Choose a scene to inspect the task and scoring rules.', '功能替换的关键是找到在当前条件下仍能实现原目标的物品、位置或做法。点击实例可查看任务和评分规则。')}</p>
+        ${go(catalog('taxonomy-guide'), t('Browse the taxonomy', '查看分类说明'))}</div>
+        <div class="situations">${substitutions.map(([path, shot, title, body]) =>
+          `<a href="${catalog(path.replace('/', '-'))}"><img width="96" height="62" loading="lazy" alt="" src="${scene(path + '/' + shot)}"><div><strong>${title}</strong><p>${body}</p></div><span>${path.slice(0,3).toUpperCase()} ${arrow}</span></a>`
+        ).join('')}</div>
+      </div>
+`;
+
 const planning = `
     <section id="planning" class="page">
-      <div class="research-label">${t('Adaptive Planning', '自适应规划')}</div>
-      <h2>${t('What needs to change?', '该调整动作，还是改变方案？')}</h2>
-      <p class="summary">${t('A task-level decision changes the object, destination or procedure. An action-level recovery clears a local obstacle so the chosen plan can continue.', '任务层适应改变使用的物品、目的地或做法。动作层恢复解决局部操作障碍，让已选方案继续执行。点击下方片段回看这两个决策。')}</p>
+      <div class="research-label">03　/　${t('Hierarchical Adaptation', '分层适应')}</div>
+      <h2>${t('Change the plan or adjust the action?', '该调整动作，还是改变方案？')}</h2>
+      <p class="summary">${t('The plate run contains two decisions. First the agent chooses a different object to achieve the goal. Then it solves a grasping problem so that plan can continue. Watch both moments in the same recording.', '盘子盖锅的实录包含两次不同层次的决策。先换一种物品达成目标，再解决抓取困难，继续执行选好的方案。点击片段，对比同一段实录中的两个时刻。')}</p>
       <div class="levels">
         <a href="#demo-plate" data-start="${episodes.plate.cues[0][0]}">
           <img loading="lazy" alt="" src="${home}step-132.webp">
@@ -49,15 +60,8 @@ const planning = `
           <span>${t('Watch the grasp', '查看抓取过程')} ↗</span></div>
         </a>
       </div>
-      <p class="fine">${t('Control variants keep the intended option available. Action + Task variants combine a planning decision with a local obstacle.', '对照变体保留可用的首选方案。动作与任务复合变体要求智能体在做出规划决策的同时，解决局部操作障碍。')}</p>
-      <div class="taxonomy">
-        <div><h2>${t('Functional Substitution', '功能替换')}</h2>
-        <p class="summary">${t('A substitute works when it serves the same purpose under the constraints of the scene. Explore five reasons to reconsider a first choice.', '功能替换的关键是找到在当前条件下仍能实现原目标的物品、位置或做法。以下五类场景展示了为什么要重新考虑首选方案。')}</p>
-        ${go(catalog('taxonomy-guide'), t('Browse the taxonomy', '查看分类说明'))}</div>
-        <div class="situations">${substitutions.map(([path, shot, title, body]) =>
-          `<a href="${catalog(path.replace('/', '-'))}"><img width="96" height="62" loading="lazy" alt="" src="${scene(path + '/' + shot)}"><div><strong>${title}</strong><p>${body}</p></div><span>${path.slice(0,3).toUpperCase()} ${arrow}</span></a>`
-        ).join('')}</div>
-      </div>
+      <p class="fine">${t('In a Control scene, the preferred option is available. Task-Level Adaptation requires a different object, destination or procedure. Action + Task adds a physical obstacle. Comparing paired scenes helps separate the challenge of choosing a new plan from the challenge of executing it.', '对照变体保留可用的首选方案。任务层变体需要改变物品、目的地或操作方案。动作与任务复合变体再增加局部障碍。对照这些布局，可以区分改计划和调整动作各自带来的难度。')}</p>
+      <p class="next-example"><a href="#question">${t('Try another decision in T07. Open the microwave to see what changes.', '试试 T07 的另一种决策。打开微波炉，看看原计划还能不能用。')} ↓</a></p>
     </section>`;
 
 const explore = go(catalog(), t('Task explorer', '任务库'));
@@ -122,22 +126,24 @@ hero.insertAdjacentHTML(
     <section class="page project" id="project">
       <h1><img width="76" height="84" src="${base}stella.svg" alt="">STELLA</h1>
       <p class="paper-title">${t('A Benchmark and Skill Harness for <mark>Adaptive Long‑Horizon Task Planning</mark> and Execution in VLM Agents', '面向视觉语言智能体的长程任务<span><mark>自适应规划与执行</mark>评测基准及技能框架</span>')}</p>
-      <p class="abstract">${t('Can a robot change its plan and still achieve the goal? Agents use 43 skills to navigate a home and handle objects. STELLA scores their choices against what is feasible in each scene.', '原方案行不通时，机器人能否换个办法完成目标？视觉语言智能体通过 43 项技能跨房间移动、操作物品。STELLA 根据场景中的可行方案评价最终结果。')}</p>
       <div class="actions">
         <a class="watch" href="#pipeline"><span class="play"></span>${t('Compare two runs', '对比两次实验')}</a>
         <a href="#scoring">${t('Try scoring', '交互评分')} ↓</a>
         ${explore}
         ${go(base + 'pipeline/STELLA-wide' + (zh ? '-zh' : '') + '.pdf', t('Method PDF', '方法图 PDF'))}
       </div>
+      ${brief}
     </section>
     <section id="pipeline" class="page">
-      <div class="research-label">T15　/　${t('Goal Preservation', '目标保持')}</div>
+      <div class="research-label">01　/　${t('Functional Substitution', '功能替换')}　·　T15</div>
       <div class="heading"><h2>${t('“Cover the pot of soup on the stove.”', '“把灶台上的汤锅盖好。”')}</h2>
       ${go(catalog('task-t15'), t('Explore T15', '查看 T15'))}</div>
-      <p class="summary">${t('With no lid, the agent uses a plate to cover the same pot. Both runs earn full credit.', '锅盖缺失时，智能体改用能盖住锅口的盘子。两次实验都完成了同一目标，获得满分。')}</p>
+      <p class="summary">${t('The request specifies a goal and leaves the choice of cover to the agent. With the same instruction and seed, compare what happens when the lid is available and when it is missing. Both solutions earn full credit.', '指令要求盖好汤锅，具体用什么由智能体决定。保持指令和随机种子相同，对比有锅盖和缺少锅盖时的两次选择。两种方案都达成目标，获得满分。')}</p>
       <div class="pair">${film('lid', true)}${film('plate', true)}</div>
       <div class="note"><span>Isaac Sim · GPT-6.3 Astra + ReAct · ${t('Seed', '种子')} ${episodes.lid.seed} · ${t('Original runs · Accelerated Cycles reenactments.', '原始实验 · 按原始指令序列重演，Cycles 加速回放。')}</span>
       <a href="#scoring" class="out">${t('Why both score 1.0', '为什么都是满分')} ↓</a></div>
+      <p class="takeaway-line"><strong>${t('Goal preservation', '目标保持')}</strong>
+        ${t(`A plate works because it spans the pot opening. Finding and positioning it took ${episodes.plate.calls} skill calls, compared with ${episodes.lid.calls} for the lid in these two runs.`, `盘子能盖住锅口，因此可以代替锅盖。这两次实录中，找到并用盘子盖锅用了 ${episodes.plate.calls} 次技能调用，使用锅盖用了 ${episodes.lid.calls} 次。`)}</p>
       <details id="reruns" class="walkthrough"></details>
       <details id="skills" class="walkthrough">
         <summary>${t('See five key moments in the plate run', '用五个关键动作回看餐盘盖锅的过程')}</summary>
@@ -146,11 +152,12 @@ hero.insertAdjacentHTML(
           <div class="still"><a href="#demo-plate"><img width="864" height="486" loading="lazy" alt=""></a><p></p><div></div></div>
         </div>
       </details>
+      ${taxonomy}
     </section>
     <section id="scoring" class="page">
-      <div class="research-label">${t('Feasibility-Aware Scoring', '基于可行性的评分')}</div>
+      <div class="research-label">02　/　${t('Feasibility-Aware Evaluation', '基于可行性的评估')}</div>
       <h2>${t('When does a plate earn full credit?', '盘子盖锅能拿满分吗？')}</h2>
-      <p class="summary">${t('Try the T15 scoring rules. Keep the plate selected and change the lid’s availability. Which setup makes the plate the best choice?', '试算 T15 的评分规则。选中“用盘子”，再切换锅盖的三种状态。什么时候盘子是最合适的选择？')}</p>
+      <p class="summary">${t('STELLA scores the outcome against the feasible options in the starting scene. A layout can credit several solutions. Keep “Use a plate” selected and switch the lid’s availability to see why the same action earns different scores.', 'STELLA 根据初始场景中可行的方案评价结果。同一布局可以认可多种解法。选中“用盘子”，切换锅盖的三种状态，就能看到同样用盘子盖锅，得分为什么会变化。')}</p>
       ${group(
         t('Kitchen setup', '厨房条件'),
         situations.map((s) => s.name),
@@ -168,30 +175,9 @@ hero.insertAdjacentHTML(
     </section>
     ${planning}
     <section id="question" class="page decision" aria-labelledby="case-title"></section>
-    <section class="page" id="cycles-dinner" hidden></section>
-    <div class="mission-intro page">
-      <div><div class="research-label">${t('Original MuJoCo demo', 'MuJoCo 原始录像')}　/　M12</div>
-      <h2>${t('Planning across 12 tasks', '跨越 12 项任务的规划')}</h2>
-      <p class="summary">${t('Follow a rule-based RGB-D controller through dinner preparations in MuJoCo. Its demo points are separate from the Isaac Sim benchmark scores.', '观察基于规则的 RGB-D 控制器如何在 MuJoCo 中完成晚餐准备。演示积分与 Isaac Sim 基准得分分开计算。')}</p></div>
-      <a class="out" href="#mission-m12">${t('Compare three runs', '对比三次运行')} ${arrow}</a>
-    </div>
-    <div id="showcase-slot"></div>
-    <section id="skill-library" class="page all-skills" aria-labelledby="skill-collection-title">
-      ${go(catalog('contracts'), t('Browse skill definitions', '查阅技能定义'))}
-    </section>
-    <section id="gallery" class="page">
-      <span id="demos" class="anchor"></span>
-      <div class="heading"><h2>${t('Episode replays', '任务回放')}</h2><a href="#scores" class="out">${t('All recorded scores', '查看全部实验得分')} ↗</a></div>
-      <p class="summary">${t('Cycles replays the recorded actions in the updated home. Responses, timing and scores come from the original runs. The T27 replay prioritizes recorded grasp positions.', '在新屋内重新执行原动作，用 Cycles 跟拍。回复、计时和得分沿用原始实验。T27 重演优先尝试原记录中的抓取站位。')}</p>
-      <div class="filters">${group(t('Filter episodes', '筛选任务'), [t('Highlights', '精选'), t('Recordings', '全部录像'), t('Scenes', '场景预览')])}
-        <label>${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>', 18)}
-        <input type="search" aria-label="${t('Search episodes', '搜索演示')}" placeholder="${t('Task or keyword', '任务编号或关键词')}"></label>
-      </div>
-      <div class="gallery" aria-live="polite"></div>
-      <div class="pager"><button>${t('← Previous', '← 上一页')}</button><span aria-live="polite"></span><button>${t('Next →', '下一页 →')}</button></div>
-    </section>
     <section id="worlds" class="page">
-      <h2>${t('Training and testing in separate homes', '训练和测试各用一套住宅')}</h2>
+      ${horizon}
+      <h3 class="split-heading">${t('Training and testing in separate homes', '训练和测试各用一套住宅')}</h3>
       <p class="summary">${t('Each home has 30 tasks. Each variant has 10 starting seeds. Switch homes to compare the two splits. Layout images are rendered in Blender Cycles.', '每套住宅包含 30 项任务，每个变体对应 10 个随机种子。切换住宅可对比两组数据。布局图由 Blender Cycles 渲染。')}</p>
       <div class="counts">${[
         [60, t('Tasks', '家务任务')],
@@ -209,10 +195,37 @@ hero.insertAdjacentHTML(
         </div>
       </div>
     </section>
+    <section class="page" id="cycles-dinner" hidden></section>
+    <section id="mission-guide" class="mission-intro page">
+      <div><div class="research-label">${t('Original MuJoCo demo', 'MuJoCo 原始录像')}　/　M12</div>
+      <h2>${t('Planning across 12 tasks', '跨越 12 项任务的规划')}</h2>
+      <p class="summary">${t('Follow a rule-based RGB-D controller through dinner preparations in MuJoCo. Its demo points are separate from the Isaac Sim benchmark scores.', '观察基于规则的 RGB-D 控制器如何在 MuJoCo 中完成晚餐准备。演示积分与 Isaac Sim 基准得分分开计算。')}</p></div>
+      <a class="out" href="#mission-m12">${t('Compare three runs', '对比三次运行')} ${arrow}</a>
+    </section>
+    <div id="showcase-slot"></div>
+    <section id="skill-library" class="page all-skills" aria-labelledby="skill-collection-title">
+      ${go(catalog('contracts'), t('Browse skill definitions', '查阅技能定义'))}
+    </section>
+    ${method}
+    <section id="gallery" class="page">
+      <div class="research-label">${t('Selected episodes　/　GPT-6.3 Astra + ReAct', '实验实例　/　GPT-6.3 Astra + ReAct')}</div>
+      <span id="demos" class="anchor"></span>
+      <div class="heading"><h2>${t('Episode replays', '任务回放')}</h2><a href="#scores" class="out">${t('All recorded scores', '查看全部实验得分')} ↗</a></div>
+      <p class="summary">${t('Cycles replays the recorded actions in the updated home. Responses, timing and scores come from the original runs. The T27 replay prioritizes recorded grasp positions.', '在新屋内重新执行原动作，用 Cycles 跟拍。回复、计时和得分沿用原始实验。T27 重演优先尝试原记录中的抓取站位。')}</p>
+      <div class="filters">${group(t('Filter episodes', '筛选任务'), [t('Highlights', '精选'), t('Recordings', '全部录像'), t('Scenes', '场景预览')])}
+        <label>${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>', 18)}
+        <input type="search" aria-label="${t('Search episodes', '搜索演示')}" placeholder="${t('Task or keyword', '任务编号或关键词')}"></label>
+      </div>
+      <div class="gallery" aria-live="polite"></div>
+      <div class="pager"><button>${t('← Previous', '← 上一页')}</button><span aria-live="polite"></span><button>${t('Next →', '下一页 →')}</button></div>
+    </section>
+    ${results}
   </main>
   <footer><div class="page">
     ${brand}
     <div class="resources">${explore}${go(catalog('contracts'), t('Skill definitions', '技能定义'))}
+    <a class="out" href="#question">${t('T07 breakfast', 'T07 早餐')} ↑</a>
+    <a class="out" href="#cycles-dinner">${t('Dinner replays', '晚餐回放')} ↑</a>
     ${replay}
     ${go(base + 'catalog-audit.json', t('Catalog data', '目录数据'))}
     <a href="#project">${t('Project overview', '项目概览')} ↑</a></div>
@@ -243,6 +256,15 @@ function select(selector, paint, initial = 0) {
   buttons.forEach((b, i) => (b.onclick = () => set(i)));
   set(initial);
 }
+
+const figureTabs = [...document.querySelectorAll('.method-reader button')];
+const requestedPanel = new URLSearchParams(location.search).get('panel');
+select('.method-reader .tabs', (i) => {
+  const button = figureTabs[i];
+  const image = $('.method-panel img');
+  image.alt = button.getAttribute('aria-label');
+  image.src = $('.method-panel').href = button.dataset.image;
+}, Math.max(0, figureTabs.findIndex((button) => button.dataset.panel === requestedPanel)));
 
 const { refresh, release } = setupFilms();
 const find = $('.filters input');
@@ -317,7 +339,7 @@ select('#worlds .tabs', (i) => {
     `<p>${t('A seed sets the initial conditions, such as where objects are placed and where the robot starts.', '随机种子决定初始条件，例如物品摆放位置和机器人的起点。')}</p>
     <dl>${counts.map((v, j) => `<div><dt>${labels[j]}</dt><dd>${v}</dd></div>`).join('')}</dl>
     ${go(i ? 'training/#tasks' : catalog(), i ? t('Training catalog', '训练任务库') : t('Test catalog', '测试任务库'))}`;
-});
+}, new URLSearchParams(location.search).get('house') === 'train' ? 1 : 0);
 
 // Preserve the reader's hypothetical choice when switching languages.
 const scoringParams = new URLSearchParams(location.search);
@@ -389,7 +411,10 @@ function onScroll() {
       : targets.findLast((node) => !node.hidden && node.getBoundingClientRect().top <= innerHeight * 0.32)?.id || 'project';
   if (id !== active) {
     active = id;
-    const navId = id === 'skill-library' ? 'skill-graph' : id;
+    const navId = {
+      'skill-library': 'skill-graph', question: 'planning',
+      'cycles-dinner': 'worlds', 'mission-guide': 'worlds', overview: 'worlds',
+    }[id] || id;
     links.forEach((a) =>
       a.hash === '#' + navId ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'),
     );
@@ -402,6 +427,12 @@ $('.language').addEventListener('click', () => {
   const link = $('.language');
   link.hash = active === 'pipeline' && $('#reruns').open ? '#reruns' : '#' + active;
   const params = new URLSearchParams();
+  if (active === 'worlds' && $('#worlds .tabs button:last-child').getAttribute('aria-pressed') === 'true') {
+    params.set('house', 'train');
+  }
+  if (active === 'method' && $('.method-reader').offsetWidth) {
+    params.set('panel', $('.method-reader [aria-pressed=true]').dataset.panel);
+  }
   if (active === 'scoring') {
     params.set('kitchen', kitchen);
     params.set('cover', choice);
