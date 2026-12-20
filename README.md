@@ -25,7 +25,7 @@ Both original [T15 runs](https://cmu-agentic-library.github.io/stella-website/#p
 - **Functional substitution.** Selecting a plate when the lid is missing changes the plan. Sliding the plate to expose its rim solves a local grasp problem. [Watch the two decisions](https://cmu-agentic-library.github.io/stella-website/#planning).
 - **Feasibility-aware scoring.** Covering the soup with a plate earns 1.0 when the lid is missing and 0.6 when the lid is free beside the stove. [Try the scoring rules](https://cmu-agentic-library.github.io/stella-website/#scoring).
 
-The [Skill Graph](https://cmu-agentic-library.github.io/stella-website/#skill-graph) illustrates possible sequences, recovery steps and alternatives. In the ReAct recordings the VLM selects each call and its arguments. The evaluator checks the resulting scene against the layout's scoring tiers.
+The [Skill Sequence](https://cmu-agentic-library.github.io/stella-website/#skill-graph) section shows how actions can follow or replace one another. In the ReAct recordings the VLM selects each call and its arguments. The evaluator checks the resulting scene against the layout's scoring tiers.
 
 ## From tasks to evaluation
 

@@ -86,7 +86,7 @@ function markup() {
         <span class="mt-count"></span>
       </div>
       <small>${t('MuJoCo · Rule-based demo · Unranked', 'MuJoCo · 规则控制器 · 不计入基准')}<a href="#scoring">${t('T15 scores', 'T15 计分示例')} ↑</a></small>
-      <a href="#skill-graph">${t('Skill graph', '技能关系图')} ↓</a>
+      <a href="#skill-graph">${t('Skill sequence', '技能序列')} ↓</a>
     </div>
   </div>`;
 }

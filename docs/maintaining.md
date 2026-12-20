@@ -61,6 +61,8 @@ The opening player combines separate scripted examples on a 30-minute timeline. 
 
 After changing chapter videos or timing, run `python3 tools/dinner-stills.py` with FFmpeg installed. Check the four selected timestamps per chapter in `SCENES`. The first supplies the chapter thumbnail. The other three appear on hover. The script also captures one frame halfway through each skill for the timeline and skill menu.
 
+The opening tree follows the chapter timestamps. Its skill thumbnails seek within the selected chapter. The other branches preview adjacent chapters and their recorded actions. The background is an unscored montage of 16 clips from the dinner and Astra replays. Rebuild it with `python3 tools/dinner-wall.py` after replacing any source clip. Test pause and reduced motion with the still poster.
+
 The [breakfast interaction](https://cmu-agentic-library.github.io/stella-website/#question) uses a Blender Cycles close-up of the microwave in the test kitchen.
 Its [25 full-scene frames](../assets/home/hinge/) show the pot and lid in the `microwave_holds_pot` layout.
 The hinge travels from 0 to 1.4 radians. The decision changes at frame 12.
@@ -101,7 +103,7 @@ node tools/prepare-missions.mjs ../ZenoBench HEAD
 - Keep the nine-row table in the [README](../README.md) aligned with the recordings.
   The scorecard generator finds each row by its `#demo-` link and checks the seed, score, skill calls and model calls.
 - Update [Chinese skill labels](../tools/skill-labels.zh.json) when a skill changes.
-  The [skill graph](../assets/home/traces/skills.json) tracks the benchmark skill library.
+  The [skill sequence](../assets/home/traces/skills.json) tracks the benchmark skill library.
   Refresh both contract downloads, both skill pages and the method figures together.
   Run `node --test tools/research.test.mjs` to check skill IDs, graph relations and policy counts.
 - Use `--graph-only` with the first script to rebuild the graph alone.

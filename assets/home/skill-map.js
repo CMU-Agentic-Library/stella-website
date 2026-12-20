@@ -19,12 +19,12 @@ const still = (verb, image = `skills/${verb}`) =>
 function screen(shapes, count) {
   return `<div class="skill-focus">
    <div class="graph-mast">
-    <div><strong>${t('Skill Graph', '技能关系图')}</strong><span>${shapes.length} ${t('skills', '项技能')} · ${count} ${t('relations', '条关系')}</span></div>
+    <div><strong>${t('Skill Sequence', '技能序列')}</strong><span>${shapes.length} ${t('skills', '项技能')} · ${count} ${t('relations', '条关系')}</span></div>
     <a class="to-library" href="#skill-library">${t('Skill library', '技能库')} ↑</a>
    </div>
     <p class="graph-boundary">${t(
-      'The graph shows how skills can work together. In ReAct, the model chooses each step from the instruction, skill descriptions and visual feedback. The graph does not prescribe a plan.',
-      '关系图展示技能之间的联系。在 ReAct 实验中，模型根据指令、技能说明和视觉反馈自主规划，关系图不指定执行顺序。',
+      'These examples show how skills can follow or replace one another. In ReAct, the model chooses its own sequence based on the instruction, skill descriptions and visual feedback.',
+      '这里展示技能的衔接、失败后的恢复动作和替代方案。在 ReAct 实验中，模型根据指令、技能说明和视觉反馈自主决定每一步。',
     )}</p>
    <div class="traversal">
      <div class="trail" aria-label="${t('Explored skills', '已探索路径')}" role="group"></div>
@@ -82,7 +82,7 @@ function connect(host) {
 
 export async function mountSkills(root, library) {
   const res = await fetch(home + 'traces/skills.json');
-  if (!res.ok) throw new Error('Missing skill graph');
+  if (!res.ok) throw new Error('Missing skill sequence');
   const { skills, relations } = await res.json();
   const byName = new Map(skills.map((skill) => [skill.verb, skill]));
   const outgoing = new Map(skills.map((s) => [s.verb, relations.filter((edge) => edge.from === s.verb)]));

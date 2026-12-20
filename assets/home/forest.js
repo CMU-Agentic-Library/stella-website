@@ -592,7 +592,7 @@ export function missionTree(host, data, focus, jump) {
     action.innerHTML = (model ? '' : drawing(event.verb)) + '<b>' + name + '</b>';
     action.setAttribute(
       'aria-label',
-      name + ' · ' + (model ? t('Recorded call', '模型调用') : t('Skill graph', '技能关系图')),
+      name + ' · ' + (model ? t('Recorded call', '模型调用') : t('Skill sequence', '技能序列')),
     );
     action.classList.toggle('long', name.length > 12);
     action.hidden = end || brief;

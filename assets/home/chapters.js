@@ -1,4 +1,5 @@
-import { home, zh, t } from './content.js';
+import { dinnerTree } from './dinner-tree.js?v=sequence-1';
+import { home, zh, t, agentMark } from './content.js';
 import { clock, pad } from './m12/sequence.js';
 
 // The chapter files are independent reference executions. Only playback time is shared.
@@ -46,26 +47,24 @@ export async function createDinner() {
   const scene = (i) => `<span class="chapter-still" style="--row:${i * 100 / (rows.length-1)}%"></span>`;
   element.className='dinner';
   element.innerHTML=`
-    <div class="opening-grid">
       <div class="opening-copy">
-        <div class="opening-kicker">${t('Adaptive robot planning', '机器人自适应规划')}</div>
-        <h1>${lead}<span>${goal}</span></h1>
+        <h1>${lead}${zh ? '' : ' '}<span>${goal}</span></h1>
         <p>${t('A full shelf. A missing pot lid. Can a robot find another way to do what you asked?', '书架满了，锅盖找不到了。机器人能否换个办法，完成你交代的事？')}</p>
-        <div class="opening-links">
-          <button class="mt-watch">${svg('M4 12h4c5 0 5-7 10-7h2m-3-3 3 3-3 3M8 12c5 0 5 7 10 7h2m-3-3 3 3-3 3')}${t('See a fallback','看替代方案')}</button>
-          <a href="#project">${t('About STELLA','项目介绍')} ↓</a>
+      </div>
+      <div class="chapter-heading">
+        <div class="plan-note">${agentMark}<div><span>${t('Reference plan','参考方案')}</span><p class="reason"></p></div></div>
+        <div class="chapter-nav">
+          <span class="mt-motion"></span>
+          <button class="back-run" aria-label="${t('Previous chapter','上一章')}">${arrow}</button>
+          <button class="next-run" aria-label="${t('Next chapter','下一章')}">${arrow}</button>
         </div>
       </div>
       <div class="opening-screen">
-        <div class="chapter-heading">
-          <span class="mt-motion"></span>
+        <svg class="dinner-links" aria-hidden="true"></svg>
           <label class="chapter-select">
             <b class="chapter-node"></b>${chevron}
             <select aria-label="${t('Jump to task','跳到任务')}"></select>
           </label>
-          <button class="back-run" aria-label="${t('Previous chapter','上一章')}">${arrow}</button>
-          <button class="next-run" aria-label="${t('Next chapter','下一章')}">${arrow}</button>
-        </div>
         <div class="mt-shot">
           <video muted playsinline preload="metadata" aria-label="${t('Isaac Sim reference replay','Isaac Sim 参考动作回放')}"></video>
           <button type="button" class="mt-toggle"></button>
@@ -75,6 +74,16 @@ export async function createDinner() {
             <div role="group" aria-label="${t('Jump to a skill','跳到技能')}"></div>
           </details>
         </div>
+        <div class="side-branch step-branch">
+          <strong class="steps-title">${t('Skill sequence','技能序列')}</strong>
+          <div class="sequence-steps"></div>
+        </div>
+        <div class="side-branch next-branch">
+          <strong class="neighbors-title"></strong>
+          <div class="chapter-neighbors"></div>
+        </div>
+      </div>
+      <div class="reel-controls">
         <div class="mt-meter">
           <button type="button" class="mt-reset" aria-label="${t('From the beginning','从头重播')}">${svg('M3 11a9 9 0 1 1 2.4 7.3M3 5v6h6M12 7v5l3 2')}</button>
           <span class="mt-clock"></span>
@@ -83,9 +92,12 @@ export async function createDinner() {
           </div>
           <label class="film-speed"><span></span>${chevron}<select aria-label="${t('Playback speed','播放速度')}">${[1,2,4,8,12,16].map(x=>`<option value="${x}">${x}×</option>`).join('')}</select></label>
         </div>
-        <div class="plan-note"><span>${t('Reference plan','参考方案')}</span><p class="reason"></p></div>
+        <div class="opening-links">
+          <button class="mt-watch">${svg('M4 12h4c5 0 5-7 10-7h2m-3-3 3 3-3 3M8 12c5 0 5 7 10 7h2m-3-3 3 3-3 3')}${t('See a fallback','看替代方案')}</button>
+          <a href="#project">${t('About STELLA','项目介绍')} ↓</a>
+        </div>
       </div>
-    </div>
+    <video class="room-wall" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="${home}chapters/rooms.webp"></video>
     <div class="chapter-shelf">
       <div class="shelf-heading"><strong>${t('Dinner for everyone','为全家准备晚餐')}</strong>
         <span>${rows.length} ${t('chapters','章')} · ${clock(total)}</span>
@@ -100,17 +112,32 @@ export async function createDinner() {
       </div>
     </div>`;
   const q=s=>element.querySelector(s);
-  const video=q('video'), slider=q('input'), rate=q('.film-speed select'), log=q('.skill-log div');
+  const video=q('.mt-shot video'), slider=q('input'), rate=q('.film-speed select'), log=q('.skill-log div');
   const menu=q('.chapter-select select'), strip=q('.chapter-strip');
   let index=-1, step=-1, enabled=false, paused=false, blocked=false, ended=false, dragging=false;
   const note=q('.mt-toggle');
+  const tree = dinnerTree(q('.opening-screen'), rows, still, scene, jump);
+  const wall=q('.room-wall');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  function syncWall() {
+    if (video.paused || !enabled || paused || dragging || reduced.matches || navigator.connection?.saveData) {
+      wall.pause();
+      return;
+    }
+    if (!wall.src) wall.src=home+'chapters/rooms.mp4';
+    if (wall.paused) wall.play().catch(()=>{}); // Keep the poster if autoplay is blocked.
+  }
+  reduced.addEventListener('change',syncWall);
+  video.addEventListener('playing',syncWall);
+  video.addEventListener('pause',syncWall);
+  video.addEventListener('ended',syncWall);
   const label=()=> {
     note.innerHTML='<span class="'+(video.paused?'play':'pause')+'"></span>';
     note.setAttribute('aria-label',video.paused?t('Play','播放'):t('Pause','暂停'));
   };
   function sync(active,hold) {
     enabled=active; paused=hold;
-    if(!enabled || paused || dragging || ended || blocked) video.pause();
+    if(!enabled || paused || dragging || ended || blocked) { video.pause(); wall.pause(); }
     else if(video.paused) video.play().catch(e=>{
       if(e.name==='NotAllowedError'){blocked=true;label();}
     });
@@ -125,6 +152,7 @@ export async function createDinner() {
     const n=at(row.steps,video.currentTime);
     if(n===step)return;
     step=n;
+    tree(index,step);
     const action=row.steps[step].skill;
     q('.mt-action').textContent=action;
     q('.skill-log summary').setAttribute('aria-label',t('Skill sequence','技能序列')+' · '+action+' · '+(step+1)+' / '+row.steps.length);

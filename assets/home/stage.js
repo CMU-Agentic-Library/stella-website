@@ -3,8 +3,8 @@ import { bookmark } from './bookmark.js';
 import { agentMark, agentName, home, t, episodes } from './content.js?v=paper-75';
 import { stories } from './stories.js';
 import { missions, routeFor, taskStrip } from './missions.js?v=layout-2';
-import { missionTree, clipPath } from './forest.js';
-import { mountSkills } from './skill-map.js?v=branches-2';
+import { missionTree, clipPath } from './forest.js?v=sequence-1';
+import { mountSkills } from './skill-map.js?v=sequence-1';
 import { fork } from './route.js?v=meals-v1';
 import { createSheets, pad } from './rubric.js?v=paper-75';
 
@@ -91,7 +91,7 @@ export async function mountStage(stage, library) {
   const graph = document.createElement('section');
   graph.className = 'graph-stage';
   graph.id = 'skill-graph';
-  graph.setAttribute('aria-label', t('Skill graph', '技能关系图'));
+  graph.setAttribute('aria-label', t('Skill sequence', '技能序列'));
   graph.innerHTML = '<div class="skills-view"></div>';
   library.after(graph);
   const panel = graph.querySelector('.skills-view');
@@ -461,8 +461,8 @@ export async function mountStage(stage, library) {
     const choose = () => query('.missions').click();
     try {
       const isTree = kind === 'tree';
-      if (isTree) landingLoad ??= import('./chapters.js?v=night-1').then(({ createDinner }) => createDinner());
-      else replayLoad ??= import('./m12/view.js').then(({ createPlayer }) => createPlayer(choose, show));
+      if (isTree) landingLoad ??= import('./chapters.js?v=sequence-1').then(({ createDinner }) => createDinner());
+      else replayLoad ??= import('./m12/view.js?v=sequence-1').then(({ createPlayer }) => createPlayer(choose, show));
       const player = await (isTree ? landingLoad : replayLoad);
       if (continuous !== kind || token !== request) return;
       if (isTree) landing = player;
@@ -585,7 +585,7 @@ export async function mountStage(stage, library) {
     })
     .catch((err) => {
       console.error(err);
-      panel.textContent = t('The skill graph is unavailable.', '未能加载技能关系图。');
+      panel.textContent = t('The skill sequence is unavailable.', '未能加载技能序列。');
     });
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', sync);

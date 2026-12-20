@@ -47,3 +47,17 @@ test('dinner preview sheets cover every chapter and every logged action', () => 
   assert.deepEqual(size('stills.webp'), [320 * 4, 180 * chapters.length]);
   assert.deepEqual(size('actions.webp'), [160 * 10, 90 * Math.ceil(actions / 10)]);
 });
+
+test('dinner sidebar and background use the published recordings', () => {
+  const tree = read('assets/home/dinner-tree.js');
+  const player = read('assets/home/chapters.js');
+  assert.match(player, /class="room-wall" muted loop playsinline/);
+  assert.match(player, /tree\(index,step\)/);
+  assert.match(tree, /row\.start \+ s\.start/);
+  for (const file of ['rooms.mp4','rooms.webp']) {
+    assert.ok(statSync(new URL('assets/home/chapters/' + file, root)).size > 0);
+  }
+  for (const step of chapters.flatMap(row => row.steps)) {
+    assert.ok(tree.includes(step.skill + ': t('), 'Missing action label for ' + step.skill);
+  }
+});

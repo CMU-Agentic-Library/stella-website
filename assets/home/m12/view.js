@@ -65,7 +65,7 @@ function markup() {
         <button data-mark="action">${t('Action', '看动作')}</button>
         <button data-mark="next">${t('Next task', '下一项')} ${svg('M5 12h14m-6-6 6 6-6 6')}</button>
       </div>
-      <a href="#skill-graph">${t('Skill graph', '技能关系图')} ↓</a>
+      <a href="#skill-graph">${t('Skill sequence', '技能序列')} ↓</a>
     </div>
     <div class="m12-notes">${t('Continuous MuJoCo replay · RGB-D rule-based controller · Separate from benchmark scoring', 'MuJoCo 连续回放 · RGB-D 规则控制器 · 演示积分不计入基准评分')}</div>`;
 }
