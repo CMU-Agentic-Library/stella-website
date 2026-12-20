@@ -1,0 +1,284 @@
+{
+ "task_id": "N21_warm_the_milk",
+ "seed": 13,
+ "variant": "T1__a",
+ "profile": "gt",
+ "score": {
+  "tier": "best",
+  "level": "ideal",
+  "score": 1.0,
+  "D": 1,
+  "heating_source": {
+   "oatmeal": "kitchen_stove"
+  }
+ },
+ "final_state": {
+  "base": [
+   3.636,
+   8.663,
+   -60.0
+  ],
+  "held": [
+   null,
+   null
+  ],
+  "oatmeal": {
+   "pos": [
+    4.187,
+    8.407,
+    0.893
+   ],
+   "yaw_deg": -135.2,
+   "on": "dining_table_2/top"
+  },
+  "heating_source": {
+   "oatmeal": "kitchen_stove"
+  },
+  "temp_c": {
+   "oatmeal": 49.7
+  }
+ },
+ "goal": {
+  "all": [
+   {
+    "atom": "food_heated(oatmeal)",
+    "holds": true,
+    "detail": "kitchen_stove"
+   },
+   {
+    "atom": "released_on_any(oatmeal, ['dining_table_2/top'])",
+    "holds": true,
+    "detail": "dining_table_2/top"
+   },
+   {
+    "atom": "not heating(kitchen_microwave)",
+    "holds": true,
+    "detail": "on False"
+   },
+   {
+    "atom": "not heating(kitchen_stove)",
+    "holds": true,
+    "detail": "on False"
+   }
+  ],
+  "any": []
+ },
+ "steps": [
+  {
+   "time": 0.0,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 1.467,
+   "action": {
+    "contract": "pick",
+    "args": {
+     "object": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 5.467,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "kitchen_stove/top"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 6.933,
+   "action": {
+    "contract": "place",
+    "args": {
+     "object": "steamer",
+     "receptacle": "kitchen_stove/top"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 10.733,
+   "action": {
+    "contract": "look",
+    "args": {
+     "target": "kitchen_counter_2/top"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 12.2,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "oatmeal"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 13.667,
+   "action": {
+    "contract": "pick",
+    "args": {
+     "object": "oatmeal"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 18.0,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 19.933,
+   "action": {
+    "contract": "place",
+    "args": {
+     "object": "oatmeal",
+     "receptacle": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 23.667,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "steamer_lid"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 25.133,
+   "action": {
+    "contract": "pick",
+    "args": {
+     "object": "steamer_lid"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 29.533,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 31.0,
+   "action": {
+    "contract": "cover",
+    "args": {
+     "container": "steamer",
+     "lid": "steamer_lid"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 35.333,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "kitchen_stove"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 36.8,
+   "action": {
+    "contract": "heat",
+    "args": {
+     "appliance": "kitchen_stove",
+     "food": "oatmeal",
+     "temp_c": 40
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 46.933,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 48.4,
+   "action": {
+    "contract": "uncover",
+    "args": {
+     "container": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 57.4,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "oatmeal"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 58.867,
+   "action": {
+    "contract": "pick",
+    "args": {
+     "object": "oatmeal"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 67.133,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "dining_table_2/top"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 69.4,
+   "action": {
+    "contract": "place",
+    "args": {
+     "object": "oatmeal",
+     "receptacle": "dining_table_2/top"
+    }
+   },
+   "status": "ok"
+  }
+ ]
+}

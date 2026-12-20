@@ -56,7 +56,10 @@ export function mountReruns(root) {
             <h3>${title} <span>1.0</span></h3>
             <p>${description}</p>
             <a href="${base}gt/${file}.json" target="_blank" rel="noopener">${t('Recorded actions and score','实际动作与评分')} ↗</a>
-            ${file === 'steaming' ? `<br><a href="${base}gt/transfer.mp4" target="_blank" rel="noopener">${t('Training home clip · From counter to cooktop', '训练屋片段 · 从台面搬锅上炉')} ↗</a>` : ''}
+            ${file === 'steaming' ? `<p>${t('In the training home, MALO first moves the steamer from the counter to the cooktop.', '在训练屋，MALO 先把蒸锅从台面搬到电磁炉上。')}</p>
+              <a href="${base}gt/transfer.mp4" target="_blank" rel="noopener">${t('Move the steamer', '搬锅片段')} ↗</a> ·
+              <a href="${base}gt/countertop.mp4" target="_blank" rel="noopener">${t('Full run', '完整回放')} ↗</a> ·
+              <a href="${base}gt/countertop.json" target="_blank" rel="noopener">${t('21 actions', '21 步记录')} ↗</a>` : ''}
           </div>`).join('')}
       </div>
       <p class="steam-caption">${t('Scripted reference runs in two separate layouts. Both finish with the bowl on the table and the appliances off. Astra’s run is shown above.',

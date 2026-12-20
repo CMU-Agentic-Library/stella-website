@@ -71,3 +71,15 @@ test('The training home transfer clip accompanies the steamer reference', () => 
   assert.match(page, /gt\/transfer\.mp4/);
   assert.ok(statSync(file('assets/gt/transfer.mp4')).size > 0);
 });
+
+test('Training route transfers the pot, heats and delivers with full credit', () => {
+  const ref = json('assets/gt/countertop.json');
+  assert.equal(ref.steps.length, 21);
+  assert.equal(ref.steps[1].action.args.object, 'steamer');
+  assert.equal(ref.steps[3].action.args.receptacle, 'kitchen_stove/top');
+  assert.ok(ref.steps.every(step => step.status === 'ok'));
+  assert.equal(ref.final_state.heating_source.oatmeal, 'kitchen_stove');
+  assert.equal(ref.final_state.oatmeal.on, 'dining_table_2/top');
+  assert.equal(ref.score.score, 1);
+  assert.ok(statSync(file('assets/gt/countertop.mp4')).size > 0);
+});
