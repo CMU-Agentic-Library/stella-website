@@ -54,7 +54,7 @@ export function setupFilms() {
       video.pause();
       return;
     }
-    if (!video.hasAttribute('src')) video.src = home + video.dataset.preview + '.mp4?v=follow-cycles';
+    if (!video.hasAttribute('src')) video.src = home + video.dataset.preview + '.mp4?v=meals-v1';
     video.muted = true;
     video.play().catch(() => {
       /* A poster is always available when autoplay is denied. */
@@ -90,7 +90,7 @@ export function setupFilms() {
     (entries) => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting || !target.isConnected) continue;
-        target.poster = home + target.dataset.preview + '.webp?v=follow-cycles';
+        target.poster = home + target.dataset.preview + '.webp?v=meals-v1';
         posters.unobserve(target);
       }
     },
@@ -187,8 +187,8 @@ export function setupFilms() {
     strip.hidden = true;
     turnIndex = -1;
     transcript = [];
-    player.poster = home + key + '.webp?v=follow-cycles';
-    player.src = base + 'demos/' + key + '.mp4?v=follow-cycles';
+    player.poster = home + key + '.webp?v=meals-v1';
+    player.src = base + 'demos/' + key + '.mp4?v=meals-v1';
     player.setAttribute('aria-label', row.title);
     $('#episode-name').textContent = row.task + ' · ' + row.title;
     $('.facts').textContent = [

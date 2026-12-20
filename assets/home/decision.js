@@ -39,11 +39,11 @@ export function mountDecision(section) {
     <h2 id="case-title"></h2>
     <p class="case-prompt"></p>
     <div class="fork">
-    <a href="#demo-breakfast" data-start="44.3"><img width="288" height="180" loading="lazy" src="${home}thumbs/bowl.webp" alt=""><b>/pick</b><span>${t('Oatmeal', '燕麦粥')}</span></a>
+    <a href="#demo-breakfast" data-start="44.3"><img width="288" height="180" loading="lazy" src="${home}thumbs/bowl.webp?v=meals-v1" alt=""><b>/pick</b><span>${t('Oatmeal', '燕麦粥')}</span></a>
     <i>→</i>
     <a href="#demo-breakfast" data-start="57.133"><img width="288" height="180" loading="lazy" class="door-thumb" src="${frame(0)}" alt=""><b>/open</b><span>${t('Microwave', '微波炉')}</span></a>
     <i>→</i>
-    <a href="#demo-breakfast" data-start="83.067"><img width="288" height="180" loading="lazy" src="${home}thumbs/heat.webp" alt=""><b>/heat</b><span>${t('Stove', '灶台')}</span></a>
+    <a href="#demo-breakfast" data-start="83.067"><img width="288" height="180" loading="lazy" src="${home}thumbs/heat.webp?v=meals-v1" alt=""><b>/heat</b><span>${t('Stove', '灶台')}</span></a>
     </div>
     <div class="voice">${agentMark}<div><b>${agentName}</b><p aria-live="polite"></p>
     <a class="run-link" href="#demo-breakfast"></a></div></div>

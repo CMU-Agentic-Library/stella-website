@@ -85,7 +85,7 @@ export function mountLibrary(tiles, byName, onJump) {
       player.pause();
       return;
     }
-    const video = home + 'skills/' + active.dataset.verb + '.mp4?v=follow-cycles';
+    const video = home + 'skills/' + active.dataset.verb + '.mp4?v=meals-v1';
     if (source !== video) {
       player.src = source = video;
     }
@@ -125,7 +125,7 @@ export function mountLibrary(tiles, byName, onJump) {
       const skill = byName.get(verb);
       button.classList.add('previewing');
       if (displayed !== verb) {
-        still.src = home + 'skills/' + verb + '.webp?v=follow-cycles';
+        still.src = home + 'skills/' + verb + '.webp?v=meals-v1';
         preview.querySelector('strong').textContent = '/' + verb;
         preview.querySelector('span').textContent = t(skill.title, skill.zh);
         displayed = verb;

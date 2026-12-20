@@ -474,7 +474,7 @@
   z-index: 1;
   aspect-ratio: 1.61;
   opacity: 0.21;
-  background-image: url(./traces/small.webp);
+  background-image: url(./traces/small.webp?v=meals-v1);
   border-radius: min(0.28em, 17%);
   box-shadow: 0 0 0 2px var(--ground);
   transition: opacity 0.18s;

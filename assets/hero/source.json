@@ -1,13 +1,13 @@
 {
   "renderer": "Blender 4.2 Cycles",
   "image": "kitchen-robot.webp",
-  "sha256": "44b5f15e3700310df58d7cb0350cac554ff3cbd4dad79251ac4875d22af4d847",
+  "sha256": "ee33a8636efb5281f91b858971b2e57cced61ed01bc3425f6016d6d75429814b",
   "scene_task": "T07_heat_oatmeal",
   "variant": "microwave_holds_pot",
   "seed": 10,
   "source_tasks_sha1": "ddcad89d296e0fab5deb1df10ff3b0d3ffed8126",
   "view": "Editorial view of the T07 replay",
-  "motion_frame": 1750,
+  "motion_frame": 1970,
   "camera_eye": [
     8.69,
     0.86,

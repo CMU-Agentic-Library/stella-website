@@ -215,7 +215,7 @@
   overflow: hidden;
 }
 .examples i {
-  background-image: url(./traces/atlas.webp);
+  background-image: url(./traces/atlas.webp?v=meals-v1);
   display: block;
   width: 100%;
   aspect-ratio: 128/94;

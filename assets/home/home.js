@@ -1,9 +1,9 @@
-import { mountReruns } from './paired.js?v=follow-cycles';
-import { mountChapters } from './chapters.js';
-import { mountStage } from './stage.js?v=follow-cycles';
-import { mountDecision } from './decision.js?v=follow-cycles';
-import { zh, t, base, home, scene, catalog, episodes, previews, steps, situations, substitutions } from './content.js?v=follow-cycles';
-import { setupFilms } from './player.js?v=follow-cycles';
+import { mountReruns } from './paired.js?v=meals-v1';
+import { mountChapters } from './chapters.js?v=meals-v1';
+import { mountStage } from './stage.js?v=meals-v1';
+import { mountDecision } from './decision.js?v=meals-v1';
+import { zh, t, base, home, scene, catalog, episodes, previews, steps, situations, substitutions } from './content.js?v=meals-v1';
+import { setupFilms } from './player.js?v=meals-v1';
 
 const $ = (selector) => document.querySelector(selector);
 const icon = (path, size = 20) =>

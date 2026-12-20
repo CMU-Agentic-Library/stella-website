@@ -69,7 +69,7 @@ export function fork(button, key, events, select, grade) {
     const other = stories[choice.id];
     const origin = events[stories[key].steps[i].turn].verb;
     const icon = other
-      ? `<img width="112" height="70" alt="" src="${home}thumbs/${other.steps[other.focus].film}.webp">`
+      ? `<img width="112" height="70" alt="" src="${home}thumbs/${other.steps[other.focus].film}.webp?v=meals-v1">`
       : choice.to
         ? drawing(choice.to)
         : '<i>?</i>';

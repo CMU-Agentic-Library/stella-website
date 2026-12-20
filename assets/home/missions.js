@@ -101,7 +101,7 @@ export function chooserList(key) {
       story = stories[id],
       cover = story.steps[story.focus];
     return `<button data-run="${id}" aria-pressed="${key === id}">
-       <img width="288" height="180" src="${home}thumbs/${cover.film}.webp" alt="">
+       <img width="288" height="180" src="${home}thumbs/${cover.film}.webp?v=meals-v1" alt="">
        <span><small>${id === 'lid' ? t('Other layout · ', '另一种布局 · ') : ''}${r.task} · ${r.turns} ${t('turns', '回合')}</small><b>${r.title}</b></span>
       </button>`;
   };

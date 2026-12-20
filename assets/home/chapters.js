@@ -18,7 +18,7 @@ export async function mountChapters(root) {
       <div class="cinema-bar"><strong></strong><span></span></div>
       <div class="cinema-steps"></div></div>
       <div class="cinema-list" role="group" aria-label="${t('Chapters','章节')}">
-        ${chapters.map((r,i)=>`<button type="button" data-chapter="${i}"><span>${pad(i+1)}</span><img loading="lazy" decoding="async" width="80" height="45" src="${home}chapters/${r.task.slice(0,3)}.webp" alt=""><b>${title(r)}</b><small>${stamp(r.duration)}</small></button>`).join('')}
+        ${chapters.map((r,i)=>`<button type="button" data-chapter="${i}"><span>${pad(i+1)}</span><img loading="lazy" decoding="async" width="80" height="45" src="${home}chapters/${r.task.slice(0,3)}.webp?v=meals-v1" alt=""><b>${title(r)}</b><small>${stamp(r.duration)}</small></button>`).join('')}
       </div>
     </div>
     <p class="fine">${t('Scripted demonstrations with assisted carrying. The original MuJoCo mission and Astra evaluations are shown separately.','本片按脚本执行，使用辅助持物。原版 MuJoCo 连续任务与 Astra 测评另行展示。')}</p>`;
@@ -31,8 +31,8 @@ export async function mountChapters(root) {
     const row=chapters[i]; index=i;
     const stem = home+'chapters/'+row.task.slice(0,3);
     const rate=video.playbackRate;
-    video.poster=stem+'.webp';
-    video.src=stem+'.mp4';
+    video.poster=stem+'.webp?v=meals-v1';
+    video.src=stem+'.mp4?v=meals-v1';
     video.defaultPlaybackRate=rate;
     video.playbackRate=rate;
     root.querySelector('.cinema-bar strong').textContent = row.task.slice(0,3)+' · '+title(row)+(row.success ? '' : t(' · incomplete',' · 未完成'));

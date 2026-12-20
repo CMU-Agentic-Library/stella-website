@@ -2,10 +2,10 @@ import { openMission } from './opening.js';
 import { bookmark } from './bookmark.js';
 import { agentMark, agentName, home, t, episodes } from './content.js';
 import { stories } from './stories.js';
-import { missions, routeFor, taskStrip } from './missions.js';
+import { missions, routeFor, taskStrip } from './missions.js?v=meals-v1';
 import { missionTree, clipPath } from './forest.js';
-import { mountSkills } from './skill-map.js';
-import { fork } from './route.js';
+import { mountSkills } from './skill-map.js?v=meals-v1';
+import { fork } from './route.js?v=meals-v1';
 import { connectScenes } from './transition.js';
 import { createSheets, pad } from './rubric.js';
 
@@ -189,7 +189,7 @@ export async function mountStage(stage, library) {
     playing = true;
     started = performance.now();
     if (!finished) {
-      const path = clipPath(opening ?? current(), size) + '.mp4?v=follow-cycles';
+      const path = clipPath(opening ?? current(), size) + '.mp4?v=meals-v1';
       if (film.getAttribute('src') !== path) film.src = path;
       const start = seek != null;
       if (start) {
@@ -267,7 +267,7 @@ export async function mountStage(stage, library) {
     finished = true;
     changed = !!stories[key].change;
     film.classList.remove('ready');
-    query('.poster').src = home + 'traces/' + key + '-end.webp?v=follow-cycles';
+    query('.poster').src = home + 'traces/' + key + '-end.webp?v=meals-v1';
     query('.poster').alt = t('Illustration of the recorded outcome', '录像结果的 Blender 示意');
     const r = episodes[key];
     verdict.innerHTML = '<b>' + r.score + '</b> ' + t('Score', '得分') + ' ↗';
@@ -323,13 +323,13 @@ export async function mountStage(stage, library) {
     query('.next-run').setAttribute('aria-label', t('Next step', '下一步'));
     if (introduce) {
       opening = openMission(viewport, key, () => focus(0, true));
-      query('.poster').src = clipPath(opening) + '.webp?v=follow-cycles';
+      query('.poster').src = clipPath(opening) + '.webp?v=meals-v1';
       query('.poster').alt = opening.label;
       narrate(step.turn, routeFor(key).line, 'plan');
       resume();
       return;
     }
-    query('.poster').src = pivot ? home + 'traces/' + key + '-revise.webp' : clipPath(step) + '.webp?v=follow-cycles';
+    query('.poster').src = pivot ? home + 'traces/' + key + '-revise.webp?v=meals-v1' : clipPath(step) + '.webp?v=meals-v1';
     query('.poster').alt = step.label;
     if (pivot) branch();
     else narrate(step.turn, step.line, i > 0 ? 'act' : 'plan');
