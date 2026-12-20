@@ -37,6 +37,10 @@ def export(bench, split, page, renders):
     expected = {(task["task_id"][:3], layout) for task in tasks for layout in task["oracle"]}
     if en.keys() != expected or zh != en or examples.keys() != expected:
         raise ValueError(f"{split}: inconsistent catalogs or image manifest")
+    recordings = {}
+    for name in ("microwave", "matched", "steaming", "countertop"):
+        run = json.loads((ROOT / "assets" / "gt" / f"{name}.json").read_text())
+        recordings[(run["task_id"], run["variant"], run["seed"])] = name, run
     variants = {}
     count = 0
     for task in tasks:
@@ -46,6 +50,7 @@ def export(bench, split, page, renders):
             row = examples[key]
             seeds = task["v6_variants"][row["variant"]]["seeds"]
             routes = {}
+            clips = {}
             for seed, target in seeds.items():
                 if target != layout:
                     continue
@@ -53,6 +58,16 @@ def export(bench, split, page, renders):
                 if any(step.get("args", {}).get("button") == "kitchen_microwave/door_button"
                        for step in steps):
                     raise ValueError(f"Explicit powered-door call in {key}, seed {seed}")
+                video = recordings.get((task["task_id"], layout, int(seed)))
+                if video:
+                    name, run = video
+                    actions = [{"contract": s["skill"], "args": s["args"]} for s in steps]
+                    if ([s["action"] for s in run["steps"]] != actions
+                            or run["score"]["score"] != 1.0
+                            or not all(s["status"] == "ok" for s in run["steps"])
+                            or not (ROOT / "assets" / "gt" / f"{name}.mp4").is_file()):
+                        raise ValueError(f"Stale reference video for {key}, seed {seed}")
+                    clips[seed] = name
                 encoded = json.dumps(steps, ensure_ascii=False, separators=(",", ":"))
                 routes.setdefault(encoded, []).append(int(seed))
                 count += 1
@@ -61,6 +76,7 @@ def export(bench, split, page, renders):
                 raise ValueError(f"Refresh example sequence for {key}, seed {sample}")
             variants[f"{code}/{layout}"] = {
                 "sample": sample,
+                **({"recordings": clips} if clips else {}),
                 "seeds": sorted(seed for group in routes.values() for seed in group),
                 "alternatives": [{"seeds": sorted(group), "steps": json.loads(calls)}
                                  for calls, group in routes.items() if sample not in group],
@@ -77,10 +93,10 @@ def sync(page, data, check):
     old = page.read_text(encoding="utf-8")
     body = re.sub(r'<script id="gt-routes" type="application/json">.*?</script>', "", old)
     body, n = re.subn(r'<script src="([^"]*task-browser.js)(?:\?[^"]*)?"></script>',
-                      lambda m: tag + f'<script src="{m[1]}?v=steaming-1"></script>', body)
+                      lambda m: tag + f'<script src="{m[1]}?v=heat-2"></script>', body)
     if n != 1:
         raise ValueError(f"Missing browser script in {page}")
-    body = re.sub(r'task-browser.css\?v=[^"]+', 'task-browser.css?v=layout-2', body)
+    body = re.sub(r'task-browser.css\?v=[^"]+', 'task-browser.css?v=heat-2', body)
     if check and old != body:
         raise SystemExit(f"Regenerate the GT index for {page}")
     if body != old:

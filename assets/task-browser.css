@@ -126,7 +126,7 @@ html:has(.catalog-view) {scroll-behavior:auto}
   .catalog-view .word {font-size: 15px; gap: 4px}
 }
 
-/* Reference calls and the independent manual-door preview */
+/* Reference sequences and replay frames */
 .gt-bar, .gt-controls {display:flex; align-items:center; flex-wrap:wrap; gap:8px}
 .gt-bar {justify-content:space-between; margin-bottom:12px}
 .t01-sequence .gt-bar h4 {margin:0}
@@ -141,6 +141,8 @@ html:has(.catalog-view) {scroll-behavior:auto}
   border:1px solid var(--border);
   background:#fff;
 }
+.gt-watch {font:inherit; font-size:13px; color:var(--green); font-weight:650; text-underline-offset:3px}
+.gt-watch[hidden] {display:none}
 .gt-controls button:hover, .gt-controls select:hover {background:var(--pale)}
 .t01-sequence .gt-note, .gt-preview p {font-size:12px; color:var(--muted); line-height:1.55; margin:0 0 12px}
 .gt-preview {background:#eef5ef; border:0; border-radius:10px; margin:0 0 12px; padding:10px 13px}

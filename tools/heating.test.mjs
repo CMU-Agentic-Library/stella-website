@@ -98,3 +98,38 @@ test('The covered steamer starts in the same scene as the Astra episode', () => 
   assert.equal(ref.final_state.heating_source.oatmeal, 'kitchen_stove');
   for (const ext of ['mp4', 'webp']) assert.ok(statSync(file('assets/gt/matched.' + ext)).size > 0);
 });
+
+for (const [taskId, path, layouts, total] of [
+  ['T07', 'catalog.html', 15, 70],
+  ['N21', 'training/index.html', 20, 100],
+]) {
+  test(taskId + ' shows the same four scores and matching reference videos in both languages', () => {
+    for (const lang of ['', 'zh/']) {
+      const html = readFileSync(file(lang + path), 'utf8');
+      const index = JSON.parse(html.match(/id="gt-routes" type="application\/json">([^<]+)/)[1]);
+      const cards = html.split('id="task-' + taskId.toLowerCase() + '"')[1].split(/id="task-[tn]\d\d"/)[0];
+      const panels = cards.split('data-layout-panel="').slice(1);
+      assert.equal(panels.length, layouts);
+      const clips = [];
+      let count = 0;
+      for (const panel of panels) {
+        const layout = panel.split('"')[0];
+        const entry = index[taskId + '/' + layout];
+        count += entry.seeds.length;
+        assert.ok(panel.includes(lang ? task.instruction_zh : task.instruction));
+        assert.deepEqual([...panel.matchAll(/class="score-tier"><b>([\d.]+)<\/b>/g)].map(m => m[1]),
+          ['1.0', '0.6', '0.3', '0.0']);
+        assert.ok(panel.includes(lang ? '18 秒' : '18 uninterrupted seconds'));
+        for (const [seed, clip] of Object.entries(entry.recordings ?? {})) {
+          const ref = json('assets/gt/' + clip + '.json');
+          assert.equal(ref.variant, layout);
+          assert.equal(ref.seed, Number(seed));
+          assert.ok(entry.seeds.includes(ref.seed));
+          clips.push(clip);
+        }
+      }
+      assert.equal(count, total);
+      assert.deepEqual(clips.sort(), taskId === 'T07' ? ['matched','microwave','steaming'] : ['countertop']);
+    }
+  });
+}

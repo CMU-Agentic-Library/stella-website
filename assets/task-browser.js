@@ -14,8 +14,8 @@
     training ?
     '床上早餐|漱口杯|书桌垃圾桶|整理房间|收纳积木|调色盘|送橘子|电影零食|寄包裹|小熊床|接漏水|压住作业本|洗澡玩具|收纳铅笔|准备野餐|擀饺子皮|垫锅|手工盒|装书搬家|玩具茶会|加热早餐并送到餐桌|补充洗手液|洗碗海绵|归还发卡|给花找阳光|水果沙拉|收冬衣|拆快递|归还调料|上学准备' :
     zh ?
-    '早餐读物|搭积木|收好厨具|准备饮品|文具准备|展示积木|加热早餐|擦拭台面|番茄料理|物品归位|收纳安排|整理物品|摆餐具|收好图书|盖汤锅|准备零食|藏物品|晚餐餐具|垃圾回收|归还瓶子|寻找用品|整理采购|捡起物品|送餐|招待客人|儿童物品|冷藏食品|床边水杯|清理餐桌|准备餐具' :
-    'Breakfast reading|Toy tower|Kitchen tools|Drink station|Desk supplies|Block display|Heat breakfast|Wipe surfaces|Tomato dish|Put things away|Storage choices|Tidy up|Set the table|Store books|Cover the pot|Pack a snack|Hide objects|Dinner settings|Recycling|Return a bottle|Find supplies|Store groceries|Dropped items|Deliver food|Serve a guest|Kids’ things|Chill food|Bedside cup|Clear the table|Meal preparation').split('|');
+    '早餐读物|搭积木|收好厨具|准备饮品|文具准备|展示积木|加热早餐并送到餐桌|擦拭台面|番茄料理|物品归位|收纳安排|整理物品|摆餐具|收好图书|盖汤锅|准备零食|藏物品|晚餐餐具|垃圾回收|归还瓶子|寻找用品|整理采购|捡起物品|送餐|招待客人|儿童物品|冷藏食品|床边水杯|清理餐桌|准备餐具' :
+    'Breakfast reading|Toy tower|Kitchen tools|Drink station|Desk supplies|Block display|Heat and serve breakfast|Wipe surfaces|Tomato dish|Put things away|Storage choices|Tidy up|Set the table|Store books|Cover the pot|Pack a snack|Hide objects|Dinner settings|Recycling|Return a bottle|Find supplies|Store groceries|Dropped items|Deliver food|Serve a guest|Kids’ things|Chill food|Bedside cup|Clear the table|Meal preparation').split('|');
   const empty = document.createElement('p');
   empty.className = 'empty';
   list.append(empty);
@@ -118,26 +118,32 @@
     if (step.role === 'alternative') return text('Alternative', '替代方案');
   }
 
-  function doorPreview() {
+  function heatingPreview(steam) {
     const box = el('details', '', 'gt-preview');
-    box.append(el('summary', text('Operating the microwave', '微波炉的使用方式')));
-    box.append(el('p', text(
-      'Pull the handle to open the door. Push the door closed before pressing Start. Opening the door stops heating.',
-      '拉动把手打开炉门。加热前先推紧炉门，再按启动键。打开炉门会停止加热。')));
+    box.append(el('summary', steam
+      ? text('Steamer · Example frames', '蒸锅 · 回放示例')
+      : text('Microwave · Example frames', '微波炉 · 回放示例')));
     const pictures = el('div', '', 'gt-pictures');
-    for (const [name, caption] of [
-      ['new-side', text('Start button and handle', '启动键与把手')],
-      ['pull-hand', text('Handle grasp · trajectory replay', '抓拉把手 · 轨迹回放')],
-    ]) {
+    const frames = steam ? [
+      ['rack-bowl', text('Bowl on the rack', '碗放在蒸架上')],
+      ['covered', text('Lid in place', '锅盖已盖好')],
+    ] : [
+      ['new-side', text('Microwave door and handle', '微波炉门与把手')],
+      ['pull-hand', text('Retrieving the heated bowl', '加热后开门取碗')],
+    ];
+    for (const [name, caption] of frames) {
       const zoom = el('button', '', 't01-zoom');
+      zoom.type = 'button';
       const image = el('img');
       image.alt = caption;
       image.loading = 'lazy';
-      image.src = zoom.dataset.image = new URL('gt/' + name + '.webp', assetRoot).href;
+      image.src = zoom.dataset.image = new URL('gt/' + name + '.webp?v=heat-2', assetRoot).href;
       zoom.append(image);
       pictures.append(zoom);
     }
     box.append(pictures);
+    box.append(el('p', text('Frames from a test home reference run. The gallery above shows this layout.',
+      '示例截自测试屋参考回放。当前布局请看上方场景图。')));
     return box;
   }
 
@@ -163,7 +169,8 @@
     select.setAttribute('aria-label', text('Initial conditions', '初始条件'));
     entry.seeds.forEach((seed, i) => {
       const label = seed === entry.sample ? text('Shown scene', '图示场景') : text('Setup ', '初始条件 ') + (i + 1);
-      select.add(new Option(label, seed));
+      const movie = entry.recordings?.[seed] ? text(' · Video', ' · 回放') : '';
+      select.add(new Option(label + movie, seed));
     });
     select.hidden = entry.seeds.length === 1;
     select.value = initialVariant === variant.id && entry.seeds.includes(gtSeed) &&
@@ -173,15 +180,17 @@
     controls.append(select, download);
     bar.append(title, controls);
     const note = el('p', '', 'gt-note');
-    if (entry.alternatives.length) {
+    if (entry.alternatives.length || (entry.seeds.length > 1 && (task === 'T07' || task === 'N21'))) {
       note.textContent = text(
-        'The sequence depends on the starting conditions. Images stay on the original setup.',
-        '参考步骤随初始条件变化。图片始终展示原始场景。');
+        'The steps below match the selected setup. The gallery shows the original setup.',
+        '下方步骤对应所选的初始条件。上方图片展示图示场景。');
     }
     if (note.textContent) bar.after(note);
-    if (sample.some(s => manualDoor(s) && microwaveActions[s.skill])) {
-      flow.before(doorPreview());
-    }
+    const replay = el('a', text('Watch this run ↗', '查看本局回放 ↗'), 'gt-watch');
+    replay.target = '_blank';
+    replay.rel = 'noopener';
+    if (entry.recordings) controls.prepend(replay);
+    let preview;
 
     function current() {
       const seed = Number(select.value);
@@ -191,7 +200,18 @@
     }
 
     function renderSteps() {
-      const {steps} = current();
+      const {steps, seed} = current();
+      const file = entry.recordings?.[seed];
+      replay.hidden = !file;
+      if (file) replay.href = new URL('gt/' + file + '.mp4', assetRoot).href;
+      else replay.removeAttribute('href');
+      if (preview) preview.remove();
+      const steam = steps.some(s => s.skill === 'heat' && s.args.appliance === 'kitchen_stove');
+      if ((steam && (task === 'T07' || task === 'N21')) ||
+          steps.some(s => manualDoor(s) && microwaveActions[s.skill])) {
+        preview = heatingPreview(steam);
+        flow.before(preview);
+      }
       count.textContent = text(steps.length + (steps.length === 1 ? ' step' : ' steps'), steps.length + ' 步');
       flow.replaceChildren();
       list.replaceChildren();
@@ -219,7 +239,7 @@
       const actions = data.steps.flatMap((step, i) =>
         manualDoor(step) && microwaveActions[step.skill]
           ? [{step: i + 1, action: microwaveActions[step.skill]}] : []);
-      if (actions.length) data.manual_door_preview = {example: 'T07', actions};
+      if (actions.length) data.manual_door_preview = {example: task, actions};
       const link = el('a');
       link.download = task + '-' + layout + '-seed-' + data.seed + '.json';
       link.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2) + '\n'], {type: 'application/json'}));
