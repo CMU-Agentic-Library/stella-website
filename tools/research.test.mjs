@@ -84,3 +84,27 @@ test('Each catalog page has just its own browser, in both languages', () => {
     }
   }
 });
+
+test('Skill pages, downloads, graph and method figures describe the same library', () => {
+  const graph = JSON.parse(read('assets/home/traces/skills.json'));
+  const { contracts } = JSON.parse(read('assets/contracts/skill_contracts.json'));
+  assert.deepEqual(JSON.parse(read('assets/contracts/enabled_skill_contracts.json')).contracts, contracts);
+  assert.equal(contracts.length, 43);
+  assert.deepEqual(graph.skills.map(s => [s.contract, s.verb]).sort(),
+    contracts.map(c => [c.contract_id, c.verb]).sort());
+  const edges = contracts.flatMap(c => c.relations.map(r => [c.verb, r.kind, r.to]));
+  assert.deepEqual(graph.relations.map(r => [r.from, r.kind, r.to]).sort(), edges.sort());
+  const paths = contracts.flatMap(c => c.policy_plan.paths);
+  const policies = new Set(paths.flatMap(p => p.steps.map(s => s.policy)));
+  assert.equal(paths.length, 75);
+  assert.equal(policies.size, 57);
+  for (const dir of ['', 'zh/']) {
+    const page = read(dir + 'skills.html');
+    const ids = [...page.matchAll(/class="contract-card" id="(contract_\d+)"/g)].map(m => m[1]);
+    assert.deepEqual(ids.sort(), contracts.map(c => c.contract_id).sort());
+    const label = dir ? '57 个底层策略 · 75 条策略路径 · 43 项机器人技能'
+                      : '57 low-level policies · 75 policy paths · 43 robotic skills';
+    assert.ok(read(dir + 'method.html').includes(label));
+    assert.doesNotMatch(read(dir + 'catalog.html'), /the best the seed offers|旧版汇总|on one seed|in some seeds/i);
+  }
+});

@@ -17,7 +17,7 @@ const featured = (edges) =>
   edges.find((e) => e.from === e.to) ?? edges.find((e) => e.kind === 'fallback') ?? edges[0];
 const still = (verb, image = `skills/${verb}`) =>
   `<span class="action-still"><img alt="" width="288" height="180" loading="lazy" src="${home}${image}.webp"><b>/${prettyVerb(verb)}</b></span>`;
-function screen(shapes, revision, count) {
+function screen(shapes, count) {
   return `<div class="skill-focus">
    <div class="harness-intro">
      <div class="research-label">${t('Executable Skill Harness', '可执行技能框架')}</div>
@@ -41,7 +41,7 @@ function screen(shapes, revision, count) {
       <div class="pair-art"></div>
       <p class="edge-text"></p>
       <div class="examples"></div>
-      <a class="graph-source" href="${home}traces/skills.json" target="_blank" rel="noopener">${t('Graph data', '关系数据')} · ${revision.slice(0, 7)} ↗</a>
+      <a class="graph-source" href="${home}traces/skills.json" target="_blank" rel="noopener">${t('Graph data', '关系数据')} ↗</a>
     </div>
     <div class="connections">
      <svg class="wires" aria-hidden="true" preserveAspectRatio="none"></svg>
@@ -118,11 +118,11 @@ function connect(host) {
 export async function mountSkills(root, data, library) {
   const res = await fetch(home + 'traces/skills.json');
   if (!res.ok) throw new Error('Missing skill graph');
-  const { skills, relations, revision } = await res.json();
+  const { skills, relations } = await res.json();
   const byName = new Map(skills.map((skill) => [skill.verb, skill]));
   const outgoing = new Map(skills.map((s) => [s.verb, relations.filter((edge) => edge.from === s.verb)]));
   const examples = recordedExamples(data);
-  root.innerHTML = screen(skills, revision, relations.length);
+  root.innerHTML = screen(skills, relations.length);
   library.innerHTML = libraryMarkup(skills);
   const node = (sel) => root.querySelector(sel);
   const first = node('.depth.first'),

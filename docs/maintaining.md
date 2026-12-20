@@ -99,7 +99,8 @@ node tools/prepare-missions.mjs ../ZenoBench HEAD
   The scorecard generator finds each row by its `#demo-` link and checks the seed, score, skill calls and model calls.
 - Update [Chinese skill labels](../tools/skill-labels.zh.json) when a skill changes.
   The [skill graph](../assets/home/traces/skills.json) tracks the benchmark skill library.
-  The catalog retains its own contract version.
+  Refresh both contract downloads, both skill pages and the method figures together.
+  Run `node --test tools/research.test.mjs` to check skill IDs, graph relations and policy counts.
 - Use `--graph-only` with the first script to rebuild the graph alone.
   Use `--posters-only` to refresh film posters and smaller versions while skipping transcript frame extraction.
 

@@ -1,4 +1,4 @@
-import { base, t, episodes } from './content.js';
+import { base, t, episodes } from './content.js?v=paper-75';
 
 const labels = {
   breakfast: t('Heat the oatmeal', '加热燕麦粥'),
@@ -24,8 +24,8 @@ export function mountReruns(root) {
         <div class="rr-jumps"></div>
         <details class="rr-contact" hidden>
           <summary>${t('Check the wall clearance', '查看机械臂与墙面的间距')}</summary>
-          <p>${t('In the original replay, the arm crossed the decorative wall surface. These close-ups show the collision boundary used during the run. Robot poses and camera inputs are unchanged.',
-            '原回放中，机械臂穿过了墙面装饰层。这几处特写按实验当时的碰撞边界重建墙面，机器人姿态和相机输入保持原样。')}</p>
+          <p>${t('At these moments, the arm passes through the decorative wall finish. The close-ups show the simulated collision boundary with the recorded poses and camera inputs.',
+            '这些片段中，机械臂穿过了墙面装饰层。特写按仿真的碰撞边界展示墙面，保留了实验中的机器人姿态和相机输入。')}</p>
           <div></div>
           <a class="out" target="_blank" rel="noopener">${t('Compare the original replay','对照原始回放')} ↗</a>
         </details>
@@ -86,7 +86,7 @@ export function mountReruns(root) {
     current = root.dataset.run = key;
     find('.rr-case h3').textContent = labels[key];
     find('.rr-info span').textContent = episodes[key].task === 'T15'
-      ? t('The pot-covering replay predates the latest home and navigation updates.', '盖锅实验录制于最近一次住宅和导航更新之前。') : '';
+      ? t('The home layout and navigation behavior in this recording differ from the current simulator.', '这段录像中的住宅布局和导航方式与当前仿真环境有差异。') : '';
     video.setAttribute('aria-label', labels[key]);
     turn = steps = null;
     path = base + 'paired/' + key + '/';

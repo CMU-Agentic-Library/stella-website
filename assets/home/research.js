@@ -1,4 +1,4 @@
-import { base, t, zh } from './content.js?v=meals-v1';
+import { base, t, zh } from './content.js?v=paper-75';
 
 const contributions = [
   ['pipeline', t('Context-dependent functional adaptation', '情境中的功能适应'),
@@ -53,22 +53,22 @@ export const method = `
   <section class="page" id="method" aria-labelledby="method-title">
     <div class="research-label">${t('Method', '方法')}</div>
     <div class="heading"><h2 id="method-title">${t('How STELLA works', '评测流程')}</h2>
-      <a class="out" href="${base}pipeline/STELLA-wide${zh ? '-zh' : ''}.pdf">${t('Method PDF', '方法图 PDF')} ↗</a></div>
+      <a class="out" href="${base}pipeline/STELLA-wide${zh ? '-zh' : ''}.pdf?v=paper-75">${t('Method PDF', '方法图 PDF')} ↗</a></div>
     <p class="summary">${t('Given a household request, the agent chooses a skill and observes the result in Isaac Sim. It repeats this process until it stops or reaches the episode limit. The evaluator scores the final state.',
       '收到家务指令后，智能体选择一项技能，观察它在 Isaac Sim 中的执行结果，再决定下一步。智能体主动结束或达到执行上限后，评估器根据场景的最终状态打分。')}</p>
     <figure class="method-figure">
       <div class="method-reader">
         <div class="tabs" role="group" aria-label="${t('Figure panels', '方法图分栏')}">
-          ${panels.map(([key, title], i) => `<button type="button" data-panel="${key}" data-image="${diagram}-${key}.webp"
+          ${panels.map(([key, title], i) => `<button type="button" data-panel="${key}" data-image="${diagram}-${key}.webp?v=paper-75"
             aria-label="${title}">${[t('Scenes', '场景'), t('Skills', '技能'), t('Plan', '规划'), t('Score', '评分')][i]}</button>`).join('')}
         </div>
         <a class="method-panel" target="_blank" rel="noopener">
           <img loading="lazy" width="915" height="1101" alt="">
         </a>
-        <a class="out" href="${diagram}.webp" target="_blank" rel="noopener">${t('Open the full figure', '查看完整方法图')} ↗</a>
+        <a class="out" href="${diagram}.webp?v=paper-75" target="_blank" rel="noopener">${t('Open the full figure', '查看完整方法图')} ↗</a>
       </div>
-      <a class="method-wide" href="${diagram}.webp" target="_blank" rel="noopener">
-        <img loading="lazy" src="${diagram}.webp" width="4960" height="2340"
+      <a class="method-wide" href="${diagram}.webp?v=paper-75" target="_blank" rel="noopener">
+        <img loading="lazy" src="${diagram}.webp?v=paper-75" width="4960" height="2340"
           alt="${t('The STELLA pipeline from simulation and skill design through planning to evaluation. Open the full resolution figure.', '从场景构建、技能设计到自适应规划与评估的完整流程，点击查看原图。')}"></a>
       <figcaption>${t('The figure shows a reference plan. The videos show the actions chosen by the agent in separate runs, so the number of skill calls can differ.',
         '方法图展示参考方案。视频记录了智能体在独立实验中选择的动作，技能调用次数可能与参考方案不同。')}</figcaption>
@@ -85,5 +85,5 @@ export const results = `
     <div class="research-label">${t('Coming soon', '即将发布')}</div>
     <h2 id="results-title">${t('Benchmark results & more real-world evaluation', '基准测试结果与更多真机评测')}</h2>
     <a class="out" href="#gallery">${t('Watch Astra runs', '查看 Astra 实测')} ↑</a>
-    <a class="out" href="#scores">${t('Original scores', '原始得分')} ↗</a>
+    <a class="out" href="#scores">${t('Replay scores', '演示得分')} ↗</a>
   </section>`;

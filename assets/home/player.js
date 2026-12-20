@@ -1,4 +1,4 @@
-import { base, home, t, episodes } from './content.js';
+import { base, home, t, episodes } from './content.js?v=paper-75';
 
 const $ = (selector) => document.querySelector(selector);
 const stamp = (seconds) => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');

@@ -1,4 +1,4 @@
-import { t, episodes, home } from './content.js';
+import { t, episodes, home } from './content.js?v=paper-75';
 import { chooserList } from './missions.js?v=layout-2';
 
 // Compact bilingual labels for the exact seeded layouts. Numeric values,
@@ -193,7 +193,7 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
     const sum = runs.reduce((total, [, row]) => total + Number(row.score), 0).toFixed(1);
     show(
       'results',
-      t('Original scores', '原始实验得分'),
+      t('Replay scores', '演示得分'),
       `<div class="results-meta"><p class="results-source">Isaac Sim · GPT-6.3 Astra · ReAct</p>
        <span>${t('Selected runs', '样例合计')} <strong>${sum} / ${runs.length}</strong></span></div>
        <div class="results-summary">
@@ -202,8 +202,8 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
          <span><b>${zero}</b> ${t('No credit', '未得分')}</span>
        </div>
        <p class="results-note">${t(
-         'This sum covers only these ' + runs.length + ' examples. It excludes the MuJoCo demo.',
-         '仅合计这 ' + runs.length + ' 段精选录像的得分，不代表完整基准成绩。MuJoCo 演示积分另计。',
+         'This total covers the ' + runs.length + ' recordings listed here. The Astra gallery shows separate runs.',
+         '仅合计这 ' + runs.length + ' 段演示的得分。Astra 实测区展示的是另一组独立实验。',
        )}</p>
        <div class="results-labels"><span>${t('Recording', '任务实录')}</span><span>${t('Skill calls', '技能调用')}</span><span>${t('Score / 1.0', '得分 / 1.0')}</span></div>
        ${runs
@@ -231,11 +231,10 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
   results.onclick = () => showResults();
   results.hidden = false;
   function grade(key, fromResults = false) {
-    const { revision, runs } = scorecards;
+    const { runs } = scorecards;
     const row = episodes[key],
       record = runs[key];
     const isPot = key === 'plate' || key === 'lid';
-    const git = 'https://github.com/CMU-Agentic-Library/ZenoBench/blob/' + revision + '/';
     show(
       'score',
       t('How this run is scored', '这次任务如何计分'),
@@ -259,7 +258,7 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
        <summary>${t('View the exact goal checks', '查看评分器的原始判定条件')}</summary>
        <div></div>
      </details>
-     <div class="rule-foot"><a href="${git}benchmark/test/scoring.py#L50-L69" rel="noopener" target="_blank">${t('Scoring code', '评分代码')} ↗</a>
+     <div class="rule-foot"><a href="${home}traces/scorecards.json" rel="noopener" target="_blank">${t('Scoring data', '评分数据')} ↗</a>
      <a class="layout-ref" target="_blank" rel="noopener"></a>
      <a href="#demo-${key}" data-start="0" class="run-source">${t('Watch replay', '查看重演')} ↗</a></div>`,
       fromResults ? results : score,
@@ -279,7 +278,7 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
       for (const el of sheet.querySelectorAll('[data-layout]'))
         el.setAttribute('aria-pressed', el.dataset.layout === layout);
       const link = sheet.querySelector('.layout-ref');
-      link.textContent = here.layout + ' ↗';
+      link.textContent = t('Task layout', '任务布局') + ' ↗';
       link.href = 'catalog.html' + episodes[layout].anchor;
       sheet.querySelector('.rule-list').innerHTML = `
         ${isPot ? `<p class="plate-note">${layout === 'plate' ? t('With no lid, a plate earns 1.0.', '没有配套锅盖时，用盘子得 1.0。') : t('When a lid is available, using a plate earns 0.6.', '旁边有配套锅盖时，同样用盘子只得 0.6。')}</p>` : ''}

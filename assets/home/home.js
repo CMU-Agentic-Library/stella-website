@@ -1,9 +1,9 @@
-import { brief, horizon, method, results } from './research.js?v=layout-2';
-import { mountReruns } from './paired.js?v=layout-2';
-import { mountStage } from './stage.js?v=layout-2';
+import { brief, horizon, method, results } from './research.js?v=paper-75';
+import { mountReruns } from './paired.js?v=paper-75';
+import { mountStage } from './stage.js?v=paper-75';
 import { mountDecision } from './decision.js?v=layout-2';
-import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=pages-1';
-import { setupFilms } from './player.js?v=layout-2';
+import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=paper-75';
+import { setupFilms } from './player.js?v=paper-75';
 
 const $ = (selector) => document.querySelector(selector);
 const icon = (path, size = 20) =>
@@ -145,7 +145,7 @@ hero.insertAdjacentHTML(
         <a class="watch" href="#pipeline"><span class="play"></span>${t('Compare two runs', '对比两次实验')}</a>
         <a href="#scoring">${t('Try scoring', '交互评分')} ↓</a>
         ${explore}
-        ${go(base + 'pipeline/STELLA-wide' + (zh ? '-zh' : '') + '.pdf', t('Method PDF', '方法图 PDF'))}
+        ${go(base + 'pipeline/STELLA-wide' + (zh ? '-zh' : '') + '.pdf?v=paper-75', t('Method PDF', '方法图 PDF'))}
       </div>
       ${brief}
     </section>
@@ -156,7 +156,7 @@ hero.insertAdjacentHTML(
       <p class="summary">${t('A household request often specifies the outcome and leaves the means open. Here the goal is to keep the soup covered. When the lid is missing, the agent must find another object wide enough to span the pot.',
         '日常指令往往只说明想要的结果，具体做法留给机器人决定。这里，用户希望汤锅盖好。找不到锅盖时，智能体需要另找一件足够宽、能盖住锅口的物品。')}</p>
       <div class="pair">${film('lid', true)}${film('plate', true)}</div>
-      <div class="note"><span>Isaac Sim · GPT-6.3 Astra + ReAct · ${t('Original runs · Accelerated Cycles reenactments.', '原始实验 · 按原始指令序列重演，Cycles 加速回放。')}</span>
+      <div class="note"><span>Isaac Sim · GPT-6.3 Astra + ReAct · ${t('Accelerated replay in Blender Cycles', 'Blender Cycles 加速重演')}</span>
       <a href="#scoring" class="out">${t('Why both score 1.0', '为什么都是满分')} ↓</a></div>
       <p class="takeaway-line"><strong>${t('Goal preservation', '任务目标')}</strong>
         ${t(`Both runs ended with the pot covered. The plate run took ${episodes.plate.calls} skill calls, compared with ${episodes.lid.calls} for the lid.`, `两次都盖住了锅口。用盘子的那次调用了 ${episodes.plate.calls} 次技能，用锅盖的那次调用了 ${episodes.lid.calls} 次。`)}</p>
@@ -194,7 +194,7 @@ hero.insertAdjacentHTML(
       <div class="research-label">Isaac Sim　/　GPT-6.3 Astra + ReAct</div>
       <span id="demos" class="anchor"></span>
       <h2>${t('Astra in action', 'Astra 实测')}</h2>
-      <p class="summary">${t('Step through nine runs. Each turn pairs Astra’s response with the camera views it received.', '逐轮查看 9 局实验中 Astra 收到的相机画面和公开回复。')}</p>
+      <p class="summary">${t('Explore nine independent runs. Each turn pairs Astra’s response with its camera inputs. These runs are separate from the two videos above.', '逐轮查看 Astra 收到的相机画面和公开回复。这 9 局实验与上方的两段盖锅演示分别录制。')}</p>
       <div id="latest"></div>
     </section>
     <section id="worlds" class="page">
@@ -228,7 +228,7 @@ hero.insertAdjacentHTML(
     <div class="resources">${explore}${go(catalog('contracts'), t('Skill definitions', '技能定义'))}
     <a class="out" href="#question">${t('Heating breakfast', '加热早餐')} ↑</a>
     ${replay}
-    ${go(base + 'catalog-audit.json', t('Catalog data', '目录数据'))}
+    ${go(base + 'catalog-audit.json?v=paper-75', t('Catalog data', '目录数据'))}
     <a href="#project">${t('Project overview', '项目概览')} ↑</a></div>
   </div></footer>`,
 );

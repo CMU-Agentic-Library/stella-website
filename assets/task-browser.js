@@ -93,8 +93,6 @@
     slot.append(heading, menu);
   }
 
-  // The prototype keeps the original high-level skill names.
-  // Describe the prototype separately from the original scored recordings.
   const gtIndex = JSON.parse(document.getElementById('gt-routes')?.textContent || '{}');
   const assetRoot = new URL('.', document.currentScript.src);
   const gtSeed = Number(new URLSearchParams(location.search).get('gtSeed'));
@@ -102,7 +100,7 @@
   const initialLayout = new URLSearchParams(location.search).get('layout');
   const microwaveActions = {
     open: text('Pull the handle', '抓住把手拉开炉门'),
-    close: text('Close by the handle', '握住把手合上炉门'),
+    close: text('Push the door closed', '推紧炉门'),
     stop: text('Open the door to stop heating', '拉开炉门停止加热'),
     press: text('Press Start', '按下启动键'),
     heat: text('Press Start and wait for the target temperature', '按下启动键，等待达到目标温度'),
@@ -122,10 +120,10 @@
 
   function doorPreview() {
     const box = el('details', '', 'gt-preview');
-    box.append(el('summary', text('Manual door prototype · T07', '手拉门原型 · T07')));
+    box.append(el('summary', text('Operating the microwave', '微波炉的使用方式')));
     box.append(el('p', text(
-      'The robot pulls the handle to open the door. Opening it stops heating. The original benchmark uses a door button. The frames below show a separate T07 check and a replay of its recorded motion.',
-      '机器人抓住把手拉开炉门，开门即停止加热。原版基准使用按键开门。下图来自 T07 独立验证和该次验证的轨迹回放。')));
+      'Pull the handle to open the door. Push the door closed before pressing Start. Opening the door stops heating.',
+      '拉动把手打开炉门。加热前先推紧炉门，再按启动键。打开炉门会停止加热。')));
     const pictures = el('div', '', 'gt-pictures');
     for (const [name, caption] of [
       ['new-side', text('Start button and handle', '启动键与把手')],
@@ -154,11 +152,11 @@
     const sample = [...list.children].map(li => JSON.parse(li.dataset.step));
     const routeLabel = seq.querySelector('.t01-route-id');
     const route = routeLabel.querySelector('code').textContent;
-    if (zh) routeLabel.replaceChildren('参考路线 · ', el('code', route));
+    routeLabel.remove();
     const title = seq.querySelector('h4');
     const count = el('span');
     count.setAttribute('aria-live', 'polite');
-    title.replaceChildren(text('GT skill sequence', 'GT 技能调用序列'), count);
+    title.replaceChildren(text('Reference skill sequence', '参考技能序列'), count);
     const controls = el('div', '', 'gt-controls');
     const download = el('button', text('Download JSON', '下载 JSON'), 'gt-download');
     const select = el('select');
@@ -235,7 +233,7 @@
   function showCard(v) {
     const card = v.card.cloneNode(true);
     // Keep identifiers in the data and downloads. Use descriptive names in the browser.
-    for (const label of card.querySelectorAll('.t01-vid,.t01-layout-count,.t01-view-label span,.t01-layout-tabs span')) label.remove();
+    for (const label of card.querySelectorAll('.t01-vid,.t01-layout-count,.t01-view-label span,.t01-layout-tabs span,.t01-success-label small,.score-d')) label.remove();
     const strip = value => value.replace(/\s*·\s*(?:Seed|种子)\s*\d+/gi, '');
     for (const caption of card.querySelectorAll('figcaption, .t01-zoom, .t01-zoom img')) {
       for (const node of caption.childNodes) if (node.nodeType === Node.TEXT_NODE) node.textContent = strip(node.textContent);

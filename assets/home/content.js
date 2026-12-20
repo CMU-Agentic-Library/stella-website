@@ -34,8 +34,8 @@ export const episodes = {
       '微波炉里已经有一口锅。智能体把锅留在原处，端着碗转向灶台。',
     ),
     note: t(
-      'A pot occupies the microwave. MALO pulls the handle in this replay. The original experiment used a button.',
-      '微波炉里已有锅。重演中 MALO 拉开炉门，原实验使用按键开门。',
+      'A pot blocks the microwave. The recorded action used a door button. The Cycles reconstruction shows MALO pulling the handle.',
+      '微波炉里已有锅。实验中机器人按键开门，Cycles 重演展示的是拉动把手的动作。',
     ),
     cues: [
       [57.1, t('Open the microwave', '打开微波炉')],
