@@ -1,5 +1,5 @@
 import { brief, horizon, method, results } from './research.js?v=steaming-1';
-import { mountReruns } from './paired.js?v=steaming-3';
+import { mountReruns } from './paired.js?v=steaming-4';
 import { mountStage } from './stage.js?v=steaming-1';
 import { mountDecision } from './decision.js?v=steaming-1';
 import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=steaming-1';

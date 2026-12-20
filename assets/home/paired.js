@@ -44,9 +44,9 @@ export function mountReruns(root) {
       <summary>${t('Two ways to serve a hot breakfast', '两种加热送餐方式')} <span>${t('Reference runs', '参考解法')} · Isaac Sim / Cycles</span></summary>
       <div class="steam-demo">
         ${[
-          ['steaming', t('Steamer', '隔水蒸制'),
-            t('The microwave is occupied. MALO sets the bowl on the rack, covers the pot and heats it on the cooktop.',
-              '微波炉被占用。MALO 把碗放上蒸架，盖好锅盖后打开电磁炉。')],
+          ['matched', t('Steamer · Same scene as Astra', '蒸锅 · 与 Astra 同一场景'),
+            t('The microwave is occupied. MALO lifts the lid, sets the bowl on the rack and replaces the lid before heating.',
+              '微波炉被占用。MALO 揭盖，把碗放上蒸架，盖好后再加热。')],
           ['microwave', t('Microwave', '微波炉'),
             t('In this layout the microwave is empty. MALO closes the door, heats the food and takes the bowl to the table.',
               '这个布局中的微波炉是空的。MALO 关门加热，再把碗取出送到餐桌。')],
@@ -56,14 +56,18 @@ export function mountReruns(root) {
             <h3>${title} <span>1.0</span></h3>
             <p>${description}</p>
             <a href="${base}gt/${file}.json" target="_blank" rel="noopener">${t('Recorded actions and score','实际动作与评分')} ↗</a>
-            ${file === 'steaming' ? `<p>${t('In the training home, MALO first moves the steamer from the counter to the cooktop.', '在训练屋，MALO 先把蒸锅从台面搬到电磁炉上。')}</p>
-              <a href="${base}gt/transfer.mp4" target="_blank" rel="noopener">${t('Move the steamer', '搬锅片段')} ↗</a> ·
-              <a href="${base}gt/countertop.mp4" target="_blank" rel="noopener">${t('Full run', '完整回放')} ↗</a> ·
-              <a href="${base}gt/countertop.json" target="_blank" rel="noopener">${t('21 actions', '21 步记录')} ↗</a>` : ''}
+            ${file === 'matched' ? ` · <a href="${base}gt/steaming.mp4" target="_blank" rel="noopener">${t('Lid starts off', '开局未盖锅')} ↗</a>` : ''}
           </div>`).join('')}
+        <div style="grid-column:1/-1;border-top:1px solid #decfb9">
+          <h3>${t('Training home', '训练屋')} <span>1.0</span></h3>
+          <p>${t('The steamer starts on the counter. MALO carries it to the cooktop before heating the food.', '蒸锅起初在台面上。MALO 先搬锅上炉，再加热并送餐。')}</p>
+          <a href="${base}gt/transfer.mp4" target="_blank" rel="noopener">${t('Move the steamer', '搬锅片段')} ↗</a> ·
+              <a href="${base}gt/countertop.mp4" target="_blank" rel="noopener">${t('Full run', '完整回放')} ↗</a> ·
+              <a href="${base}gt/countertop.json" target="_blank" rel="noopener">${t('21 actions', '21 步记录')} ↗</a>
+        </div>
       </div>
-      <p class="steam-caption">${t('Scripted reference runs in two separate layouts. Both finish with the bowl on the table and the appliances off. Astra’s run is shown above.',
-        '两段视频分别回放不同布局下的参考动作。两次都完成了加热、送达和关机。上方是 Astra 的独立实验。')}</p>
+      <p class="steam-caption">${t('The scripted runs all finish with hot food delivered and both appliances off. The Astra run above was recorded independently.',
+        '以上参考轨迹均由脚本执行，完成了加热、送达和关机。上方是 Astra 的独立实验。')}</p>
     </details>`;
   const find = (s) => root.querySelector(s);
   const video = find('video');

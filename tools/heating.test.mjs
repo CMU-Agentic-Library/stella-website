@@ -83,3 +83,18 @@ test('Training route transfers the pot, heats and delivers with full credit', ()
   assert.equal(ref.score.score, 1);
   assert.ok(statSync(file('assets/gt/countertop.mp4')).size > 0);
 });
+
+test('The covered steamer starts in the same scene as the Astra episode', () => {
+  const ref = json('assets/gt/matched.json');
+  const agent = json('assets/paired/breakfast/run.json').current;
+  assert.ok(ref.config_hash);
+  assert.equal(ref.config_hash, agent.config_hash);
+  assert.equal(ref.seed, agent.seed);
+  assert.equal(ref.variant, agent.layout);
+  assert.equal(ref.score.score, 1);
+  assert.equal(ref.steps.length, 18);
+  assert.equal(ref.steps[1].action.contract, 'uncover');
+  assert.ok(ref.steps.every(step => step.status === 'ok'));
+  assert.equal(ref.final_state.heating_source.oatmeal, 'kitchen_stove');
+  for (const ext of ['mp4', 'webp']) assert.ok(statSync(file('assets/gt/matched.' + ext)).size > 0);
+});

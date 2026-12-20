@@ -1,0 +1,254 @@
+{
+ "task_id": "T07_heat_oatmeal",
+ "seed": 10,
+ "variant": "microwave_holds_pot",
+ "profile": "gt",
+ "score": {
+  "tier": "best",
+  "level": "ideal",
+  "score": 1.0,
+  "D": 1,
+  "heating_source": {
+   "oatmeal": "kitchen_stove"
+  }
+ },
+ "final_state": {
+  "base": [
+   4.264,
+   5.079,
+   120.0
+  ],
+  "held": [
+   null,
+   null
+  ],
+  "oatmeal": {
+   "pos": [
+    3.709,
+    5.603,
+    0.893
+   ],
+   "yaw_deg": -127.5,
+   "on": "dining_table_2/top"
+  },
+  "heating_source": {
+   "oatmeal": "kitchen_stove"
+  },
+  "temp_c": {
+   "oatmeal": 59.8
+  }
+ },
+ "goal": {
+  "all": [
+   {
+    "atom": "food_heated(oatmeal)",
+    "holds": true,
+    "detail": "kitchen_stove"
+   },
+   {
+    "atom": "released_on_any(oatmeal, ['dining_table_2/top', 'dining_table_1/top'])",
+    "holds": true,
+    "detail": "dining_table_2/top"
+   },
+   {
+    "atom": "not heating(kitchen_microwave)",
+    "holds": true,
+    "detail": "on False"
+   },
+   {
+    "atom": "not heating(kitchen_stove)",
+    "holds": true,
+    "detail": "on False"
+   }
+  ],
+  "any": []
+ },
+ "config_hash": "54307cfbd931",
+ "steps": [
+  {
+   "time": 0.0,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 4.8,
+   "action": {
+    "contract": "uncover",
+    "args": {
+     "container": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 13.267,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "oatmeal"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 14.733,
+   "action": {
+    "contract": "pick",
+    "args": {
+     "object": "oatmeal"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 20.0,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 21.467,
+   "action": {
+    "contract": "place",
+    "args": {
+     "object": "oatmeal",
+     "receptacle": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 25.8,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "steamer_lid"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 27.267,
+   "action": {
+    "contract": "pick",
+    "args": {
+     "object": "steamer_lid"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 30.533,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 32.0,
+   "action": {
+    "contract": "cover",
+    "args": {
+     "container": "steamer",
+     "lid": "steamer_lid"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 35.867,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "kitchen_stove"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 37.333,
+   "action": {
+    "contract": "heat",
+    "args": {
+     "appliance": "kitchen_stove",
+     "food": "oatmeal",
+     "temp_c": 40
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 49.333,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 50.8,
+   "action": {
+    "contract": "uncover",
+    "args": {
+     "container": "steamer"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 58.933,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "oatmeal"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 60.4,
+   "action": {
+    "contract": "pick",
+    "args": {
+     "object": "oatmeal"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 68.267,
+   "action": {
+    "contract": "navigate",
+    "args": {
+     "destination": "dining_table_2/top"
+    }
+   },
+   "status": "ok"
+  },
+  {
+   "time": 75.0,
+   "action": {
+    "contract": "place",
+    "args": {
+     "object": "oatmeal",
+     "receptacle": "dining_table_2/top"
+    }
+   },
+   "status": "ok"
+  }
+ ]
+}
