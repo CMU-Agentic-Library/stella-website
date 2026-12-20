@@ -13,3 +13,30 @@
 .cinema-steps{display:flex;gap:6px;position:relative;overflow:auto;scrollbar-width:thin;padding:0 0 8px}
 .cinema-steps button{font:13px var(--mono);border-radius:6px;padding:8px 10px;background:#ece9e0}
 @media(max-width:800px){.cinema-body{grid-template-columns:minmax(0,1fr);gap:8px}.cinema-list{min-height:0;height:200px}.cinema-list button{padding:8px 5px}.cinema-body video{border-radius:10px}}
+
+#m12-views{border-top:1px solid #dfdbd1;margin-top:30px;padding-top:26px}
+.view-header,.view-play,.view-routes,.view-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.view-header{justify-content:space-between}
+.view-header h3{margin:0;font-size:clamp(21px,2.3vw,30px);letter-spacing:-.025em}
+.view-routes{gap:4px;padding:4px;background:#efebe2;border-radius:30px}
+#m12-views button{padding:8px 15px;border-radius:20px;font:600 13px var(--mono);cursor:pointer}
+#m12-views button:hover{background:#f6e4c1;color:#654312}
+#m12-views .view-picks button[aria-pressed=true],#m12-views .view-routes button[aria-pressed=true],#m12-views .view-play button{background:#253e35;color:white}
+.view-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,42px);margin-block:22px}
+.view-body video{aspect-ratio:16/9;width:100%;display:block;border-radius:14px;background:#151815}
+.view-picks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:18px}
+#m12-views .view-picks button{padding:7px 0;background:#eeeae1;border-radius:7px}
+.view-title{font-size:16px}
+.view-layout,.view-play small{font-size:13px;color:var(--muted);line-height:1.6}
+.view-layout{font-family:var(--mono);overflow-wrap:anywhere;margin:5px 0 12px}
+.view-images{display:flex;gap:5px}
+.view-images a{flex:1;min-width:0}
+.view-images img{width:100%;height:auto;border-radius:5px}
+.view-images a:hover img{outline:2px solid #a37933}
+.view-links{font-size:13px;font-weight:600;margin-top:10px}
+.view-links a:hover{text-decoration:underline}
+@media(max-width:800px){
+  .view-body{grid-template-columns:minmax(0,1fr)}
+  #m12-views .view-routes button{padding:8px 10px}
+  .view-play{gap:8px}
+}

@@ -1,3 +1,4 @@
+import { mountViews } from './scene-views.js';
 import {home,t,zh} from './content.js';
 
 const pad = n => String(n).padStart(2,'0');
@@ -21,7 +22,8 @@ export async function mountChapters(root) {
         ${chapters.map((r,i)=>`<button type="button" data-chapter="${i}"><span>${pad(i+1)}</span><img loading="lazy" decoding="async" width="80" height="45" src="${home}chapters/${r.task.slice(0,3)}.webp?v=audit-5" alt=""><b>${title(r)}</b><small>${stamp(r.duration)}</small></button>`).join('')}
       </div>
     </div>
-    <p class="fine">${t('Scripted demonstrations with assisted carrying. The original MuJoCo mission and Astra evaluations are shown separately.','本片按脚本执行，使用辅助持物。原版 MuJoCo 连续任务与 Astra 测评另行展示。')}</p>`;
+    <p class="fine">${t('Scripted demonstrations with assisted carrying. The original MuJoCo mission and Astra evaluations are shown separately.','本片按脚本执行，使用辅助持物。原版 MuJoCo 连续任务与 Astra 测评另行展示。')}</p>
+    <div id="m12-views"></div>`;
   root.hidden=false;
   const video = root.querySelector('video');
   const steps = root.querySelector('.cinema-steps');
@@ -66,4 +68,21 @@ export async function mountChapters(root) {
   video.addEventListener('play',()=>document.querySelectorAll('.hero video').forEach(v=>v.pause()));
   document.addEventListener('play',e=>{if(e.target.closest?.('.hero,dialog'))video.pause();},true);
   activate(0,false);
+  const catalog = new Map(chapters.map((row,i)=>[row.task.slice(0,3), {row,button:buttons[i]}]));
+  await mountViews(root.querySelector('#m12-views'), catalog, (tasks, label)=>{
+    const list=root.querySelector('.cinema-list');
+    tasks.forEach((id,i)=>{
+      const {row,button}=catalog.get(id);
+      chapters[i]=row;
+      buttons[i]=button;
+      button.dataset.chapter=i;
+      button.querySelector('span').textContent=pad(i+1);
+      button.onclick=()=>activate(i,true);
+      list.append(button);
+    });
+    root.querySelector('.cinema-heading span').textContent=label+' · '+stamp(length);
+    list.scrollTop=0;
+    activate(0,true);
+    video.scrollIntoView({block:'center'});
+  });
 }

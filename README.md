@@ -69,6 +69,8 @@ The videos reconstruct MALO’s head, wrist and follow cameras in Blender Cycles
 
 [Watch twelve independent dinner tasks](https://cmu-agentic-library.github.io/stella-website/#cycles-dinner) or [compare the original continuous MuJoCo runs](https://cmu-agentic-library.github.io/stella-website/#tree-m12/deep).
 
+The scene viewer follows the Deep, Tall and Full task orders using 36 room views and 156 details from corresponding STELLA layouts. The four short films are slideshows. Cabinet cutaways reveal shelf contents. Changing the playback order reuses the same independent reference chapters. Only the original MuJoCo footage shows continuous execution.
+
 See the [recording notes](docs/maintaining.md#recordings-and-scores) for playback and scoring details.
 
 </details>

@@ -35,7 +35,16 @@ for (const [file, layouts, episodes] of [['catalog.html', 574, 2490], ['training
 test('T23 and T24 keep distinct routes even when step counts match', () => {
   const rows = index('catalog.html');
   const variants = Object.entries(rows).filter(([, row]) => row.alternatives.length);
-  assert.equal(variants.length, 18);
+  assert.equal(variants.length, 16);
+  // Both empty-basket routes now use the orange for every seed.
+  for (const suffix of ['', '_act']) {
+    const layout = 'fruit_out_of_view__basket_empty' + suffix;
+    assert.deepEqual(rows['T24/' + layout].alternatives, []);
+    const panel = readFileSync(new URL('../catalog.html', import.meta.url), 'utf8')
+        .split('data-layout-panel="' + layout + '"')[1].split('</ol>')[0];
+    assert.match(panel, /pick\(object=&quot;snack_orange&quot;\)/);
+    assert.doesNotMatch(panel, /pick\(object=&quot;snack_banana&quot;\)/);
+  }
   const byKind = rows['T23/by_kind__bin_full'];
   assert.equal(byKind.sample, 10);
   assert.equal(byKind.alternatives.find(g => g.seeds.includes(19)).steps.length, 17);

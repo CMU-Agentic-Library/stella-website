@@ -1,6 +1,6 @@
 import { brief, horizon, method, results } from './research.js?v=astra-4';
 import { mountReruns } from './paired.js?v=audit-5';
-import { mountChapters } from './chapters.js?v=audit-5';
+import { mountChapters } from './chapters.js?v=views-6';
 import { mountStage } from './stage.js?v=audit-5';
 import { mountDecision } from './decision.js?v=meals-v1';
 import { zh, t, base, home, scene, catalog, episodes, previews, steps, situations, substitutions } from './content.js?v=meals-v1';

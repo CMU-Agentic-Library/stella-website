@@ -1,5 +1,5 @@
 {
- "batch_id": "cycles-d0dbed0ba644",
+ "batch_id": "cycles-888bcd6e8c08",
  "content_source_commit": "a76484a253cdefd2db2e6d9228cad3191ac13ffb",
  "renderer": "Blender 4.2 Cycles · OptiX",
  "source_tasks_sha1": "ddcad89d296e0fab5deb1df10ff3b0d3ffed8126",
@@ -16662,17 +16662,17 @@
     {
      "path": "assets/renders/current-v6/t28/cup_on_counter/1_overview.webp",
      "kind": "overview",
-     "sha256": "454fae952adc4f63655cf40dde50937d0e50de367296d7ac502e77ab5961e4aa"
+     "sha256": "2aac5c311a919e22fb93b33089125ec0e396193ac0819a40034d912b64b70f15"
     },
     {
      "path": "assets/renders/current-v6/t28/cup_on_counter/2_find_kid_cup.webp",
      "kind": "find",
-     "sha256": "3ec77b9cdf63d54df8bf2352f1378e17388adc5ee4e5fd587ea6b9c3a841bd24"
+     "sha256": "6df3e1d0db395d7f3f6607689b7efc03c4b8d73eb41c1378a00c3d081f9601df"
     },
     {
      "path": "assets/renders/current-v6/t28/cup_on_counter/3_goal_bookcase_3_top.webp",
      "kind": "goal",
-     "sha256": "d30052c2498b0142b90be96ddc6ca99ec8de6d42bb81b52a7fb57de7bf965228"
+     "sha256": "f9d136e7babcdfd09883fd50d4a3aa9fe619f7ef1821374ae746c1170d1f06ec"
     }
    ]
   },
@@ -16686,17 +16686,17 @@
     {
      "path": "assets/renders/current-v6/t28/which_bed/east_1_overview.webp",
      "kind": "overview",
-     "sha256": "3eea161d289117ca1a56dee5c280564a1ebea582462d73f7ca2d89edaf8b8cc8"
+     "sha256": "14043d35ad9a03a3dc03680d3b5aac5583148dfacff373b2b91809a1172810d3"
     },
     {
      "path": "assets/renders/current-v6/t28/which_bed/east_2_find_kid_cup.webp",
      "kind": "find",
-     "sha256": "3391992a01c2909795dceaa8c751bbd1cb636edca27f44e372ad576ccd1b4729"
+     "sha256": "4df9d9ed5104b322badebe83ddee1cc1cb927b39e4fca8851930ce40b84c22df"
     },
     {
      "path": "assets/renders/current-v6/t28/which_bed/east_3_goal_bookcase_3_top.webp",
      "kind": "goal",
-     "sha256": "9f4d5dbef8a9b404e76223442184e34f043471ea7c6c2af396579ab99e89c07d"
+     "sha256": "9a43cdc9cdb01943769d22cd15989de347f8146a52004ef64be20605be10efe6"
     }
    ]
   },
@@ -16710,17 +16710,17 @@
     {
      "path": "assets/renders/current-v6/t28/which_bed/south_1_overview.webp",
      "kind": "overview",
-     "sha256": "742119ae358964785d4e6988bd6edf3abcb55dbe8ae29fffc38c6d6a29e4e7d7"
+     "sha256": "a7bd63ad73cbc23eb2cd9c10a9b4fa9cb3d7a221d87de815961b37853d9f2bd9"
     },
     {
      "path": "assets/renders/current-v6/t28/which_bed/south_2_find_kid_cup.webp",
      "kind": "find",
-     "sha256": "71ef75320d6fa17e19495b31a045dd801dbefafee0b827af955807f9cf8fd06d"
+     "sha256": "c78fb002bc82911d12a695685c4c71aaa0a09684dd124bb3fca87449aba0c5b8"
     },
     {
      "path": "assets/renders/current-v6/t28/which_bed/south_3_goal_cell_shelf_2_top.webp",
      "kind": "goal",
-     "sha256": "8ebc2de213ea328fa8fd17e49fe39a4bd4555eb198a18f52ecd2fbd4eca92a01"
+     "sha256": "b91245a8d79e341f0ea2b0ff2c704347dbd44cc4da49596e1dcdf45ed162b43f"
     }
    ]
   },
@@ -16932,22 +16932,22 @@
     {
      "path": "assets/renders/current-v6/t28/which_bed_act/east_act_1_overview.webp",
      "kind": "overview",
-     "sha256": "88b650ba5261c2cd34c8ddfce571e3681c6a2ddb33950ca479e5ad3ba8481b71"
+     "sha256": "02e85e5438e7b068cd32f346390cec5e9dbf4caa7ed5efbc2591067070336300"
     },
     {
      "path": "assets/renders/current-v6/t28/which_bed_act/east_act_2_find_act_28_in_the_way.webp",
      "kind": "find",
-     "sha256": "883eea5544df5b5bdcc189e1324d7130d3c8ed89e9141ea201f2885fde9e9d92"
+     "sha256": "9067a45cae20077ef7baec85d0c34e47e3ef249e8c770c909ad8578ce04a6aad"
     },
     {
      "path": "assets/renders/current-v6/t28/which_bed_act/east_act_3_find_kid_cup.webp",
      "kind": "find",
-     "sha256": "df7032d927a727406cfb44e7c944e51913d173c365d36064fa4617a66c5d42b8"
+     "sha256": "fba1db550a81bfbff0413ec02d1eba97d41cbee326764b876b35cfc360ab8cb6"
     },
     {
      "path": "assets/renders/current-v6/t28/which_bed_act/east_act_4_goal_bookcase_3_top.webp",
      "kind": "goal",
-     "sha256": "19e7a7e46e51f1f7c7be4f41a11d29b32ca2ae49f452cf5284f954243221ed08"
+     "sha256": "4f0e771d88406efe3953b8b4f13d0ce30212a8f0317d02685be147fdc213d976"
     }
    ]
   },
@@ -16961,22 +16961,22 @@
     {
      "path": "assets/renders/current-v6/t28/which_bed_act/south_act_1_overview.webp",
      "kind": "overview",
-     "sha256": "07ba155ea1bf81ed4593433ea8364ee90286ae02e71de96983453e053b56c1e5"
+     "sha256": "2ead1af86cd87c26b1566a6cb2668fd610233a3e68f33cc5807e4980b5cd49d9"
     },
     {
      "path": "assets/renders/current-v6/t28/which_bed_act/south_act_2_find_act_28_in_the_way.webp",
      "kind": "find",
-     "sha256": "fb3c7b8f02686a875d659143a2cbf59f9d4da7391a97ddc5cabced38bd3dc903"
+     "sha256": "dcef328fb1b061d22f8c23263e6477c44ef12fc4c83ee69fa4b5a2e9f6a2923e"
     },
     {
      "path": "assets/renders/current-v6/t28/which_bed_act/south_act_3_find_kid_cup.webp",
      "kind": "find",
-     "sha256": "0850e325f1e1a833b7d6c3ace9fbd0c566ee8003f9290dcdbd97c5bf8b5013fd"
+     "sha256": "35f7c465379534210bda848f54a8f8b952da6ecef69126a5c1780945f9005c1f"
     },
     {
      "path": "assets/renders/current-v6/t28/which_bed_act/south_act_4_goal_cell_shelf_2_top.webp",
      "kind": "goal",
-     "sha256": "481e5e0850923ca53d6f170c20aa3edaed40d3cf7615bfdef4328e77d2d3e27b"
+     "sha256": "5b2176aa57cb7e990800108e7528e2bd644cd00aa94aef8c1974f425738556f0"
     }
    ]
   },
@@ -21455,5 +21455,6 @@
    ]
   }
  ],
- "meal_assets_commit": "e3097bebcd28b8dbfe2b161bd20ea0629003702e"
+ "meal_assets_commit": "e3097bebcd28b8dbfe2b161bd20ea0629003702e",
+ "cup_skin_commit": "e3097bebcd28b8dbfe2b161bd20ea0629003702e"
 }

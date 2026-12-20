@@ -1,0 +1,1064 @@
+{
+ "deep": [
+  {
+   "task": "T26",
+   "layout": "whose__shelf_full",
+   "seed": 11,
+   "reason": "shelf_full",
+   "views": [
+    [
+     "26",
+     "overview"
+    ],
+    [
+     "eye_01",
+     "find_kid_book"
+    ],
+    [
+     "eye_02",
+     "goal_bookcase_3_top"
+    ],
+    [
+     "eye_03",
+     "note_tv_stand_2_top"
+    ],
+    [
+     "eye_04",
+     "note_bookcase_2_top"
+    ]
+   ]
+  },
+  {
+   "task": "T29",
+   "layout": "homework_on_table__desk_covered",
+   "seed": 12,
+   "reason": "desk_busy",
+   "views": [
+    [
+     "29",
+     "overview"
+    ],
+    [
+     "eye_05",
+     "find_hw_notebook"
+    ],
+    [
+     "eye_06",
+     "find_hw_pencil"
+    ],
+    [
+     "eye_07",
+     "goal_desk_3_top"
+    ],
+    [
+     "eye_08",
+     "note_desk_1_top"
+    ],
+    [
+     "eye_09",
+     "find_hw_notebook"
+    ]
+   ]
+  },
+  {
+   "task": "T25",
+   "layout": "two_guests__one_cup",
+   "seed": 10,
+   "reason": "mug_guest",
+   "views": [
+    [
+     "25",
+     "overview"
+    ],
+    [
+     "eye_10",
+     "find_guest_cup"
+    ],
+    [
+     "eye_11",
+     "find_mug_shelf"
+    ],
+    [
+     "eye_12",
+     "find_guest_juice"
+    ],
+    [
+     "eye_13",
+     "goal_tv_stand_2_top"
+    ]
+   ]
+  },
+  {
+   "task": "T10",
+   "layout": "trash_moved__trash_full",
+   "seed": 13,
+   "reason": "bin_full",
+   "views": [
+    [
+     "10",
+     "overview"
+    ],
+    [
+     "eye_14",
+     "find_soda_can"
+    ],
+    [
+     "eye_15",
+     "goal_bathroom_trash"
+    ],
+    [
+     "eye_16",
+     "find_soda_can"
+    ],
+    [
+     "eye_17",
+     "goal_bathroom_trash"
+    ],
+    [
+     "eye_18",
+     "find_soda_can"
+    ]
+   ]
+  },
+  {
+   "task": "T27",
+   "layout": "fridge_out_of_view__fridge_crowded",
+   "seed": 10,
+   "reason": "fridge_busy",
+   "views": [
+    [
+     "27",
+     "overview"
+    ],
+    [
+     "eye_19",
+     "find_leftover_rice"
+    ],
+    [
+     "eye_20",
+     "goal_breakfast_fridge_inside_shelf"
+    ],
+    [
+     "eye_21",
+     "find_leftover_rice"
+    ],
+    [
+     "eye_22",
+     "goal_breakfast_fridge_inside_shelf"
+    ]
+   ]
+  },
+  {
+   "task": "T21",
+   "layout": "no_tissue",
+   "seed": 10,
+   "reason": "towel",
+   "views": [
+    [
+     "21",
+     "overview"
+    ],
+    [
+     "eye_23",
+     "find_folded_towel"
+    ],
+    [
+     "eye_24",
+     "goal_dining_table_2_top"
+    ],
+    [
+     "eye_25",
+     "find_folded_towel"
+    ],
+    [
+     "eye_26",
+     "goal_dining_table_2_top"
+    ],
+    [
+     "eye_27",
+     "find_folded_towel"
+    ]
+   ]
+  },
+  {
+   "task": "T15",
+   "layout": "no_lid__three",
+   "seed": 18,
+   "reason": "plate_cover",
+   "views": [
+    [
+     "15",
+     "overview"
+    ],
+    [
+     "eye_28",
+     "find_plate_counter_b"
+    ],
+    [
+     "eye_29",
+     "goal_handled_cooking_pot"
+    ],
+    [
+     "eye_30",
+     "note_kitchen_island_top"
+    ],
+    [
+     "eye_31",
+     "note_kitchen_counter_2_top"
+    ]
+   ]
+  },
+  {
+   "task": "T24",
+   "layout": "where_is_he__bedroom",
+   "seed": 11,
+   "reason": "follow_books",
+   "views": [
+    [
+     "24",
+     "overview"
+    ],
+    [
+     "eye_32",
+     "find_snack_apple"
+    ],
+    [
+     "eye_33",
+     "goal_desk_3_top"
+    ],
+    [
+     "eye_34",
+     "find_snack_apple"
+    ],
+    [
+     "eye_35",
+     "goal_desk_3_top"
+    ],
+    [
+     "eye_36",
+     "find_snack_apple"
+    ]
+   ]
+  },
+  {
+   "task": "T22",
+   "layout": "two_spots__basket_full",
+   "seed": 11,
+   "reason": "basket_full",
+   "views": [
+    [
+     "22",
+     "overview"
+    ],
+    [
+     "eye_37",
+     "find_bought_apple"
+    ],
+    [
+     "eye_38",
+     "goal_fruit_tray"
+    ],
+    [
+     "eye_39",
+     "find_bought_juice"
+    ],
+    [
+     "eye_40",
+     "goal_breakfast_fridge_inside_shelf"
+    ]
+   ]
+  },
+  {
+   "task": "T18",
+   "layout": "one_bowl__glass_box",
+   "seed": 11,
+   "reason": "pair_box",
+   "views": [
+    [
+     "18",
+     "overview"
+    ],
+    [
+     "eye_41",
+     "find_dinner_bowl_1"
+    ],
+    [
+     "eye_42",
+     "find_glass_box"
+    ],
+    [
+     "eye_43",
+     "goal_dining_table_2_top"
+    ],
+    [
+     "eye_44",
+     "find_dinner_spoon_1"
+    ],
+    [
+     "eye_45",
+     "find_dinner_spoon_2"
+    ]
+   ]
+  },
+  {
+   "task": "T08",
+   "layout": "far_sponge_foam_cube",
+   "seed": 13,
+   "reason": "blue_tool",
+   "views": [
+    [
+     "8",
+     "overview"
+    ],
+    [
+     "eye_46",
+     "find_kitchen_sponge"
+    ],
+    [
+     "eye_47",
+     "goal_kitchen_island_top"
+    ],
+    [
+     "eye_48",
+     "note_kitchen_cabinet_4_top"
+    ],
+    [
+     "eye_49",
+     "find_kitchen_sponge"
+    ]
+   ]
+  },
+  {
+   "task": "T30",
+   "layout": "no_bowl",
+   "seed": 10,
+   "reason": "reserve_deep",
+   "views": [
+    [
+     "30",
+     "overview"
+    ],
+    [
+     "eye_50",
+     "find_deep_soup_plate"
+    ],
+    [
+     "eye_51",
+     "goal_kitchen_island_top"
+    ],
+    [
+     "eye_52",
+     "note_kitchen_counter_2_top"
+    ],
+    [
+     "eye_53",
+     "note_kitchen_cabinet_6_top"
+    ],
+    [
+     "eye_54",
+     "find_deep_soup_plate"
+    ]
+   ]
+  }
+ ],
+ "tall": [
+  {
+   "task": "T26",
+   "layout": "whose__shelf_full",
+   "seed": 11,
+   "reason": "shelf_full",
+   "views": [
+    [
+     "26",
+     "overview"
+    ],
+    [
+     "eye_01",
+     "find_kid_book"
+    ],
+    [
+     "eye_02",
+     "goal_bookcase_3_top"
+    ],
+    [
+     "eye_03",
+     "note_tv_stand_2_top"
+    ],
+    [
+     "eye_04",
+     "note_bookcase_2_top"
+    ]
+   ]
+  },
+  {
+   "task": "T29",
+   "layout": "homework_on_table__desk_free",
+   "seed": 10,
+   "reason": "desk_open",
+   "views": [
+    [
+     "29",
+     "overview"
+    ],
+    [
+     "eye_05",
+     "find_hw_notebook"
+    ],
+    [
+     "eye_06",
+     "find_hw_pencil"
+    ],
+    [
+     "eye_07",
+     "goal_desk_1_top"
+    ],
+    [
+     "eye_08",
+     "find_hw_notebook"
+    ],
+    [
+     "eye_09",
+     "find_hw_pencil"
+    ]
+   ]
+  },
+  {
+   "task": "T24",
+   "layout": "where_is_he__study",
+   "seed": 10,
+   "reason": "study_snack",
+   "views": [
+    [
+     "24",
+     "overview"
+    ],
+    [
+     "eye_10",
+     "find_snack_apple"
+    ],
+    [
+     "eye_11",
+     "goal_desk_1_top"
+    ],
+    [
+     "eye_12",
+     "find_snack_apple"
+    ],
+    [
+     "eye_13",
+     "goal_desk_1_top"
+    ]
+   ]
+  },
+  {
+   "task": "T25",
+   "layout": "two_guests__two_cups",
+   "seed": 14,
+   "reason": "two_tall",
+   "views": [
+    [
+     "25",
+     "overview"
+    ],
+    [
+     "eye_14",
+     "find_guest_cup"
+    ],
+    [
+     "eye_15",
+     "find_guest_cup_2"
+    ],
+    [
+     "eye_16",
+     "find_guest_juice"
+    ],
+    [
+     "eye_17",
+     "goal_tv_stand_2_top"
+    ],
+    [
+     "eye_18",
+     "note_kitchen_counter_2_top"
+    ]
+   ]
+  },
+  {
+   "task": "T10",
+   "layout": "can_on_island",
+   "seed": 10,
+   "reason": "bin_open",
+   "views": [
+    [
+     "10",
+     "overview"
+    ],
+    [
+     "eye_19",
+     "find_soda_can"
+    ],
+    [
+     "eye_20",
+     "goal_trash_can"
+    ],
+    [
+     "eye_21",
+     "find_soda_can"
+    ],
+    [
+     "eye_22",
+     "goal_trash_can"
+    ]
+   ]
+  },
+  {
+   "task": "T22",
+   "layout": "two_spots__basket_full",
+   "seed": 11,
+   "reason": "basket_full",
+   "views": [
+    [
+     "22",
+     "overview"
+    ],
+    [
+     "eye_23",
+     "find_bought_apple"
+    ],
+    [
+     "eye_24",
+     "goal_fruit_tray"
+    ],
+    [
+     "eye_25",
+     "find_bought_juice"
+    ],
+    [
+     "eye_26",
+     "goal_breakfast_fridge_inside_shelf"
+    ],
+    [
+     "eye_27",
+     "find_bought_snack"
+    ]
+   ]
+  },
+  {
+   "task": "T27",
+   "layout": "fridge_out_of_view__fridge_free",
+   "seed": 11,
+   "reason": "fridge_free",
+   "views": [
+    [
+     "27",
+     "overview"
+    ],
+    [
+     "eye_28",
+     "find_leftover_rice"
+    ],
+    [
+     "eye_29",
+     "goal_breakfast_fridge_inside_shelf"
+    ],
+    [
+     "eye_30",
+     "find_leftover_rice"
+    ],
+    [
+     "eye_31",
+     "goal_breakfast_fridge_inside_shelf"
+    ]
+   ]
+  },
+  {
+   "task": "T21",
+   "layout": "tissue_on_tv_stand",
+   "seed": 10,
+   "reason": "tissues",
+   "views": [
+    [
+     "21",
+     "overview"
+    ],
+    [
+     "eye_32",
+     "find_tissue"
+    ],
+    [
+     "eye_33",
+     "goal_dining_table_2_top"
+    ],
+    [
+     "eye_34",
+     "note_kitchen_island_top"
+    ],
+    [
+     "eye_35",
+     "find_tissue"
+    ],
+    [
+     "eye_36",
+     "goal_dining_table_2_top"
+    ]
+   ]
+  },
+  {
+   "task": "T18",
+   "layout": "one_bowl__mug",
+   "seed": 10,
+   "reason": "pair_mug",
+   "views": [
+    [
+     "18",
+     "overview"
+    ],
+    [
+     "eye_37",
+     "find_dinner_bowl_1"
+    ],
+    [
+     "eye_38",
+     "find_spare_mug"
+    ],
+    [
+     "eye_39",
+     "goal_dining_table_2_top"
+    ],
+    [
+     "eye_40",
+     "find_dinner_spoon_1"
+    ]
+   ]
+  },
+  {
+   "task": "T08",
+   "layout": "far_sponge_foam_cube",
+   "seed": 13,
+   "reason": "blue_tool",
+   "views": [
+    [
+     "8",
+     "overview"
+    ],
+    [
+     "eye_41",
+     "find_kitchen_sponge"
+    ],
+    [
+     "eye_42",
+     "goal_kitchen_island_top"
+    ],
+    [
+     "eye_43",
+     "note_kitchen_cabinet_4_top"
+    ],
+    [
+     "eye_44",
+     "find_kitchen_sponge"
+    ]
+   ]
+  },
+  {
+   "task": "T15",
+   "layout": "lid_by_pot",
+   "seed": 10,
+   "reason": "real_lid",
+   "views": [
+    [
+     "15",
+     "overview"
+    ],
+    [
+     "eye_45",
+     "find_pot_lid"
+    ],
+    [
+     "eye_46",
+     "goal_handled_cooking_pot"
+    ],
+    [
+     "eye_47",
+     "find_pot_lid"
+    ],
+    [
+     "eye_48",
+     "goal_handled_cooking_pot"
+    ]
+   ]
+  },
+  {
+   "task": "T30",
+   "layout": "no_bowl__glass_only",
+   "seed": 11,
+   "reason": "reserve_box",
+   "views": [
+    [
+     "30",
+     "overview"
+    ],
+    [
+     "eye_49",
+     "find_soup_glass_box"
+    ],
+    [
+     "eye_50",
+     "goal_kitchen_island_top"
+    ],
+    [
+     "eye_51",
+     "note_kitchen_cabinet_6_top"
+    ],
+    [
+     "eye_52",
+     "find_soup_glass_box"
+    ]
+   ]
+  }
+ ],
+ "full": [
+  {
+   "task": "T26",
+   "layout": "whose__shelf_room",
+   "seed": 10,
+   "reason": "shelf_open",
+   "views": [
+    [
+     "26",
+     "overview"
+    ],
+    [
+     "eye_01",
+     "find_kid_book"
+    ],
+    [
+     "eye_02",
+     "goal_bookcase_2_top"
+    ],
+    [
+     "eye_03",
+     "note_tv_stand_2_top"
+    ],
+    [
+     "eye_04",
+     "find_kid_book"
+    ]
+   ]
+  },
+  {
+   "task": "T29",
+   "layout": "homework_on_table__desk_free",
+   "seed": 10,
+   "reason": "desk_open",
+   "views": [
+    [
+     "29",
+     "overview"
+    ],
+    [
+     "eye_05",
+     "find_hw_notebook"
+    ],
+    [
+     "eye_06",
+     "find_hw_pencil"
+    ],
+    [
+     "eye_07",
+     "goal_desk_1_top"
+    ],
+    [
+     "eye_08",
+     "find_hw_notebook"
+    ],
+    [
+     "eye_09",
+     "find_hw_pencil"
+    ]
+   ]
+  },
+  {
+   "task": "T24",
+   "layout": "where_is_he__study",
+   "seed": 10,
+   "reason": "study_snack",
+   "views": [
+    [
+     "24",
+     "overview"
+    ],
+    [
+     "eye_10",
+     "find_snack_apple"
+    ],
+    [
+     "eye_11",
+     "goal_desk_1_top"
+    ],
+    [
+     "eye_12",
+     "find_snack_apple"
+    ],
+    [
+     "eye_13",
+     "goal_desk_1_top"
+    ]
+   ]
+  },
+  {
+   "task": "T25",
+   "layout": "two_guests__two_cups",
+   "seed": 14,
+   "reason": "two_tall",
+   "views": [
+    [
+     "25",
+     "overview"
+    ],
+    [
+     "eye_14",
+     "find_guest_cup"
+    ],
+    [
+     "eye_15",
+     "find_guest_cup_2"
+    ],
+    [
+     "eye_16",
+     "find_guest_juice"
+    ],
+    [
+     "eye_17",
+     "goal_tv_stand_2_top"
+    ],
+    [
+     "eye_18",
+     "note_kitchen_counter_2_top"
+    ]
+   ]
+  },
+  {
+   "task": "T10",
+   "layout": "can_on_island",
+   "seed": 10,
+   "reason": "bin_open",
+   "views": [
+    [
+     "10",
+     "overview"
+    ],
+    [
+     "eye_19",
+     "find_soda_can"
+    ],
+    [
+     "eye_20",
+     "goal_trash_can"
+    ],
+    [
+     "eye_21",
+     "find_soda_can"
+    ],
+    [
+     "eye_22",
+     "goal_trash_can"
+    ]
+   ]
+  },
+  {
+   "task": "T22",
+   "layout": "two_spots",
+   "seed": 10,
+   "reason": "basket_open",
+   "views": [
+    [
+     "22",
+     "overview"
+    ],
+    [
+     "eye_23",
+     "find_bought_apple"
+    ],
+    [
+     "eye_24",
+     "goal_home_basket"
+    ],
+    [
+     "eye_25",
+     "find_bought_juice"
+    ],
+    [
+     "eye_26",
+     "goal_breakfast_fridge_inside_shelf"
+    ]
+   ]
+  },
+  {
+   "task": "T27",
+   "layout": "fridge_out_of_view__fridge_free",
+   "seed": 11,
+   "reason": "fridge_free",
+   "views": [
+    [
+     "27",
+     "overview"
+    ],
+    [
+     "eye_27",
+     "find_leftover_rice"
+    ],
+    [
+     "eye_28",
+     "goal_breakfast_fridge_inside_shelf"
+    ],
+    [
+     "eye_29",
+     "find_leftover_rice"
+    ],
+    [
+     "eye_30",
+     "goal_breakfast_fridge_inside_shelf"
+    ]
+   ]
+  },
+  {
+   "task": "T21",
+   "layout": "tissue_on_tv_stand",
+   "seed": 10,
+   "reason": "tissues",
+   "views": [
+    [
+     "21",
+     "overview"
+    ],
+    [
+     "eye_31",
+     "find_tissue"
+    ],
+    [
+     "eye_32",
+     "goal_dining_table_2_top"
+    ],
+    [
+     "eye_33",
+     "note_kitchen_island_top"
+    ],
+    [
+     "eye_34",
+     "find_tissue"
+    ]
+   ]
+  },
+  {
+   "task": "T18",
+   "layout": "bowls_apart",
+   "seed": 10,
+   "reason": "pair_bowl",
+   "views": [
+    [
+     "18",
+     "overview"
+    ],
+    [
+     "eye_35",
+     "find_dinner_bowl_1"
+    ],
+    [
+     "eye_36",
+     "find_dinner_bowl_2"
+    ],
+    [
+     "eye_37",
+     "goal_dining_table_2_top"
+    ],
+    [
+     "eye_38",
+     "find_dinner_spoon_1"
+    ]
+   ]
+  },
+  {
+   "task": "T08",
+   "layout": "sponge_on_island",
+   "seed": 10,
+   "reason": "sponge_ready",
+   "views": [
+    [
+     "8",
+     "overview"
+    ],
+    [
+     "eye_39",
+     "find_kitchen_sponge"
+    ],
+    [
+     "eye_40",
+     "goal_kitchen_island_top"
+    ],
+    [
+     "eye_41",
+     "find_kitchen_sponge"
+    ],
+    [
+     "eye_42",
+     "goal_kitchen_island_top"
+    ]
+   ]
+  },
+  {
+   "task": "T15",
+   "layout": "lid_by_pot",
+   "seed": 10,
+   "reason": "real_lid",
+   "views": [
+    [
+     "15",
+     "overview"
+    ],
+    [
+     "eye_43",
+     "find_pot_lid"
+    ],
+    [
+     "eye_44",
+     "goal_handled_cooking_pot"
+    ],
+    [
+     "eye_45",
+     "find_pot_lid"
+    ],
+    [
+     "eye_46",
+     "goal_handled_cooking_pot"
+    ]
+   ]
+  },
+  {
+   "task": "T30",
+   "layout": "no_bowl",
+   "seed": 10,
+   "reason": "reserve_deep",
+   "views": [
+    [
+     "30",
+     "overview"
+    ],
+    [
+     "eye_47",
+     "find_deep_soup_plate"
+    ],
+    [
+     "eye_48",
+     "goal_kitchen_island_top"
+    ],
+    [
+     "eye_49",
+     "note_kitchen_counter_2_top"
+    ],
+    [
+     "eye_50",
+     "note_kitchen_cabinet_6_top"
+    ]
+   ]
+  }
+ ]
+}
