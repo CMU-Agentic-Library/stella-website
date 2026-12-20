@@ -1,42 +1,69 @@
-#cycles-dinner .cinema-heading,.cinema-bar{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
-.cinema-heading span,.cinema-list small,.cinema-list span,.cinema-bar span{font:13px var(--mono);color:var(--muted)}
-.cinema-body{margin-top:28px;display:grid;grid-template-columns:minmax(0,2.35fr) minmax(302px,1fr);gap:24px}
-.cinema-body video{width:100%;aspect-ratio:16/9;display:block;border-radius:15px;background:#151815}
-.cinema-list{position:relative;overflow:auto;height:0;min-height:100%;scrollbar-width:thin}
-.cinema-list button,.cinema-steps button{font:inherit;cursor:pointer;color:inherit;border:0;background:none;text-align:left}
-.cinema-list button{width:100%;display:grid;align-items:center;gap:9px;grid-template-columns:18px clamp(60px,5.5vw,80px) minmax(0,1fr) auto;padding:9px 8px;border-radius:10px}
-.cinema-list b{font-weight:500;line-height:1.28;font-size:15px;overflow-wrap:anywhere}
-.cinema-list img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
-.cinema-list button[aria-pressed=true],.cinema-steps button[aria-current=true]{background:#f6e4c1;color:#654312}
-.cinema-list button:hover,.cinema-steps button:hover{background:#ebe6dc}
-.cinema-bar{padding:14px 0 10px}
-.cinema-steps{display:flex;gap:6px;position:relative;overflow:auto;scrollbar-width:thin;padding:0 0 8px}
-.cinema-steps button{font:13px var(--mono);border-radius:6px;padding:8px 10px;background:#ece9e0}
-@media(max-width:800px){.cinema-body{grid-template-columns:minmax(0,1fr);gap:8px}.cinema-list{min-height:0;height:200px}.cinema-list button{padding:8px 5px}.cinema-body video{border-radius:10px}}
-
-#m12-views{border-top:1px solid #dfdbd1;margin-top:30px;padding-top:26px}
-.view-header,.view-play,.view-routes,.view-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-.view-header{justify-content:space-between}
-.view-header h3{margin:0;font-size:clamp(21px,2.3vw,30px);letter-spacing:-.025em}
-.view-routes{gap:4px;padding:4px;background:#efebe2;border-radius:30px}
-#m12-views button{padding:8px 15px;border-radius:20px;font:600 13px var(--mono);cursor:pointer}
-#m12-views button:hover{background:#f6e4c1;color:#654312}
-#m12-views .view-picks button[aria-pressed=true],#m12-views .view-routes button[aria-pressed=true],#m12-views .view-play button{background:#253e35;color:white}
-.view-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(18px,3vw,42px);margin-block:22px}
-.view-body video{aspect-ratio:16/9;width:100%;display:block;border-radius:14px;background:#151815}
-.view-picks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:18px}
-#m12-views .view-picks button{padding:7px 0;background:#eeeae1;border-radius:7px}
-.view-title{font-size:16px}
-.view-layout,.view-play small{font-size:13px;color:var(--muted);line-height:1.6}
-.view-layout{font-family:var(--mono);overflow-wrap:anywhere;margin:5px 0 12px}
-.view-images{display:flex;gap:5px}
-.view-images a{flex:1;min-width:0}
-.view-images img{width:100%;height:auto;border-radius:5px}
-.view-images a:hover img{outline:2px solid #a37933}
-.view-links{font-size:13px;font-weight:600;margin-top:10px}
-.view-links a:hover{text-decoration:underline}
-@media(max-width:800px){
-  .view-body{grid-template-columns:minmax(0,1fr)}
-  #m12-views .view-routes button{padding:8px 10px}
-  .view-play{gap:8px}
+.hero:has(.dinner:not([hidden])){scroll-margin-top:0;min-height:680px}
+.dinner .mt-missions{display:inline-flex;margin:auto;position:relative;align-items:center;padding:.2em .68em}
+.dinner .tree-root p{max-width:100ch;text-wrap:balance}
+.dinner .reader{z-index:3;position:relative}
+.dinner .controls button:disabled{opacity:.35;cursor:default}
+.dinner .mt-crown{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(0,2.35fr) minmax(0,1fr);align-items:center;justify-items:center;gap:2.1%;padding:5.4em 1% 2.35em;min-height:0}
+.dinner-wires{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#c6b281;stroke-width:1.25px}
+.dinner-wires path:nth-child(2){stroke:var(--lit);stroke-width:4px}
+.dinner .chapter-node{position:absolute;top:1em;left:50%;max-width:96%;transform:translateX(-50%);font-size:clamp(13px,1.1em,21px);font-weight:600;white-space:nowrap;line-height:1.15;background:linear-gradient(105deg,#ffe89a,#ffcf46);box-shadow:0 0 0 2px var(--ground),0 0 0 3px #efce6e;padding:.48em 1em;border-radius:.6em;z-index:3}
+.dinner .mt-film{position:relative;inset:auto;width:100%;min-width:0;max-width:100%;align-self:center}
+.dinner .mt-action{display:block;line-height:1.14;font-family:var(--mono);font-weight:600}
+.dinner .mt-motion{font:500 13px var(--mono);color:var(--dim)}
+.dinner .skill-log,.dinner .adjacent{position:relative;width:100%;max-width:22em}
+.dinner .adjacent{max-width:15em}
+.dinner .adjacent button{width:100%;display:grid;gap:.55em;justify-items:center}
+.dinner .adjacent small{background:var(--ground);font:500 12px var(--mono);color:var(--dim);padding:.25em .6em;line-height:1.3}
+.dinner .adjacent img{width:100%;height:auto;aspect-ratio:16/9;display:block;border-radius:.7em;box-shadow:0 0 0 2px var(--ground),0 0 0 3px #ded8c6}
+.dinner .adjacent button:hover img{box-shadow:0 0 0 3px var(--lit)}
+.dinner .adjacent b{font:550 clamp(13px,1.03em,18px)/1.24 var(--ui);text-wrap:balance}
+.skill-log{background:#fffdf8;border:1px solid #ddd8cb;border-radius:12px;font:500 clamp(12px,.96em,17px)/1.2 var(--mono);box-shadow:0 5px 22px #70572c0b;overflow:hidden}
+.skill-log header,.skill-log button{display:flex;align-items:center;width:100%;gap:.72em;padding:.7em .85em}
+.skill-log header{background:#f5f2e9;border-bottom:1px solid #ddd8cb;justify-content:space-between}
+.skill-log header span,.skill-log time{color:var(--dim);font-size:.9em}
+.skill-log div{position:relative;max-height:min(18em,23svh);overflow:auto;scrollbar-width:thin}
+.skill-log button{font:inherit;text-align:left;padding:.64em .85em}
+.skill-log button[aria-current=true]{background:#ffedaf;color:#694600;box-shadow:inset 3px 0 #ecac00}
+.skill-log button:hover{background:#f6eed7}
+.dinner .mt-meta small{font-size:clamp(12px,.93em,16px)}
+.dinner .mt-meta>a{font-weight:600}
+.dinner .mt-footer{margin-top:.8em}
+.dinner .mt-watch{display:flex;align-items:center}
+.dinner .mt-track output{left:50%;transform:translateX(-50%);width:max-content;max-width:90vw;white-space:normal}
+@media(min-width:861px) and (max-height:800px){
+  .dinner .tree-root p{font-size:15px;margin:.28em auto .6em}
+  .dinner .reader{min-height:74px}
+  .dinner .mt-missions{font-size:21px}
+}
+@media(max-width:1100px){
+  .dinner .mt-crown{grid-template-columns: .85fr 2.1fr 1.15fr}
+  .skill-log button{padding-inline:.5em;gap:.5em;font-size:11px}
+  .dinner .mt-meta{gap:14px}
+}
+@media(max-width:860px),(max-aspect-ratio:106/100){
+  .dinner .mt-crown{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:2.9em;padding:5.2em 0 .3em}
+  .dinner .adjacent,.dinner-wires path:not(:nth-child(2)){display:none}
+  .dinner .mt-film{width:96%}
+  .dinner .skill-log{width:96%;max-width:none;font-size:12px}
+  .skill-log header{display:none}
+  .skill-log div{display:flex;overflow:auto;max-height:none;scrollbar-width:none}
+  .skill-log button{display:grid;width:max-content;flex-shrink:0;gap:4px;padding:8px 11px}
+  .dinner .mt-meta small{flex:1}
+  .dinner .mt-meta>span{display:none}
+}
+@media(max-width:630px){
+  .hero:has(.dinner:not([hidden])){min-height:770px}
+  .dinner .tree-root h1{font-size:clamp(23px,6.4vw,30px);line-height:1.09;text-wrap:balance}
+  .dinner .tree-root p{font-size:14px;line-height:1.35;margin:.55em auto .75em}
+  .dinner .reader{padding:.78em 1em;gap:.5em}
+  .dinner .mt-crown{padding-top:5.3em;gap:2.5em}
+  .dinner .mt-meter{gap:.6em}
+  .dinner .mt-meta{display:flex;align-items:center;gap:10px}
+  .dinner .mt-meta small{text-align:left;line-height:1.35}
+  .dinner .mt-meta a{white-space:nowrap}
+  .dinner .mt-current{min-width:0}
+  .dinner .reason{font-size:14px}
+  .dinner .mt-watch b{display:block;font-size:12px}
+  .dinner .mt-watch svg{display:none}
+  .dinner .chapter-node{font-size:13px}
 }

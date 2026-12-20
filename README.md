@@ -33,12 +33,10 @@ The [Skill Graph](https://cmu-agentic-library.github.io/stella-website/#skill-gr
 
 [Episode replays](https://cmu-agentic-library.github.io/stella-website/#gallery) show individual outcomes. [Full benchmark results and more real-world evaluation](https://cmu-agentic-library.github.io/stella-website/#results) are coming soon.
 
-## Continuous demonstration
+## Dinner replay
 
-**[Follow a 12-task dinner mission](https://cmu-agentic-library.github.io/stella-website/#tree-m12/deep/T29)** · [Compare three runs](https://cmu-agentic-library.github.io/stella-website/#mission-m12/deep/T29)
-
-An occupied desk changes where MALO takes the homework and when it delivers a snack.
-The MuJoCo demo follows a rule-based RGB-D controller. Its demo points are separate from STELLA task scores.
+[Watch the 30-minute replay](https://cmu-agentic-library.github.io/stella-website/#overview) or [jump to the missing lid](https://cmu-agentic-library.github.io/stella-website/#tree-m12/dinner/1026).
+The player links twelve Isaac Sim reference runs rendered in Blender Cycles. Each task starts from a fresh scene and uses assisted carrying. The timeline and skill log follow the chapter recordings. These examples do not contribute to Astra scores.
 
 ## Local preview
 
@@ -67,7 +65,7 @@ Scores describe individual runs.
 Skill counts exclude naming, skill lookup and the finish signal.
 The videos reconstruct MALO’s head, wrist and follow cameras in Blender Cycles. The agent responses and scores come from the archived runs. The new views show the current house and can differ from the images the agent saw.
 
-[Watch twelve independent dinner tasks](https://cmu-agentic-library.github.io/stella-website/#cycles-dinner) or [compare the original continuous MuJoCo runs](https://cmu-agentic-library.github.io/stella-website/#tree-m12/deep).
+The [archived continuous MuJoCo runs](https://cmu-agentic-library.github.io/stella-website/#mission-m12/deep) use a rule-based RGB-D controller and a separate points system.
 
 The scene viewer follows the Deep, Tall and Full task orders using 36 room views and 156 details from corresponding STELLA layouts. The four short films are slideshows. Cabinet cutaways reveal shelf contents. Changing the playback order reuses the same independent reference chapters. Only the original MuJoCo footage shows continuous execution.
 
@@ -95,6 +93,6 @@ On [T27](https://cmu-agentic-library.github.io/stella-website/#run-fridge), the 
 
 ### T15 reruns
 
-Open [the comparison](https://cmu-agentic-library.github.io/stella-website/#reruns) for two independent GPT-6.3 Astra + ReAct runs on seed 18. The original recordings and scores remain available. The new videos are accelerated Cycles reconstructions from measured poses. Per-turn thumbnails show the Isaac Sim head and wrist inputs alongside the agent's public responses. Skill counts include failed calls and retries and exclude naming. Each condition was run once per version, with changes to the scene, navigation and GPU load.
+Select [lid available](https://cmu-agentic-library.github.io/stella-website/#run-lid) or [lid missing](https://cmu-agentic-library.github.io/stella-website/#run-plate) for two independent GPT-6.3 Astra + ReAct runs on seed 18. The original recordings and scores remain available. The new videos are accelerated Cycles reconstructions from measured poses. Per-turn thumbnails show the Isaac Sim head and wrist inputs alongside the agent's public responses. Skill counts include failed calls and retries and exclude naming. Each condition was run once per version, with changes to the scene, navigation and GPU load.
 
 [Replay notes](docs/maintaining.md#wall-clearance-in-follow-videos) document the close-ups at wall boundaries and link to the original footage.

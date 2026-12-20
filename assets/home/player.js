@@ -30,24 +30,8 @@ export function setupFilms() {
   const prefersStill = matchMedia('(prefers-reduced-motion: reduce)');
   let paused = prefersStill.matches;
   const visible = new Set();
-  const gallery = document.querySelector('.gallery');
-  let preferred;
   function playPreviews() {
-    // Let one gallery entry play. Preserve both films in the T15 comparison.
-    const lead = visible.has(preferred) ? preferred : [...visible].find((v) => gallery.contains(v));
-    for (const video of visible) {
-      if (gallery.contains(video) && video !== lead) video.pause();
-      else update(video);
-    }
-  }
-  for (const type of ['pointerover', 'focusin']) {
-    gallery.addEventListener(type, (event) => {
-      const video = event.target.closest('.film')?.querySelector('video');
-      if (video && video !== preferred) {
-        preferred = video;
-        playPreviews();
-      }
-    });
+    for (const video of visible) update(video);
   }
   function update(video) {
     if (!visible.has(video) || paused || document.hidden || dialog.open) {
@@ -100,15 +84,6 @@ export function setupFilms() {
     node.querySelectorAll('video[data-preview]').forEach((video) => {
       if (!video.poster) posters.observe(video);
       observer.observe(video);
-    });
-  }
-  function release(node) {
-    preferred = null;
-    node.querySelectorAll('video[data-preview]').forEach((video) => {
-      observer.unobserve(video);
-      posters.unobserve(video);
-      visible.delete(video);
-      video.pause();
     });
   }
   $('#motion').onclick = () => {
@@ -284,5 +259,5 @@ export function setupFilms() {
   });
   addEventListener('hashchange', route);
   route();
-  return { release, refresh };
+
 }

@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import {readFileSync, statSync} from 'node:fs';
+import test from 'node:test';
+
+const root = new URL('../', import.meta.url);
+const read = path => readFileSync(new URL(path, root), 'utf8');
+const chapters = JSON.parse(read('assets/home/chapters/index.json'));
+
+test('the opening timeline contains 12 distinct, timed reference runs', () => {
+  assert.equal(chapters.length, 12);
+  assert.equal(new Set(chapters.map(row => row.task)).size, 12);
+  assert.equal(chapters.reduce((sum, row) => sum + row.duration, 0), 1800);
+  const player = read('assets/home/chapters.js');
+  for (const {task, title, zh, steps, duration} of chapters) {
+    const id = task.slice(0, 3);
+    assert.ok(title && zh && player.includes(id + ': t('), id);
+    for (const ext of ['webp', 'mp4']) {
+      assert.ok(statSync(new URL('assets/home/chapters/' + id + '.' + ext, root)).size > 0);
+    }
+    assert.equal(steps[0].start, 0);
+    let last = -1;
+    for (const step of steps) {
+      assert.ok(step.skill && step.start > last && step.start < duration, id);
+      last = step.start;
+    }
+  }
+});
+
+test('the replay precedes the paper and the only Astra gallery precedes the homes', () => {
+  const page = read('assets/home/home.js');
+  const sections = [...page.matchAll(/id="(showcase-slot|project|gallery|worlds)"/g)].map(m => m[1]);
+  assert.deepEqual(sections, ['showcase-slot', 'project', 'gallery', 'worlds']);
+  assert.doesNotMatch(page, /id="(archive|reruns|cycles-dinner|mission-guide|m12-views)"/);
+  for (const lang of ['', 'zh/']) {
+    const heading = read(lang + 'index.html').match(/class="first-request">([^<]+)/)[1];
+    assert.ok(read('assets/home/chapters.js').includes(heading));
+  }
+});

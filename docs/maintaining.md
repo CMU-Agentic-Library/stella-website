@@ -43,10 +43,10 @@ Check both languages when editing the comparison or scoring examples.
 
 | Material | What the viewer sees | Source |
 | --- | --- | --- |
-| [Fresh T15 runs](https://cmu-agentic-library.github.io/stella-website/#reruns) | Two new runs with GPT-6.3 Astra + ReAct, with sampled Isaac Sim poses, accelerated tracking shots and camera input thumbnails | [Per-turn data and video](../assets/paired/) |
-| [Scored episodes](https://cmu-agentic-library.github.io/stella-website/#gallery) | Cycles reenactments of nine Isaac Sim runs across eight tasks, with public model responses and tool calls | [Videos and transcripts](../assets/demos/) · [Scorecards](../assets/home/traces/scorecards.json) |
-| [Dinner chapters](https://cmu-agentic-library.github.io/stella-website/#cycles-dinner) | Twelve independent reference runs with assisted carrying, each starting from a fresh scene | [Chapter metadata and clips](../assets/home/chapters/) |
-| [Dinner mission](https://cmu-agentic-library.github.io/stella-website/#tree-m12/deep) | Three continuous MuJoCo runs of 12 tasks each, with a rule-based RGB-D controller | [25 fps videos and timelines](../assets/home/m12/tree-media/) · [Comparison index](../assets/home/m12/data/index.json) |
+| [Astra replays](https://cmu-agentic-library.github.io/stella-website/#gallery) | Nine runs with GPT-6.3 Astra + ReAct, with sampled Isaac Sim poses, accelerated tracking shots and camera input thumbnails | [Per-turn data and video](../assets/paired/) |
+| [Original episodes](https://cmu-agentic-library.github.io/stella-website/#scores) | Cycles reenactments of nine Isaac Sim runs across eight tasks, with public model responses and tool calls | [Videos and transcripts](../assets/demos/) · [Scorecards](../assets/home/traces/scorecards.json) |
+| [Dinner chapters](https://cmu-agentic-library.github.io/stella-website/#overview) | Twelve independent reference runs with assisted carrying, each starting from a fresh scene | [Chapter metadata and clips](../assets/home/chapters/) |
+| [Archived dinner mission](https://cmu-agentic-library.github.io/stella-website/#mission-m12/deep) | Three continuous MuJoCo runs of 12 tasks each, with a rule-based RGB-D controller | [25 fps videos and timelines](../assets/home/m12/tree-media/) · [Comparison index](../assets/home/m12/data/index.json) |
 | [Illustrated walkthroughs](https://cmu-agentic-library.github.io/stella-website/#mission-dinner) | Blender reconstructions linked to individual recorded turns | [Scenes](../assets/home/film/) · [Story mappings](../assets/home/stories.js) |
 
 For scored episodes, the highest matching final-state tier for the recorded layout determines the score.
@@ -61,7 +61,7 @@ The nine archive videos follow the archived turn timing. A new simulation execut
 
 For T27, selecting fresh parking poses changed the outcome of the first slide and grasp. For the reconstruction we prioritize the recorded base pose among available candidates and use the original search budget in candidates. The simulator still checks and executes each motion. The archive score describes the original experiment. The current planner can produce different results.
 
-The dinner chapters are separate scripted examples. The chapter index contains the task, layout, seed, playback rate, result and skill timestamps. Never pool these examples with the Astra scores or the continuous MuJoCo mission. The standalone skill animations are illustrations.
+The opening player combines separate scripted examples on a 30-minute timeline. Its language switch links to `#tree-m12/dinner/<elapsed seconds>`. The chapter index contains the task, layout, seed, playback rate, result and skill timestamps. Never pool these examples with the Astra scores or the continuous MuJoCo mission. The standalone skill animations are illustrations.
 The [breakfast interaction](https://cmu-agentic-library.github.io/stella-website/#question) uses a separate Blender reenactment of the manual door prototype.
 Its [25 transparent frames](../assets/home/hinge/) use the pot and lid from T07 `microwave_holds_pot`, seed 10.
 The hinge travels from 0 to 1.4 radians. The decision changes at frame 12.

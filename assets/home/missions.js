@@ -105,7 +105,7 @@ export function chooserList(key) {
        <span><small>${id === 'lid' ? t('Other layout · ', '另一种布局 · ') : ''}${r.task} · ${r.turns} ${t('turns', '回合')}</small><b>${r.title}</b></span>
       </button>`;
   };
-  const continuous = `<a class="m12-option" href="#tree-m12"><i class="mt-preview" aria-hidden="true"></i><span><small>M12 · MuJoCo · ${t("3 recorded runs", "3 段实录")}</small><b>${t("Dinner for everyone", "为全家准备晚餐")}</b><span>${t("Follow 12 tasks in one home. Watch the plan change as the robot works.", "一个场景连续完成 12 项任务。跟着实录看机器人如何调整计划。")}</span></span><strong>↗</strong></a>`;
+  const continuous = `<a class="m12-option" href="#mission-m12/deep"><i class="mt-preview" aria-hidden="true"></i><span><small>M12 · MuJoCo · ${t("3 recorded runs", "3 段实录")}</small><b>${t("Dinner for everyone", "为全家准备晚餐")}</b><span>${t("Follow 12 tasks in one home. Watch the plan change as the robot works.", "一个场景连续完成 12 项任务。跟着实录看机器人如何调整计划。")}</span></span><strong>↗</strong></a>`;
   return `${continuous}
     <details class="motion-sample">
       <summary>${t('Book pickup at 1× speed', '原速看取书、搬运与收臂')} <span>T26 · 01:16</span></summary>

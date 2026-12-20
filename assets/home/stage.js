@@ -6,7 +6,6 @@ import { missions, routeFor, taskStrip } from './missions.js?v=meals-v1';
 import { missionTree, clipPath } from './forest.js';
 import { mountSkills } from './skill-map.js?v=research-3';
 import { fork } from './route.js?v=meals-v1';
-import { connectScenes } from './transition.js';
 import { createSheets, pad } from './rubric.js?v=astra-4';
 
 const cycle = missions.flatMap((m) => m.parts);
@@ -94,7 +93,7 @@ export async function mountStage(stage, library) {
   graph.id = 'skill-graph';
   graph.setAttribute('aria-label', t('Skill graph', '技能关系图'));
   graph.innerHTML = '<div class="skills-view"></div>';
-  stage.after(graph);
+  library.before(graph);
   const panel = graph.querySelector('.skills-view');
   const film = query('video'),
     original = query('.original'),
@@ -114,7 +113,6 @@ export async function mountStage(stage, library) {
     playing = false,
     showFork,
     skills,
-    transition,
     grade;
   let data, scorecards, seek, opening;
   function exitOpening() {
@@ -250,7 +248,6 @@ export async function mountStage(stage, library) {
     }
     showFork(index);
     tree.show(index, changed, finished, turn);
-    transition?.refresh();
     query('.score-button').classList.toggle('answered', finished);
     for (const el of query('.score-button div').children) {
       el.classList.toggle('earned', finished && el.firstElementChild.textContent === episodes[key].score);
@@ -430,7 +427,6 @@ export async function mountStage(stage, library) {
   query('.restart').onclick = () => focus(0, true);
   function changeSkill(verb, branch) {
     skills?.(verb, undefined, branch);
-    transition?.refresh();
   }
   function jumpTo(section, instant = false) {
     section.scrollIntoView({ behavior: paused() || instant ? 'instant' : 'auto', block: 'start' });
@@ -448,13 +444,6 @@ export async function mountStage(stage, library) {
     const run = hash.slice(8);
     if (hash.startsWith('#replan-') && Object.hasOwn(stories, run) && stories[run].change) return run;
   }
-  const entryLink = document.querySelector('.m12-entry');
-  entryLink.addEventListener('click', () => {
-    if (continuous === 'tree' && landing)
-      entryLink.hash = landing.permalink().replace('#tree-m12', '#mission-m12');
-    else if (continuous === 'detail' && replay)
-      entryLink.hash = replay.permalink().replace('#mission-m12', '#tree-m12');
-  });
   function switchStage(active) {
     continuous = active;
     viewport.hidden = !!active;
@@ -462,12 +451,6 @@ export async function mountStage(stage, library) {
     stage.classList.toggle('is-tree', active === 'tree');
     if (replay) replay.element.hidden = active !== 'detail';
     if (landing) landing.element.hidden = active !== 'tree';
-    entryLink.hash = active === 'tree' ? '#mission-m12' : '#tree-m12';
-    const label = active === 'tree' ? t('Compare runs', '对照实录') : t('Mission tree', '连续任务树');
-    entryLink.querySelector('span + span').textContent = label;
-    entryLink.querySelector('b').textContent = active === 'tree' ? t('Runs', '对照') : t('Tree', '任务树');
-    entryLink.setAttribute('aria-label', label);
-    transition?.refresh();
     sync();
   }
   async function openContinuous(hash, kind, initial) {
@@ -478,7 +461,7 @@ export async function mountStage(stage, library) {
     const choose = () => query('.missions').click();
     try {
       const isTree = kind === 'tree';
-      if (isTree) landingLoad ??= import('./m12/tree.js').then(({ createTree }) => createTree(choose, show));
+      if (isTree) landingLoad ??= import('./chapters.js?v=dinner-7').then(({ createDinner }) => createDinner());
       else replayLoad ??= import('./m12/view.js').then(({ createPlayer }) => createPlayer(choose, show));
       const player = await (isTree ? landingLoad : replayLoad);
       if (continuous !== kind || token !== request) return;
@@ -488,7 +471,6 @@ export async function mountStage(stage, library) {
       player.element.hidden = false;
       await player.open(hash);
       if (continuous !== kind || token !== request) return;
-      transition?.refresh();
       sync();
     } catch (err) {
       if (continuous !== kind || token !== request) return;
@@ -517,7 +499,7 @@ export async function mountStage(stage, library) {
       return;
     }
     const kind =
-      hash === '#overview' || /^#tree-m12(?:\/|$)/.test(hash)
+      hash === '#overview' || hash === '#mission-m12' || /^#tree-m12(?:\/|$)/.test(hash)
         ? 'tree'
         : /^#mission-m12(?:\/|$)/.test(hash)
           ? 'detail'
@@ -565,7 +547,7 @@ export async function mountStage(stage, library) {
     else if (startMission) select(startMission.parts[0], -1);
     else select(entry);
   } else {
-    // Avoid mounting the independent Isaac recordings behind the continuous run.
+    // Keep legacy walkthroughs unloaded when showing the chapter player.
     bindSheets(key);
     if (
       location.hash === '#overview' ||
@@ -589,11 +571,10 @@ export async function mountStage(stage, library) {
     else if (box.top <= boundary && box.bottom > boundary)
       language.hash = graph.querySelector('h2 a')?.hash || '#skill-graph';
   });
-  const sectionsReady = mountSkills(panel, data, library)
+  mountSkills(panel, data, library)
     .then((show) => {
       skills = show;
       show(stories[key].graph);
-      transition = connectScenes(stage, graph);
       openLink(true);
       if (episodic && (pivotLink(location.hash) || /^#(?:episode-|mission-(?!m12))/.test(location.hash)))
         jumpTo(stage, true);
@@ -618,7 +599,6 @@ export async function mountStage(stage, library) {
     },
     { threshold: [0, 0.32, 0.65] },
   );
-  // Defer the M12 video until it is visible or requested by a direct link.
-  if (continuous === 'tree' && !landingLoad) sectionsReady.then(() => stageObserver.observe(stage));
-  else stageObserver.observe(stage);
+  // Start the opening film independently of the skill library download.
+  stageObserver.observe(stage);
 }

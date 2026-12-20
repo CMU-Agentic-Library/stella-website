@@ -1,10 +1,9 @@
-import { brief, horizon, method, results } from './research.js?v=astra-4';
-import { mountReruns } from './paired.js?v=audit-5';
-import { mountChapters } from './chapters.js?v=views-6';
-import { mountStage } from './stage.js?v=audit-5';
+import { brief, horizon, method, results } from './research.js?v=dinner-7';
+import { mountReruns } from './paired.js?v=dinner-7';
+import { mountStage } from './stage.js?v=dinner-7';
 import { mountDecision } from './decision.js?v=meals-v1';
-import { zh, t, base, home, scene, catalog, episodes, previews, steps, situations, substitutions } from './content.js?v=meals-v1';
-import { setupFilms } from './player.js?v=audit-5';
+import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=meals-v1';
+import { setupFilms } from './player.js?v=dinner-7';
 
 const $ = (selector) => document.querySelector(selector);
 const icon = (path, size = 20) =>
@@ -16,13 +15,13 @@ const sections = [
   ['pipeline', t('T15', 'T15 对比')],
   ['scoring', t('Scoring', '评分')],
   ['planning', t('Paired tasks', '配对评估')],
+  ['gallery', t('Replays', '回放')],
   ['worlds', t('Homes', '住宅')],
   ['skill-graph', t('Skills', '技能')],
   ['method', t('Method', '方法')],
-  ['gallery', t('Replays', '回放')],
   ['results', t('Results', '结果')],
 ];
-const replay = `<a href="#overview" class="out">${t('M12 mission', 'M12 连续任务')} ↑</a>`;
+const replay = `<a href="#overview" class="out">${t('Dinner replay', '晚餐演示')} ↑</a>`;
 const navLinks = sections.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('');
 const go = (href, label) => `<a class="out" href="${href}">${label} ${arrow}</a>`;
 const group = (name, labels) =>
@@ -86,6 +85,8 @@ const planning = `
 
 const explore = go(catalog(), t('Task explorer', '任务库'));
 const route = () => {
+  const aliases = { '#archive':'#gallery', '#reruns':'#run-lid', '#cycles-dinner':'#overview', '#mission-guide':'#overview', '#m12-views':'#overview' };
+  if (aliases[location.hash]) history.replaceState(history.state, '', aliases[location.hash]);
   // Preserve published catalog links, including the variant, layout and language.
   if (
     /^#(tasks$|task-|t\d\d-|contracts$|contract_|skills-|taxonomy-|adaptation|metrics|figure-|scoring-guide|route-length|twin-guide|variants-and-seeds|dataset-switch)/i.test(
@@ -106,7 +107,7 @@ hero.insertAdjacentHTML(
     ${brand}<nav id="links" aria-label="${t('Navigation', '导航')}">${navLinks}</nav>
     <div class="tools"><button type="button" class="results-entry" hidden aria-haspopup="dialog" aria-expanded="false">
       ${icon('<path d="M4 18V10M10 18V3M16 18V7" stroke-width="3.3"/>', 17)}${t('Scores', '实验得分')}</button>
-      <a class="m12-entry" href="#mission-m12"><span class="play"></span><span>${t('Compare runs', '对照实录')}</span><b>M12</b></a><a class="language" lang="${zh ? 'en' : 'zh-CN'}">${t('中文', 'EN')}</a><a class="jump" href="#project">${t('Project', '项目介绍')} ↑</a><button id="motion"></button>
+      <a class="m12-entry" href="#gallery"><span class="play"></span><span>${t('Astra runs', 'Astra 实测')}</span><b>Astra</b></a><a class="language" lang="${zh ? 'en' : 'zh-CN'}">${t('中文', 'EN')}</a><a class="jump" href="#project">${t('Project', '项目介绍')} ↓</a><button id="motion"></button>
       <button class="menu" aria-controls="links" aria-expanded="false" aria-label="${t('Menu', '菜单')}">${icon('<path d="M1 8h22M1 16h22"/>', 24)}</button>
     </div></div><div class="progress"></div></div>`,
 );
@@ -132,17 +133,11 @@ function film(key, comparison = false) {
     ${comparison ? '' : `<div class="byline">${row.task} &nbsp; / &nbsp; ${t('Score', '得分')} ${row.score} &nbsp; / &nbsp; ${row.calls} ${t('skill calls', '次技能调用')}</div>`}
     <h3>${title}</h3></a><p>${row.body}</p>${metrics}</article>`;
 }
-function future(row) {
-  return `<article><a class="film" href="${catalog(row.task.toLowerCase() + '-' + row.variant)}">
-    <div class="frame"><img alt="" loading="lazy" src="${row.shot}"><span class="corner">${arrow}</span></div>
-    <div class="byline">${row.task} &nbsp; / &nbsp; ${t('Scene preview', '场景预览')}</div>
-    <h3>${row.title}</h3></a><p>${row.body}</p></article>`;
-}
-
 hero.insertAdjacentHTML(
   'afterend',
   `
   <main>
+    <div id="showcase-slot"></div>
     <section class="page project" id="project">
       <h1><img width="76" height="84" src="${base}stella.svg" alt="">STELLA</h1>
       <p class="paper-title">${t('A Benchmark and Skill Harness for <mark>Adaptive Long‑Horizon Task Planning</mark> and Execution in VLM Agents', '面向视觉语言智能体的长程任务<span><mark>自适应规划与执行</mark>评测基准及技能框架</span>')}</p>
@@ -165,7 +160,6 @@ hero.insertAdjacentHTML(
       <a href="#scoring" class="out">${t('Why both score 1.0', '为什么都是满分')} ↓</a></div>
       <p class="takeaway-line"><strong>${t('Goal preservation', '任务目标')}</strong>
         ${t(`Both runs ended with the pot covered. The plate run took ${episodes.plate.calls} skill calls, compared with ${episodes.lid.calls} for the lid.`, `两次都盖住了锅口。用盘子的那次调用了 ${episodes.plate.calls} 次技能，用锅盖的那次调用了 ${episodes.lid.calls} 次。`)}</p>
-      <details id="reruns" class="walkthrough"></details>
       <details id="skills" class="walkthrough">
         <summary>${t('Five steps from the plate run', '盘子盖锅的五个关键动作')}</summary>
         <div class="timeline">
@@ -196,6 +190,13 @@ hero.insertAdjacentHTML(
     </section>
     ${planning}
     <section id="question" class="page decision" aria-labelledby="case-title"></section>
+    <section id="gallery" class="page">
+      <div class="research-label">Isaac Sim　/　GPT-6.3 Astra + ReAct</div>
+      <span id="demos" class="anchor"></span>
+      <h2>${t('Astra in action', 'Astra 实测')}</h2>
+      <p class="summary">${t('Step through nine runs. Each turn pairs Astra’s response with the camera views it received.', '逐轮查看 9 局实验中 Astra 收到的相机画面和公开回复。')}</p>
+      <div id="latest"></div>
+    </section>
     <section id="worlds" class="page">
       ${horizon}
       <h3 class="split-heading">${t('Training and test homes', '训练屋与测试屋')}</h3>
@@ -216,44 +217,16 @@ hero.insertAdjacentHTML(
         </div>
       </div>
     </section>
-    <section class="page" id="cycles-dinner" hidden></section>
-    <section id="mission-guide" class="mission-intro page">
-      <div><div class="research-label">${t('Original MuJoCo demo', 'MuJoCo 原始录像')}　/　M12</div>
-      <h2>${t('Preparing dinner in 12 tasks', '准备晚餐的 12 项任务')}</h2>
-      <p class="summary">${t('A rule-based controller uses RGB-D observations to prepare dinner in MuJoCo. We report its demo points separately from the Isaac Sim benchmark scores.', '这段 MuJoCo 演示中，控制器按预设规则，依据彩色图像和深度信息准备晚餐。演示积分与 Isaac Sim 基准得分分开计算。')}</p></div>
-      <a class="out" href="#mission-m12">${t('Compare three runs', '对比三次运行')} ${arrow}</a>
-    </section>
-    <div id="showcase-slot"></div>
     <section id="skill-library" class="page all-skills" aria-labelledby="skill-collection-title">
       ${go(catalog('contracts'), t('Browse skill definitions', '查阅技能定义'))}
     </section>
     ${method}
-    <section id="gallery" class="page">
-      <div class="research-label">${t('Isaac Sim　/　GPT-6.3 Astra + ReAct', 'Isaac Sim　/　GPT-6.3 Astra + ReAct')}</div>
-      <span id="demos" class="anchor"></span>
-      <div class="heading"><h2>${t('Astra in the updated home', 'Astra 在新版住宅中的实测')}</h2>
-        <a class="out" href="#archive">${t('Earlier runs & scene previews', '原始录像与场景预览')} ↓</a></div>
-      <p class="summary">${t('We ran each task again with the original seed and layout. Astra chose its actions from new Isaac Sim observations. The follow camera replays the recorded poses in Blender Cycles. Select a turn to see the camera views and the model’s public response.',
-        '每局沿用原来的种子与布局，Astra 根据 Isaac Sim 返回的新画面重新决定动作。跟拍视频用 Blender Cycles 重建本次记录的姿态。切换轮次可查看相机输入和模型的公开回复。')}</p>
-      <div id="latest"></div>
-      <div id="archive">
-      <div class="heading"><h3>${t('Earlier runs', '早期实验回放')}</h3><a href="#scores" class="out">${t('Original scores', '原始实验得分')} ↗</a></div>
-      <p class="summary">${t('These videos reenact the earlier action logs in the updated home. Responses, timing and scores come from those earlier runs. T27 prioritizes the original grasp positions. Close-ups near walls show the collision boundary used in the replay.', '下方视频在新版住宅中重演早期的动作记录。回复、耗时与得分来自原始实验。T27 重演优先使用原来的抓取站位。靠墙特写按重演时的碰撞边界重建。')}</p>
-      <div class="filters">${group(t('Filter episodes', '筛选任务'), [t('Highlights', '精选'), t('Recordings', '全部录像'), t('Scenes', '场景预览')])}
-        <label>${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>', 18)}
-        <input type="search" aria-label="${t('Search episodes', '搜索演示')}" placeholder="${t('Task or keyword', '任务编号或关键词')}"></label>
-      </div>
-      <div class="gallery" aria-live="polite"></div>
-      <div class="pager"><button>${t('← Previous', '← 上一页')}</button><span aria-live="polite"></span><button>${t('Next →', '下一页 →')}</button></div>
-      </div>
-    </section>
     ${results}
   </main>
   <footer><div class="page">
     ${brand}
     <div class="resources">${explore}${go(catalog('contracts'), t('Skill definitions', '技能定义'))}
     <a class="out" href="#question">${t('T07 breakfast', 'T07 早餐')} ↑</a>
-    <a class="out" href="#cycles-dinner">${t('Dinner replays', '晚餐回放')} ↑</a>
     ${replay}
     ${go(base + 'catalog-audit.json', t('Catalog data', '目录数据'))}
     <a href="#project">${t('Project overview', '项目概览')} ↑</a></div>
@@ -264,19 +237,9 @@ $('#showcase-slot').replaceWith(hero);
 route();
 window.addEventListener('hashchange', route);
 mountDecision($('#question'));
-mountChapters($('#cycles-dinner')).then(() => {
-  if (location.hash.startsWith('#run-')) $('#gallery').scrollIntoView({ behavior: 'instant' });
-  if (location.hash === '#cycles-dinner') $('#cycles-dinner').scrollIntoView({ behavior: 'instant' });
-}).catch(console.warn);
-mountReruns($('#reruns'));
-mountReruns($('#latest'), true);
+mountReruns($('#latest'));
 mountStage(hero, $('#skill-library'));
 
-const recordings = Object.entries(episodes).map(([key, row]) => ({ ...row, key }));
-const scenes = previews.filter(
-  (scene) => !recordings.some((run) => run.task === scene.task && run.variant === scene.variant),
-);
-const highlights = ['can', 'book', 'fridge'].map((key) => ({ ...episodes[key], key }));
 function select(selector, paint, initial = 0) {
   const buttons = [...document.querySelectorAll(selector + ' button')];
   function set(i) {
@@ -296,63 +259,7 @@ select('.method-reader .tabs', (i) => {
   image.src = $('.method-panel').href = button.dataset.image;
 }, Math.max(0, figureTabs.findIndex((button) => button.dataset.panel === requestedPanel)));
 
-const { refresh, release } = setupFilms();
-const find = $('.filters input');
-let category = 0;
-const galleryIntro = $('#archive .summary');
-const highlightsIntro = galleryIntro.textContent;
-const pager = $('.pager');
-const [prev, next] = pager.querySelectorAll('button');
-let page = 0;
-function renderGallery(reset = true) {
-  if (reset) page = 0;
-  const query = find.value.trim().toLowerCase();
-  // Searching from the highlights also finds recordings and previews beyond the featured three.
-  const groups = [query ? [...recordings, ...scenes] : highlights, recordings, scenes];
-  $('.filters .tabs button').textContent = query ? t('All', '全部') : t('Highlights', '精选');
-  const visible = groups[category].filter((row) =>
-    [row.task, row.title, row.variant, row.body].join(' ').toLowerCase().includes(query),
-  );
-  const grid = $('.gallery');
-  release(grid);
-  const count = 9;
-  const pages = Math.ceil(visible.length / count);
-  pager.hidden = pages < 2;
-  prev.disabled = page === 0;
-  next.disabled = page + 1 >= pages;
-  pager.querySelector('span').textContent = page + 1 + ' / ' + pages;
-  grid.innerHTML =
-    visible
-      .slice(page * count, (page + 1) * count)
-      .map((row) => (row.key ? film(row.key) : future(row)))
-      .join('') ||
-    `<p>${t('No matches. Try a different task or filter.', '没有匹配项，请更换任务或筛选条件。')}</p>`;
-  refresh(grid);
-}
-function turn(by) {
-  page += by;
-  renderGallery(false);
-  $('#archive').scrollIntoView({ behavior: 'instant' });
-  $('.gallery a')?.focus({ preventScroll: true });
-}
-prev.onclick = () => turn(-1);
-next.onclick = () => turn(1);
-select('.filters .tabs', (i) => {
-  category = i;
-  galleryIntro.textContent = [
-    highlightsIntro,
-    t(
-      'Choose a recording to see every model call and the final score.',
-      '选择一段录像，查看每次模型调用和最终得分。',
-    ),
-    t(
-      'Explore the starting scenes and scoring rules for tasks awaiting a recording.',
-      '这些场景暂时没有录像。点击图片，查看初始状态和评分条件。',
-    ),
-  ][i];
-  renderGallery();
-});
-find.oninput = renderGallery;
+setupFilms();
 
 select('#worlds .tabs', (i) => {
   const image = $('.model img');
@@ -443,7 +350,7 @@ function onScroll() {
     active = id;
     const navId = {
       'skill-library': 'skill-graph', question: 'planning',
-      'cycles-dinner': 'worlds', 'mission-guide': 'worlds', overview: 'worlds',
+      overview: 'project',
     }[id] || id;
     links.forEach((a) =>
       a.hash === '#' + navId ? a.setAttribute('aria-current', 'location') : a.removeAttribute('aria-current'),
@@ -455,10 +362,8 @@ function onScroll() {
 }
 $('.language').addEventListener('click', () => {
   const link = $('.language');
-  link.hash = active === 'pipeline' && $('#reruns').open ? '#reruns' : '#' + active;
+  link.hash = active === 'gallery' ? '#run-' + $('#latest').dataset.run : '#' + active;
   const params = new URLSearchParams();
-  if (active === 'gallery') link.hash = $('#archive').getBoundingClientRect().top < innerHeight * .32
-    ? '#archive' : '#run-' + $('#latest').dataset.run;
   if (active === 'worlds' && $('#worlds .tabs button:last-child').getAttribute('aria-pressed') === 'true') {
     params.set('house', 'train');
   }
@@ -470,7 +375,7 @@ $('.language').addEventListener('click', () => {
     params.set('cover', choice);
   }
   link.search = params.toString();
-});
+}, { capture: true });
 new ResizeObserver(onScroll).observe($('main'));
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);

@@ -36,10 +36,9 @@ export const horizon = `
   <p class="summary">${t('In the original T24 run, the robot searches the kitchen and two dining tables, picks up an apple and takes it to the study. Only part of the home is visible at each step, so the agent needs to remember where it has already looked.',
     '在 T24 的原始实验中，机器人找遍厨房和两张餐桌，选了一颗苹果送到书房。每次只能看到家里的一小部分，智能体得记住哪些地方已经找过。')}</p>
   <div class="horizon-links">
-    <a href="#run-snack">${t('T24 · Snack rerun', 'T24 · 送点心复测')} ↗</a>
+    <a href="#run-snack">${t('T24 · Bring a snack', 'T24 · 送点心')} ↗</a>
     <a href="#demo-plate" data-start="91.033">${t('T15 · Find a plate', 'T15 · 寻找盘子')} ↗</a>
-    <a href="#cycles-dinner">${t('12 independent Isaac Sim tasks', '12 项独立的 Isaac Sim 任务')} ↓</a>
-    <a href="#overview">${t('Continuous MuJoCo mission', 'MuJoCo 连续任务')} ↓</a>
+    <a href="#overview">${t('Watch all 12 tasks', '观看 12 项任务')} ↑</a>
   </div>`;
 
 const panels = [
@@ -85,8 +84,6 @@ export const results = `
   <section class="page results-section" id="results" aria-labelledby="results-title">
     <div class="research-label">${t('Coming soon', '即将发布')}</div>
     <h2 id="results-title">${t('Benchmark results & more real-world evaluation', '基准测试结果与更多真机评测')}</h2>
-    <p class="summary">${t('The gallery compares nine individual reruns with their original recordings.',
-      '回放库列出了 9 局复测及对应原始实验的得分。')}</p>
-    <a class="out" href="#gallery">${t('Compare runs', '对比复测结果')} ↗</a>
+    <a class="out" href="#gallery">${t('Watch Astra runs', '查看 Astra 实测')} ↑</a>
     <a class="out" href="#scores">${t('Original scores', '原始得分')} ↗</a>
   </section>`;

@@ -12,20 +12,16 @@ const labels = {
   fridge: t('Store the leftovers', '冷藏剩饭'),
 };
 
-export function mountReruns(root, gallery = false) {
-  const cases = gallery ? Object.keys(labels) : ['lid', 'plate'];
-  const buttons = cases.map(key => `<button type="button" data-key="${key}">${gallery ? `<small>${episodes[key].task}</small> ` : ''}${labels[key]}</button>`).join('');
+export function mountReruns(root) {
+  const cases = Object.keys(labels);
+  const buttons = cases.map(key => `<button type="button" data-key="${key}"><small>${episodes[key].task}</small> ${labels[key]}</button>`).join('');
   root.innerHTML = `
-    ${gallery ? '' : `<summary>${t('New T15 runs · Compare the original results and inspect camera inputs', 'T15 新实验 · 对比新旧结果，逐轮查看相机输入')}</summary>`}
     <div class="rr-toolbar">
       <div role="group" aria-label="${t('Choose a recording', '选择录像')}">${buttons}</div>
-      ${gallery ? '' : `<span>GPT-6.3 Astra + ReAct · ${t('Seed 18', '种子 18')}</span>`}
     </div>
-    ${gallery ? `<div class="rr-case"><h3></h3><a class="out"></a></div><p class="rr-note" hidden></p>` : ''}
     <div class="rr-grid">
       <div><video controls playsinline muted preload="metadata"></video>
-        <div class="rr-jumps"></div><div class="rr-views"></div>
-        <p>${t('Accelerated Cycles replay above. Open the head and wrist views to inspect the Isaac Sim inputs for this turn.', '上方是本次轨迹的 Cycles 加速跟拍。点击下方头部和双腕画面，可查看本轮 Isaac Sim 相机输入。')}</p>
+        <div class="rr-jumps"></div>
         <details class="rr-contact" hidden>
           <summary>${t('Check the wall clearance', '查看机械臂与墙面的间距')}</summary>
           <p>${t('In the original replay, the arm crossed the decorative wall surface. These close-ups show the collision boundary used during the run. Robot poses and camera inputs are unchanged.',
@@ -35,16 +31,17 @@ export function mountReruns(root, gallery = false) {
         </details>
       </div>
       <div class="rr-panel">
-        <table><thead><tr><th>${t('Run', '实验')}</th><th>${t('Score', '得分')}</th><th>${t('Skills', '技能')}</th><th>${t('API', '模型调用')}</th><th>${t('Time', '用时')}</th></tr></thead><tbody></tbody></table>
-        <p>${t('Skill counts include retries and exclude naming. Simulator versions and GPU load differed. Times include the full run.', '技能次数含重试，不计命名。时间为实际耗时，两次实验的仿真版本和 GPU 负载有差异。')}</p>
+        <div class="rr-case"><h3></h3><small></small></div>
+        <dl class="rr-metrics"></dl>
         <div class="rr-nav"><button aria-label="${t('Previous turn', '上一轮')}">←</button><b></b><button aria-label="${t('Next turn', '下一轮')}">→</button></div>
         <strong></strong><code class="rr-args" hidden></code>
         <blockquote lang="en"></blockquote>
+        <div class="rr-views"></div>
       </div>
-    </div>`;
+    </div>
+    <p class="rr-info">${t('Cycles replay · Isaac Sim camera inputs · Skill calls include retries and exclude naming.', 'Cycles 跟拍 · Isaac Sim 相机输入 · 技能调用含重试，不计命名。')} <span></span></p>`;
   const find = (s) => root.querySelector(s);
   const video = find('video');
-  if (gallery) find('.rr-case a').addEventListener('click', () => video.pause());
   const keys = [...root.querySelectorAll('[data-key]')];
   const [prev, next] = root.querySelectorAll('.rr-nav button');
   let current, steps, path, turn;
@@ -87,29 +84,20 @@ export function mountReruns(root, gallery = false) {
   next.onclick = () => seek(turn + 1);
   async function load(key) {
     current = root.dataset.run = key;
-    if (gallery) {
-      find('.rr-case h3').textContent = episodes[key].task + ' · ' + labels[key] + ' · ' + t('Seed ', '种子 ') + episodes[key].seed;
-      const old = find('.rr-case a');
-      old.href = '#demo-' + key;
-      old.textContent = t('Original recording', '原始录像') + ' ↗';
-      const note = find('.rr-note');
-      note.textContent = key === 'fridge'
-        ? t('The original run ended with the box on the table. On the rerun, Astra pulled it closer on turn 32, lifted it on the tenth grasp and put it in the fridge.',
-          '原实验结束时，餐盒还在桌上。复测第 32 轮，Astra 把餐盒拉近，第 10 次抓取终于成功，随后把它放进了冰箱。')
-        : episodes[key].task === 'T15'
-          ? t('We recorded both T15 reruns before the latest changes to navigation and the home.',
-            'T15 的两局复测录制于最近一次导航和房屋更新之前。')
-          : '';
-      note.hidden = !note.textContent;
-      video.setAttribute('aria-label', labels[key]);
-    }
+    find('.rr-case h3').textContent = episodes[key].task + ' · ' + labels[key];
+    find('.rr-case small').textContent = t('Seed ', '种子 ') + episodes[key].seed;
+    find('.rr-info span').textContent = episodes[key].task === 'T15'
+      ? t('T15 predates the latest home and navigation updates.', 'T15 录制于最近一次住宅和导航更新之前。') : '';
+    video.setAttribute('aria-label', labels[key]);
     turn = steps = null;
     path = base + 'paired/' + key + '/';
     keys.forEach((el) => el.setAttribute('aria-pressed', el.dataset.key === key));
+    const tab = find('[aria-pressed="true"]'), bar = tab.parentElement;
+    bar.scrollLeft = tab.offsetLeft - (bar.clientWidth - tab.offsetWidth) / 2;
     video.pause();
     video.poster = path + 'start.webp';
     video.src = path + 'follow.mp4?v=audit-5';
-    find('tbody').replaceChildren();
+    find('.rr-metrics').replaceChildren();
     find('.rr-args').hidden = true;
     prev.disabled = next.disabled = true;
     find('.rr-jumps').replaceChildren();
@@ -124,12 +112,12 @@ export function mountReruns(root, gallery = false) {
       if (!response.ok) throw new Error('Recording unavailable');
       const run = await response.json();
       if (current !== key) return;
-      [run.current, run.original].forEach((r, i) => {
-        const tr = find('tbody').insertRow();
-        tr.title = r.run;
-        [i ? t('Original', '原始') : t('Rerun', '复测'), r.score.toFixed(2), r.skills, r.api, r.seconds.toFixed(1) + 's']
-          .forEach((s) => { tr.insertCell().textContent = s; });
-      });
+      const r=run.current;
+      const metrics=[
+        [t('Score','得分'),r.score.toFixed(2)], [t('Skills','技能调用'),r.skills],
+        [t('Model calls','模型调用'),r.api], [t('Time','耗时'),r.seconds.toFixed(1)+'s'],
+      ];
+      find('.rr-metrics').innerHTML=metrics.map(([key,val])=>`<div><dt>${key}</dt><dd>${val}</dd></div>`).join('');
       steps = run.steps;
       if (run.wallOverlapSeconds?.length) {
         find('.rr-contact a').href = 'https://github.com/CMU-Agentic-Library/stella-website/blob/4541926e0301f57be65f19b5afd26b01b107f98e/assets/paired/' + key + '/follow.mp4';
@@ -187,26 +175,18 @@ export function mountReruns(root, gallery = false) {
   keys.forEach((btn) => {
     btn.onclick = () => {
       const key = btn.dataset.key;
-      if (gallery) history.replaceState(history.state, '', '#run-' + key);
+      history.replaceState(history.state, '', '#run-' + key);
       load(key);
     };
   });
-  if (gallery) {
-    const selectRun = () => {
-      const key = location.hash.slice(5);
-      if (!location.hash.startsWith('#run-') || !cases.includes(key)) return;
-      if (current !== key) load(key);
-      root.closest('section').scrollIntoView({behavior: 'instant'});
-    };
-    addEventListener('hashchange', selectRun);
-    selectRun();
-    if (!current) load(cases[0]);
-    return;
-  }
-  root.ontoggle = () => {
-    if (!root.open) video.pause();
-    else if (!current) load('lid');
+  const selectRun = () => {
+    const key = location.hash.slice(5);
+    if (!location.hash.startsWith('#run-') || !cases.includes(key)) return;
+    if (current !== key) load(key);
+    root.closest('section').scrollIntoView({behavior:'instant'});
   };
-  if (location.hash === '#reruns') root.open = true;
-  addEventListener('hashchange', () => { if (location.hash === '#reruns') root.open = true; });
+  addEventListener('hashchange', selectRun);
+  selectRun();
+  if (!current) load(cases[0]);
+  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting) video.pause();}).observe(root);
 }
