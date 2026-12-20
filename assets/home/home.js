@@ -1,6 +1,6 @@
 import { brief, horizon, method, results } from './research.js?v=kitchen-graph-1';
 import { mountReruns } from './paired.js?v=paper-75';
-import { mountStage } from './stage.js?v=night-1';
+import { mountStage } from './stage.js?v=branches-2';
 import { mountDecision } from './decision.js?v=kitchen-graph-1';
 import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=paper-75';
 import { setupFilms } from './player.js?v=paper-75';

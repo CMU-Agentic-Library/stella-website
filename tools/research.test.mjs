@@ -109,11 +109,17 @@ test('Skill pages, downloads, graph and method figures describe the same library
   }
 });
 
-test('The skill library leads to a single relation and every microwave position has a frame', () => {
+test('The library opens a two-level interactive graph without the replay and download footer', () => {
   assert.match(read('assets/home/stage.js'), /library\.after\(graph\)/);
   const graph = read('assets/home/skill-map.js');
-  assert.match(graph, /class="skill-pair"/);
-  assert.doesNotMatch(graph, /graph-source|recordedExamples|depth-label|graph-tip/);
+  assert.match(graph, /class="depth first"/);
+  assert.match(graph, /class="depth second"/);
+  assert.match(graph, /<svg class="wires"/);
+  assert.match(graph, /class="reset-path"/);
+  assert.doesNotMatch(graph, /graph-source|recordedExamples|graph-tip|class="examples"/);
+});
+
+test('Every microwave position has a frame', () => {
   const slider = read('assets/home/decision.js');
   const maximum = Number(slider.match(/type="range" min="0" max="(\d+)"/)[1]);
   assert.equal(maximum, 24);

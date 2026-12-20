@@ -33,7 +33,7 @@ Check both languages when editing the comparison or scoring examples.
 - `#scoring` lets readers try the T15 rules. The choices illustrate possible outcomes and do not add observations to the results table.
 - `#planning` links to the decision to use a plate and the action that exposes its rim. The five substitution examples point to catalog variants.
 - `#overview` retains the 12-task replay. The project introduction is at `#project`.
-- `#skill-library` groups the skills by activity. Choosing a skill opens `#skill-graph`, which shows one relation at a time. In the ReAct runs the model chooses the next call. The evaluator checks the scene independently of the graph.
+- `#skill-library` groups the skills by activity. Choosing a skill opens `#skill-graph`, which shows two levels of connected skills. Hover over a branch to preview it or select it to follow the path. In the ReAct runs the model chooses the next call. The evaluator checks the scene independently of the graph.
 
 ## Recordings and scores
 

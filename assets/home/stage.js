@@ -4,7 +4,7 @@ import { agentMark, agentName, home, t, episodes } from './content.js?v=paper-75
 import { stories } from './stories.js';
 import { missions, routeFor, taskStrip } from './missions.js?v=layout-2';
 import { missionTree, clipPath } from './forest.js';
-import { mountSkills } from './skill-map.js?v=kitchen-graph-1';
+import { mountSkills } from './skill-map.js?v=branches-2';
 import { fork } from './route.js?v=meals-v1';
 import { createSheets, pad } from './rubric.js?v=paper-75';
 
