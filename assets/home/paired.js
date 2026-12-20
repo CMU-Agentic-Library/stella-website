@@ -56,6 +56,7 @@ export function mountReruns(root) {
             <h3>${title} <span>1.0</span></h3>
             <p>${description}</p>
             <a href="${base}gt/${file}.json" target="_blank" rel="noopener">${t('Recorded actions and score','实际动作与评分')} ↗</a>
+            ${file === 'steaming' ? `<br><a href="${base}gt/transfer.mp4" target="_blank" rel="noopener">${t('Training home clip · From counter to cooktop', '训练屋片段 · 从台面搬锅上炉')} ↗</a>` : ''}
           </div>`).join('')}
       </div>
       <p class="steam-caption">${t('Scripted reference runs in two separate layouts. Both finish with the bowl on the table and the appliances off. Astra’s run is shown above.',

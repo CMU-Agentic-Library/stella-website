@@ -65,3 +65,9 @@ test('Microwave demonstration heats only after the door closes', () => {
   assert.equal(verbs.at(-1), 'place');
   for (const ext of ['mp4', 'webp']) assert.ok(statSync(file('assets/gt/microwave.' + ext)).size > 0);
 });
+
+test('The training home transfer clip accompanies the steamer reference', () => {
+  const page = readFileSync(file('assets/home/paired.js'), 'utf8');
+  assert.match(page, /gt\/transfer\.mp4/);
+  assert.ok(statSync(file('assets/gt/transfer.mp4')).size > 0);
+});
