@@ -7,7 +7,7 @@ import { missionTree, clipPath } from './forest.js';
 import { mountSkills } from './skill-map.js?v=research-3';
 import { fork } from './route.js?v=meals-v1';
 import { connectScenes } from './transition.js';
-import { createSheets, pad } from './rubric.js';
+import { createSheets, pad } from './rubric.js?v=astra-4';
 
 const cycle = missions.flatMap((m) => m.parts);
 const arrow =
@@ -598,6 +598,7 @@ export async function mountStage(stage, library) {
       if (episodic && (pivotLink(location.hash) || /^#(?:episode-|mission-(?!m12))/.test(location.hash)))
         jumpTo(stage, true);
       const target = document.getElementById(location.hash.slice(1));
+      if (location.hash.startsWith('#run-')) document.querySelector('#gallery').scrollIntoView({ behavior: 'instant' });
       if (target?.matches('#skill-graph, #skills, main section'))
         target.scrollIntoView({ behavior: 'instant' });
     })

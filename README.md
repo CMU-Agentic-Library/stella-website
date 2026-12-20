@@ -19,7 +19,7 @@
   <a href="https://cmu-agentic-library.github.io/stella-website/#demo-plate"><img src="assets/home/traces/plate-end.webp" width="49%" alt="Watch MALO cover the pot with a plate"></a>
 </p>
 
-Both [T15 runs](https://cmu-agentic-library.github.io/stella-website/#pipeline) use GPT-6.3 Astra with ReAct in Isaac Sim, seed 18. The lid run took 5 skill calls and the plate run took 19. Each earned 1.0.
+Both original [T15 runs](https://cmu-agentic-library.github.io/stella-website/#pipeline) use GPT-6.3 Astra with ReAct in Isaac Sim, seed 18. The lid run took 5 skill calls and the plate run took 19. Each earned 1.0.
 
 - **Goal preservation.** The soup must be covered. The instruction leaves the choice of cover open.
 - **Functional substitution.** Selecting a plate when the lid is missing changes the plan. Sliding the plate to expose its rim solves a local grasp problem. [Watch the two decisions](https://cmu-agentic-library.github.io/stella-website/#planning).
@@ -49,7 +49,7 @@ bun tools/preview.mjs
 Open [127.0.0.1:4173](http://127.0.0.1:4173/) or see the [contributor guide](docs/maintaining.md) for tests and media updates.
 
 <details>
-<summary>Nine scored runs · GPT-6.3 Astra with ReAct</summary>
+<summary>Nine original runs · GPT-6.3 Astra with ReAct</summary>
 
 | Episode | Seed | Task score | Skill calls | Model calls |
 | --- | ---: | ---: | ---: | ---: |
@@ -73,6 +73,24 @@ See the [recording notes](docs/maintaining.md#recordings-and-scores) for playbac
 
 </details>
 
-## T15 reruns
+## Independent Astra reruns
+
+[Compare all nine runs](https://cmu-agentic-library.github.io/stella-website/#gallery). Each rerun used fresh observations in Isaac Sim and the original layout and seed. The follow videos reconstruct the measured poses in Blender Cycles. Select a turn for the corresponding head and wrist inputs. Each comparison covers one run per version. The two T15 reruns were recorded earlier, before further navigation and scene changes.
+
+| Episode | Seed | Original score | Rerun score | Skills | Model calls | Elapsed (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| [T01 · Deliver the book](https://cmu-agentic-library.github.io/stella-website/#run-book) | 10 | 0.6 | 0.6 | 7 | 9 | 715.9 |
+| [T02 · Stack the blocks](https://cmu-agentic-library.github.io/stella-website/#run-stack) | 10 | 1.0 | 1.0 | 6 | 9 | 252.8 |
+| [T07 · Heat the oatmeal](https://cmu-agentic-library.github.io/stella-website/#run-breakfast) | 10 | 1.0 | 1.0 | 11 | 13 | 605.3 |
+| [T08 · Wipe the island](https://cmu-agentic-library.github.io/stella-website/#run-wipe) | 10 | 1.0 | 1.0 | 5 | 7 | 300.7 |
+| [T10 · Discard the empty can](https://cmu-agentic-library.github.io/stella-website/#run-can) | 10 | 1.0 | 1.0 | 10 | 12 | 1801.0 |
+| [T15 · Lid available](https://cmu-agentic-library.github.io/stella-website/#run-lid) | 18 | 1.0 | 1.0 | 5 | 7 | 258.1 |
+| [T15 · Lid missing](https://cmu-agentic-library.github.io/stella-website/#run-plate) | 18 | 1.0 | 1.0 | 39 | 43 | 2491.5 |
+| [T24 · Deliver a snack](https://cmu-agentic-library.github.io/stella-website/#run-snack) | 10 | 1.0 | 1.0 | 14 | 17 | 1834.5 |
+| [T27 · Store the leftovers](https://cmu-agentic-library.github.io/stella-website/#run-fridge) | 10 | 0.0 | 1.0 | 37 | 40 | 1399.4 |
+
+On [T27](https://cmu-agentic-library.github.io/stella-website/#run-fridge), the agent pulled the box closer on turn 32 and lifted it on turn 33 after nine failed grasps. It put the box on the refrigerator shelf and closed the door. The [original trial](https://cmu-agentic-library.github.io/stella-website/#demo-fridge) ended with the box still on the table. These two trials alone cannot explain the change in outcome.
+
+### T15 reruns
 
 Open [the comparison](https://cmu-agentic-library.github.io/stella-website/#reruns) for two independent GPT-6.3 Astra + ReAct runs on seed 18. The original recordings and scores remain available. The new videos are accelerated Cycles reconstructions from measured poses. Per-turn thumbnails show the Isaac Sim head and wrist inputs alongside the agent's public responses. Skill counts include failed calls and retries and exclude naming. Each condition was run once per version, with changes to the scene, navigation and GPU load.

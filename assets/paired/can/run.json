@@ -1,0 +1,210 @@
+{
+ "original": {
+  "run": "T10_trash_the_can-283ab94c",
+  "seed": 10,
+  "layout": "keep_kids_can__kid_desk",
+  "score": 1.0,
+  "success": true,
+  "seconds": 929.7,
+  "api": 10,
+  "skills": 7,
+  "names": 2
+ },
+ "current": {
+  "run": "T10_trash_the_can-b73c9f62",
+  "seed": 10,
+  "layout": "keep_kids_can__kid_desk",
+  "score": 1.0,
+  "success": true,
+  "seconds": 1801.0,
+  "api": 12,
+  "skills": 10,
+  "names": 1
+ },
+ "steps": [
+  {
+   "time": 0.0,
+   "text": "I’m by a green cabinet with both hands empty. I’ll check the kitchen and living area for cans and a trash bin.",
+   "skill": "explore_room",
+   "status": "ok",
+   "views": [
+    "0-0.webp",
+    "0-1.webp",
+    "0-2.webp"
+   ],
+   "args": {
+    "room": "open_plan_kitchen_living_room"
+   }
+  },
+  {
+   "time": 68.3333,
+   "text": "I’m by the kitchen window with empty hands. The sweep showed an orange soda can on the island and a gray bin beside the bench, so I’ll label both.",
+   "skill": "name",
+   "status": "ok",
+   "views": [
+    "1-0.webp",
+    "1-1.webp",
+    "1-2.webp"
+   ],
+   "args": {
+    "names": {
+     "3": "gray_trash_bin",
+     "16": "island_orange_can",
+     "1": "cereal_bowl",
+     "5": "white_cup",
+     "6": "orange_bottle",
+     "14": "island_spoon",
+     "15": "sponge",
+     "17": "blue_block",
+     "18": "red_block",
+     "19": "rolling_pin",
+     "11": "lid",
+     "12": "pot"
+    }
+   }
+  },
+  {
+   "time": 70.4667,
+   "text": "I’m still by the window, empty-handed, and the labels are saved. I’ll check the study for the can that should stay with the homework.",
+   "skill": "explore_room",
+   "status": "ok",
+   "views": [
+    "2-0.webp",
+    "2-1.webp",
+    "2-2.webp"
+   ],
+   "args": {
+    "room": "study"
+   }
+  },
+  {
+   "time": 160.2,
+   "text": "I’m in the study with empty hands. I found a matching can beside a notebook and pencil, so I’ll leave it untouched and go back to the can on the kitchen island.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "3-0.webp",
+    "3-1.webp",
+    "3-2.webp"
+   ],
+   "args": {
+    "destination": "island_orange_can"
+   }
+  },
+  {
+   "time": 185.2,
+   "text": "I’ve reached the island with both hands empty. I’ll pick up the orange can to the left of the bottle.",
+   "skill": "pick",
+   "status": "ok",
+   "views": [
+    "4-0.webp",
+    "4-1.webp",
+    "4-2.webp"
+   ],
+   "args": {
+    "object": "island_orange_can"
+   }
+  },
+  {
+   "time": 198.9333,
+   "text": "I’m beside the island, and the wrist camera shows the orange can in my grip. I’ll carry it to the gray trash bin.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "5-0.webp",
+    "5-1.webp",
+    "5-2.webp"
+   ],
+   "args": {
+    "destination": "gray_trash_bin"
+   }
+  },
+  {
+   "time": 207.6667,
+   "text": "I’ve reached the open gray bin beside the bench, still holding the can from the island. I’ll drop it into the bin.",
+   "skill": "drop",
+   "status": "failed",
+   "views": [
+    "6-0.webp",
+    "6-1.webp",
+    "6-2.webp"
+   ],
+   "args": {
+    "object": "island_orange_can",
+    "container": "gray_trash_bin"
+   }
+  },
+  {
+   "time": 209.8,
+   "text": "I’m beside the bin, but the can is still in my grip and the bin looks empty. I’ll try placing the can inside instead.",
+   "skill": "place",
+   "status": "ok",
+   "views": [
+    "7-0.webp",
+    "7-1.webp",
+    "7-2.webp"
+   ],
+   "args": {
+    "object": "island_orange_can",
+    "receptacle": "gray_trash_bin"
+   }
+  },
+  {
+   "time": 217.8667,
+   "text": "I’m beside the bench, and my gripper is now open and empty. I’ll look into the bin to verify the can landed inside.",
+   "skill": "look",
+   "status": "ok",
+   "views": [
+    "8-0.webp",
+    "8-1.webp",
+    "8-2.webp"
+   ],
+   "args": {
+    "target": "gray_trash_bin"
+   }
+  },
+  {
+   "time": 221.2667,
+   "text": "I’m empty-handed beside the bin. I can see only part of the bottom, so I’ll aim the camera at the can itself to check its position.",
+   "skill": "look",
+   "status": "failed",
+   "views": [
+    "9-0.webp",
+    "9-1.webp",
+    "9-2.webp"
+   ],
+   "args": {
+    "target": "island_orange_can"
+   }
+  },
+  {
+   "time": 223.4,
+   "text": "I’m beside the bin with empty hands. The camera aimed at the can points toward the bin, but the rim blocks my view, so I’ll lean forward to look down inside.",
+   "skill": "bend",
+   "status": "ok",
+   "views": [
+    "10-0.webp",
+    "10-1.webp",
+    "10-2.webp"
+   ],
+   "args": {}
+  },
+  {
+   "time": 225.5333,
+   "text": "I’m leaning over the bin with both hands empty. I can see a silver edge just inside the near rim where the can landed, so I’ll finish the task.",
+   "skill": "finish",
+   "status": null,
+   "views": [
+    "11-0.webp",
+    "11-1.webp",
+    "11-2.webp"
+   ],
+   "args": {
+    "reason": "Placed the can from the kitchen island in the gray trash bin and left the can beside the homework untouched."
+   }
+  }
+ ],
+ "wallOverlapSeconds": [
+  105.96
+ ]
+}

@@ -1,0 +1,213 @@
+{
+ "original": {
+  "run": "T07_heat_oatmeal-d996c878",
+  "seed": 10,
+  "layout": "microwave_holds_pot",
+  "score": 1.0,
+  "success": true,
+  "seconds": 551.2,
+  "api": 15,
+  "skills": 13,
+  "names": 1
+ },
+ "current": {
+  "run": "T07_heat_oatmeal-ede99776",
+  "seed": 10,
+  "layout": "microwave_holds_pot",
+  "score": 1.0,
+  "success": true,
+  "seconds": 605.3,
+  "api": 13,
+  "skills": 11,
+  "names": 1
+ },
+ "steps": [
+  {
+   "time": 0.0,
+   "text": "I’m by the bookshelves with both hands empty. I’ll check the breakfast fridge for the leftover oatmeal.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "0-0.webp",
+    "0-1.webp",
+    "0-2.webp"
+   ],
+   "args": {
+    "destination": "breakfast_fridge"
+   }
+  },
+  {
+   "time": 8.0,
+   "text": "I’ve reached the fridge empty-handed. I can see a white bowl on the island, so I’ll label it before checking inside the fridge.",
+   "skill": "name",
+   "status": "ok",
+   "views": [
+    "1-0.webp",
+    "1-1.webp",
+    "1-2.webp"
+   ],
+   "args": {
+    "names": {
+     "3": "white_island_bowl"
+    }
+   }
+  },
+  {
+   "time": 10.1333,
+   "text": "The island bowl is labeled. I’m still at the closed fridge with both hands free, so I’ll open it to check for leftovers.",
+   "skill": "open",
+   "status": "ok",
+   "views": [
+    "2-0.webp",
+    "2-1.webp",
+    "2-2.webp"
+   ],
+   "args": {
+    "articulated": "breakfast_fridge"
+   }
+  },
+  {
+   "time": 21.1333,
+   "text": "I’m empty-handed beside the fridge, and the door still blocks my view after opening it. I’ll look at the inside shelf.",
+   "skill": "look",
+   "status": "failed",
+   "views": [
+    "3-0.webp",
+    "3-1.webp",
+    "3-2.webp"
+   ],
+   "args": {
+    "target": "breakfast_fridge/inside_shelf"
+   }
+  },
+  {
+   "time": 23.2667,
+   "text": "I’m still empty-handed at the fridge. Looking toward the shelf showed only the door, so I’ll move around it for a clearer view.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "4-0.webp",
+    "4-1.webp",
+    "4-2.webp"
+   ],
+   "args": {
+    "destination": "breakfast_fridge/inside_shelf"
+   }
+  },
+  {
+   "time": 26.0667,
+   "text": "I’m now facing the open fridge with both hands free. Both compartments are empty, so I’ll close the door before checking the island bowl.",
+   "skill": "close",
+   "status": "ok",
+   "views": [
+    "5-0.webp",
+    "5-1.webp",
+    "5-2.webp"
+   ],
+   "args": {
+    "articulated": "breakfast_fridge"
+   }
+  },
+  {
+   "time": 35.7333,
+   "text": "The fridge door looks shut. I’m beside it empty-handed, and I’ll move to the island to inspect the bowl.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "6-0.webp",
+    "6-1.webp",
+    "6-2.webp"
+   ],
+   "args": {
+    "destination": "white_island_bowl"
+   }
+  },
+  {
+   "time": 37.8667,
+   "text": "I’ve reached the island with both hands free. The white bowl contains oatmeal topped with fruit, so I’ll pick it up for heating.",
+   "skill": "pick",
+   "status": "ok",
+   "views": [
+    "7-0.webp",
+    "7-1.webp",
+    "7-2.webp"
+   ],
+   "args": {
+    "object": "white_island_bowl"
+   }
+  },
+  {
+   "time": 43.8667,
+   "text": "I’m at the island with the bowl’s rim secured in my right gripper. I’ll carry it to the stove, which can heat the oatmeal directly in its bowl.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "8-0.webp",
+    "8-1.webp",
+    "8-2.webp"
+   ],
+   "args": {
+    "destination": "kitchen_stove"
+   }
+  },
+  {
+   "time": 46.0,
+   "text": "I’ve moved toward the stove with the bowl still upright in my right hand. The burner is visible beyond the island, so I’ll set the bowl on it.",
+   "skill": "place",
+   "status": "ok",
+   "views": [
+    "9-0.webp",
+    "9-1.webp",
+    "9-2.webp"
+   ],
+   "args": {
+    "object": "white_island_bowl",
+    "receptacle": "kitchen_stove/top"
+   }
+  },
+  {
+   "time": 61.0,
+   "text": "I’m at the stove with both hands free, and the bowl is centered on the right burner. I’ll heat the oatmeal to 45°C and switch the burner off.",
+   "skill": "heat",
+   "status": "ok",
+   "views": [
+    "10-0.webp",
+    "10-1.webp",
+    "10-2.webp"
+   ],
+   "args": {
+    "food": "white_island_bowl",
+    "appliance": "kitchen_stove",
+    "temp_c": 45
+   }
+  },
+  {
+   "time": 88.1333,
+   "text": "I’m beside the stove with both hands free. The bowl remains on the burner after the heating cycle, and I’ll check that the power indicator is off.",
+   "skill": "look",
+   "status": "ok",
+   "views": [
+    "11-0.webp",
+    "11-1.webp",
+    "11-2.webp"
+   ],
+   "args": {
+    "target": "kitchen_stove/power_button"
+   }
+  },
+  {
+   "time": 90.2667,
+   "text": "I’m at the stove with both hands empty. The bowl is upright and the burner looks dark after the 45°C heating cycle, so I’ll finish the task.",
+   "skill": "finish",
+   "status": null,
+   "views": [
+    "12-0.webp",
+    "12-1.webp",
+    "12-2.webp"
+   ],
+   "args": {
+    "reason": "Heated the oatmeal on the stove with a 45°C target and switched off the burner as part of the heating cycle."
+   }
+  }
+ ]
+}

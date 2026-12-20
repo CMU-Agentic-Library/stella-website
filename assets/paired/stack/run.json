@@ -1,0 +1,165 @@
+{
+ "original": {
+  "run": "T02_stack_blocks-cf7f7b5e",
+  "seed": 10,
+  "layout": "clear",
+  "score": 1.0,
+  "success": true,
+  "seconds": 201.4,
+  "api": 8,
+  "skills": 5,
+  "names": 2
+ },
+ "current": {
+  "run": "T02_stack_blocks-d39dc417",
+  "seed": 10,
+  "layout": "clear",
+  "score": 1.0,
+  "success": true,
+  "seconds": 252.8,
+  "api": 9,
+  "skills": 6,
+  "names": 2
+ },
+ "steps": [
+  {
+   "time": 0.0,
+   "text": "I’m facing a wall with both hands empty. I’ll go to the kitchen island to find the blocks.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "0-0.webp",
+    "0-1.webp",
+    "0-2.webp"
+   ],
+   "args": {
+    "destination": "kitchen_island"
+   }
+  },
+  {
+   "time": 4.6667,
+   "text": "I’ve reached the island empty-handed. I’ll label the block with the yellow star and the other visible items so I can identify the second block.",
+   "skill": "name",
+   "status": "ok",
+   "views": [
+    "1-0.webp",
+    "1-1.webp",
+    "1-2.webp"
+   ],
+   "args": {
+    "names": {
+     "6": "star_block",
+     "1": "green_box",
+     "2": "lid",
+     "3": "yellow_fruit",
+     "4": "orange_can",
+     "5": "white_bowl"
+    }
+   }
+  },
+  {
+   "time": 6.8,
+   "text": "The star block is labeled, and both hands are empty. I’ll move along the island toward the yellow fruit to get a closer look at the cube beside it.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "2-0.webp",
+    "2-1.webp",
+    "2-2.webp"
+   ],
+   "args": {
+    "destination": "yellow_fruit"
+   }
+  },
+  {
+   "time": 8.9333,
+   "text": "I’m beside the island with both hands empty. The closer view confirms the second block has a red fruit design, so I’ll label it.",
+   "skill": "name",
+   "status": "ok",
+   "views": [
+    "3-0.webp",
+    "3-1.webp",
+    "3-2.webp"
+   ],
+   "args": {
+    "names": {
+     "2": "fruit_block",
+     "1": "pot",
+     "3": "spoon"
+    }
+   }
+  },
+  {
+   "time": 11.0667,
+   "text": "Both blocks are now labeled. I’m empty-handed beside the island, and I’ll move into position to pick up the fruit block.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "4-0.webp",
+    "4-1.webp",
+    "4-2.webp"
+   ],
+   "args": {
+    "destination": "fruit_block"
+   }
+  },
+  {
+   "time": 13.2,
+   "text": "I’m now facing the fruit block at the island with both hands free. I’ll grasp it from above so I can stack it on the star block.",
+   "skill": "pick",
+   "status": "ok",
+   "views": [
+    "5-0.webp",
+    "5-1.webp",
+    "5-2.webp"
+   ],
+   "args": {
+    "object": "fruit_block",
+    "grasp": "top"
+   }
+  },
+  {
+   "time": 19.1333,
+   "text": "I’m beside the island, and the wrist camera shows the block with the sun and flower securely in my gripper. I’ll carry it to the star block.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "6-0.webp",
+    "6-1.webp",
+    "6-2.webp"
+   ],
+   "args": {
+    "destination": "star_block"
+   }
+  },
+  {
+   "time": 22.4667,
+   "text": "I’ve reached the star block at the end of the island, still holding the sun-and-flower block. I’ll center it on top of the star block and let go.",
+   "skill": "stack",
+   "status": "ok",
+   "views": [
+    "7-0.webp",
+    "7-1.webp",
+    "7-2.webp"
+   ],
+   "args": {
+    "object": "fruit_block",
+    "base": "star_block"
+   }
+  },
+  {
+   "time": 32.8667,
+   "text": "I’m at the island with both hands empty. I can see the two blocks standing one on top of the other, so I’ll finish the task.",
+   "skill": "finish",
+   "status": null,
+   "views": [
+    "8-0.webp",
+    "8-1.webp",
+    "8-2.webp"
+   ],
+   "args": {
+    "reason": "The two wooden blocks are stacked upright on the kitchen island, and the gripper is clear."
+   }
+  }
+ ]
+}

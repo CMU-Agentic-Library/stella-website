@@ -1,0 +1,161 @@
+{
+ "original": {
+  "run": "T01_book_to_dining_table-8473f888",
+  "seed": 10,
+  "layout": "table_seats__seats_c",
+  "score": 0.6,
+  "success": true,
+  "seconds": 499.2,
+  "api": 9,
+  "skills": 7,
+  "names": 1
+ },
+ "current": {
+  "run": "T01_book_to_dining_table-415bcfc9",
+  "seed": 10,
+  "layout": "table_seats__seats_c",
+  "score": 0.6,
+  "success": true,
+  "seconds": 715.9,
+  "api": 9,
+  "skills": 7,
+  "names": 1
+ },
+ "steps": [
+  {
+   "time": 0.0,
+   "text": "I’m in the hallway with both hands empty. I’ll head to the kitchen island to find the book.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "0-0.webp",
+    "0-1.webp",
+    "0-2.webp"
+   ],
+   "args": {
+    "destination": "kitchen_island"
+   }
+  },
+  {
+   "time": 3.6667,
+   "text": "I’m at the island with empty hands. I can see a green book overhanging the far side, so I’ll label it for pickup.",
+   "skill": "name",
+   "status": "ok",
+   "views": [
+    "1-0.webp",
+    "1-1.webp",
+    "1-2.webp"
+   ],
+   "args": {
+    "names": {
+     "2": "green_book",
+     "1": "pot_lid",
+     "3": "orange_bottle"
+    }
+   }
+  },
+  {
+   "time": 5.8,
+   "text": "The green book is labeled. I’m still empty-handed at the end of the island, so I’ll move alongside the book to reach it.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "2-0.webp",
+    "2-1.webp",
+    "2-2.webp"
+   ],
+   "args": {
+    "destination": "green_book"
+   }
+  },
+  {
+   "time": 7.9333,
+   "text": "I’m beside the book with both hands free. Its edge extends past the countertop, so I’ll grasp it there and lift it.",
+   "skill": "pick",
+   "status": "ok",
+   "views": [
+    "3-0.webp",
+    "3-1.webp",
+    "3-2.webp"
+   ],
+   "args": {
+    "object": "green_book"
+   }
+  },
+  {
+   "time": 16.2,
+   "text": "I’ve lifted the green book off the island. There are two dining tables, so I’ll carry it to the west dining room first and check for breakfast settings.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "4-0.webp",
+    "4-1.webp",
+    "4-2.webp"
+   ],
+   "args": {
+    "destination": "dining_table_1"
+   }
+  },
+  {
+   "time": 47.2,
+   "text": "I’ve reached the west table with the book still in hand. I see only a spoon, so I’ll check the east table for breakfast.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "5-0.webp",
+    "5-1.webp",
+    "5-2.webp"
+   ],
+   "args": {
+    "destination": "dining_table_2"
+   }
+  },
+  {
+   "time": 75.7333,
+   "text": "I’ve arrived at the east table with the green book. The cereal boxes and dishes confirm breakfast is set here, so I’ll check for a clear spot within reach of the guests.",
+   "skill": "mark_spots",
+   "status": "ok",
+   "views": [
+    "6-0.webp",
+    "6-1.webp",
+    "6-2.webp"
+   ],
+   "args": {
+    "object": "green_book",
+    "support": "dining_table_2/top"
+   }
+  },
+  {
+   "time": 77.8667,
+   "text": "I’m holding the book at the east table. The marked spots show clear space beside the blue bin, so I’ll set the book down on the tabletop away from the cups.",
+   "skill": "place",
+   "status": "ok",
+   "views": [
+    "7-0.webp",
+    "7-1.webp",
+    "7-2.webp"
+   ],
+   "args": {
+    "object": "green_book",
+    "receptacle": "dining_table_2/top"
+   }
+  },
+  {
+   "time": 88.2,
+   "text": "I’m at the east dining table with both hands empty. The green book is resting flat beside the blue bin, clear of the breakfast dishes, so the task is complete.",
+   "skill": "finish",
+   "status": null,
+   "views": [
+    "8-0.webp",
+    "8-1.webp",
+    "8-2.webp"
+   ],
+   "args": {
+    "reason": "Placed the green book from the kitchen island on the dining table set for breakfast and verified it is resting flat, cover up."
+   }
+  }
+ ],
+ "wallOverlapSeconds": [
+  56.0267
+ ]
+}

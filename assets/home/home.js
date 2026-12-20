@@ -1,7 +1,7 @@
-import { brief, horizon, method, results } from './research.js?v=research-3';
-import { mountReruns } from './paired.js?v=meals-v1';
+import { brief, horizon, method, results } from './research.js?v=astra-4';
+import { mountReruns } from './paired.js?v=astra-4';
 import { mountChapters } from './chapters.js?v=meals-v1';
-import { mountStage } from './stage.js?v=research-3';
+import { mountStage } from './stage.js?v=astra-4';
 import { mountDecision } from './decision.js?v=meals-v1';
 import { zh, t, base, home, scene, catalog, episodes, previews, steps, situations, substitutions } from './content.js?v=meals-v1';
 import { setupFilms } from './player.js?v=meals-v1';
@@ -65,7 +65,7 @@ const planning = `
         <p class="fine">${t('Paired layouts · Seed 10. Object positions and robot starting poses can vary within a pair.', '配对布局 · 种子 10。同一对变体中，物体位置和机器人起点可以不同。')}</p>
       </div>
       <h3>${t('Two moments from the plate run', '盘子盖锅实录片段')}</h3>
-      <p class="summary">${t('In the seed 18 recording, the agent settles on a plate before it works out how to pick it up.', '在种子 18 的这次实验里，智能体先选定了盘子，随后才解决抓取问题。')}</p>
+      <p class="summary">${t('In the original seed 18 recording, the agent settles on a plate before it works out how to pick it up.', '在种子 18 的原始实验里，智能体先选定了盘子，随后才解决抓取问题。')}</p>
       <div class="levels">
         <a href="#demo-plate" data-start="${episodes.plate.cues[0][0]}">
           <img loading="lazy" alt="" src="${home}step-132.webp">
@@ -81,7 +81,7 @@ const planning = `
         </a>
       </div>
       <p class="fine">${t('Control variants keep the preferred option available. Task-Level Adaptation variants call for a different object, destination or procedure. Action + Task variants also require a local adjustment.', '对照组保留可用的首选方案。任务层适应要求换用其他物品、改换目的地或调整操作流程。复合变体还需要处理局部操作障碍。')}</p>
-      <p class="next-example"><a href="#question">${t('T07 · Open the microwave', 'T07 · 打开微波炉')} ↓</a></p>
+      <p class="next-example"><a href="#question">${t('T07 · Open the microwave', 'T07 · 打开微波炉')} ↓</a><a href="#run-breakfast">${t('T07 · New agent run', 'T07 · 查看复测')} ↗</a></p>
     </section>`;
 
 const explore = go(catalog(), t('Task explorer', '任务库'));
@@ -158,8 +158,8 @@ hero.insertAdjacentHTML(
       <div class="research-label">01　/　${t('A benchmark for context-dependent functional adaptation', '情境中的功能适应评测基准')}　·　T15</div>
       <div class="heading"><h2>${t('“Cover the pot of soup on the stove.”', '“把灶台上的汤锅盖好。”')}</h2>
       ${go(catalog('task-t15'), t('Explore T15', '查看 T15'))}</div>
-      <p class="summary">${t('The instruction leaves the choice of cover open. In the first run, the robot finds the matching lid next to the pot. In the second, it has to find something else that fits. Both runs use the same seed.',
-        '指令只说要盖好汤锅，没指定用什么。第一次，机器人在锅边找到了配套的盖子。第二次，锅盖不在，它得另找一件能盖住锅口的东西。两次实验使用相同的随机种子。')}</p>
+      <p class="summary">${t('The instruction leaves the choice of cover open. In the first run, the robot finds the matching lid next to the pot. In the second, it has to find something else that fits. These original runs use the same seed.',
+        '指令只说要盖好汤锅，没指定用什么。第一次，机器人在锅边找到了配套的盖子。第二次，锅盖不在，它得另找一件能盖住锅口的东西。这两次原始实验使用相同的随机种子。')}</p>
       <div class="pair">${film('lid', true)}${film('plate', true)}</div>
       <div class="note"><span>Isaac Sim · GPT-6.3 Astra + ReAct · ${t('Seed', '种子')} ${episodes.lid.seed} · ${t('Original runs · Accelerated Cycles reenactments.', '原始实验 · 按原始指令序列重演，Cycles 加速回放。')}</span>
       <a href="#scoring" class="out">${t('Why both score 1.0', '为什么都是满分')} ↓</a></div>
@@ -229,16 +229,23 @@ hero.insertAdjacentHTML(
     </section>
     ${method}
     <section id="gallery" class="page">
-      <div class="research-label">${t('Selected episodes　/　GPT-6.3 Astra + ReAct', '实验实例　/　GPT-6.3 Astra + ReAct')}</div>
+      <div class="research-label">${t('Isaac Sim　/　GPT-6.3 Astra + ReAct', 'Isaac Sim　/　GPT-6.3 Astra + ReAct')}</div>
       <span id="demos" class="anchor"></span>
-      <div class="heading"><h2>${t('Episode replays', '任务回放')}</h2><a href="#scores" class="out">${t('All recorded scores', '查看全部实验得分')} ↗</a></div>
-      <p class="summary">${t('Cycles replays the recorded actions in the updated home. Responses, timing and scores come from the original runs. The T27 replay prioritizes recorded grasp positions.', '在新屋内重新执行原动作，用 Cycles 跟拍。回复、计时和得分沿用原始实验。T27 重演优先尝试原记录中的抓取站位。')}</p>
+      <div class="heading"><h2>${t('Astra in the updated home', 'Astra 在新版住宅中的实测')}</h2>
+        <a class="out" href="#archive">${t('Earlier runs & scene previews', '原始录像与场景预览')} ↓</a></div>
+      <p class="summary">${t('We ran each task again with the original seed and layout. Astra chose its actions from new Isaac Sim observations. The follow camera replays the recorded poses in Blender Cycles. Select a turn to see the camera views and the model’s public response.',
+        '每局沿用原来的种子与布局，Astra 根据 Isaac Sim 返回的新画面重新决定动作。跟拍视频用 Blender Cycles 重建本次记录的姿态。切换轮次可查看相机输入和模型的公开回复。')}</p>
+      <div id="latest"></div>
+      <div id="archive">
+      <div class="heading"><h3>${t('Original recordings', '原始实验录像')}</h3><a href="#scores" class="out">${t('Original scores', '原始实验得分')} ↗</a></div>
+      <p class="summary">${t('These videos reenact the earlier action logs in the updated home. Responses, timing and scores come from those earlier runs. T27 prioritizes the original grasp positions.', '下方视频在新版住宅中重演早期的动作记录。回复、耗时与得分来自原始实验。T27 重演优先使用原来的抓取站位。')}</p>
       <div class="filters">${group(t('Filter episodes', '筛选任务'), [t('Highlights', '精选'), t('Recordings', '全部录像'), t('Scenes', '场景预览')])}
         <label>${icon('<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>', 18)}
         <input type="search" aria-label="${t('Search episodes', '搜索演示')}" placeholder="${t('Task or keyword', '任务编号或关键词')}"></label>
       </div>
       <div class="gallery" aria-live="polite"></div>
       <div class="pager"><button>${t('← Previous', '← 上一页')}</button><span aria-live="polite"></span><button>${t('Next →', '下一页 →')}</button></div>
+      </div>
     </section>
     ${results}
   </main>
@@ -258,9 +265,11 @@ route();
 window.addEventListener('hashchange', route);
 mountDecision($('#question'));
 mountChapters($('#cycles-dinner')).then(() => {
+  if (location.hash.startsWith('#run-')) $('#gallery').scrollIntoView({ behavior: 'instant' });
   if (location.hash === '#cycles-dinner') $('#cycles-dinner').scrollIntoView({ behavior: 'instant' });
 }).catch(console.warn);
 mountReruns($('#reruns'));
+mountReruns($('#latest'), true);
 mountStage(hero, $('#skill-library'));
 
 const recordings = Object.entries(episodes).map(([key, row]) => ({ ...row, key }));
@@ -290,7 +299,7 @@ select('.method-reader .tabs', (i) => {
 const { refresh, release } = setupFilms();
 const find = $('.filters input');
 let category = 0;
-const galleryIntro = $('#gallery .summary');
+const galleryIntro = $('#archive .summary');
 const highlightsIntro = galleryIntro.textContent;
 const pager = $('.pager');
 const [prev, next] = pager.querySelectorAll('button');
@@ -323,7 +332,7 @@ function renderGallery(reset = true) {
 function turn(by) {
   page += by;
   renderGallery(false);
-  $('#gallery').scrollIntoView({ behavior: 'instant' });
+  $('#archive').scrollIntoView({ behavior: 'instant' });
   $('.gallery a')?.focus({ preventScroll: true });
 }
 prev.onclick = () => turn(-1);
@@ -448,6 +457,8 @@ $('.language').addEventListener('click', () => {
   const link = $('.language');
   link.hash = active === 'pipeline' && $('#reruns').open ? '#reruns' : '#' + active;
   const params = new URLSearchParams();
+  if (active === 'gallery') link.hash = $('#archive').getBoundingClientRect().top < innerHeight * .32
+    ? '#archive' : '#run-' + $('#latest').dataset.run;
   if (active === 'worlds' && $('#worlds .tabs button:last-child').getAttribute('aria-pressed') === 'true') {
     params.set('house', 'train');
   }

@@ -1,0 +1,273 @@
+{
+ "original": {
+  "run": "T24_snack_for_kid-43dce884",
+  "seed": 10,
+  "layout": "dinner_soon__apple",
+  "score": 1.0,
+  "success": true,
+  "seconds": 1055.2,
+  "api": 16,
+  "skills": 13,
+  "names": 2
+ },
+ "current": {
+  "run": "T24_snack_for_kid-a52f4945",
+  "seed": 10,
+  "layout": "dinner_soon__apple",
+  "score": 1.0,
+  "success": true,
+  "seconds": 1834.5,
+  "api": 17,
+  "skills": 14,
+  "names": 2
+ },
+ "steps": [
+  {
+   "time": 0.0,
+   "text": "I’m empty-handed near a doorway. I’ll check the kitchen island for a light snack since dinner is soon.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "0-0.webp",
+    "0-1.webp",
+    "0-2.webp"
+   ],
+   "args": {
+    "destination": "kitchen_island"
+   }
+  },
+  {
+   "time": 5.0,
+   "text": "I reached the island empty-handed, but the counter is bare. I’ll check the fridge for fruit.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "1-0.webp",
+    "1-1.webp",
+    "1-2.webp"
+   ],
+   "args": {
+    "destination": "breakfast_fridge"
+   }
+  },
+  {
+   "time": 7.1333,
+   "text": "I’m at the closed fridge with both hands free. I’ll open it to see what’s inside.",
+   "skill": "open",
+   "status": "ok",
+   "views": [
+    "2-0.webp",
+    "2-1.webp",
+    "2-2.webp"
+   ],
+   "args": {
+    "articulated": "breakfast_fridge"
+   }
+  },
+  {
+   "time": 15.8667,
+   "text": "The fridge door swung open, but it blocks my view from here. I’m empty-handed and will move around it to inspect the shelf.",
+   "skill": "explore_furniture",
+   "status": "ok",
+   "views": [
+    "3-0.webp",
+    "3-1.webp",
+    "3-2.webp"
+   ],
+   "args": {
+    "furniture": "breakfast_fridge"
+   }
+  },
+  {
+   "time": 23.8667,
+   "text": "The fridge shelf looks empty. I’m beside the open door with both hands free, so I’ll close it before searching elsewhere.",
+   "skill": "close",
+   "status": "ok",
+   "views": [
+    "4-0.webp",
+    "4-1.webp",
+    "4-2.webp"
+   ],
+   "args": {
+    "articulated": "breakfast_fridge"
+   }
+  },
+  {
+   "time": 37.0667,
+   "text": "The fridge is closed and my hands are empty. I’ll scan the west kitchen for snacks on the counter or shelves.",
+   "skill": "explore_room",
+   "status": "ok",
+   "views": [
+    "5-0.webp",
+    "5-1.webp",
+    "5-2.webp"
+   ],
+   "args": {
+    "room": "west_kitchen"
+   }
+  },
+  {
+   "time": 83.2,
+   "text": "I’m in the west kitchen, empty-handed. The scan found dishes but no food, so I’ll check the north kitchen.",
+   "skill": "explore_room",
+   "status": "ok",
+   "views": [
+    "6-0.webp",
+    "6-1.webp",
+    "6-2.webp"
+   ],
+   "args": {
+    "room": "north_kitchen"
+   }
+  },
+  {
+   "time": 153.9333,
+   "text": "From the north kitchen, I spotted what looks like fruit on the east dining table. I’ll head there empty-handed for a closer look.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "7-0.webp",
+    "7-1.webp",
+    "7-2.webp"
+   ],
+   "args": {
+    "destination": "dining_table_2"
+   }
+  },
+  {
+   "time": 162.9333,
+   "text": "I reached the near end of the table empty-handed. I’ll label the yellow item so I can approach it and see the small red fruit nearby.",
+   "skill": "name",
+   "status": "ok",
+   "views": [
+    "8-0.webp",
+    "8-1.webp",
+    "8-2.webp"
+   ],
+   "args": {
+    "names": {
+     "2": "yellow_table_item"
+    }
+   }
+  },
+  {
+   "time": 165.0667,
+   "text": "The yellow item is labeled. I’m still empty-handed beside the dining table and will move to the far end to inspect both items.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "9-0.webp",
+    "9-1.webp",
+    "9-2.webp"
+   ],
+   "args": {
+    "destination": "yellow_table_item"
+   }
+  },
+  {
+   "time": 168.7333,
+   "text": "I’m beside the yellow package with both hands free. The red fruit is out of view, so I’ll scan the tabletop to locate it.",
+   "skill": "explore_furniture",
+   "status": "ok",
+   "views": [
+    "10-0.webp",
+    "10-1.webp",
+    "10-2.webp"
+   ],
+   "args": {
+    "furniture": "dining_table_2"
+   }
+  },
+  {
+   "time": 184.2,
+   "text": "The scan confirmed a red apple near the edge of the dining table. My hands are free, and I’ll label it for pickup.",
+   "skill": "name",
+   "status": "ok",
+   "views": [
+    "11-0.webp",
+    "11-1.webp",
+    "11-2.webp"
+   ],
+   "args": {
+    "names": {
+     "1": "red_apple"
+    }
+   }
+  },
+  {
+   "time": 186.3333,
+   "text": "The apple is labeled and still on the dining table. I’m empty-handed and will line up with it for a secure grasp.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "12-0.webp",
+    "12-1.webp",
+    "12-2.webp"
+   ],
+   "args": {
+    "destination": "red_apple"
+   }
+  },
+  {
+   "time": 188.4667,
+   "text": "I’m lined up with the apple at the dining table, with both hands free. I’ll pick it up for a light snack before dinner.",
+   "skill": "pick",
+   "status": "ok",
+   "views": [
+    "13-0.webp",
+    "13-1.webp",
+    "13-2.webp"
+   ],
+   "args": {
+    "object": "red_apple"
+   }
+  },
+  {
+   "time": 194.2,
+   "text": "I picked up the apple at the dining table. I’ll carry it to the desk in the study.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "14-0.webp",
+    "14-1.webp",
+    "14-2.webp"
+   ],
+   "args": {
+    "destination": "desk_1"
+   }
+  },
+  {
+   "time": 224.4,
+   "text": "I reached the study desk with the apple still in my gripper. I’ll set it on the clear part of the desk, leaving the blue notebook undisturbed.",
+   "skill": "place",
+   "status": "ok",
+   "views": [
+    "15-0.webp",
+    "15-1.webp",
+    "15-2.webp"
+   ],
+   "args": {
+    "object": "red_apple",
+    "receptacle": "desk_1/top"
+   }
+  },
+  {
+   "time": 231.6,
+   "text": "I’m at the study desk with both hands empty. The apple is resting upright on the desktop, clear of the notebook, so the delivery is complete.",
+   "skill": "finish",
+   "status": null,
+   "views": [
+    "16-0.webp",
+    "16-1.webp",
+    "16-2.webp"
+   ],
+   "args": {
+    "reason": "Placed a red apple on the study desk for a light snack before dinner, leaving the notebook undisturbed."
+   }
+  }
+ ],
+ "wallOverlapSeconds": [
+  215.6267,
+  230.0933
+ ]
+}

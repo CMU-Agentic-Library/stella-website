@@ -1,0 +1,134 @@
+{
+ "original": {
+  "run": "T08_wipe_island-fa5984d6",
+  "seed": 10,
+  "layout": "sponge_on_island",
+  "score": 1.0,
+  "success": true,
+  "seconds": 271.9,
+  "api": 7,
+  "skills": 5,
+  "names": 1
+ },
+ "current": {
+  "run": "T08_wipe_island-6712bcae",
+  "seed": 10,
+  "layout": "sponge_on_island",
+  "score": 1.0,
+  "success": true,
+  "seconds": 300.7,
+  "api": 7,
+  "skills": 5,
+  "names": 1
+ },
+ "steps": [
+  {
+   "time": 0.0,
+   "text": "I’m facing a wall with both hands empty. I’ll go to the kitchen island to look for the sponge.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "0-0.webp",
+    "0-1.webp",
+    "0-2.webp"
+   ],
+   "args": {
+    "destination": "kitchen_island"
+   }
+  },
+  {
+   "time": 9.2,
+   "text": "I’ve reached the end of the island with both hands empty. I’ll label the green-and-yellow sponge on the left so I can approach it.",
+   "skill": "name",
+   "status": "ok",
+   "views": [
+    "1-0.webp",
+    "1-1.webp",
+    "1-2.webp"
+   ],
+   "args": {
+    "names": {
+     "1": "green_yellow_sponge",
+     "2": "cereal_bowl",
+     "3": "pot_lid",
+     "4": "beige_mug",
+     "5": "star_block",
+     "6": "orange_bottle"
+    }
+   }
+  },
+  {
+   "time": 11.3333,
+   "text": "The sponge is labeled and still halfway down the island. I’m empty-handed, so I’ll move alongside it to pick it up.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "2-0.webp",
+    "2-1.webp",
+    "2-2.webp"
+   ],
+   "args": {
+    "destination": "green_yellow_sponge"
+   }
+  },
+  {
+   "time": 13.4667,
+   "text": "I’m beside the island with both hands empty, and the sponge is within reach near the edge. I’ll pick it up with my right hand for wiping.",
+   "skill": "pick",
+   "status": "ok",
+   "views": [
+    "3-0.webp",
+    "3-1.webp",
+    "3-2.webp"
+   ],
+   "args": {
+    "object": "green_yellow_sponge",
+    "hands": "right"
+   }
+  },
+  {
+   "time": 22.0667,
+   "text": "I’m beside the island, and the right-hand camera shows the sponge securely gripped. I’ll wipe the open area of the countertop.",
+   "skill": "wipe",
+   "status": "ok",
+   "views": [
+    "4-0.webp",
+    "4-1.webp",
+    "4-2.webp"
+   ],
+   "args": {
+    "surface": "kitchen_island/top",
+    "tool": "green_yellow_sponge"
+   }
+  },
+  {
+   "time": 30.0667,
+   "text": "The wiping pass looks complete, and I’m still holding the sponge in my right hand beside the island. I’ll set it back on the countertop.",
+   "skill": "place",
+   "status": "ok",
+   "views": [
+    "5-0.webp",
+    "5-1.webp",
+    "5-2.webp"
+   ],
+   "args": {
+    "object": "green_yellow_sponge",
+    "receptacle": "kitchen_island/top"
+   }
+  },
+  {
+   "time": 36.6667,
+   "text": "I’m beside the island with both hands empty. The sponge is resting flat on the countertop after the wiping pass, so I’ll finish here.",
+   "skill": "finish",
+   "status": null,
+   "views": [
+    "6-0.webp",
+    "6-1.webp",
+    "6-2.webp"
+   ],
+   "args": {
+    "reason": "Wiped the open section of the kitchen island and confirmed the sponge is resting on the island."
+   }
+  }
+ ]
+}

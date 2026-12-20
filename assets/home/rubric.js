@@ -193,7 +193,7 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
     const sum = runs.reduce((total, [, row]) => total + Number(row.score), 0).toFixed(1);
     show(
       'results',
-      t('Recorded scores', '实录得分'),
+      t('Original scores', '原始实验得分'),
       `<div class="results-meta"><p class="results-source">Isaac Sim · GPT-6.3 Astra · ReAct</p>
        <span>${t('Selected runs', '样例合计')} <strong>${sum} / ${runs.length}</strong></span></div>
        <div class="results-summary">

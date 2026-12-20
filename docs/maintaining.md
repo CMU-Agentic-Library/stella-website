@@ -51,8 +51,13 @@ Check both languages when editing the comparison or scoring examples.
 
 For scored episodes, the highest matching final-state tier for the recorded layout determines the score.
 If no tier matches, the score is zero.
-The videos use accelerated playback and captions summarize the decisions.
-The nine episode videos follow the archived turn timing. A new simulation executes the recorded skill calls and captures the robot, articulated links and objects. Cycles renders the head and both wrist cameras at turn boundaries, plus the moving follow camera. New poses, contacts and viewpoints may differ from the original observations. The captions, tool calls and scores refer to the original runs. See [replay metadata](../assets/demos/replay.json) for status differences by turn.
+**Independent reruns** are under [assets/paired](../assets/paired). Each run used a new GPT-6.3 Astra + ReAct session with the original seed and layout, under the `sticky/benchmark` profile. The two seed 18 T15 sessions predate the other seven seed 10 reruns. Each follow video uses poses sampled from its own simulation. The three WebP views for each turn are compressed copies of the Isaac Sim head and wrist inputs. The public model text and tool name belong to that turn. Video time is accelerated, while the comparison table uses harness wall time. Different simulator revisions and shared GPU loads limit direct time comparisons.
+
+A link such as [T02](https://cmu-agentic-library.github.io/stella-website/#run-stack) selects a rerun. Its `run.json` pairs the run IDs, seed, layout, counts and scores. Keep the timestamps, camera views, call status and video together when updating a run. Run `node --test tools/reruns.test.mjs` to check the pairs. Keep credentials, system prompts and raw request logs out of the public site.
+
+**Original recordings** are under [assets/demos](../assets/demos). The videos use accelerated playback and captions summarize the decisions.
+For T07, `originalRun` identifies the Astra session that produced the scores and `recording` identifies a separate execution of its saved actions. Use the Astra session ID for the comparison table.
+The nine archive videos follow the archived turn timing. A new simulation executes the recorded skill calls and captures the robot, articulated links and objects. Cycles renders the head and both wrist cameras at turn boundaries, plus the moving follow camera. New poses, contacts and viewpoints may differ from the original observations. The captions, tool calls and scores refer to the original runs. See [replay metadata](../assets/demos/replay.json) for status differences by turn.
 
 For T27, selecting fresh parking poses changed the outcome of the first slide and grasp. For the reconstruction we prioritize the recorded base pose among available candidates and use the original search budget in candidates. The simulator still checks and executes each motion. The archive score describes the original experiment. The current planner can produce different results.
 

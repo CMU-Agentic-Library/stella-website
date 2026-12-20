@@ -1,0 +1,603 @@
+{
+ "original": {
+  "run": "T27_leftovers_to_fridge-6c182592",
+  "seed": 10,
+  "layout": "which_is_leftover",
+  "score": 0.0,
+  "success": false,
+  "seconds": 1096.2,
+  "api": 53,
+  "skills": 50,
+  "names": 1
+ },
+ "current": {
+  "run": "T27_leftovers_to_fridge-4438d087",
+  "seed": 10,
+  "layout": "which_is_leftover",
+  "score": 1.0,
+  "success": true,
+  "seconds": 1399.4,
+  "api": 40,
+  "skills": 37,
+  "names": 1
+ },
+ "steps": [
+  {
+   "time": 0.0,
+   "text": "I’m in the open-plan kitchen with both hands empty. I’ll check the kitchen island for leftovers first.",
+   "skill": "explore_furniture",
+   "status": "ok",
+   "views": [
+    "0-0.webp",
+    "0-1.webp",
+    "0-2.webp"
+   ],
+   "args": {
+    "furniture": "kitchen_island"
+   }
+  },
+  {
+   "time": 7.4,
+   "text": "I’m beside the island with empty hands, and the countertop looks clear. I’ll check the east dining table.",
+   "skill": "explore_furniture",
+   "status": "ok",
+   "views": [
+    "1-0.webp",
+    "1-1.webp",
+    "1-2.webp"
+   ],
+   "args": {
+    "furniture": "dining_table_2"
+   }
+  },
+  {
+   "time": 20.8667,
+   "text": "I’m at the east dining table with empty hands. I see a blue-lidded food container and what looks like an empty tray, so I’ll label them separately.",
+   "skill": "name",
+   "status": "ok",
+   "views": [
+    "2-0.webp",
+    "2-1.webp",
+    "2-2.webp"
+   ],
+   "args": {
+    "names": {
+     "1": "blue_lidded_leftovers",
+     "3": "open_tray",
+     "2": "shelf_bowl",
+     "4": "shelf_mug"
+    }
+   }
+  },
+  {
+   "time": 23.0,
+   "text": "The labels are saved, and I’m still at the table with both hands free. I’ll move closer to check the open tray for food.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "3-0.webp",
+    "3-1.webp",
+    "3-2.webp"
+   ],
+   "args": {
+    "destination": "open_tray"
+   }
+  },
+  {
+   "time": 25.1333,
+   "text": "I’m beside the tray with both hands free, and the closer view shows it’s empty. I’ll go to the fridge to open it before carrying the covered container.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "4-0.webp",
+    "4-1.webp",
+    "4-2.webp"
+   ],
+   "args": {
+    "destination": "breakfast_fridge"
+   }
+  },
+  {
+   "time": 34.9333,
+   "text": "I’ve reached the fridge with both hands free. I’ll open the door to check the shelf space.",
+   "skill": "open",
+   "status": "ok",
+   "views": [
+    "5-0.webp",
+    "5-1.webp",
+    "5-2.webp"
+   ],
+   "args": {
+    "articulated": "breakfast_fridge"
+   }
+  },
+  {
+   "time": 49.6,
+   "text": "I’m at the fridge with empty hands. The door has swung out, but it blocks my view from here, so I’ll look at the inside shelf.",
+   "skill": "look",
+   "status": "failed",
+   "views": [
+    "6-0.webp",
+    "6-1.webp",
+    "6-2.webp"
+   ],
+   "args": {
+    "target": "breakfast_fridge/inside_shelf"
+   }
+  },
+  {
+   "time": 51.7333,
+   "text": "I’m still at the fridge, empty-handed. The door looks only partly open, so I’ll pull it farther.",
+   "skill": "open",
+   "status": "ok",
+   "views": [
+    "7-0.webp",
+    "7-1.webp",
+    "7-2.webp"
+   ],
+   "args": {
+    "articulated": "breakfast_fridge"
+   }
+  },
+  {
+   "time": 53.8667,
+   "text": "I’m empty-handed beside the fridge. The second pull didn’t visibly change the door angle, so I’ll move around to the shelf side.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "8-0.webp",
+    "8-1.webp",
+    "8-2.webp"
+   ],
+   "args": {
+    "destination": "breakfast_fridge/inside_shelf"
+   }
+  },
+  {
+   "time": 56.0,
+   "text": "From in front of the fridge, I can see the door is open and the shelf is empty. I’ll head back to the blue-lidded container with both hands free.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "9-0.webp",
+    "9-1.webp",
+    "9-2.webp"
+   ],
+   "args": {
+    "destination": "blue_lidded_leftovers"
+   }
+  },
+  {
+   "time": 65.3333,
+   "text": "I’m back at the table with empty hands and the covered container within reach. I’ll pick it up for the trip to the fridge.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "10-0.webp",
+    "10-1.webp",
+    "10-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers"
+   }
+  },
+  {
+   "time": 67.4667,
+   "text": "The container is still on the dining table and both grippers look empty. I’ll slide it slightly over the edge so I can grip it from underneath.",
+   "skill": "expose",
+   "status": "failed",
+   "views": [
+    "11-0.webp",
+    "11-1.webp",
+    "11-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers"
+   }
+  },
+  {
+   "time": 72.5333,
+   "text": "I’m at the dining table with both grippers free. The container now overhangs the edge, so I’ll pinch the exposed side and lift it.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "12-0.webp",
+    "12-1.webp",
+    "12-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers"
+   }
+  },
+  {
+   "time": 74.6667,
+   "text": "The container still looks ungrasped at the table edge. I’ll reposition with empty hands to line up with its new location.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "13-0.webp",
+    "13-1.webp",
+    "13-2.webp"
+   ],
+   "args": {
+    "destination": "blue_lidded_leftovers"
+   }
+  },
+  {
+   "time": 76.8,
+   "text": "I’m closer to the table now, with empty hands and a clear view of the overhang. I’ll try lifting the container from this position.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "14-0.webp",
+    "14-1.webp",
+    "14-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers"
+   }
+  },
+  {
+   "time": 78.9333,
+   "text": "I’m empty-handed at the table. The container hasn’t moved, so I’ll check whether I can expose a little more of the edge for a secure grip.",
+   "skill": "expose",
+   "status": "ok",
+   "views": [
+    "15-0.webp",
+    "15-1.webp",
+    "15-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers"
+   }
+  },
+  {
+   "time": 81.0667,
+   "text": "I’m still empty-handed beside the table. The overhang looks unchanged, so I’ll check the grasp requirements before moving the container any farther.",
+   "skill": "read_skill",
+   "status": null,
+   "views": [
+    "16-0.webp",
+    "16-1.webp",
+    "16-2.webp"
+   ],
+   "args": {
+    "name": "pick"
+   }
+  },
+  {
+   "time": 83.2,
+   "text": "I’m at the table with both hands free. The instructions confirm that flat boxes need an edge pinch, so I’ll try the left gripper specifically.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "17-0.webp",
+    "17-1.webp",
+    "17-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers",
+    "hands": "left"
+   }
+  },
+  {
+   "time": 85.3333,
+   "text": "The left gripper came away empty at the dining table. I’ll draw the box just 2 cm closer to give the lower finger more clearance.",
+   "skill": "pull",
+   "status": "failed",
+   "views": [
+    "18-0.webp",
+    "18-1.webp",
+    "18-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers",
+    "distance_m": 0.02
+   }
+  },
+  {
+   "time": 87.4667,
+   "text": "The pull didn’t visibly shift the container. I’m empty-handed at the table, so I’ll step left to approach the edge more squarely.",
+   "skill": "sidestep",
+   "status": "ok",
+   "views": [
+    "19-0.webp",
+    "19-1.webp",
+    "19-2.webp"
+   ],
+   "args": {
+    "distance_m": 0.25
+   }
+  },
+  {
+   "time": 89.6,
+   "text": "I’ve moved left at the table, and the box is now in line with my empty right gripper. I’ll try picking it up with that hand.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "20-0.webp",
+    "20-1.webp",
+    "20-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers",
+    "hands": "right"
+   }
+  },
+  {
+   "time": 91.7333,
+   "text": "My right gripper is open above the dining table, and the box is still resting on it. I’ll use this straighter approach to expose the short edge.",
+   "skill": "expose",
+   "status": "ok",
+   "views": [
+    "21-0.webp",
+    "21-1.webp",
+    "21-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers"
+   }
+  },
+  {
+   "time": 93.8667,
+   "text": "The box still sits at the table edge, and my hands are empty. I’ll try a side grip to avoid catching the lid.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "22-0.webp",
+    "22-1.webp",
+    "22-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers",
+    "grasp": "side"
+   }
+  },
+  {
+   "time": 96.0,
+   "text": "The side grip didn’t take. I’m at the table with my empty arm extended, so I’ll reset my posture to clear the approach.",
+   "skill": "reset",
+   "status": "ok",
+   "views": [
+    "23-0.webp",
+    "23-1.webp",
+    "23-2.webp"
+   ],
+   "args": {}
+  },
+  {
+   "time": 98.1333,
+   "text": "I’m upright again at the table with empty hands. I’ll try a short pull from this angle to make room under the box.",
+   "skill": "pull",
+   "status": "failed",
+   "views": [
+    "24-0.webp",
+    "24-1.webp",
+    "24-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers",
+    "distance_m": 0.04
+   }
+  },
+  {
+   "time": 100.2667,
+   "text": "The box hasn’t shifted, and I’m empty-handed beside the table. I’ll back up to give my wrist room to approach horizontally.",
+   "skill": "retreat",
+   "status": "ok",
+   "views": [
+    "25-0.webp",
+    "25-1.webp",
+    "25-2.webp"
+   ],
+   "args": {
+    "obstacle": "dining_table_2",
+    "distance_m": 0.74
+   }
+  },
+  {
+   "time": 102.4,
+   "text": "I’ve backed away from the table with both hands free. I’ll try the edge pinch again with more room for my arm.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "26-0.webp",
+    "26-1.webp",
+    "26-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers"
+   }
+  },
+  {
+   "time": 104.5333,
+   "text": "The container is still on the dining table and both grippers are empty. I’ll move right to give the left arm a clearer path.",
+   "skill": "sidestep",
+   "status": "ok",
+   "views": [
+    "27-0.webp",
+    "27-1.webp",
+    "27-2.webp"
+   ],
+   "args": {
+    "distance_m": -0.51
+   }
+  },
+  {
+   "time": 106.6667,
+   "text": "I’m now to the right of the box at the table, with both hands free. I’ll try lifting it with my left gripper from here.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "28-0.webp",
+    "28-1.webp",
+    "28-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers",
+    "hands": "left"
+   }
+  },
+  {
+   "time": 108.8,
+   "text": "The left gripper is empty and the box is still on the dining table. I’ll try grasping it from above instead.",
+   "skill": "pick",
+   "status": "failed",
+   "views": [
+    "29-0.webp",
+    "29-1.webp",
+    "29-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers",
+    "grasp": "top"
+   }
+  },
+  {
+   "time": 110.9333,
+   "text": "I’m empty-handed at the east dining table, and the top grip didn’t lift the box. I’ll lean forward to reach behind it.",
+   "skill": "bend",
+   "status": "ok",
+   "views": [
+    "30-0.webp",
+    "30-1.webp",
+    "30-2.webp"
+   ],
+   "args": {
+    "pitch_rad": 0.45
+   }
+  },
+  {
+   "time": 113.0667,
+   "text": "I’m leaning over the table with empty hands. The box is still mostly supported, so I’ll try drawing it 3 cm closer.",
+   "skill": "pull",
+   "status": "ok",
+   "views": [
+    "31-0.webp",
+    "31-1.webp",
+    "31-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers",
+    "distance_m": 0.03
+   }
+  },
+  {
+   "time": 120.7333,
+   "text": "I’m empty-handed at the dining table. The box is partly out of view after the pull, so I’ll try lifting it rather than sliding it any farther.",
+   "skill": "pick",
+   "status": "ok",
+   "views": [
+    "32-0.webp",
+    "32-1.webp",
+    "32-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers"
+   }
+  },
+  {
+   "time": 127.6667,
+   "text": "I’ve lifted the blue-lidded container off the dining table. I’ll carry it to the open fridge shelf.",
+   "skill": "navigate",
+   "status": "failed",
+   "views": [
+    "33-0.webp",
+    "33-1.webp",
+    "33-2.webp"
+   ],
+   "args": {
+    "destination": "breakfast_fridge/inside_shelf"
+   }
+  },
+  {
+   "time": 129.8,
+   "text": "I’m still beside the table holding the container. I’ll back away to clear the tabletop before driving.",
+   "skill": "retreat",
+   "status": "ok",
+   "views": [
+    "34-0.webp",
+    "34-1.webp",
+    "34-2.webp"
+   ],
+   "args": {
+    "obstacle": "dining_table_2",
+    "distance_m": 0.95
+   }
+  },
+  {
+   "time": 131.9333,
+   "text": "I’ve backed clear of the dining table with the leftovers still in my left gripper. I’ll drive to the fridge now.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "35-0.webp",
+    "35-1.webp",
+    "35-2.webp"
+   ],
+   "args": {
+    "destination": "breakfast_fridge"
+   }
+  },
+  {
+   "time": 143.4667,
+   "text": "I’ve reached the fridge with the container still secure. I’ll move around the door to face the inside shelf.",
+   "skill": "navigate",
+   "status": "ok",
+   "views": [
+    "36-0.webp",
+    "36-1.webp",
+    "36-2.webp"
+   ],
+   "args": {
+    "destination": "breakfast_fridge/inside_shelf"
+   }
+  },
+  {
+   "time": 148.9333,
+   "text": "I’m facing the open fridge with the leftovers in my left hand. The shelf is clear, so I’ll set the container on it.",
+   "skill": "place",
+   "status": "ok",
+   "views": [
+    "37-0.webp",
+    "37-1.webp",
+    "37-2.webp"
+   ],
+   "args": {
+    "object": "blue_lidded_leftovers",
+    "receptacle": "breakfast_fridge/inside_shelf"
+   }
+  },
+  {
+   "time": 157.5333,
+   "text": "The covered container is resting fully on the fridge shelf, and both hands are free. I’ll close the door to keep the leftovers cold.",
+   "skill": "close",
+   "status": "ok",
+   "views": [
+    "38-0.webp",
+    "38-1.webp",
+    "38-2.webp"
+   ],
+   "args": {
+    "articulated": "breakfast_fridge"
+   }
+  },
+  {
+   "time": 169.0,
+   "text": "I’m at the fridge with both hands empty. The door is closed and the display reads 4°C, so the leftovers are stored.",
+   "skill": "finish",
+   "status": null,
+   "views": [
+    "39-0.webp",
+    "39-1.webp",
+    "39-2.webp"
+   ],
+   "args": {
+    "reason": "Placed the blue-lidded container of leftovers on the inside fridge shelf and closed the door."
+   }
+  }
+ ],
+ "wallOverlapSeconds": [
+  12.6267
+ ]
+}
