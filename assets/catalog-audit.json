@@ -1,7 +1,7 @@
 {
   "benchmark_name": "STELLA",
   "paper_title": "A Benchmark and Skill Harness for Adaptive Long-Horizon Task Planning and Execution in VLM Agents",
-  "source_tasks_sha1": "8f2e5814e5a36c3a3a6eecf54870a52e8ccff828",
+  "source_tasks_sha1": "ddcad89d296e0fab5deb1df10ff3b0d3ffed8126",
   "contract_list_sha256": "e358ca6b9bbd80b106cad63bf5e8ce848098ca6d355fcd05d66f6e1d340df898",
   "total_tasks": 30,
   "total_variants": 249,
@@ -16,12 +16,15 @@
   "excluded_source_variants": [],
   "contracts": 43,
   "used_contracts": 31,
-  "latest_render_manifest": "/assets/renders/current-v6/manifest.json",
+  "latest_render_manifest": "renders/current-v6/manifest.json",
   "latest_render_images": 3256,
   "pending_render_tasks": [],
-  "content_update_scope": "Current catalog, scoring predicates and seed-specific reference routes",
-  "render_update_scope": "All initial scene images, including object, goal and context views",
+  "content_update_scope": "Working tree at the indicated base commit. The source hash includes local layout edits.",
+  "render_update_scope": "Blender Cycles views for each test layout. Training views are listed separately.",
   "route_source_commit": "8d70ce2228fca78e3c91c3fb5cdd020283a7e647",
-  "content_source_commit": "8d70ce2228fca78e3c91c3fb5cdd020283a7e647",
-  "stale_scene_layouts": []
+  "content_source_commit": "a76484a253cdefd2db2e6d9228cad3191ac13ffb",
+  "stale_scene_layouts": [],
+  "training_render_manifest": "training-renders/manifest.json",
+  "training_render_images": 2816,
+  "training_tasks_sha1": "69bcc2761570889e4125431053d399bdf08bd90f"
 }

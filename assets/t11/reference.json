@@ -27,7 +27,9 @@
             2.9051,
             5.6146
           ],
-          "yaw_deg": -82.88
+          "yaw_deg": -82.88,
+          "pitch_deg": -14.0,
+          "lift": 0.0
         },
         "fruit_basket": {
           "support": "bookcase_2/top",
@@ -62,7 +64,9 @@
         "clusters": [
           {
             "names": [
-              "fruit_basket"
+              "fruit_basket",
+              "kept_banana",
+              "kept_orange"
             ],
             "support": "bookcase_2/top",
             "box": [
@@ -303,20 +307,20 @@
         "kept_banana": {
           "asset": "banana",
           "support": null,
-          "z": 0.725,
+          "z": 0.728,
           "xy": [
-            0.885,
-            -0.43
+            0.9253,
+            -0.4519
           ],
           "yaw_deg": 0.0
         },
         "kept_orange": {
           "asset": "orange",
           "support": null,
-          "z": 0.725,
+          "z": 0.73,
           "xy": [
-            0.965,
-            -0.42
+            0.9253,
+            -0.3779
           ],
           "yaw_deg": 0.0
         }
@@ -2931,7 +2935,7 @@
         "kid_notebook": {
           "asset": "notebook",
           "support": null,
-          "z": 0.705,
+          "z": 0.713,
           "xy": [
             -0.9,
             -6.0
@@ -2941,7 +2945,7 @@
         "kid_pencil": {
           "asset": "pencil",
           "support": null,
-          "z": 0.736,
+          "z": 0.744,
           "xy": [
             -0.9,
             -6.0
@@ -5416,7 +5420,7 @@
         "kid_notebook": {
           "asset": "notebook",
           "support": null,
-          "z": 0.705,
+          "z": 0.713,
           "xy": [
             -0.9,
             -6.0
@@ -5426,7 +5430,7 @@
         "kid_pencil": {
           "asset": "pencil",
           "support": null,
-          "z": 0.736,
+          "z": 0.744,
           "xy": [
             -0.9,
             -6.0

@@ -1,9 +1,6 @@
 /* The scene remains available before any media is loaded. */
 #simulation{scroll-margin-top:90px}
 #simulation .scene figcaption{font-weight:500}
-#simulation .spot.open{left:64%;top:38%}
-#simulation .spot.pick{left:62%;top:72%}
-#simulation .spot.navigate{left:21%;top:63%}
 #simulation .angle{font:550 13px var(--type);display:inline-flex;align-items:center;gap:7px;color:white;border:1px solid #ffffff60;background:#23193285;position:absolute;right:65px;bottom:16px;height:40px;padding:0 15px;border-radius:30px;cursor:pointer;z-index:2}
 #simulation .angle:hover,#simulation .scene .t01-zoom:hover{background:#231932c4}
 #simulation .overhead .spot{display:none}
@@ -60,7 +57,6 @@ html:has(.episode-screen[open]){overflow:hidden}
  .take .still:after{width:25px;height:25px;background-size:14px;left:8px;bottom:8px}
  .take .runtime{right:7px;bottom:7px;font-size:11px;padding:1px 5px}
  #simulation .angle{right:49px;font-size:12px;bottom:8px;height:33px;padding:0 11px}
- #simulation .spot.navigate{left:20%;top:59%}
  #simulation .scene figcaption{left:11px;bottom:14px}
  #simulation .scene figcaption span{display:none}
  .episode-screen .screen-bar{font-size:16px;padding:8px 12px}
@@ -108,3 +104,4 @@ html:has(.episode-screen[open]){overflow:hidden}
   .more-films[aria-expanded="true"]::after {content:' −'}
 }
 .screen-data .film-chapters{display:flex;flex:1 1 100%;gap:6px 10px;flex-wrap:wrap}
+#demos .film-source{font-size:15px;line-height:1.6;color:#635c70;margin:0 0 20px}

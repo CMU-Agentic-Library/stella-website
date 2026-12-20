@@ -43,18 +43,24 @@ Check both languages when editing the comparison or scoring examples.
 
 | Material | What the viewer sees | Source |
 | --- | --- | --- |
-| [Scored episodes](https://cmu-agentic-library.github.io/stella-website/#gallery) | Nine Isaac Sim recordings across eight tasks, with public model responses and tool calls | [Videos and transcripts](../assets/demos/) · [Scorecards](../assets/home/traces/scorecards.json) |
+| [Fresh T15 runs](https://cmu-agentic-library.github.io/stella-website/#reruns) | Two new runs with GPT-6.3 Astra + ReAct, with sampled Isaac Sim poses, accelerated tracking shots and camera input thumbnails | [Per-turn data and video](../assets/paired/) |
+| [Scored episodes](https://cmu-agentic-library.github.io/stella-website/#gallery) | Cycles reenactments of nine Isaac Sim runs across eight tasks, with public model responses and tool calls | [Videos and transcripts](../assets/demos/) · [Scorecards](../assets/home/traces/scorecards.json) |
+| [Dinner chapters](https://cmu-agentic-library.github.io/stella-website/#cycles-dinner) | Twelve independent reference runs with assisted carrying, each starting from a fresh scene | [Chapter metadata and clips](../assets/home/chapters/) |
 | [Dinner mission](https://cmu-agentic-library.github.io/stella-website/#tree-m12/deep) | Three continuous MuJoCo runs of 12 tasks each, with a rule-based RGB-D controller | [25 fps videos and timelines](../assets/home/m12/tree-media/) · [Comparison index](../assets/home/m12/data/index.json) |
 | [Illustrated walkthroughs](https://cmu-agentic-library.github.io/stella-website/#mission-dinner) | Blender reconstructions linked to individual recorded turns | [Scenes](../assets/home/film/) · [Story mappings](../assets/home/stories.js) |
 
 For scored episodes, the highest matching final-state tier for the recorded layout determines the score.
 If no tier matches, the score is zero.
 The videos use accelerated playback and captions summarize the decisions.
-T07 replays the recorded actions with MALO’s updated appearance.
+The nine episode videos follow the archived turn timing. A new simulation executes the recorded skill calls and captures the robot, articulated links and objects. Cycles renders the head and both wrist cameras at turn boundaries, plus the moving follow camera. New poses, contacts and viewpoints may differ from the original observations. The captions, tool calls and scores refer to the original runs. See [replay metadata](../assets/demos/replay.json) for status differences by turn.
+
+For T27, selecting fresh parking poses changed the outcome of the first slide and grasp. For the reconstruction we prioritize the recorded base pose among available candidates and use the original search budget in candidates. The simulator still checks and executes each motion. The archive score describes the original experiment. The current planner can produce different results.
+
+The dinner chapters are separate scripted examples. The chapter index contains the task, layout, seed, playback rate, result and skill timestamps. Never pool these examples with the Astra scores or the continuous MuJoCo mission. The standalone skill animations are illustrations.
 The [breakfast interaction](https://cmu-agentic-library.github.io/stella-website/#question) uses a separate Blender reenactment of the manual door prototype.
 Its [25 transparent frames](../assets/home/hinge/) use the pot and lid from T07 `microwave_holds_pot`, seed 10.
 The hinge travels from 0 to 1.4 radians. The decision changes at frame 12.
-The replay links retain the button-operated door and the timestamps of the original run.
+The original run used a button. The updated replay follows its timestamps with a pull handle and an extended search budget for the door movement. The rice-container reenactment uses the archived base pose and the logged candidate counts to reproduce the failed attempts.
 Both T15 recordings use seed 18 and retain simulator state across a client reconnect.
 
 The illustrated T15 sequence uses staged actions and retargeted MuJoCo reference motion from seed 10.

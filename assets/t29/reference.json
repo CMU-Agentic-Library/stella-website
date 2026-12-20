@@ -561,7 +561,7 @@
         "kept_toy_block": {
           "asset": "toy_block_green",
           "support": null,
-          "z": 0.495,
+          "z": 0.497,
           "xy": [
             7.72,
             0.31
@@ -2917,7 +2917,7 @@
         "bin_block_1": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.239,
             0.319
@@ -2927,7 +2927,7 @@
         "bin_block_2": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.239,
             0.36
@@ -2937,7 +2937,7 @@
         "bin_block_3": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.239,
             0.401
@@ -2947,7 +2947,7 @@
         "bin_block_4": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.279,
             0.319
@@ -2957,7 +2957,7 @@
         "bin_block_5": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.279,
             0.36
@@ -2967,7 +2967,7 @@
         "bin_block_6": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.279,
             0.401
@@ -2977,7 +2977,7 @@
         "bin_block_7": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.321,
             0.319
@@ -2987,7 +2987,7 @@
         "bin_block_8": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.321,
             0.36
@@ -2997,7 +2997,7 @@
         "bin_block_9": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.321,
             0.401
@@ -3007,7 +3007,7 @@
         "bin_block_10": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.361,
             0.319
@@ -3017,7 +3017,7 @@
         "bin_block_11": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.361,
             0.36
@@ -3027,7 +3027,7 @@
         "bin_block_12": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.361,
             0.401
@@ -3037,7 +3037,7 @@
         "bin_block_13": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.239,
             0.319
@@ -3047,7 +3047,7 @@
         "bin_block_14": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.239,
             0.36
@@ -3057,7 +3057,7 @@
         "bin_block_15": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.239,
             0.401
@@ -3067,7 +3067,7 @@
         "bin_block_16": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.279,
             0.319
@@ -3077,7 +3077,7 @@
         "bin_block_17": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.279,
             0.36
@@ -3087,7 +3087,7 @@
         "bin_block_18": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.279,
             0.401
@@ -3097,7 +3097,7 @@
         "bin_block_19": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.321,
             0.319
@@ -3107,7 +3107,7 @@
         "bin_block_20": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.321,
             0.36
@@ -3117,7 +3117,7 @@
         "bin_block_21": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.321,
             0.401
@@ -3127,7 +3127,7 @@
         "bin_block_22": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.361,
             0.319
@@ -3137,7 +3137,7 @@
         "bin_block_23": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.361,
             0.36
@@ -3147,7 +3147,7 @@
         "bin_block_24": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.361,
             0.401
@@ -5288,7 +5288,7 @@
         "kept_toy_block": {
           "asset": "toy_block_green",
           "support": null,
-          "z": 0.495,
+          "z": 0.497,
           "xy": [
             7.72,
             0.31
@@ -7740,7 +7740,7 @@
         "bin_block_1": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.239,
             0.319
@@ -7750,7 +7750,7 @@
         "bin_block_2": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.239,
             0.36
@@ -7760,7 +7760,7 @@
         "bin_block_3": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.239,
             0.401
@@ -7770,7 +7770,7 @@
         "bin_block_4": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.279,
             0.319
@@ -7780,7 +7780,7 @@
         "bin_block_5": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.279,
             0.36
@@ -7790,7 +7790,7 @@
         "bin_block_6": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.279,
             0.401
@@ -7800,7 +7800,7 @@
         "bin_block_7": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.321,
             0.319
@@ -7810,7 +7810,7 @@
         "bin_block_8": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.321,
             0.36
@@ -7820,7 +7820,7 @@
         "bin_block_9": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.321,
             0.401
@@ -7830,7 +7830,7 @@
         "bin_block_10": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.361,
             0.319
@@ -7840,7 +7840,7 @@
         "bin_block_11": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.361,
             0.36
@@ -7850,7 +7850,7 @@
         "bin_block_12": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.493,
+          "z": 0.497,
           "xy": [
             7.361,
             0.401
@@ -7860,7 +7860,7 @@
         "bin_block_13": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.239,
             0.319
@@ -7870,7 +7870,7 @@
         "bin_block_14": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.239,
             0.36
@@ -7880,7 +7880,7 @@
         "bin_block_15": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.239,
             0.401
@@ -7890,7 +7890,7 @@
         "bin_block_16": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.279,
             0.319
@@ -7900,7 +7900,7 @@
         "bin_block_17": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.279,
             0.36
@@ -7910,7 +7910,7 @@
         "bin_block_18": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.279,
             0.401
@@ -7920,7 +7920,7 @@
         "bin_block_19": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.321,
             0.319
@@ -7930,7 +7930,7 @@
         "bin_block_20": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.321,
             0.36
@@ -7940,7 +7940,7 @@
         "bin_block_21": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.321,
             0.401
@@ -7950,7 +7950,7 @@
         "bin_block_22": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.361,
             0.319
@@ -7960,7 +7960,7 @@
         "bin_block_23": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.361,
             0.36
@@ -7970,7 +7970,7 @@
         "bin_block_24": {
           "asset": "wooden_block",
           "support": null,
-          "z": 0.534,
+          "z": 0.538,
           "xy": [
             7.361,
             0.401

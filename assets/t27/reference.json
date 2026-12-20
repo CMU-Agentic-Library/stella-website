@@ -1260,7 +1260,7 @@
           "support": "breakfast_fridge/inside_shelf",
           "xy": [
             5.69,
-            3.48
+            3.435
           ],
           "yaw_deg": 0.0
         },
@@ -1269,7 +1269,7 @@
           "support": "breakfast_fridge/inside_shelf",
           "xy": [
             5.82,
-            3.48
+            3.435
           ],
           "yaw_deg": 0.0
         }
@@ -3277,7 +3277,7 @@
           "support": "breakfast_fridge/inside_shelf",
           "xy": [
             5.69,
-            3.48
+            3.435
           ],
           "yaw_deg": 0.0
         },
@@ -3286,7 +3286,7 @@
           "support": "breakfast_fridge/inside_shelf",
           "xy": [
             5.82,
-            3.48
+            3.435
           ],
           "yaw_deg": 0.0
         },

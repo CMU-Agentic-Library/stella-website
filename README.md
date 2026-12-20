@@ -13,7 +13,7 @@
   <a href="https://cmu-agentic-library.github.io/stella-website/#demo-plate"><img src="assets/home/traces/plate-end.webp" width="49%" alt="Watch MALO cover the pot with a plate"></a>
 </p>
 
-Both [T15 recordings](https://cmu-agentic-library.github.io/stella-website/#pipeline) use GPT-6.3 Astra with ReAct in Isaac Sim, seed 18. The lid run took 5 skill calls and the plate run took 19. Each earned 1.0.
+Both [T15 runs](https://cmu-agentic-library.github.io/stella-website/#pipeline) use GPT-6.3 Astra with ReAct in Isaac Sim, seed 18. The lid run took 5 skill calls and the plate run took 19. Each earned 1.0.
 
 - **Goal preservation.** The soup must be covered. The instruction leaves the choice of cover open.
 - **Functional substitution.** Selecting a plate when the lid is missing changes the plan. Sliding the plate to expose its rim solves a local grasp problem. [Watch the two decisions](https://cmu-agentic-library.github.io/stella-website/#planning).
@@ -37,7 +37,7 @@ bun tools/preview.mjs
 Open [127.0.0.1:4173](http://127.0.0.1:4173/) or see the [contributor guide](docs/maintaining.md) for tests and media updates.
 
 <details>
-<summary>Nine scored recordings · GPT-6.3 Astra with ReAct</summary>
+<summary>Nine scored runs · GPT-6.3 Astra with ReAct</summary>
 
 | Episode | Seed | Task score | Skill calls | Model calls |
 | --- | ---: | ---: | ---: | ---: |
@@ -53,6 +53,10 @@ Open [127.0.0.1:4173](http://127.0.0.1:4173/) or see the [contributor guide](doc
 
 Scores describe individual runs.
 Skill counts exclude naming, skill lookup and the finish signal.
+The videos reconstruct MALO’s head, wrist and follow cameras in Blender Cycles. The agent responses and scores come from the archived runs. The new views show the current house and can differ from the images the agent saw.
+
+[Watch twelve independent dinner tasks](https://cmu-agentic-library.github.io/stella-website/#cycles-dinner) or [compare the original continuous MuJoCo runs](https://cmu-agentic-library.github.io/stella-website/#tree-m12/deep).
+
 See the [recording notes](docs/maintaining.md#recordings-and-scores) for playback and scoring details.
 
 </details>

@@ -61,7 +61,7 @@ function recordedExamples(data) {
   return (verb) => {
     const runs = unique.get(verb);
     if (!runs) return '';
-    const heading = t('In the recordings', '原始录像');
+    const heading = t('In the replays', '重演片段');
     const links = [...runs.entries()].slice(0, 5).map(
       ([
         key,

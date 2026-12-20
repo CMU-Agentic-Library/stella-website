@@ -597,7 +597,7 @@
           "support": "kitchen_microwave/inside_floor",
           "xy": [
             4.5,
-            2.5
+            3.66
           ],
           "yaw_deg": 0
         },
@@ -606,7 +606,7 @@
           "z": 0.88,
           "xy": [
             4.5,
-            2.5
+            3.66
           ],
           "yaw_deg": 0
         },

@@ -698,7 +698,7 @@
         "box_banana": {
           "asset": "banana",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
             -0.1,
             7.264
@@ -708,7 +708,7 @@
         "box_orange_1": {
           "asset": "orange",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
             -0.17,
             7.345
@@ -718,7 +718,7 @@
         "box_orange_2": {
           "asset": "orange",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
             -0.1,
             7.345
@@ -728,7 +728,7 @@
         "box_orange_3": {
           "asset": "orange",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
             -0.03,
             7.345
@@ -1684,7 +1684,9 @@
             3.7,
             6.3
           ],
-          "yaw_deg": 0.0
+          "yaw_deg": 0.0,
+          "pitch_deg": -14.0,
+          "lift": 0.0
         },
         "spare_bowl": {
           "asset": "bowl",
@@ -1698,9 +1700,9 @@
         "box_crayon_1": {
           "asset": "pencil",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
-            -0.13,
+            -0.1,
             7.27
           ],
           "yaw_deg": 0.0
@@ -1708,9 +1710,9 @@
         "box_crayon_2": {
           "asset": "pencil",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
-            -0.13,
+            -0.1,
             7.33
           ],
           "yaw_deg": 0.0
@@ -1718,9 +1720,9 @@
         "box_block": {
           "asset": "toy_block",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
-            -0.02,
+            -0.1,
             7.3
           ],
           "yaw_deg": 0.0
@@ -1883,7 +1885,7 @@
             ],
             "support": "kitchen_counter_2/top",
             "box": [
-              -0.22,
+              -0.21,
               7.215,
               0.01,
               7.385
@@ -2615,7 +2617,7 @@
         "box_banana": {
           "asset": "banana",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
             -0.1,
             7.264
@@ -2625,7 +2627,7 @@
         "box_orange_1": {
           "asset": "orange",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
             -0.17,
             7.345
@@ -2635,7 +2637,7 @@
         "box_orange_2": {
           "asset": "orange",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
             -0.1,
             7.345
@@ -2645,7 +2647,7 @@
         "box_orange_3": {
           "asset": "orange",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
             -0.03,
             7.345
@@ -3638,7 +3640,9 @@
             3.7,
             6.3
           ],
-          "yaw_deg": 0.0
+          "yaw_deg": 0.0,
+          "pitch_deg": -14.0,
+          "lift": 0.0
         },
         "spare_bowl": {
           "asset": "bowl",
@@ -3652,9 +3656,9 @@
         "box_crayon_1": {
           "asset": "pencil",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
-            -0.13,
+            -0.1,
             7.27
           ],
           "yaw_deg": 0.0
@@ -3662,9 +3666,9 @@
         "box_crayon_2": {
           "asset": "pencil",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
-            -0.13,
+            -0.1,
             7.33
           ],
           "yaw_deg": 0.0
@@ -3672,9 +3676,9 @@
         "box_block": {
           "asset": "toy_block",
           "support": null,
-          "z": 1.009,
+          "z": 1.013,
           "xy": [
-            -0.02,
+            -0.1,
             7.3
           ],
           "yaw_deg": 0.0
@@ -4079,7 +4083,7 @@
             ],
             "support": "kitchen_counter_2/top",
             "box": [
-              -0.22,
+              -0.21,
               7.215,
               0.01,
               7.385

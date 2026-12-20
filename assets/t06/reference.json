@@ -3385,7 +3385,7 @@
           "asset": "wide_storage_bin",
           "support": "tv_stand_2/top",
           "xy": [
-            6.816,
+            6.814,
             0.3625
           ],
           "yaw_deg": 0.0
@@ -3394,17 +3394,17 @@
           "asset": "fruit_basket",
           "support": "tv_stand_2/top",
           "xy": [
-            7.134,
+            7.132,
             0.3625
           ],
-          "yaw_deg": 0.0
+          "yaw_deg": 90.0
         },
         "tv_thing_3": {
           "asset": "small_storage_bin",
           "support": "tv_stand_2/top",
           "xy": [
-            7.367,
-            0.4
+            7.369,
+            0.3625
           ],
           "yaw_deg": 90.0
         },
@@ -3412,16 +3412,16 @@
           "asset": "fruit_basket",
           "support": "tv_stand_2/top",
           "xy": [
-            7.6,
+            7.604,
             0.3625
           ],
-          "yaw_deg": 0.0
+          "yaw_deg": 90.0
         },
         "tv_thing_5": {
           "asset": "wide_storage_bin",
           "support": "tv_stand_2/top",
           "xy": [
-            7.918,
+            7.914,
             0.3625
           ],
           "yaw_deg": 0.0
@@ -3430,7 +3430,7 @@
           "asset": "fruit_basket",
           "support": "tv_stand_2/top",
           "xy": [
-            8.217,
+            8.24,
             0.3625
           ],
           "yaw_deg": 90.0
@@ -4868,7 +4868,7 @@
           "support": "bookcase_3/top",
           "xy": [
             2.1,
-            -5.0145
+            -5.011
           ],
           "yaw_deg": 0.0
         },
@@ -4877,7 +4877,7 @@
           "support": "bookcase_3/top",
           "xy": [
             2.1,
-            -4.8895
+            -4.88
           ],
           "yaw_deg": 0.0
         },
@@ -4886,7 +4886,7 @@
           "support": "bookcase_3/top",
           "xy": [
             2.1,
-            -4.7645
+            -4.749
           ],
           "yaw_deg": 0.0
         }
@@ -9807,7 +9807,7 @@
           "asset": "wide_storage_bin",
           "support": "tv_stand_2/top",
           "xy": [
-            6.816,
+            6.814,
             0.3625
           ],
           "yaw_deg": 0.0
@@ -9816,17 +9816,17 @@
           "asset": "fruit_basket",
           "support": "tv_stand_2/top",
           "xy": [
-            7.134,
+            7.132,
             0.3625
           ],
-          "yaw_deg": 0.0
+          "yaw_deg": 90.0
         },
         "tv_thing_3": {
           "asset": "small_storage_bin",
           "support": "tv_stand_2/top",
           "xy": [
-            7.367,
-            0.4
+            7.369,
+            0.3625
           ],
           "yaw_deg": 90.0
         },
@@ -9834,16 +9834,16 @@
           "asset": "fruit_basket",
           "support": "tv_stand_2/top",
           "xy": [
-            7.6,
+            7.604,
             0.3625
           ],
-          "yaw_deg": 0.0
+          "yaw_deg": 90.0
         },
         "tv_thing_5": {
           "asset": "wide_storage_bin",
           "support": "tv_stand_2/top",
           "xy": [
-            7.918,
+            7.914,
             0.3625
           ],
           "yaw_deg": 0.0
@@ -9852,7 +9852,7 @@
           "asset": "fruit_basket",
           "support": "tv_stand_2/top",
           "xy": [
-            8.217,
+            8.24,
             0.3625
           ],
           "yaw_deg": 90.0
@@ -11523,7 +11523,7 @@
           "support": "bookcase_3/top",
           "xy": [
             2.1,
-            -5.0145
+            -5.011
           ],
           "yaw_deg": 0.0
         },
@@ -11532,7 +11532,7 @@
           "support": "bookcase_3/top",
           "xy": [
             2.1,
-            -4.8895
+            -4.88
           ],
           "yaw_deg": 0.0
         },
@@ -11541,7 +11541,7 @@
           "support": "bookcase_3/top",
           "xy": [
             2.1,
-            -4.7645
+            -4.749
           ],
           "yaw_deg": 0.0
         },
@@ -12106,9 +12106,9 @@
             "support": "bookcase_3/top",
             "box": [
               2.0475,
-              -5.0771,
+              -5.0737,
               2.1525,
-              -4.7019
+              -4.6863
             ],
             "dx": [
               -0.24,

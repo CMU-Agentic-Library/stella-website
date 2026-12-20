@@ -33,8 +33,8 @@ export const episodes = {
       '微波炉里已经有一口锅。智能体把锅留在原处，端着碗转向灶台。',
     ),
     note: t(
-      'A pot occupies the microwave. The follow camera replays the recorded actions with the new Malo finish. Robot views and model outputs come from the original run.',
-      '微波炉里已有锅。跟拍镜头用新版 Malo 重放原始动作，相机观察与模型输出来自原始运行。',
+      'A pot occupies the microwave. MALO pulls the handle in this replay. The original experiment used a button.',
+      '微波炉里已有锅。重演中 MALO 拉开炉门，原实验使用按键开门。',
     ),
     cues: [
       [57.1, t('Open the microwave', '打开微波炉')],

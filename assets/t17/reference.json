@@ -2212,6 +2212,14 @@
             1.635
           ],
           "yaw_deg": 0.0
+        },
+        "spoon_kitchen_cabinet": {
+          "support": "kitchen_cabinet_6/top",
+          "xy": [
+            3.728,
+            0.36
+          ],
+          "yaw_deg": 90.0
         }
       },
       "remove": [
@@ -2521,6 +2529,14 @@
             1.635
           ],
           "yaw_deg": 0.0
+        },
+        "spoon_kitchen_cabinet": {
+          "support": "kitchen_cabinet_6/top",
+          "xy": [
+            3.728,
+            0.36
+          ],
+          "yaw_deg": 90.0
         }
       },
       "remove": [

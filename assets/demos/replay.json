@@ -1,0 +1,115 @@
+{
+  "renderer": "Blender Cycles",
+  "note": "All scene views are reenactments. differentStatus lists zero-based archived call indices. Timings, captions and scores are from the original recordings.",
+  "episodes": {
+    "lid": {
+      "recording": "T15_cover_the_pot-1052eeee",
+      "durationFrames": 1521,
+      "cyclesFrames": 1521,
+      "robotViews": 7,
+      "differentStatus": [],
+      "task": "T15_cover_the_pot",
+      "layout": "lid_by_pot",
+      "seed": 18,
+      "matchedSkillCalls": 5,
+      "matchedFailures": 0
+    },
+    "plate": {
+      "recording": "T15_cover_the_pot-6401761c",
+      "durationFrames": 5070,
+      "cyclesFrames": 5070,
+      "robotViews": 17,
+      "differentStatus": [],
+      "task": "T15_cover_the_pot",
+      "layout": "no_lid__three",
+      "seed": 18,
+      "matchedSkillCalls": 19,
+      "matchedFailures": 1
+    },
+    "breakfast": {
+      "recording": "T07_heat_oatmeal-b79fd716",
+      "durationFrames": 3174,
+      "cyclesFrames": 3174,
+      "robotViews": 10,
+      "differentStatus": [],
+      "task": "T07_heat_oatmeal",
+      "layout": "microwave_holds_pot",
+      "seed": 10,
+      "matchedSkillCalls": 13,
+      "matchedFailures": 1
+    },
+    "stack": {
+      "recording": "T02_stack_blocks-cf7f7b5e",
+      "durationFrames": 1573,
+      "cyclesFrames": 1573,
+      "robotViews": 7,
+      "differentStatus": [],
+      "task": "T02_stack_blocks",
+      "layout": "clear",
+      "seed": 10,
+      "matchedSkillCalls": 5,
+      "matchedFailures": 0
+    },
+    "can": {
+      "recording": "T10_trash_the_can-283ab94c",
+      "durationFrames": 2049,
+      "cyclesFrames": 2049,
+      "robotViews": 9,
+      "differentStatus": [],
+      "task": "T10_trash_the_can",
+      "layout": "keep_kids_can__kid_desk",
+      "seed": 10,
+      "matchedSkillCalls": 7,
+      "matchedFailures": 0
+    },
+    "fridge": {
+      "recording": "T27_leftovers_to_fridge-6c182592",
+      "durationFrames": 9296,
+      "cyclesFrames": 9296,
+      "robotViews": 50,
+      "differentStatus": [],
+      "task": "T27_leftovers_to_fridge",
+      "layout": "which_is_leftover",
+      "seed": 10,
+      "matchedSkillCalls": 50,
+      "matchedFailures": 24,
+      "parking": "The replay gives priority to the positions in the archived run. Paths and contacts are simulated again."
+    },
+    "book": {
+      "recording": "T01_book_to_dining_table-8473f888",
+      "durationFrames": 1898,
+      "cyclesFrames": 1898,
+      "robotViews": 7,
+      "differentStatus": [],
+      "task": "T01_book_to_dining_table",
+      "layout": "table_seats__seats_c",
+      "seed": 10,
+      "matchedSkillCalls": 7,
+      "matchedFailures": 0
+    },
+    "snack": {
+      "recording": "T24_snack_for_kid-43dce884",
+      "durationFrames": 3257,
+      "cyclesFrames": 3257,
+      "robotViews": 9,
+      "differentStatus": [],
+      "task": "T24_snack_for_kid",
+      "layout": "dinner_soon__apple",
+      "seed": 10,
+      "matchedSkillCalls": 13,
+      "matchedFailures": 0
+    },
+    "wipe": {
+      "recording": "T08_wipe_island-fa5984d6",
+      "durationFrames": 1499,
+      "cyclesFrames": 1499,
+      "robotViews": 7,
+      "differentStatus": [],
+      "task": "T08_wipe_island",
+      "layout": "sponge_on_island",
+      "seed": 10,
+      "matchedSkillCalls": 5,
+      "matchedFailures": 0
+    }
+  }
+}

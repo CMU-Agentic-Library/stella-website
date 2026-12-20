@@ -90,7 +90,7 @@ export function mountDecision(section) {
     const link = find('.run-link');
     link.dataset.start = cue.start;
     link.textContent =
-      t('Original run · Button-operated door', '原始录像 · 按键开门') + ' · ' + (state ? '01:01' : '00:57') + ' ↗';
+      t('Cycles replay · Pull handle', 'Cycles 重演 · 拉门') + ' · ' + (state ? '01:01' : '00:57') + ' ↗';
   }
   function move() {
     preload();

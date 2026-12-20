@@ -261,7 +261,7 @@ export function createSheets(scorecards, container, onSelect, onToggle) {
      </details>
      <div class="rule-foot"><a href="${git}benchmark/test/scoring.py#L50-L69" rel="noopener" target="_blank">${t('Scoring code', '评分代码')} ↗</a>
      <a class="layout-ref" target="_blank" rel="noopener"></a>
-     <a href="#demo-${key}" data-start="0" class="run-source">${t('Original run', '查看原始录像')} ↗</a></div>`,
+     <a href="#demo-${key}" data-start="0" class="run-source">${t('Watch replay', '查看重演')} ↗</a></div>`,
       fromResults ? results : score,
     );
     if (fromResults) {

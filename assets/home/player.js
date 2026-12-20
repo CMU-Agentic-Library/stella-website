@@ -54,7 +54,7 @@ export function setupFilms() {
       video.pause();
       return;
     }
-    if (!video.hasAttribute('src')) video.src = home + video.dataset.preview + '.mp4';
+    if (!video.hasAttribute('src')) video.src = home + video.dataset.preview + '.mp4?v=follow-cycles';
     video.muted = true;
     video.play().catch(() => {
       /* A poster is always available when autoplay is denied. */
@@ -90,7 +90,7 @@ export function setupFilms() {
     (entries) => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting || !target.isConnected) continue;
-        target.poster = home + target.dataset.preview + '.webp';
+        target.poster = home + target.dataset.preview + '.webp?v=follow-cycles';
         posters.unobserve(target);
       }
     },
@@ -187,8 +187,8 @@ export function setupFilms() {
     strip.hidden = true;
     turnIndex = -1;
     transcript = [];
-    player.poster = home + key + '.webp';
-    player.src = base + 'demos/' + key + '.mp4';
+    player.poster = home + key + '.webp?v=follow-cycles';
+    player.src = base + 'demos/' + key + '.mp4?v=follow-cycles';
     player.setAttribute('aria-label', row.title);
     $('#episode-name').textContent = row.task + ' · ' + row.title;
     $('.facts').textContent = [
@@ -209,7 +209,7 @@ export function setupFilms() {
     $('.details p').textContent =
       row.note +
       ' ' +
-      t('Time-compressed simulation. Score for this run only.', '仿真录像经过加速，分数仅代表本次运行。');
+      t('Cycles reconstructs every camera view. The transcript and score are from the original run.', '所有视角均由 Cycles 重演，模型回复和得分来自原实验。');
     const list = $('.details ol');
     const details = $('.details details');
     list.replaceChildren();

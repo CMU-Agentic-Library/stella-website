@@ -1,0 +1,15 @@
+#cycles-dinner .cinema-heading,.cinema-bar{display:flex;gap:12px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.cinema-heading span,.cinema-list small,.cinema-list span,.cinema-bar span{font:13px var(--mono);color:var(--muted)}
+.cinema-body{margin-top:28px;display:grid;grid-template-columns:minmax(0,2.35fr) minmax(302px,1fr);gap:24px}
+.cinema-body video{width:100%;aspect-ratio:16/9;display:block;border-radius:15px;background:#151815}
+.cinema-list{position:relative;overflow:auto;height:0;min-height:100%;scrollbar-width:thin}
+.cinema-list button,.cinema-steps button{font:inherit;cursor:pointer;color:inherit;border:0;background:none;text-align:left}
+.cinema-list button{width:100%;display:grid;align-items:center;gap:9px;grid-template-columns:18px clamp(60px,5.5vw,80px) minmax(0,1fr) auto;padding:9px 8px;border-radius:10px}
+.cinema-list b{font-weight:500;line-height:1.28;font-size:15px;overflow-wrap:anywhere}
+.cinema-list img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.cinema-list button[aria-pressed=true],.cinema-steps button[aria-current=true]{background:#f6e4c1;color:#654312}
+.cinema-list button:hover,.cinema-steps button:hover{background:#ebe6dc}
+.cinema-bar{padding:14px 0 10px}
+.cinema-steps{display:flex;gap:6px;position:relative;overflow:auto;scrollbar-width:thin;padding:0 0 8px}
+.cinema-steps button{font:13px var(--mono);border-radius:6px;padding:8px 10px;background:#ece9e0}
+@media(max-width:800px){.cinema-body{grid-template-columns:minmax(0,1fr);gap:8px}.cinema-list{min-height:0;height:200px}.cinema-list button{padding:8px 5px}.cinema-body video{border-radius:10px}}

@@ -69,7 +69,7 @@ function showcase() {
      <details class="scrubber"><summary><span class="position"></span><i></i></summary>
       <div class="run-sheet"><p class="skill-count"></p>
         <div class="jump-steps" role="group" aria-label="${t('Jump to a scene', '跳到演示步骤')}"></div>
-        <div class="tape" role="group" aria-label="${t('Watch any recorded turn', '查看任一回合原始录像')}"></div></div>
+        <div class="tape" role="group" aria-label="${t('Watch a replay of any turn', '查看任一回合重演')}"></div></div>
      </details>
      <button class="score-button" aria-haspopup="dialog" aria-expanded="false"></button>
     </div>
@@ -189,7 +189,7 @@ export async function mountStage(stage, library) {
     playing = true;
     started = performance.now();
     if (!finished) {
-      const path = clipPath(opening ?? current(), size) + '.mp4';
+      const path = clipPath(opening ?? current(), size) + '.mp4?v=follow-cycles';
       if (film.getAttribute('src') !== path) film.src = path;
       const start = seek != null;
       if (start) {
@@ -236,7 +236,7 @@ export async function mountStage(stage, library) {
     original.dataset.start = e.start;
     original.setAttribute(
       'aria-label',
-      episodes[key].task + ' · ' + t('Original recording at ', '原始录像 ') + numberTime(e.start),
+      episodes[key].task + ' · ' + t('Cycles replay at ', '重演 ') + numberTime(e.start),
     );
     original.textContent = 'Astra · ' + numberTime(e.start) + ' ↗';
     query('.position').textContent = t('Turn ', '回合 ') + pad(turn + 1) + ' / ' + pad(events.length);
@@ -267,7 +267,7 @@ export async function mountStage(stage, library) {
     finished = true;
     changed = !!stories[key].change;
     film.classList.remove('ready');
-    query('.poster').src = home + 'traces/' + key + '-end.webp';
+    query('.poster').src = home + 'traces/' + key + '-end.webp?v=follow-cycles';
     query('.poster').alt = t('Illustration of the recorded outcome', '录像结果的 Blender 示意');
     const r = episodes[key];
     verdict.innerHTML = '<b>' + r.score + '</b> ' + t('Score', '得分') + ' ↗';
@@ -323,13 +323,13 @@ export async function mountStage(stage, library) {
     query('.next-run').setAttribute('aria-label', t('Next step', '下一步'));
     if (introduce) {
       opening = openMission(viewport, key, () => focus(0, true));
-      query('.poster').src = clipPath(opening) + '.webp';
+      query('.poster').src = clipPath(opening) + '.webp?v=follow-cycles';
       query('.poster').alt = opening.label;
       narrate(step.turn, routeFor(key).line, 'plan');
       resume();
       return;
     }
-    query('.poster').src = pivot ? home + 'traces/' + key + '-revise.webp' : clipPath(step) + '.webp';
+    query('.poster').src = pivot ? home + 'traces/' + key + '-revise.webp' : clipPath(step) + '.webp?v=follow-cycles';
     query('.poster').alt = step.label;
     if (pivot) branch();
     else narrate(step.turn, step.line, i > 0 ? 'act' : 'plan');

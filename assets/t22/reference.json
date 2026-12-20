@@ -3501,7 +3501,7 @@
         "tray_orange": {
           "asset": "orange",
           "support": null,
-          "z": 0.72,
+          "z": 0.724,
           "xy": [
             -8.52,
             7.48
@@ -3781,7 +3781,7 @@
         "tray_bowl_1": {
           "asset": "bowl",
           "support": null,
-          "z": 0.72,
+          "z": 0.724,
           "xy": [
             -8.32,
             7.4
@@ -8182,7 +8182,7 @@
           "support": null,
           "z": 1.015,
           "xy": [
-            6.9432,
+            6.9452,
             1.6933
           ],
           "yaw_deg": 0.0
@@ -8197,60 +8197,10 @@
           ],
           "yaw_deg": 0.0
         },
-        "kept_orange_22": {
-          "asset": "orange",
-          "support": null,
-          "z": 1.075,
-          "xy": [
-            6.9082,
-            1.7513
-          ],
-          "yaw_deg": 0.0
-        },
-        "kept_orange_23": {
-          "asset": "orange",
-          "support": null,
-          "z": 1.075,
-          "xy": [
-            6.8532,
-            1.7093
-          ],
-          "yaw_deg": 0.0
-        },
-        "kept_orange_24": {
-          "asset": "orange",
-          "support": null,
-          "z": 1.075,
-          "xy": [
-            6.9632,
-            1.7093
-          ],
-          "yaw_deg": 0.0
-        },
-        "kept_orange_25": {
-          "asset": "orange",
-          "support": null,
-          "z": 1.075,
-          "xy": [
-            6.8532,
-            1.7933
-          ],
-          "yaw_deg": 0.0
-        },
-        "kept_orange_26": {
-          "asset": "orange",
-          "support": null,
-          "z": 1.075,
-          "xy": [
-            6.9632,
-            1.7933
-          ],
-          "yaw_deg": 0.0
-        },
         "kept_banana": {
           "asset": "banana",
           "support": null,
-          "z": 1.135,
+          "z": 1.075,
           "xy": [
             6.91,
             1.75
@@ -8497,11 +8447,6 @@
               "kept_orange_19",
               "kept_orange_20",
               "kept_orange_21",
-              "kept_orange_22",
-              "kept_orange_23",
-              "kept_orange_24",
-              "kept_orange_25",
-              "kept_orange_26",
               "kept_banana"
             ],
             "support": "kitchen_island/top",
@@ -9151,7 +9096,7 @@
           "support": null,
           "z": 1.015,
           "xy": [
-            6.9432,
+            6.9452,
             1.6933
           ],
           "yaw_deg": 0.0
@@ -9166,60 +9111,10 @@
           ],
           "yaw_deg": 0.0
         },
-        "kept_orange_22": {
-          "asset": "orange",
-          "support": null,
-          "z": 1.075,
-          "xy": [
-            6.9082,
-            1.7513
-          ],
-          "yaw_deg": 0.0
-        },
-        "kept_orange_23": {
-          "asset": "orange",
-          "support": null,
-          "z": 1.075,
-          "xy": [
-            6.8532,
-            1.7093
-          ],
-          "yaw_deg": 0.0
-        },
-        "kept_orange_24": {
-          "asset": "orange",
-          "support": null,
-          "z": 1.075,
-          "xy": [
-            6.9632,
-            1.7093
-          ],
-          "yaw_deg": 0.0
-        },
-        "kept_orange_25": {
-          "asset": "orange",
-          "support": null,
-          "z": 1.075,
-          "xy": [
-            6.8532,
-            1.7933
-          ],
-          "yaw_deg": 0.0
-        },
-        "kept_orange_26": {
-          "asset": "orange",
-          "support": null,
-          "z": 1.075,
-          "xy": [
-            6.9632,
-            1.7933
-          ],
-          "yaw_deg": 0.0
-        },
         "kept_banana": {
           "asset": "banana",
           "support": null,
-          "z": 1.135,
+          "z": 1.075,
           "xy": [
             6.91,
             1.75
@@ -9686,11 +9581,6 @@
               "kept_orange_19",
               "kept_orange_20",
               "kept_orange_21",
-              "kept_orange_22",
-              "kept_orange_23",
-              "kept_orange_24",
-              "kept_orange_25",
-              "kept_orange_26",
               "kept_banana"
             ],
             "support": "kitchen_island/top",

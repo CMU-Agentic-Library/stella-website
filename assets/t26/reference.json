@@ -2497,7 +2497,7 @@
         "kept_toy_block": {
           "asset": "toy_block_green",
           "support": null,
-          "z": 0.718,
+          "z": 0.722,
           "xy": [
             0.95,
             -0.43
@@ -2507,7 +2507,7 @@
         "kept_toy_boat": {
           "asset": "toy_boat",
           "support": null,
-          "z": 0.718,
+          "z": 0.722,
           "xy": [
             1.05,
             -0.43
@@ -7308,7 +7308,7 @@
         "kept_toy_block": {
           "asset": "toy_block_green",
           "support": null,
-          "z": 0.718,
+          "z": 0.722,
           "xy": [
             0.95,
             -0.43
@@ -7318,7 +7318,7 @@
         "kept_toy_boat": {
           "asset": "toy_boat",
           "support": null,
-          "z": 0.718,
+          "z": 0.722,
           "xy": [
             1.05,
             -0.43

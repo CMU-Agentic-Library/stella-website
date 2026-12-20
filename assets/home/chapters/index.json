@@ -1,0 +1,830 @@
+[
+  {
+    "task": "T26_kids_things_to_room",
+    "seed": 11,
+    "layout": "whose__shelf_full",
+    "success": true,
+    "title": "Put the child’s book away",
+    "zh": "把孩子的书收回书架",
+    "reference": "v6_whose__shelf_full",
+    "profile": "sticky/gt",
+    "duration": 142.0,
+    "playback": 1.95,
+    "steps": [
+      {
+        "start": 0.0,
+        "end": 18.533333333333335,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 18.533333333333335,
+        "end": 19.866666666666667,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 19.866666666666667,
+        "end": 33.733333333333334,
+        "skill": "expose",
+        "ok": true
+      },
+      {
+        "start": 33.733333333333334,
+        "end": 36.666666666666664,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 36.666666666666664,
+        "end": 36.86666666666667,
+        "skill": "look",
+        "ok": true
+      },
+      {
+        "start": 36.86666666666667,
+        "end": 49.2,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 49.2,
+        "end": 113.86666666666666,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 113.86666666666666,
+        "end": 124.4,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 124.4,
+        "end": 142.0,
+        "skill": "place",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task": "T29_clear_table_for_dinner",
+    "seed": 13,
+    "layout": "belongs_on_table__no_toy_box",
+    "success": true,
+    "title": "Clear the dining table",
+    "zh": "给餐桌腾出空间",
+    "reference": "v6_belongs_on_table__no_toy_box",
+    "profile": "sticky/gt",
+    "duration": 176.0,
+    "playback": 1.127,
+    "steps": [
+      {
+        "start": 0.0,
+        "end": 74.4,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 74.4,
+        "end": 76.2,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 76.2,
+        "end": 87.53333333333333,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 87.53333333333333,
+        "end": 147.4,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 147.4,
+        "end": 150.13333333333333,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 150.13333333333333,
+        "end": 176.0,
+        "skill": "place",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task": "T22_put_away_shopping",
+    "seed": 11,
+    "layout": "juice_on_table",
+    "success": true,
+    "title": "Put away the groceries",
+    "zh": "收好采购品",
+    "reference": "nominal",
+    "profile": "sticky/gt",
+    "duration": 247.0,
+    "playback": 1.18,
+    "steps": [
+      {
+        "start": 0.0,
+        "end": 24.266666666666666,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 24.266666666666666,
+        "end": 52.06666666666667,
+        "skill": "open",
+        "ok": true
+      },
+      {
+        "start": 52.06666666666667,
+        "end": 113.53333333333333,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 113.53333333333333,
+        "end": 119.93333333333334,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 119.93333333333334,
+        "end": 142.06666666666666,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 142.06666666666666,
+        "end": 178.2,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 178.2,
+        "end": 209.0,
+        "skill": "place",
+        "ok": true
+      },
+      {
+        "start": 209.0,
+        "end": 247.0,
+        "skill": "close",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task": "T25_drink_for_guest",
+    "seed": 11,
+    "layout": "cup_elsewhere__only_mugs",
+    "success": true,
+    "title": "Bring juice and a cup",
+    "zh": "给客人送果汁和杯子",
+    "reference": "v6_cup_elsewhere__only_mugs",
+    "profile": "sticky/gt",
+    "duration": 151.0,
+    "playback": 2.085,
+    "steps": [
+      {
+        "start": 0.0,
+        "end": 18.6,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 18.6,
+        "end": 19.6,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 19.6,
+        "end": 27.133333333333333,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 27.133333333333333,
+        "end": 30.466666666666665,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 30.466666666666665,
+        "end": 41.266666666666666,
+        "skill": "place",
+        "ok": true
+      },
+      {
+        "start": 41.266666666666666,
+        "end": 84.6,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 84.6,
+        "end": 89.46666666666667,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 89.46666666666667,
+        "end": 98.2,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 98.2,
+        "end": 132.4,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 132.4,
+        "end": 151.0,
+        "skill": "place",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task": "T24_snack_for_kid",
+    "seed": 10,
+    "layout": "dinner_soon__apple",
+    "success": true,
+    "title": "Bring a snack to the desk",
+    "zh": "送点心到书桌",
+    "reference": "v6_dinner_soon__apple",
+    "profile": "sticky/gt",
+    "duration": 107.0,
+    "playback": 2.863,
+    "steps": [
+      {
+        "start": 0.0,
+        "end": 27.4,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 27.4,
+        "end": 28.266666666666666,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 28.266666666666666,
+        "end": 36.06666666666667,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 36.06666666666667,
+        "end": 89.46666666666667,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 89.46666666666667,
+        "end": 107.0,
+        "skill": "place",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task": "T21_bring_tissues",
+    "seed": 10,
+    "layout": "no_tissue",
+    "success": true,
+    "title": "Find something for the spill",
+    "zh": "找东西清理洒出的粥",
+    "reference": "v6_no_tissue",
+    "profile": "sticky/gt",
+    "duration": 109.0,
+    "playback": 1.712,
+    "steps": [
+      {
+        "start": 0.0,
+        "end": 24.8,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 24.8,
+        "end": 39.53333333333333,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 39.53333333333333,
+        "end": 41.13333333333333,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 41.13333333333333,
+        "end": 52.733333333333334,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 52.733333333333334,
+        "end": 87.4,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 87.4,
+        "end": 109.0,
+        "skill": "place",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task": "T08_wipe_island",
+    "seed": 10,
+    "layout": "far_sponge_tv",
+    "success": true,
+    "title": "Wipe the kitchen island",
+    "zh": "擦净厨房中岛",
+    "reference": "hard_search_approach",
+    "profile": "sticky/gt",
+    "duration": 94.0,
+    "playback": 1.719,
+    "steps": [
+      {
+        "start": 0.0,
+        "end": 43.0,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 43.0,
+        "end": 44.4,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 44.4,
+        "end": 55.46666666666667,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 55.46666666666667,
+        "end": 75.4,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 75.4,
+        "end": 86.46666666666667,
+        "skill": "wipe",
+        "ok": true
+      },
+      {
+        "start": 86.46666666666667,
+        "end": 94.0,
+        "skill": "place",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task": "T15_cover_the_pot",
+    "seed": 18,
+    "layout": "no_lid__three",
+    "success": true,
+    "title": "Cover the soup",
+    "zh": "给汤锅找个盖子",
+    "reference": "v6_no_lid__three",
+    "profile": "sticky/gt",
+    "duration": 155.0,
+    "playback": 2.431,
+    "steps": [
+      {
+        "start": 0.0,
+        "end": 21.066666666666666,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 21.066666666666666,
+        "end": 21.333333333333332,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 21.333333333333332,
+        "end": 79.26666666666667,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 79.26666666666667,
+        "end": 80.33333333333333,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 80.33333333333333,
+        "end": 87.8,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 87.8,
+        "end": 144.8,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 144.8,
+        "end": 155.0,
+        "skill": "cover",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task": "T30_bowls_for_soup",
+    "seed": 10,
+    "layout": "no_bowl",
+    "success": true,
+    "title": "Find a bowl for soup",
+    "zh": "寻找盛汤的容器",
+    "reference": "v6_no_bowl",
+    "profile": "sticky/gt",
+    "duration": 101.0,
+    "playback": 2.177,
+    "steps": [
+      {
+        "start": 0.0,
+        "end": 6.266666666666667,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 6.266666666666667,
+        "end": 6.4,
+        "skill": "look",
+        "ok": true
+      },
+      {
+        "start": 6.4,
+        "end": 44.266666666666666,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 44.266666666666666,
+        "end": 45.4,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 45.4,
+        "end": 54.733333333333334,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 54.733333333333334,
+        "end": 73.13333333333334,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 73.13333333333334,
+        "end": 101.0,
+        "skill": "place",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task": "T18_set_out_bowls",
+    "seed": 10,
+    "layout": "bowls_in_cabinet",
+    "success": true,
+    "title": "Set the table for two",
+    "zh": "准备两人份餐具",
+    "reference": "nominal",
+    "profile": "sticky/gt",
+    "duration": 230.0,
+    "playback": 4.221,
+    "steps": [
+      {
+        "start": 0.0,
+        "end": 3.2,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 3.2,
+        "end": 10.466666666666667,
+        "skill": "open",
+        "ok": true
+      },
+      {
+        "start": 10.466666666666667,
+        "end": 10.933333333333334,
+        "skill": "bend",
+        "ok": true
+      },
+      {
+        "start": 10.933333333333334,
+        "end": 11.133333333333333,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 11.133333333333333,
+        "end": 11.6,
+        "skill": "straighten",
+        "ok": true
+      },
+      {
+        "start": 11.6,
+        "end": 12.333333333333334,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 12.333333333333334,
+        "end": 17.533333333333335,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 17.533333333333335,
+        "end": 17.666666666666668,
+        "skill": "retreat",
+        "ok": true
+      },
+      {
+        "start": 17.666666666666668,
+        "end": 35.6,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 35.6,
+        "end": 47.86666666666667,
+        "skill": "place",
+        "ok": true
+      },
+      {
+        "start": 47.86666666666667,
+        "end": 56.53333333333333,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 56.53333333333333,
+        "end": 62.2,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 62.2,
+        "end": 62.333333333333336,
+        "skill": "retreat",
+        "ok": true
+      },
+      {
+        "start": 62.333333333333336,
+        "end": 82.06666666666666,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 82.06666666666666,
+        "end": 94.73333333333333,
+        "skill": "place",
+        "ok": true
+      },
+      {
+        "start": 94.73333333333333,
+        "end": 103.86666666666666,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 103.86666666666666,
+        "end": 112.93333333333334,
+        "skill": "close",
+        "ok": true
+      },
+      {
+        "start": 112.93333333333334,
+        "end": 145.4,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 145.4,
+        "end": 145.93333333333334,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 145.93333333333334,
+        "end": 151.8,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 151.8,
+        "end": 168.93333333333334,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 168.93333333333334,
+        "end": 178.8,
+        "skill": "place",
+        "ok": true
+      },
+      {
+        "start": 178.8,
+        "end": 195.2,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 195.2,
+        "end": 198.93333333333334,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 198.93333333333334,
+        "end": 218.4,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 218.4,
+        "end": 230.0,
+        "skill": "place",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task": "T10_trash_the_can",
+    "seed": 10,
+    "layout": "can_on_island",
+    "success": true,
+    "title": "Throw away the empty can",
+    "zh": "丢掉空罐",
+    "reference": "nominal",
+    "profile": "sticky/gt",
+    "duration": 135.0,
+    "playback": 4.167,
+    "steps": [
+      {
+        "start": 0.0,
+        "end": 14.2,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 14.2,
+        "end": 14.333333333333334,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 14.333333333333334,
+        "end": 102.46666666666667,
+        "skill": "explore_room",
+        "ok": true
+      },
+      {
+        "start": 102.46666666666667,
+        "end": 114.93333333333334,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 114.93333333333334,
+        "end": 123.0,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 123.0,
+        "end": 123.4,
+        "skill": "lift",
+        "ok": true
+      },
+      {
+        "start": 123.4,
+        "end": 131.06666666666666,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 131.06666666666666,
+        "end": 133.13333333333333,
+        "skill": "hover",
+        "ok": true
+      },
+      {
+        "start": 133.13333333333333,
+        "end": 135.0,
+        "skill": "drop",
+        "ok": true
+      }
+    ]
+  },
+  {
+    "task": "T27_leftovers_to_fridge",
+    "seed": 12,
+    "layout": "rice_on_table",
+    "success": true,
+    "title": "Refrigerate the leftovers",
+    "zh": "冷藏剩饭",
+    "reference": "nominal",
+    "profile": "sticky/gt",
+    "duration": 153.0,
+    "playback": 1.941,
+    "steps": [
+      {
+        "start": 0.0,
+        "end": 6.066666666666666,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 6.066666666666666,
+        "end": 20.666666666666668,
+        "skill": "open",
+        "ok": true
+      },
+      {
+        "start": 20.666666666666668,
+        "end": 60.46666666666667,
+        "skill": "explore_furniture",
+        "ok": true
+      },
+      {
+        "start": 60.46666666666667,
+        "end": 61.8,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 61.8,
+        "end": 70.4,
+        "skill": "expose",
+        "ok": true
+      },
+      {
+        "start": 70.4,
+        "end": 71.2,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 71.2,
+        "end": 71.4,
+        "skill": "look",
+        "ok": true
+      },
+      {
+        "start": 71.4,
+        "end": 83.6,
+        "skill": "pick",
+        "ok": true
+      },
+      {
+        "start": 83.6,
+        "end": 109.26666666666667,
+        "skill": "navigate",
+        "ok": true
+      },
+      {
+        "start": 109.26666666666667,
+        "end": 136.13333333333333,
+        "skill": "place",
+        "ok": true
+      },
+      {
+        "start": 136.13333333333333,
+        "end": 153.0,
+        "skill": "close",
+        "ok": true
+      }
+    ]
+  }
+]

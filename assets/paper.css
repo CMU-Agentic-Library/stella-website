@@ -40,9 +40,9 @@ main,.mast-inner{max-width:1096px;margin:auto;padding:0 32px}
 .spot i{width:14px;height:14px;border-radius:50%;background:#ffdf75;border:2px solid #fff;box-shadow:0 0 0 7px #ffe16f4d;animation:signal 3s ease-out infinite}
 .spot span{padding:4px 13px;background:#241a38ba;border:1px solid #ffffff77;border-radius:30px;backdrop-filter:blur(8px);font-size:15px;transition:.2s}
 .spot:hover span,.spot:focus-visible span{background:#fff;color:#352569}
-.spot.navigate{left:23%;top:60%;flex-direction:row-reverse;transform:translate(calc(-100% + 7px),-50%)}
-.spot.open{left:62%;top:38%}
-.spot.pick{left:63%;top:73%}
+.spot.navigate{left:9%;top:55%}
+.spot.open{left:34%;top:19%}
+.spot.pick{left:64%;top:82%}
 @keyframes signal{0%,100%{box-shadow:0 0 0 4px #ffe16f50}50%{box-shadow:0 0 0 10px #ffe16f20}}
 .abstract{font-size:19px;line-height:1.65;max-width:765px;margin:44px auto 0;text-align:center;color:#575271;text-wrap:pretty}
 #tasks,#contracts{padding:22px 0 0;margin:55px 0 0;border:0;scroll-margin-top:65px}
@@ -109,9 +109,9 @@ main,.mast-inner{max-width:1096px;margin:auto;padding:0 32px}
  .releases small{font-size:12px;padding-left:6px}
  .demo{padding:5px;border-radius:19px}
  .scene{aspect-ratio:1.65;border-radius:15px}
- .spot.navigate{top:62%;left:21%;flex-direction:row;transform:translate(-7px,-50%)}
- .spot.open{left:63%;top:41%}
- .spot.pick{left:64%;top:69%}
+ .spot.navigate{top:55%;left:7%}
+ .spot.open{left:33%;top:26%;flex-direction:row-reverse;transform:translate(calc(-100% + 7px),-50%)}
+ .spot.pick{left:43%;top:61%}
  .spot span{font-size:13px;padding:3px 8px}
  .scene figcaption{font-size:12px;left:14px;bottom:13px;gap:8px}
  .scene .t01-zoom{width:33px;height:33px;bottom:8px;right:9px}
