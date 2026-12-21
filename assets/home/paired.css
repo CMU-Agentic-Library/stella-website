@@ -42,17 +42,62 @@
   .rr-metrics dt{font-size:12px}
 }
 
-#steam-reference { margin-top: 18px; border: 1px solid var(--line); border-radius: 16px; background: #fffaf0; }
-#steam-reference summary { padding: 16px 20px; cursor: pointer; font-weight: 650; }
-#steam-reference summary span { display: inline-block; font-size: .78em; color: var(--muted); margin-inline-start: 8px; }
-.steam-demo { display: grid; gap: 24px; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; padding: 0 20px 16px; }
-.steam-demo video { width: 100%; aspect-ratio: 16/9; border-radius: 12px; background: #252321; }
-.steam-demo p,.steam-demo a { font-size: 15px; line-height: 1.5; }
-.steam-demo a { text-decoration: underline; }
-@media (max-width: 780px) {
-  .steam-demo { grid-template-columns: 1fr; gap: 12px; }
+.evidence {
+  margin-top: clamp(24px, 3vw, 44px);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(20px, 2vw, 32px);
 }
-
-.steam-demo h3 { display: flex; align-items: center; justify-content: space-between; margin: 12px 0 0; font-size: 19px; }
-.steam-demo h3 span { font-size: .85em; color: #775601; }
-#steam-reference .steam-caption { font-size: 13px; color: var(--muted); margin: 0 20px 18px; }
+#pipeline .evidence h3 { margin-top: 0; }
+.evidence p { color: var(--muted); line-height: 1.5; margin: 8px 0 0; text-wrap: pretty; }
+.evidence > p { max-width: 84ch; }
+.evidence .pair { margin-top: 20px; }
+.evidence video {
+  display: block; width: 100%; aspect-ratio: 16/9;
+  border-radius: 12px; background: var(--ink); object-fit: cover;
+}
+.evidence-title {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 5px 12px; flex-wrap: wrap; margin-top: 14px;
+}
+.evidence-title strong { font-weight: 600; font-size: clamp(20px, 1.6vw, 26px); line-height: 1.25; }
+.evidence-title span { color: var(--muted); font-size: 15px; }
+.evidence-title b { font: 600 20px var(--mono); background: #ffe292; border-radius: 6px; padding: 3px 9px; }
+.evidence .pair > div:first-child .evidence-title b { background: #eae5db; }
+.evidence .pair p { font-size: 16px; }
+.evidence .fine { margin-top: 20px; max-width: none; font-size: 14px; }
+.heat-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 11px 0 2px; }
+.heat-steps button, .clip-controls button {
+  border: 1px solid var(--line); font-size: 14px; line-height: 1.4;
+  border-radius: 7px; padding: 6px 9px; font-weight: 500;
+}
+.heat-steps button:hover, .clip-controls button:hover { background: #fff0c2; border-color: #d3b565; }
+.heat-steps button[aria-current=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.trace-link, .more-setups a { color: var(--accent); font-size: 15px; font-weight: 550; }
+.trace-link { display: inline-block; margin-top: 10px; }
+.trace-link:hover, .more-setups a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.more-setups { margin-top: 19px; background: #efece3; padding: 12px 17px; border-radius: 10px; font-size: 16px; }
+.more-setups summary { font-weight: 550; cursor: pointer; }
+.more-setups strong { font-weight: 500; margin-right: .6em; }
+.run-highlights { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.run-highlights a {
+  display: flex; align-items: center; gap: 12px; padding: 10px;
+  background: #efece3; border: 1px solid transparent; border-radius: 12px;
+}
+.run-highlights img { border-radius: 7px; width: 26%; height: auto; aspect-ratio: 1.4; object-fit: cover; }
+.run-highlights small { font-size: 14px; color: var(--accent); line-height: 1.35; }
+.run-highlights strong { display: block; font-weight: 580; line-height: 1.3; margin-top: 4px; }
+.run-highlights a:hover, .run-highlights a[aria-current=true] { background: #fff6df; border-color: #d4b565; }
+#latest { scroll-margin-top: 18px; }
+@media (max-width: 980px) {
+  .run-highlights { gap: 8px; }
+  .run-highlights a { flex-direction: column; align-items: stretch; }
+  .run-highlights img { width: 100%; aspect-ratio: 2.3; }
+}
+@media (max-width: 700px) {
+  .run-highlights { grid-template-columns: 1fr; }
+  .run-highlights a { flex-direction: row; align-items: center; }
+  .run-highlights img { width: 24%; aspect-ratio: 1.4; }
+  .run-highlights strong { font-size: 16px; margin-top: 1px; }
+  .evidence .pair { grid-template-columns: 1fr; gap: 24px; }
+  .more-setups strong { display: block; }
+}

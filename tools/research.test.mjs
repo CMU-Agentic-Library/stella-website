@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { brief, horizon, method, results } from '../assets/home/research.js';
 import { episodes } from '../assets/home/content.js';
 
@@ -48,10 +49,11 @@ test('T15 compares two variants with the lid missing and a different grasp prere
   assert.ok(brief.includes(skills.length + ' executable robot skills'));
   assert.ok(brief.includes('96 pairs of variants'));
   for (const variant of ['no_lid', 'no_lid_act']) {
-    const path = 't15/' + variant + '/2_find_plate_counter_a';
+    const name = variant.endsWith('_act') ? 'pair_act' : 'pair';
+    const path = 't15/' + variant + '/' + name + '_2_find_plate_dining_cabinet';
     assert.ok(home.includes(path));
     assert.ok(existsSync(file('assets/renders/current-v6/' + path + '.webp')));
-    assert.ok(home.includes('catalog.html?layout=' + variant + '#t15-' + variant));
+    assert.ok(home.includes('catalog.html?layout=no_lid__' + name + '#t15-' + variant));
     for (const lang of ['', 'zh/']) {
       assert.ok(read(lang + 'catalog.html').includes('id="t15-' + variant + '"'));
     }
@@ -70,7 +72,7 @@ test('The microwave closes Section 01 and both procedures have independent refer
 test('Both examples show the same seed on each side and link to that layout', () => {
   const home = read('assets/home/home.js');
   const { layouts } = JSON.parse(read('assets/renders/current-v6/manifest.json'));
-  const pairs = [...home.matchAll(/<article class="matched-example[^"]*">([\s\S]*?)<\/article>/g)];
+  const pairs = [...home.matchAll(/<article class="matched-example[^"]*" data-comparison="[^"]+">([\s\S]*?)<\/article>/g)];
   assert.equal(pairs.length, 2);
   for (const [, pair] of pairs) {
     const views = [...pair.matchAll(/href="catalog.html\?layout=([^#]+)#(t\d\d)-([^"]+)"[\s\S]*?pairs\/([^"]+)"/g)];
@@ -171,4 +173,51 @@ test('Every microwave position has a frame', () => {
   const frames = Array.from({length: maximum + 1}, (_, i) =>
     readFileSync(file('assets/home/hinge/' + i + '.webp')).toString('base64'));
   assert.equal(new Set(frames).size, frames.length);
+});
+
+test('The featured outcomes and hot breakfast comparison use the published records', () => {
+  const panel = read('assets/home/paired.js');
+  for (const id of ['book', 'plate', 'breakfast']) {
+    const {current} = JSON.parse(read('assets/paired/' + id + '/run.json'));
+    assert.ok(panel.includes(`['${id}', '${current.score.toFixed(1)}',`));
+    assert.ok(existsSync(file('assets/paired/' + id + '/highlight.webp')));
+  }
+  const {current, recorded, evaluation} = JSON.parse(read('assets/paired/breakfast/run.json'));
+  const ref = JSON.parse(read('assets/gt/matched.json'));
+  assert.equal(current.config_hash, ref.config_hash);
+  assert.equal(current.run, recorded.run);
+  assert.ok(panel.includes('gave Astra ' + recorded.score.toFixed(1)));
+  for (const value of [current.score, ref.score.score]) assert.ok(panel.includes('<b>' + value.toFixed(1) + '</b>'));
+  for (const temperature of [evaluation.temperatureC, ref.final_state.temp_c.oatmeal]) {
+    assert.ok(panel.includes(temperature + ' °C'));
+    assert.ok(panel.includes(temperature + '°C'));
+  }
+});
+
+test('Paired clips use the layouts shown in the stills, matching capture modes and a shared clock', () => {
+  const home = read('assets/home/home.js');
+  const { clips } = JSON.parse(read('assets/home/pairs/clips.json'));
+  const { layouts } = JSON.parse(read('assets/renders/current-v6/manifest.json'));
+  assert.equal(clips.length, 4);
+  for (const name of ['plate', 'book']) {
+    const block = home.split('data-comparison="' + name + '"')[1].split('</article>')[0];
+    const views = [...block.matchAll(/layout=([^#]+)#(t\d\d)-/g)];
+    assert.equal(views.length, 2);
+    const pair = ['clear', 'obstructed'].map((suffix, i) => {
+      const clip = clips.find(x => x.file === name + '-' + suffix + '.mp4');
+      assert.equal(clip.layout, views[i][1]);
+      assert.equal(clip.task.toLowerCase(), views[i][2]);
+      const row = layouts.find(r => r.task === clip.task && r.layout === clip.layout);
+      assert.equal(row.seed, clip.seed);
+      const bytes = readFileSync(file('assets/home/pairs/' + clip.file));
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), clip.sha256);
+      assert.ok(clip.durationSeconds >= 8 && clip.durationSeconds <= 15);
+      return clip;
+    });
+    for (const prop of ['seed', 'profile', 'durationSeconds', 'fps']) assert.equal(pair[0][prop], pair[1][prop]);
+    const prerequisite = name === 'plate' ? 'expose' : 'pick';
+    const hasExtraStep = c => c.recordedCalls.some(s => s.skill === prerequisite &&
+      s.args.object === (name === 'plate' ? 'plate_dining_cabinet' : 'act_01_in_the_way') && s.status === 'ok');
+    assert.deepEqual(pair.map(hasExtraStep), [false, true]);
+  }
 });

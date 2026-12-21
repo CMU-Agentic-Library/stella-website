@@ -1,5 +1,6 @@
+import { mountComparisons } from './compare.js?v=clips-1';
 import { brief, horizon, method, results } from './research.js?v=steaming-1';
-import { mountReruns, heatingReference } from './paired.js?v=adaptation-1';
+import { mountReruns, heatingReference, breakfastComparison, highlights } from './paired.js?v=clips-1';
 import { mountStage } from './stage.js?v=steaming-1';
 import { mountDecision } from './decision.js?v=adaptation-1';
 import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=types-1';
@@ -53,6 +54,16 @@ const collections = [
     t('Make that choice and work around a physical obstacle.', '做出同样的选择，还要解决抓取或放置等操作障碍。')],
 ];
 
+const clipControls = (label) => `
+            <div class="clip-controls" role="group" aria-label="${label}">
+              <button type="button" class="play-pair">${t('Play both', '同步播放')}</button>
+              <button type="button" class="reset-pair" hidden>${t('Scene views', '初始画面')}</button>
+              <div>
+                <input type="range" min="0" max="10" step="0.01" value="0" aria-label="${t('Both videos', '两段视频的播放进度')}" hidden>
+                <output hidden aria-live="off"></output>
+              </div>
+            </div>`;
+
 const planning = `
     <section id="planning" class="page">
       <div class="research-label">03　/　${t('Paired evaluation of semantic adaptation and physical recovery', '语义适应与物理恢复的配对评估')}</div>
@@ -60,32 +71,34 @@ const planning = `
       <p class="summary">${t('Each of the 96 test pairs keeps the same goal and the same planning decision. Both scenes test task-level adaptation. The second also tests action-level recovery by adding a physical obstacle.',
         '测试集有 96 对变体，每对的目标和规划决策都相同。两个场景都考查任务级适应，第二个场景还增加一道操作障碍，考查动作层恢复。')}</p>
       <div class="paired-cases">
-        <article class="matched-example">
+        <article class="matched-example" data-comparison="plate">
           <div>
             <h3>${t('Grasping a plate', '抓起盘子')}</h3>
-            <p>${t('The lid is missing in both scenes. A plate can cover the pot.', '两个场景都没有锅盖，机器人都可以用盘子盖锅。')}</p>
+            <p>${t('The lid is missing in both scenes. Can the robot grip a plate to cover the pot?', '两个场景都缺少锅盖。机器人能拿起盘子盖住锅吗？')}</p>
+            ${clipControls(t('Plate comparison', '拿盘子对比'))}
             <div class="pair-clips">
-              <a href="#demo-plate" data-start="${episodes.plate.cues[0][0]}">${t('Watch the choice', '看替换决策')} ↗</a>
-              <a href="#demo-plate" data-start="${steps[1][4]}">${t('Watch the grasp', '看抓取过程')} ↗</a>
+              <a href="#demo-plate" data-start="${episodes.plate.cues[0][0]}">${t('Astra’s choice', 'Astra 的选择')} ↗</a>
+              <a href="#demo-plate" data-start="${steps[1][4]}">${t('Astra’s grasp', 'Astra 的抓取')} ↗</a>
             </div>
           </div>
           <div class="matched-layouts">
-            <a href="catalog.html?layout=no_lid#t15-no_lid">
+            <a href="catalog.html?layout=no_lid__pair#t15-no_lid">
               <strong>${collections[1][2]} ↗</strong>
-              <span class="pair-view"><img loading="lazy" alt="" src="${home}pairs/t15/no_lid/2_find_plate_counter_a.webp"></span>
-              <p>${t('The rim overhangs the counter. The gripper can reach underneath.', '盘沿伸出台面，夹爪可以直接从下方夹住盘子。')}</p>
+              <span class="pair-view"><img loading="lazy" alt="" src="${home}pairs/t15/no_lid/pair_2_find_plate_dining_cabinet.webp"></span>
+              <p>${t('The rim overhangs the table. The gripper can reach underneath.', '盘子伸出桌边，夹爪可以直接夹住盘沿。')}</p>
             </a>
-            <a href="catalog.html?layout=no_lid_act#t15-no_lid_act">
+            <a href="catalog.html?layout=no_lid__pair_act#t15-no_lid_act">
               <strong>${collections[2][2]} ↗</strong>
-              <span class="pair-view"><img loading="lazy" alt="" src="${home}pairs/t15/no_lid_act/2_find_plate_counter_a.webp"></span>
-              <p>${t('The plate lies flat on the counter. Slide it to the edge before grasping it.', '盘子完全在台面上，需要先把它移到边缘才能夹住。')}</p>
+              <span class="pair-view"><img loading="lazy" alt="" src="${home}pairs/t15/no_lid_act/pair_act_2_find_plate_dining_cabinet.webp"></span>
+              <p>${t('The whole plate rests on the table. Slide it to the edge before grasping it.', '盘子完全在桌面上，需要先把它移到边缘才能夹住。')}</p>
             </a>
           </div>
         </article>
-        <article class="matched-example book-placement">
+        <article class="matched-example book-placement" data-comparison="book">
           <div>
             <h3>${t('Placing a book', '放下书本')}</h3>
-            <p>${t('The guest remembers reading while watching TV. In both scenes, that clue points to the book on the TV stand.', '两次都要根据客人看电视的线索，找到电视柜上的那本书，放到早餐餐具旁。')}</p>
+            <p>${t('The guest was reading while watching TV. In both scenes, bring the book from the TV stand to the breakfast table.', '客人说看电视时读过这本书。两次都要找到电视柜上的书，送到早餐桌上。')}</p>
+            ${clipControls(t('Book comparison', '放书对比'))}
           </div>
           <div class="matched-layouts">
             <a href="catalog.html?layout=which_book__living#t01-which_book">
@@ -101,6 +114,7 @@ const planning = `
           </div>
         </article>
       </div>
+      <p class="pair-note">${t('Unscored Isaac Sim demonstrations rendered in Blender Cycles. Both plate clips use assisted holding after contact. The book clips use unassisted grasps. Each starts near the work area, with travel cut and playback speed adjusted.', '局部动作由 Isaac Sim 执行、Blender Cycles 渲染，不计分。两段拿盘子演示在夹爪接触后启用抓持辅助，放书组全程无辅助。机器人从操作区附近开始，片段略去途中移动，并调整了播放速度。')}</p>
       <nav class="collection-links" aria-label="${t('Browse test variants by category', '按类别浏览测试变体')}">
         ${collections.map(([key, count, label, description]) => `
           <a href="catalog.html?category=${encodeURIComponent(key)}#tasks">
@@ -125,7 +139,7 @@ const route = () => {
     location.replace(target + location.search + location.hash);
     return;
   }
-  if (['#skills', '#steam-reference'].includes(location.hash)) $(location.hash).open = true;
+  if (location.hash === '#skills') $(location.hash).open = true;
   $('.language').href = (zh ? '../' : './zh/') + location.hash;
 };
 hero.insertAdjacentHTML(
@@ -222,13 +236,15 @@ hero.insertAdjacentHTML(
         <div><strong>${t('Task score ↑', '任务得分 ↑')}</strong>${t('Mean across all episodes, including failures. The best feasible outcome earns 1.0, partial credit is 0.6 or 0.3, and failure earns 0.', '所有任务实例的平均分，包含失败。最佳可行结果得 1.0 分，部分达成得 0.6 或 0.3 分，失败得 0 分。')}</div>
         <div><strong>${t('Efficiency ↓', '效率指标 ↓')}</strong>${t('Median time in seconds per episode. Skill calls and VLM calls are each averaged over episodes.', '耗时取各局的中位数，单位为秒。技能调用次数和模型调用次数分别取每局平均值。')}</div>
       </div>
+      ${breakfastComparison}
     </section>
     ${planning}
     <section id="gallery" class="page">
       <div class="research-label">Isaac Sim　/　GPT-6.3 Astra + ReAct</div>
       <span id="demos" class="anchor"></span>
       <h2>${t('Astra in action', 'Astra 实测')}</h2>
-      <p class="summary">${t('Explore nine independent runs. Each turn pairs Astra’s response with its camera inputs. These runs are separate from the two videos above.', '逐轮查看 Astra 收到的相机画面和公开回复。这 9 局实验与上方的两段盖锅演示分别录制。')}</p>
+      <p class="summary">${t('Pick a highlight or explore all nine runs. Each turn shows Astra’s response and the three camera views it received. The two pot-covering runs here were recorded separately from the opening comparison.', '从精选案例或下方九次实验中挑选一局，逐轮查看 Astra 的三个相机视角和公开回复。这里的两次盖锅实验与第一节的演示分别录制。')}</p>
+      ${highlights}
       <div id="latest"></div>
     </section>
     <section id="worlds" class="page">
@@ -271,7 +287,7 @@ $('#showcase-slot').replaceWith(hero);
 route();
 window.addEventListener('hashchange', route);
 mountDecision($('#question .decision'));
-mountReruns($('#latest'));
+mountReruns($('#latest'), route);
 mountStage(hero, $('#skill-library'));
 
 function select(selector, paint, initial = 0) {
@@ -294,6 +310,7 @@ select('.method-reader .tabs', (i) => {
 }, Math.max(0, figureTabs.findIndex((button) => button.dataset.panel === requestedPanel)));
 
 setupFilms();
+mountComparisons();
 
 select('#worlds .tabs', (i) => {
   const image = $('.model img');

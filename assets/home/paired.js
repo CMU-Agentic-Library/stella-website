@@ -12,42 +12,114 @@ const labels = {
   fridge: t('Store the leftovers', '冷藏剩饭'),
 };
 
-export const heatingReference = `
-    <div class="heat-paths">
-      <div><strong>${t('Microwave', '微波炉')}</strong><span>${t('Open the door → Put the bowl inside → Close → Heat → Retrieve', '开门 → 放碗 → 关门 → 加热 → 取碗')}</span></div>
-      <div><strong>${t('Steamer', '蒸锅')}</strong><span>${t('Lift the lid → Set the bowl on the rack → Cover → Steam → Uncover → Retrieve', '揭盖 → 放碗上蒸架 → 盖好 → 隔水加热 → 揭盖 → 取碗')}</span></div>
-    </div>
-    <details id="steam-reference">
-      <summary>${t('Compare the two reference runs', '对比两条加热参考轨迹')} <span>Isaac Sim / Cycles</span></summary>
-      <div class="steam-demo">
-        ${[
-          ['microwave', t('Microwave', '微波炉'),
-            t('In this layout the microwave is empty. MALO closes the door, heats the food and takes the bowl to the table.',
-              '这个布局中的微波炉是空的。MALO 关门加热，再把碗取出送到餐桌。')],
-          ['matched', t('Steamer · Same scene as Astra', '蒸锅 · 与 Astra 同一场景'),
-            t('The microwave is occupied. MALO lifts the lid, sets the bowl on the rack and replaces the lid before heating.',
-              '微波炉被占用。MALO 揭盖，把碗放上蒸架，盖好后再加热。')],
-        ].map(([file, title, description]) => `
-          <div>
-            <video controls playsinline muted preload="none" aria-label="${title}" poster="${base}gt/${file}.webp" src="${base}gt/${file}.mp4"></video>
-            <h3>${title} <span>1.0</span></h3>
-            <p>${description}</p>
-            <a href="${base}gt/${file}.json" target="_blank" rel="noopener">${t('Recorded actions and score','实际动作与评分')} ↗</a>
-            ${file === 'matched' ? ` · <a href="${base}gt/steaming.mp4" target="_blank" rel="noopener">${t('Lid starts off', '开局未盖锅')} ↗</a>` : ''}
-          </div>`).join('')}
-        <div style="grid-column:1/-1;border-top:1px solid #decfb9">
-          <h3>${t('Training home', '训练屋')} <span>1.0</span></h3>
-          <p>${t('The steamer starts on the counter. MALO carries it to the cooktop before heating the food.', '蒸锅起初在台面上。MALO 先搬锅上炉，再加热并送餐。')}</p>
-          <a href="${base}gt/transfer.mp4" target="_blank" rel="noopener">${t('Move the steamer', '搬锅片段')} ↗</a> ·
-              <a href="${base}gt/countertop.mp4" target="_blank" rel="noopener">${t('Full run', '完整回放')} ↗</a> ·
-              <a href="${base}gt/countertop.json" target="_blank" rel="noopener">${t('21 actions', '21 步记录')} ↗</a>
-        </div>
-      </div>
-      <p class="steam-caption">${t('The scripted runs all finish with hot food delivered and both appliances off. Astra’s independent run ended with cold food.',
-        '以上参考轨迹均由脚本执行，完成了加热、送达和关机。Astra 在独立实验中送达了冷食。')}</p>
-    </details>`;
+const routes = [
+  ['microwave', t('Microwave', '微波炉'), t('Available', '可直接使用'),
+    [[1, t('Open', '开门')], [5, t('Load', '放碗')], [6, t('Close', '关门')], [7, t('Heat', '加热')],
+     [8, t('Open', '开门')], [10, t('Retrieve', '取碗')], [12, t('Serve', '送餐')]]],
+  ['matched', t('Steamer', '蒸锅'), t('Microwave occupied', '微波炉被占用'),
+    [[1, t('Uncover', '揭盖')], [5, t('Load rack', '放碗上架')], [9, t('Cover', '盖锅')], [11, t('Steam', '蒸热')],
+     [13, t('Uncover', '揭盖')], [15, t('Retrieve', '取碗')], [17, t('Serve', '送餐')]]],
+];
 
-export function mountReruns(root) {
+const recording = (path, poster, title) => `<video controls muted playsinline preload="none"
+  aria-label="${title}" poster="${base}${poster}.webp" src="${base}${path}.mp4"></video>`;
+
+export const heatingReference = `
+  <div id="steam-reference" class="evidence">
+    <h3>${t('Two ways to serve a hot breakfast', '两种加热送餐方式')}</h3>
+    <p>${t('Both reference plans score 1.0. Select a step to see how the robot heats and serves the food.',
+      '两条参考轨迹均得 1.0 分。点击关键步骤，对比两种加热和送餐流程。')}</p>
+    <div class="pair">
+      ${routes.map(([file, title, condition]) => `
+        <div class="heat-route" data-route="${file}">
+          ${recording('gt/' + file, 'gt/' + file, title)}
+          <div class="evidence-title"><strong>${title}</strong><span>${condition}</span></div>
+          <div class="heat-steps" role="group" aria-label="${title} · ${t('Key steps', '关键步骤')}"></div>
+          <a class="trace-link" href="${base}gt/${file}.json" target="_blank" rel="noopener">${t('Full action log', '完整动作记录')} ↗</a>
+        </div>`).join('')}
+    </div>
+    <details class="more-setups">
+      <summary>${t('Other starting conditions', '其他初始条件')}</summary>
+      <p><strong>${t('Lid beside the steamer', '锅盖放在旁边')}</strong>
+        <a href="${base}gt/steaming.mp4" target="_blank" rel="noopener">${t('Watch the run', '观看回放')} ↗</a> ·
+        <a href="${base}gt/steaming.json" target="_blank" rel="noopener">${t('16 actions', '16 步记录')} ↗</a></p>
+      <p><strong>${t('Steamer on the counter · Training home', '蒸锅在台面上 · 训练屋')}</strong>
+        <a href="${base}gt/transfer.mp4" target="_blank" rel="noopener">${t('Move the steamer', '搬锅片段')} ↗</a> ·
+        <a href="${base}gt/countertop.mp4" target="_blank" rel="noopener">${t('Full run', '完整回放')} ↗</a> ·
+        <a href="${base}gt/countertop.json" target="_blank" rel="noopener">${t('21 actions', '21 步记录')} ↗</a></p>
+    </details>
+  </div>`;
+
+export const breakfastComparison = `
+  <div id="breakfast-score" class="evidence">
+    <h3>${t('What if breakfast arrives cold?', '早餐送到了，却还是冷的，得多少分？')}</h3>
+    <p>${t('The microwave contains a pot in both recordings. Astra and the reference plan start from the same kitchen layout with the same bowl, steamer and lid.',
+      '两次从完全相同的厨房布置开始。微波炉里有一口锅，食物碗、蒸锅和锅盖的位置都相同。')}</p>
+    <div class="pair">
+      <div>
+        ${recording('paired/breakfast/follow', 'gt/new-side', 'GPT-6.3 Astra + ReAct')}
+        <div class="evidence-title"><strong>Astra + ReAct</strong><b>0.3</b></div>
+        <p>${t('Astra tries to clear the microwave, then delivers the bowl at 4 °C. It earns credit for delivery alone.',
+          'Astra 尝试腾空微波炉，最终把 4°C 的食物送到餐桌，只获得送达分。')}</p>
+        <a class="trace-link" href="#run-breakfast">${t('Inspect the camera inputs', '查看相机输入')} ↗</a>
+      </div>
+      <div>
+        ${recording('gt/matched', 'gt/rack-bowl', t('Reference run · Steamer', '参考轨迹 · 蒸锅'))}
+        <div class="evidence-title"><strong>${t('Reference plan', '参考方案')}</strong><b>1.0</b></div>
+        <p>${t('The robot steams the food to 59.8 °C and brings the bowl to the table. Both appliances are off at the end.',
+          '机器人用蒸锅把食物加热到 59.8°C，送至餐桌，结束时两台设备都已关闭。')}</p>
+        <a class="trace-link" href="#steam-reference">${t('Compare heating steps', '对比加热步骤')} ↑</a>
+      </div>
+    </div>
+    <p class="fine">${t('Scores use the current delivery rule, which accepts either dining table. The original east-table check gave Astra 0.0.',
+      '按现行规则，送至任一餐桌均有效。旧规则只认东侧餐桌，Astra 原记录为 0.0 分。')}</p>
+  </div>`;
+
+export const highlights = `
+  <nav class="run-highlights" aria-label="${t('Featured runs', '精选实验')}">
+    ${[
+      ['plate', '1.0', t('Successful adaptation', '成功适应'), t('A plate covers the pot', '用盘子盖住汤锅')],
+      ['book', '0.6', t('Partial completion', '部分完成'), t('Right table, wrong spot', '餐桌正确，摆放位置有偏差')],
+      ['breakfast', '0.3', t('Missed alternative', '未采用可行替代方案'), t('Breakfast arrives cold', '早餐送到时仍是冷的')],
+    ].map(([key, score, label, detail]) => `<a href="#run-${key}">
+      <img width="96" height="64" loading="lazy" alt="" src="${base}paired/${key}/highlight.webp">
+      <div><small>${label} · ${score}</small><strong>${detail} ↗</strong></div>
+    </a>`).join('')}
+  </nav>`;
+
+async function mountSteps([file, title, , cues]) {
+  const row = document.querySelector(`[data-route="${file}"]`);
+  const player = row.querySelector('video');
+  const log = row.querySelector('a');
+  const bar = row.querySelector('.heat-steps');
+  try {
+    const {steps} = await (await fetch(log.href)).json();
+    const buttons = cues.map(([index, label]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = label;
+      button.setAttribute('aria-label', title + ' · ' + (index + 1) + ' · ' + label);
+      button.onclick = () => {
+        player.currentTime = steps[index].time + .01;
+        player.play().catch(() => {});
+      };
+      bar.append(button);
+      return button;
+    });
+    const update = () => {
+      const active = cues.findLastIndex(([index]) => steps[index].time <= player.currentTime);
+      buttons.forEach((button, i) => button.setAttribute('aria-current', String(i === active)));
+    };
+    player.addEventListener('timeupdate', update);
+    update();
+    log.textContent = t('All ' + steps.length + ' actions', '全部 ' + steps.length + ' 步') + ' ↗';
+  } catch {
+    // Keep the native player and the full record available on offline copies.
+    bar.textContent = cues.map(([, name]) => name).join(' → ');
+  }
+}
+
+export function mountReruns(root, syncRoute) {
   const cases = Object.keys(labels);
   const buttons = cases.map(key => `<button type="button" data-key="${key}">${labels[key]}</button>`).join('');
   root.innerHTML = `
@@ -113,15 +185,17 @@ export function mountReruns(root) {
     video.currentTime = steps[i].time + 0.01;
     show(i);
   }
-  const reference = document.getElementById('steam-reference');
-  const references = [...reference.querySelectorAll('video')];
-  const pauseReferences = () => references.forEach(v => v.pause());
-  reference.ontoggle = () => { if (!reference.open) pauseReferences(); };
-  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pauseReferences(); }).observe(reference);
-  const players = [video, ...references];
-  for (const player of players) player.onplay = () => {
-    for (const other of players) if (other !== player) other.pause();
-  };
+  routes.forEach(mountSteps);
+  const players = [video, ...document.querySelectorAll('.evidence video')];
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) if (!entry.isIntersecting) entry.target.pause();
+  });
+  for (const player of players) {
+    visibility.observe(player);
+    player.addEventListener('play', () => {
+      for (const other of players) if (other !== player) other.pause();
+    });
+  }
   video.ontimeupdate = () => {
     if (steps) show(steps.findLastIndex((s) => s.time <= video.currentTime + 0.001));
   };
@@ -130,6 +204,9 @@ export function mountReruns(root) {
   async function load(key) {
     find('.rr-reference').hidden = key !== 'breakfast';
     current = root.dataset.run = key;
+    for (const link of document.querySelectorAll('.run-highlights a')) {
+      link.setAttribute('aria-current', String(link.hash === '#run-' + key));
+    }
     find('.rr-case h3').textContent = labels[key];
     find('.rr-info span').textContent = key === 'breakfast' ? episodes[key].body + ' ' + episodes[key].note : episodes[key].task === 'T15'
       ? t('The home layout and navigation behavior in this recording differ from the current simulator.', '这段录像中的住宅布局和导航方式与当前仿真环境有差异。') : '';
@@ -159,7 +236,7 @@ export function mountReruns(root) {
       if (current !== key) return;
       const r=run.current;
       const metrics=[
-        [t('Score','得分'),r.score.toFixed(2)], [t('Skills','技能调用'),r.skills],
+        [t('Score','得分'),r.score.toFixed(1)], [t('Skills','技能调用'),r.skills],
         [t('Model calls','模型调用'),r.api], [t('Time','耗时'),r.seconds.toFixed(1)+'s'],
       ];
       find('.rr-metrics').innerHTML=metrics.map(([key,val])=>`<div><dt>${key}</dt><dd>${val}</dd></div>`).join('');
@@ -221,17 +298,25 @@ export function mountReruns(root) {
     btn.onclick = () => {
       const key = btn.dataset.key;
       history.replaceState(history.state, '', '#run-' + key);
-      load(key);
+      syncRoute();
+      if (current !== key) load(key);
     };
   });
   const selectRun = () => {
     const key = location.hash.slice(5);
     if (!location.hash.startsWith('#run-') || !cases.includes(key)) return;
     if (current !== key) load(key);
-    root.closest('section').scrollIntoView({behavior:'instant'});
+    root.scrollIntoView({behavior:'instant'});
   };
+  // Re-selecting the active highlight doesn't emit hashchange.
+  for (const link of document.querySelectorAll('a[href^="#run-"]')) {
+    link.addEventListener('click', event => {
+      if (link.hash !== location.hash || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectRun();
+    });
+  }
   addEventListener('hashchange', selectRun);
   selectRun();
   if (!current) load(cases[0]);
-  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting) { video.pause(); }}).observe(root);
 }

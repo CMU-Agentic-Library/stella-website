@@ -359,7 +359,7 @@ main .taxonomy {
 #pipeline .heading h3 { margin-top: 10px; }
 #pipeline .decision { padding-block: 26px; }
 #case-title { font-size: clamp(26px, 2.4vw, 38px); margin-bottom: 10px; }
-.heat-paths, .collection-links {
+.collection-links {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
@@ -367,12 +367,7 @@ main .taxonomy {
   font-size: 16px;
   line-height: 1.45;
 }
-.heat-paths > div {
-  background: #efece3;
-  padding: 16px 20px;
-  border-radius: 10px;
-}
-.heat-paths strong, .collection-links strong {
+.collection-links strong {
   display: block;
   color: var(--ink);
   font-size: 18px;
@@ -397,12 +392,23 @@ main .taxonomy {
   display: block;
   margin-top: 9px;
   width: 100%;
-  aspect-ratio: 2;
+  aspect-ratio: 16/9;
   border-radius: 10px;
 }
 .pair-view img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.38); }
 /* Same framing in both views keeps the blocked landing spot in place. */
 .book-placement .pair-view img { transform-origin: 47% 65%; transform: scale(2.1); }
+.pair-view [hidden], .clip-controls [hidden] { display: none !important; }
+.pair-view video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.clip-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 0 14px; margin-top: 16px; max-width: 360px; }
+.clip-controls button { cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; border: 0; }
+.clip-controls .play-pair { background: var(--ink); color: white; border-radius: 24px; padding: 10px 18px; }
+.clip-controls .play-pair:hover { background: var(--accent); }
+.clip-controls .reset-pair { background: none; color: var(--accent); padding: 10px 0; }
+.clip-controls > div { flex: 1 0 100%; display: flex; align-items: center; gap: 10px; }
+.clip-controls input { flex: 1; width: 0; height: 26px; margin: 7px 0 0; accent-color: var(--accent); cursor: pointer; }
+.clip-controls output { margin-top: 7px; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--muted); }
+#planning .pair-note { font-size: 14px; line-height: 1.5; color: var(--muted); margin: 0 0 22px; }
 .pair-clips { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-top: 16px; font-size: 15px; }
 .collection-links {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -421,15 +427,14 @@ main .taxonomy {
   .pair-clips { margin-top: 8px; }
 }
 @media (max-width: 740px) {
-  .heat-paths, .collection-links { grid-template-columns: 1fr; }
-  .heat-paths { gap: 9px; }
+  .collection-links { grid-template-columns: 1fr; }
   .collection-links a:not(:last-child) { padding: 0 0 15px; }
   .collection-links a + a { padding: 15px 0 0; border-left: none; border-top: 1px solid var(--line); }
   .collection-links small { padding-top: 5px; }
   .matched-layouts { gap: 12px; }
   .matched-layouts strong { display: block; font-size: 14px; line-height: 1.35; }
   .matched-layouts p { font-size: 15px; }
-  .pair-view { aspect-ratio: 1.25; }
+  .pair-view:has(video[hidden]) { aspect-ratio: 1.25; }
   .book-placement .pair-view img { transform: scale(1.64); }
   .matched-layouts a { display: grid; grid-template-rows: subgrid; grid-row: span 3; gap: 0; }
   .matched-layouts strong { align-self: end; }

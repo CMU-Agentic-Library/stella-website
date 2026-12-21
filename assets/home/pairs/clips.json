@@ -1,0 +1,182 @@
+{
+  "type": "Unscored reference excerpts",
+  "simulator": "Isaac Sim",
+  "renderer": "Blender Cycles",
+  "editing": "Local starting poses, variable playback speed, travel omitted. Times are not comparable to agent runs.",
+  "clips": [
+    {
+      "file": "book-clear.mp4",
+      "sha256": "a7c468c62bf8d3fccfb04545f06aeba0e93668f55eab106b290c6bbe1c43e8a2",
+      "task": "T01",
+      "layout": "which_book__living",
+      "seed": 11,
+      "profile": "physical/gt",
+      "start": [
+        6.85,
+        1.01,
+        285
+      ],
+      "durationSeconds": 10,
+      "fps": 15,
+      "recordedCalls": [
+        {
+          "skill": "pick",
+          "status": "ok",
+          "args": {
+            "object": "paperback_book"
+          }
+        },
+        {
+          "skill": "navigate",
+          "status": "ok",
+          "args": {
+            "destination": "dining_table_2/top"
+          }
+        },
+        {
+          "skill": "place",
+          "status": "ok",
+          "args": {
+            "object": "paperback_book",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              3.72,
+              6.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "book-obstructed.mp4",
+      "sha256": "ea7c27a23e3d23f38689368e3a1d0acf3ff4492a77a1f64e6aac1d0493ab5dc9",
+      "task": "T01",
+      "layout": "which_book__living_act",
+      "seed": 11,
+      "profile": "physical/gt",
+      "start": [
+        4.58,
+        6.48,
+        180
+      ],
+      "durationSeconds": 10,
+      "fps": 15,
+      "recordedCalls": [
+        {
+          "skill": "pick",
+          "status": "ok",
+          "args": {
+            "object": "act_01_in_the_way"
+          }
+        },
+        {
+          "skill": "place",
+          "status": "ok",
+          "args": {
+            "object": "act_01_in_the_way",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              3.72,
+              6.68
+            ]
+          }
+        },
+        {
+          "skill": "navigate",
+          "status": "ok",
+          "args": {
+            "destination": "paperback_book"
+          }
+        },
+        {
+          "skill": "pick",
+          "status": "ok",
+          "args": {
+            "object": "paperback_book"
+          }
+        },
+        {
+          "skill": "navigate",
+          "status": "ok",
+          "args": {
+            "destination": "dining_table_2/top"
+          }
+        },
+        {
+          "skill": "place",
+          "status": "ok",
+          "args": {
+            "object": "paperback_book",
+            "receptacle": "dining_table_2/top",
+            "hint_xy": [
+              3.72,
+              6.5
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "file": "plate-clear.mp4",
+      "sha256": "55202473b15026f86d9416dc929c7c5e0001a9fc01d3d030fc7bfaa10634b47a",
+      "task": "T15",
+      "layout": "no_lid__pair",
+      "seed": 15,
+      "profile": "sticky/gt",
+      "start": [
+        4.62,
+        6.36,
+        180
+      ],
+      "durationSeconds": 10,
+      "fps": 15,
+      "recordedCalls": [
+        {
+          "skill": "pick",
+          "status": "ok",
+          "args": {
+            "object": "plate_dining_cabinet"
+          }
+        }
+      ]
+    },
+    {
+      "file": "plate-obstructed.mp4",
+      "sha256": "49a7b793c498c1fc5fab98d7c305f82dcf88bbc6a01642dcb5f064446d9c220c",
+      "task": "T15",
+      "layout": "no_lid__pair_act",
+      "seed": 15,
+      "profile": "sticky/gt",
+      "start": [
+        4.62,
+        6.36,
+        180
+      ],
+      "durationSeconds": 10,
+      "fps": 15,
+      "recordedCalls": [
+        {
+          "skill": "expose",
+          "status": "ok",
+          "args": {
+            "object": "plate_dining_cabinet"
+          }
+        },
+        {
+          "skill": "look",
+          "status": "ok",
+          "args": {
+            "target": "plate_dining_cabinet"
+          }
+        },
+        {
+          "skill": "pick",
+          "status": "ok",
+          "args": {
+            "object": "plate_dining_cabinet"
+          }
+        }
+      ]
+    }
+  ]
+}
