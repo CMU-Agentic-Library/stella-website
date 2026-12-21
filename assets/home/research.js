@@ -52,14 +52,14 @@ export const method = `
   <section class="page" id="method" aria-labelledby="method-title">
     <div class="research-label">${t('Method', '方法')}</div>
     <div class="heading"><h2 id="method-title">${t('Benchmark design', '评测设计')}</h2>
-      <a class="out" href="${base}pipeline/STELLA-overview.pdf?v=adapt-3">${t('Method PDF', '方法图 PDF')} ↗</a></div>
+      <a class="out" href="${base}pipeline/STELLA-overview.pdf?v=score-4">${t('Method PDF', '方法图 PDF')} ↗</a></div>
     <p class="summary">${t('Choosing a plate to replace a missing lid changes the plan. Sliding the plate to the edge makes it graspable. Across 96 test pairs, we keep the planning decision fixed and add a physical obstacle to one variant.',
       '缺少锅盖时，选择盘子代替锅盖是任务层适应。盘子不好抓时，先把盘沿滑出台面再夹取是动作层适应。96 对测试变体中，每对的规划决策相同，只有一个变体增加了操作障碍。')}</p>
     <figure class="method-figure">
       <stella-method data-assets="${base}pipeline/">
-      <a class="method-wide" href="${base}pipeline/overview.webp?v=adapt-3" target="_blank" rel="noopener">
-        <img loading="lazy" src="${base}pipeline/overview.webp?v=adapt-3" width="4320" height="2370"
-          alt="${t('STELLA benchmark tasks, task-level and action-level adaptation, and selected skill calls.', 'STELLA 评测任务、任务层适应、动作层适应和实测技能片段。')}"></a>
+      <a class="method-wide" href="${base}pipeline/overview.webp?v=score-4" target="_blank" rel="noopener">
+        <img loading="lazy" src="${base}pipeline/overview.webp?v=score-4" width="4320" height="2541"
+          alt="${t('STELLA simulated tasks, task-level and action-level adaptation, selected skill calls and feasibility-aware scoring.', 'STELLA 仿真任务、任务层与动作层适应、实测技能片段及基于可行性的评分。')}"></a>
       </stella-method>
       <figcaption>${t('Select an adaptation level to switch excerpts. Clips from Isaac Sim are rendered in Cycles and retimed. Camera views show the inputs before each action.',
         '点击适应层级切换片段。Isaac Sim 任务片段经 Cycles 渲染和变速处理。三路相机展示动作前的输入。')}</figcaption>

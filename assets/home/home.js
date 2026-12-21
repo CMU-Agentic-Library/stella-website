@@ -1,5 +1,5 @@
 import { mountComparisons } from './compare.js?v=clips-1';
-import { brief, horizon, method, results } from './research.js?v=adapt-3';
+import { brief, horizon, method, results } from './research.js?v=score-4';
 import { mountReruns, heatingReference, breakfastComparison, highlights } from './paired.js?v=detail-1';
 import { mountStage } from './stage.js?v=detail-1';
 import { mountDecision } from './decision.js?v=adaptation-1';
@@ -212,7 +212,7 @@ hero.insertAdjacentHTML(
         <a class="watch" href="#pipeline"><span class="play"></span>${t('Compare two runs', '对比两次实验')}</a>
         <a href="#scoring">${t('Try scoring', '交互评分')} ↓</a>
         ${explore}
-        ${go(base + 'pipeline/STELLA-overview.pdf?v=adapt-3', t('Method PDF', '方法图 PDF'))}
+        ${go(base + 'pipeline/STELLA-overview.pdf?v=score-4', t('Method PDF', '方法图 PDF'))}
       </div>
       ${brief}
     </section>

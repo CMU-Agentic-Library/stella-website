@@ -122,7 +122,12 @@ test('Recorded examples, scoring rules and forthcoming results stay distinct', (
   assert.match(flow, /Simulated Homes/);
   assert.ok(flow.includes("t('Simulated tasks','仿真任务')"));
   assert.match(flow, /Task-level adaptation/);
-  assert.doesNotMatch(flow, /VLM agent|Feasibility-aware scoring|按场景可行性评分|class="tiers"/);
+  assert.doesNotMatch(flow, /VLM agent/);
+  assert.ok(flow.includes("t('Feasibility-aware scoring','基于可行性的评分')"));
+  assert.match(flow, /Full credit for the best feasible outcome/);
+  const scale = flow.split('<ul class="tiers">')[1].split('</ul>')[0];
+  assert.deepEqual([...scale.matchAll(/<b>([0-9.]+)<\/b>/g)].map(([,score])=>score),
+    ['1.0', '0.6', '0.3', '0']);
   assert.doesNotMatch(read('assets/pipeline/motion.js'), /Case study|Video · 24s|Still figure|data-mode=/);
   assert.match(read('assets/home/home.js'), /section id="scoring"/);
   assert.doesNotMatch(method, /\d+ skill calls/i);

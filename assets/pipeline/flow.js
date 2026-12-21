@@ -98,7 +98,7 @@ class StellaFlow extends HTMLElement {
       button:focus-visible{outline:3px solid #2b6c90;outline-offset:3px}
       [hidden]{display:none!important}
       img,video,svg{display:block;width:100%}
-      .sheet{font:500 1.48cqw/1.26 "Outfit",system-ui,sans-serif;letter-spacing:0;background:var(--paper);padding:0 2.05cqw 2cqw;border:1px solid #deded2;border-radius:12px;overflow:hidden}
+      .sheet{font:500 1.48cqw/1.26 "Outfit",system-ui,sans-serif;letter-spacing:0;background:var(--paper);padding:0 2.05cqw 1.15cqw;border:1px solid #deded2;border-radius:12px;overflow:hidden}
       .brand{display:flex;justify-content:center;align-items:center;gap:.32em;padding-top:1.35cqw;font-size:2.7cqw;line-height:1.15;font-weight:730;letter-spacing:-.02em}
       .brand:before,.brand:after{content:'';height:1px;background:var(--line);flex:1}
       .brand:before{margin-right:.28em}
@@ -141,6 +141,15 @@ class StellaFlow extends HTMLElement {
       .skills span{display:block;color:white;text-align:center;font-size:1.02cqw;letter-spacing:-.04em;background:#385956;padding:.13em}
       .skills .active span{background:#9e471f}
       .skills .active{outline:2px solid #b5592a;outline-offset:-1px}
+      .scoring{display:flex;align-items:center;gap:1.3cqw;border-top:1px solid var(--line);margin-top:1.35cqw;padding-top:1.12cqw}
+      .scoring h4{margin:0;font-size:1.6cqw}
+      .scoring p{margin:0;color:#37514f;font-size:1.27cqw}
+      .tiers{display:flex;align-items:center;justify-content:space-between;gap:1cqw;margin:0 0 0 auto;padding:0;list-style:none;font-size:1.23cqw;font-weight:600}
+      .tiers li{display:flex;align-items:center;gap:.4em}
+      .tiers b{width:2.35em;padding:.18em 0;text-align:center;font-size:1.12em;color:white;background:#12685b;border-radius:4px}
+      .tiers li:nth-child(2) b{background:#48716a}
+      .tiers li:nth-child(3) b{background:#886327}
+      .tiers li:nth-child(4) b{background:#685c56}
       .switcher{position:absolute;bottom:0;right:0;display:flex;align-items:stretch;gap:1px;color:#fff}
       .switcher select,.switcher .play{background:#0a3639e8;color:inherit;border:0;cursor:pointer;padding:.42em .65em;font:550 1.16cqw/1.35 system-ui}
       .switcher select{border-top-left-radius:5px;min-width:0}
@@ -170,6 +179,12 @@ class StellaFlow extends HTMLElement {
         .foot>div+div{order:1;border-left:0;border-top:1px solid var(--line)}
         .bridge,.tests{order:2}
         .foot>div:first-child{order:3;border-top:1px solid var(--line)}
+        .scoring{order:4;display:block;margin:0;padding-top:12px}
+        .scoring h4{font-size:17px}
+        .scoring p{font-size:14px;margin:4px 0 10px}
+        .tiers{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;font-size:clamp(11px,3.35cqw,14px)}
+        .tiers li{flex-direction:column;gap:4px}
+        .tiers b{width:100%}
         .screen .switcher{max-width:68%}
         h3,h4{font-size:20px;margin-bottom:10px}
         .screen b,.views,.rail,.trace button{font-size:clamp(12px,3.6cqw,15px)}
@@ -230,6 +245,16 @@ class StellaFlow extends HTMLElement {
           <div class="trace" role="group" aria-label="${t('Jump to an action','跳到对应动作')}"><button></button>→<button></button>→<button></button></div>
           <div class="note"></div>
         </div>
+      </div>
+      <div class="scoring">
+        <h4>${t('Feasibility-aware scoring','基于可行性的评分')}</h4>
+        <p>${t('Full credit for the best feasible outcome.','当前场景下的最佳可行结果得满分。')}</p>
+        <ul class="tiers">
+          <li><b>1.0</b>${t('Best','最佳')}</li>
+          <li><b>0.6</b>${t('Good','良好')}</li>
+          <li><b>0.3</b>${t('Acceptable','可接受')}</li>
+          <li><b>0</b>${t('Failed','失败')}</li>
+        </ul>
       </div>
     </div>`;
     const find=s=>root.querySelector(s);
