@@ -456,9 +456,16 @@ article p {
   height: auto;
 }
 .model img {
+  aspect-ratio: 1;
+  object-fit: contain;
   mix-blend-mode: darken;
 }
+.house-info {
+  min-width: 0;
+}
 .house-info .tabs {
+  max-width: 100%;
+  gap: clamp(12px, 2vw, 34px);
   border-color: #cccac6;
 }
 .house-copy p {
@@ -777,6 +784,9 @@ code {
   }
 }
 @media (max-width: 760px) {
+  .house-copy dd {
+    font-size: clamp(28px, 8.5vw, 40px);
+  }
   .brand {
     font-size: 19px;
     gap: 6px;

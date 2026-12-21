@@ -17,7 +17,7 @@ const sections = [
   ['scoring', t('Scoring', '评分')],
   ['planning', t('Paired tasks', '配对评估')],
   ['gallery', t('Replays', '回放')],
-  ['worlds', t('Homes', '住宅')],
+  ['worlds', t('Scenes', '场景')],
   ['skill-library', t('Skills', '技能')],
   ['method', t('Method', '方法')],
   ['results', t('Results', '结果')],
@@ -25,6 +25,22 @@ const sections = [
 const replay = `<a href="#overview" class="out">${t('Dinner replay', '晚餐演示')} ↑</a>`;
 const navLinks = sections.map(([id, label]) => `<a href="#${id}">${label}</a>`).join('');
 const go = (href, label) => `<a class="out" href="${href}">${label} ${arrow}</a>`;
+const floorPlans = [
+  {
+    id: 'test', label: t('Test house', '测试住宅'), alt: t('Test house cutaway', '测试住宅剖视图'),
+    counts: [30, 249, 574, '2,490'], link: go(catalog(), t('Test catalog', '测试任务库')),
+  },
+  {
+    id: 'train', label: t('Training house', '训练住宅'), alt: t('Training house cutaway', '训练住宅剖视图'),
+    counts: [30, 300, 670, '3,000'], link: go('training/#tasks', t('Training catalog', '训练任务库')),
+  },
+  {
+    id: 'office', label: t('Office', '办公室'),
+    alt: t('Zeno AI office cutaway with workspaces and robot demonstration stations', '芝诺机器人办公室剖视图，含办公区和机器人展示区'),
+    // Illustrative only. Keep these figures separate from the two benchmark homes.
+    counts: [128, '1,536', '6,144', '184,320'],
+  },
+];
 const group = (name, labels) =>
   `<div role="group" aria-label="${name}" class="tabs">${labels
     .map((text, i) => `<button type="button" aria-pressed="${i === 0}">${text}</button>`)
@@ -259,8 +275,8 @@ hero.insertAdjacentHTML(
     </section>
     <section id="worlds" class="page">
       ${horizon}
-      <h3 class="split-heading">${t('Training and test homes', '训练屋与测试屋')}</h3>
-      <p class="summary">${t('The training and test homes have different floor plans. Each contains 30 tasks, with ten initial configurations per variant.', '训练屋与测试屋采用不同的户型。每套住宅各有 30 项任务，每个变体有 10 组初始条件。')}</p>
+      <h3 class="split-heading" id="floor-plans">${t('Homes and office', '住宅与办公室')}</h3>
+      <p class="summary">${t('The benchmark covers two homes with different floor plans. Each has 30 tasks and ten initial configurations per variant.', '评测涵盖训练屋和测试屋两种户型。每套住宅有 30 项任务，每个变体有 10 组初始条件。')}</p>
       <div class="counts">${[
         [60, t('Tasks', '家务任务')],
         [549, t('Variants', '任务变体')],
@@ -272,7 +288,7 @@ hero.insertAdjacentHTML(
       <div class="houses">
         <div class="model"><img loading="lazy" width="1680" height="1680" src="${home}test.webp" alt=""></div>
         <div class="house-info">
-          ${group(t('Select a house', '选择住宅'), [t('Test house', '测试住宅'), t('Training house', '训练住宅')])}
+          ${group(t('Select a floor plan', '选择平面图'), floorPlans.map((plan) => plan.label))}
           <div class="house-copy" aria-live="polite"></div>
         </div>
       </div>
@@ -322,22 +338,30 @@ select('.method-reader .tabs', (i) => {
 setupFilms();
 mountComparisons();
 
+const requestedHouse = new URLSearchParams(location.search).get('house');
+let selectedHouse;
 select('#worlds .tabs', (i) => {
-  const image = $('.model img');
-  image.src = home + (i ? 'train' : 'test') + '.webp';
-  image.alt = i ? t('Training house cutaway', '训练住宅剖视图') : t('Test house cutaway', '测试住宅剖视图');
+  const plan = floorPlans[i];
+  selectedHouse = plan.id;
+  const image = $('#worlds .model img');
+  image.src = home + plan.id + '.webp';
+  image.alt = plan.alt;
   const labels = [
     t('Tasks', '任务'),
     t('Variants', '变体'),
     t('Layouts', '预设布局'),
     t('Episodes', '任务实例'),
   ];
-  const counts = i ? [30, 300, 670, '3,000'] : [30, 249, 574, '2,490'];
+  const office = plan.id === 'office';
+  const description = office
+    ? t('This office combines a robot-run shop, bakery and parcel sorting station. The figures below are illustrative and excluded from the benchmark.',
+        '办公室内设机器人零售店、面包房和快递分拣站。下方数据仅作示例，不计入住宅评测。')
+    : t('Object locations and robot starting positions vary across episodes.', '不同任务实例中，物品的位置和机器人的起点会发生变化。');
   $('.house-copy').innerHTML =
-    `<p>${t('Object locations and robot starting positions vary across episodes.', '不同任务实例中，物品的位置和机器人的起点会发生变化。')}</p>
-    <dl>${counts.map((v, j) => `<div><dt>${labels[j]}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    ${go(i ? 'training/#tasks' : catalog(), i ? t('Training catalog', '训练任务库') : t('Test catalog', '测试任务库'))}`;
-}, new URLSearchParams(location.search).get('house') === 'train' ? 1 : 0);
+    `<p>${description}</p>
+    <dl>${plan.counts.map((v, j) => `<div><dt>${labels[j]}</dt><dd>${v}</dd></div>`).join('')}</dl>
+    ${office ? go(image.src, t('View full floor plan', '查看完整平面图')) : plan.link}`;
+}, Math.max(0, floorPlans.findIndex((plan) => plan.id === requestedHouse)));
 
 // Preserve the reader's hypothetical choice when switching languages.
 const scoringParams = new URLSearchParams(location.search);
@@ -427,8 +451,9 @@ $('.language').addEventListener('click', () => {
     active === 'pipeline' && $('#question').getBoundingClientRect().top < innerHeight * .32 ? '#question' :
     active === 'skill-graph' ? '#graph-' + $('.skills-view').dataset.verb : '#' + active;
   const params = new URLSearchParams();
-  if (active === 'worlds' && $('#worlds .tabs button:last-child').getAttribute('aria-pressed') === 'true') {
-    params.set('house', 'train');
+  if (active === 'worlds' && selectedHouse !== 'test') {
+    params.set('house', selectedHouse);
+    link.hash = '#floor-plans';
   }
   if (active === 'method' && $('.method-reader').offsetWidth) {
     params.set('panel', $('.method-reader [aria-pressed=true]').dataset.panel);
