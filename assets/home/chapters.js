@@ -45,8 +45,15 @@ export async function createDinner() {
   }
   element.style.setProperty('--action-sheet',columns*100+'% '+lines*100+'%');
   const scene = (i) => `<span class="chapter-still" style="--row:${i * 100 / (rows.length-1)}%"></span>`;
-  element.className='dinner';
+  element.className='dinner-stage';
   element.innerHTML=`
+    <div class="wall-frame" aria-hidden="true">
+      <video class="room-wall" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+    </div>
+    <button type="button" class="enter-dinner" aria-controls="dinner-replay">
+      ${t('Scroll to watch the replay','向下滚动，观看回放')}${svg('M12 4v16m-6-6 6 6 6-6')}
+    </button>
+    <div class="dinner" id="dinner-replay" inert>
       <div class="opening-copy">
         <h1>${lead}${zh ? '' : ' '}<span>${goal}</span></h1>
         <p>${t('A full shelf. A missing pot lid. Can a robot find another way to do what you asked?', '书架满了，锅盖找不到了。机器人能否换个办法，完成你交代的事？')}</p>
@@ -97,7 +104,6 @@ export async function createDinner() {
           <a href="#project">${t('About STELLA','项目介绍')} ↓</a>
         </div>
       </div>
-    <video class="room-wall" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="chapter-shelf">
       <div class="shelf-heading"><strong>${t('Dinner for everyone','为全家准备晚餐')}</strong>
         <span>${rows.length} ${t('chapters','章')} · ${clock(total)}</span>
@@ -110,6 +116,7 @@ export async function createDinner() {
       <div class="film-meta"><span>Isaac Sim · Blender Cycles</span>
         <small>${t('Reference runs use assisted carrying. Each chapter starts in a separate scene.', '参考演示使用辅助持物，每章从独立场景开始。')}</small>
       </div>
+    </div>
     </div>`;
   const q=s=>element.querySelector(s);
   const video=q('.mt-shot video'), slider=q('input'), rate=q('.film-speed select'), log=q('.skill-log div');
@@ -117,15 +124,44 @@ export async function createDinner() {
   let index=-1, step=-1, enabled=false, paused=false, blocked=false, ended=false, dragging=false;
   const note=q('.mt-toggle');
   const tree = dinnerTree(q('.opening-screen'), rows, still, scene, jump);
-  const wall=q('.room-wall');
+  const wall=q('.room-wall'), replay=q('.dinner'), enter=q('.enter-dinner');
+  let watching=false;
+  // A short sticky section lets a single scroll bring in the full player.
+  // Leave wheel, touch, keyboard scrolling and history restoration to the browser.
+  function reveal(show) {
+    if (watching===show) return;
+    watching=show;
+    replay.inert=!show;
+    enter.inert=show;
+    element.classList.toggle('watching',show);
+    sync(enabled,paused);
+  }
+  function onScroll() {
+    if (!element.hidden && !document.fullscreenElement) reveal(scrollY>6);
+  }
+  function showReplay() {
+    const stage=element.parentElement;
+    const distance=stage.offsetHeight-element.offsetHeight;
+    window.scrollTo({top:stage.getBoundingClientRect().top+scrollY+distance,behavior:'instant'});
+    reveal(true);
+  }
+  enter.onclick=event=>{
+    showReplay();
+    if (event.detail===0) menu.focus({preventScroll:true});
+  };
+  addEventListener('scroll',onScroll,{passive:true});
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const portrait=matchMedia('(orientation: portrait)');
   function wallAsset(ext) {
     return home + 'chapters/rooms' + (portrait.matches ? '-mobile' : '') + '.' + ext + '?v=wall-64';
   }
-  wall.poster=wallAsset('webp');
-  portrait.addEventListener('change', () => {
+  function setPoster() {
     wall.poster=wallAsset('webp');
+    wall.parentElement.style.setProperty('--wall-poster', 'url("' + wall.poster + '")');
+  }
+  setPoster();
+  portrait.addEventListener('change', () => {
+    setPoster();
     if (wall.hasAttribute('src')) {
       wall.removeAttribute('src');
       wall.load();
@@ -133,7 +169,7 @@ export async function createDinner() {
     syncWall();
   });
   function syncWall() {
-    if (video.paused || !enabled || paused || dragging || reduced.matches || navigator.connection?.saveData) {
+    if (!enabled || paused || (watching && (video.paused || dragging)) || reduced.matches || navigator.connection?.saveData) {
       wall.pause();
       return;
     }
@@ -150,7 +186,7 @@ export async function createDinner() {
   };
   function sync(active,hold) {
     enabled=active; paused=hold;
-    if(!enabled || paused || dragging || ended || blocked) { video.pause(); wall.pause(); }
+    if (!watching || !enabled || paused || dragging || ended || blocked) { video.pause(); syncWall(); }
     else if(video.paused) video.play().catch(e=>{
       if(e.name==='NotAllowedError'){blocked=true;label();}
     });
@@ -287,8 +323,10 @@ export async function createDinner() {
     const match=hash.match(/^#tree-m12\/dinner\/(\d+)/);
     const task=hash.match(/\/(T\d\d)(?:\/|$)/);
     const target=rows.find(r=>id(r)===task?.[1]);
+    if (hash.startsWith('#tree-m12') || hash==='#mission-m12') showReplay();
+    else onScroll();
     jump(match?Math.min(total,Number(match[1])):target?.start??0);
     label();
   }
-  return { element, open, sync, permalink:()=> '#tree-m12/dinner/'+Math.floor(rows[index].start+video.currentTime) };
+  return { element, open, sync, permalink:()=>watching ? '#tree-m12/dinner/'+Math.floor(rows[index].start+video.currentTime) : '#overview' };
 }

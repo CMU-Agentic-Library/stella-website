@@ -79,3 +79,15 @@ test('Paper and code are disabled notices under the bilingual paper title', () =
   assert.equal(row.match(/Coming soon/g).length, 2);
   assert.doesNotMatch(row, /href=|onclick=/);
 });
+
+test('The wall opens first and the chapter controls stay inert until the replay is revealed', () => {
+  const player = read('assets/home/chapters.js');
+  const style = read('assets/home/chapters.css');
+  assert.match(player, /class="enter-dinner" aria-controls="dinner-replay"/);
+  assert.match(player, /class="dinner" id="dinner-replay" inert/);
+  assert.match(player, /replay\.inert=!show/);
+  assert.match(player, /if \(!watching \|\| !enabled/);
+  assert.match(player, /hash\.startsWith\('#tree-m12'\).*showReplay\(\)/);
+  assert.match(style, /@media\(prefers-reduced-motion:no-preference\)\s*\{\s*\.dinner-stage \.dinner/);
+  assert.doesNotMatch(player, /addEventListener\(['"](?:wheel|touchmove)['"]/);
+});
