@@ -1,5 +1,5 @@
 import { mountComparisons } from './compare.js?v=clips-1';
-import { brief, horizon, method, results } from './research.js?v=steaming-1';
+import { brief, horizon, method, results } from './research.js?v=en-figures-1';
 import { mountReruns, heatingReference, breakfastComparison, highlights } from './paired.js?v=detail-1';
 import { mountStage } from './stage.js?v=detail-1';
 import { mountDecision } from './decision.js?v=adaptation-1';
@@ -198,7 +198,7 @@ hero.insertAdjacentHTML(
         <a class="watch" href="#pipeline"><span class="play"></span>${t('Compare two runs', '对比两次实验')}</a>
         <a href="#scoring">${t('Try scoring', '交互评分')} ↓</a>
         ${explore}
-        ${go(base + 'pipeline/STELLA-wide' + (zh ? '-zh' : '') + '.pdf?v=paper-75', t('Method PDF', '方法图 PDF'))}
+        ${go(base + 'pipeline/STELLA-wide.pdf?v=paper-75', t('Method PDF', '方法图 PDF'))}
       </div>
       ${brief}
     </section>
@@ -347,7 +347,7 @@ select('#scoring .tabs', (i) => {
   const s = situations[i];
   kitchen = s.variant;
   const pic = $('.experiment img');
-  pic.src = scene('t15/' + s.variant + '/' + s.image);
+  pic.src = scene('t15/' + s.variant + '/' + s.image) + '?v=en-figures-1';
   pic.alt = s.description;
   $('.experiment h3').textContent = s.description;
   const options = [

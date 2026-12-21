@@ -1,4 +1,4 @@
-import { base, t, zh } from './content.js?v=steaming-1';
+import { base, t } from './content.js?v=steaming-1';
 
 const contributions = [
   ['pipeline', t('Context-dependent functional adaptation', '情境中的功能适应'),
@@ -47,13 +47,13 @@ const panels = [
   ['plan', t('Plan and act', '规划与执行'), t('The VLM selects a skill and its arguments, observes the outcome and revises the plan.', '视觉语言模型选择技能和参数，观察执行结果，再调整计划。')],
   ['score', t('Evaluate', '评估结果'), t('Check the final state against the layout’s scoring tiers. Track time and calls separately.', '根据当前布局的评分条件检查终态，另行统计耗时和调用次数。')],
 ];
-const diagram = base + 'pipeline/' + (zh ? 'zh' : 'en');
+const diagram = base + 'pipeline/en';
 
 export const method = `
   <section class="page" id="method" aria-labelledby="method-title">
     <div class="research-label">${t('Method', '方法')}</div>
     <div class="heading"><h2 id="method-title">${t('How STELLA works', '评测流程')}</h2>
-      <a class="out" href="${base}pipeline/STELLA-wide${zh ? '-zh' : ''}.pdf?v=paper-75">${t('Method PDF', '方法图 PDF')} ↗</a></div>
+      <a class="out" href="${base}pipeline/STELLA-wide.pdf?v=paper-75">${t('Method PDF', '方法图 PDF')} ↗</a></div>
     <p class="summary">${t('Given a household request, the agent chooses a skill and observes the result in Isaac Sim. It repeats this process until it stops or reaches the episode limit. The evaluator scores the final state.',
       '收到家务指令后，智能体选择一项技能，观察它在 Isaac Sim 中的执行结果，再决定下一步。智能体主动结束或达到执行上限后，评估器根据场景的最终状态打分。')}</p>
     <figure class="method-figure">

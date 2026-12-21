@@ -18,7 +18,7 @@ test('Three contributions lead to the corresponding interactive sections', () =>
   }
 });
 
-test('Method links resolve to matching bilingual method panels and figures', () => {
+test('Both locales use English method figures, including legacy image and PDF links', () => {
   const links = [...method.matchAll(/method\.html\?panel=(\w+)/g)].map(m => m[1]);
   assert.deepEqual(links, ['homes', 'skills', 'plan', 'score']);
   for (const lang of ['en', 'zh']) {
@@ -30,7 +30,39 @@ test('Method links resolve to matching bilingual method panels and figures', () 
       assert.ok(existsSync(file('assets/pipeline/' + lang + '-' + key + '.webp')));
     }
     assert.ok(existsSync(file('assets/pipeline/' + lang + '.webp')));
-    assert.ok(existsSync(file('assets/pipeline/STELLA-wide' + (dir ? '-zh' : '') + '.pdf')));
+    assert.ok(page.includes('pipeline/en.webp?'));
+    assert.ok(page.includes('pipeline/STELLA-wide.pdf?'));
+  }
+  for (const suffix of ['', '-homes', '-skills', '-plan', '-score']) {
+    assert.deepEqual(readFileSync(file('assets/pipeline/en'+suffix+'.webp')),
+                     readFileSync(file('assets/pipeline/zh'+suffix+'.webp')));
+  }
+  assert.deepEqual(readFileSync(file('assets/pipeline/STELLA-wide.pdf')),
+                   readFileSync(file('assets/pipeline/STELLA-wide-zh.pdf')));
+});
+
+test('Every gallery image has a matching digest and versioned preview and zoom in both locales', () => {
+  for (const [dir, page] of [['renders/current-v6', 'catalog.html'], ['training-renders','training/index.html']]) {
+    const manifest = JSON.parse(read('assets/' + dir + '/manifest.json'));
+    assert.equal(manifest.annotation_language, 'en');
+    const versions = new Map();
+    for (const layout of manifest.layouts) for (const view of layout.views) {
+      const bytes = readFileSync(file(view.path));
+      assert.equal(createHash('sha256').update(bytes).digest('hex'), view.sha256, view.path);
+      versions.set(view.path, view.sha256.slice(0,9));
+    }
+    assert.equal(versions.size, manifest.images);
+    for (const locale of ['', 'zh/']) {
+      const urls = new Map();
+      const html = read(locale + page);
+      for (const [,attribute,path,version] of html.matchAll(/(src|data-image)="[^"]*?(assets\/(?:renders\/current-v6|training-renders)\/[^"?]+\.webp)\?v=([^"]+)"/g)) {
+        assert.equal(versions.get(path),version,path);
+        if (!urls.has(path)) urls.set(path,new Set());
+        urls.get(path).add(attribute);
+      }
+      assert.equal(urls.size, versions.size);
+      for (const [path, attrs] of urls) assert.equal(attrs.size,2,path);
+    }
   }
 });
 
