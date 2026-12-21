@@ -58,6 +58,55 @@ test('T15 compares two variants with the lid missing and a different grasp prere
   }
 });
 
+test('The microwave closes Section 01 and both procedures have independent reference runs', () => {
+  const home = read('assets/home/home.js');
+  const pipeline = home.split('<section id="pipeline"')[1].split('<section id="scoring"')[0];
+  assert.match(pipeline, /Object Substitution[\s\S]+id="question"[\s\S]+Procedure Substitution[\s\S]+heatingReference/);
+  assert.equal(home.match(/id="question"/g).length, 1);
+  assert.ok(home.includes("mountDecision($('#question .decision'))"));
+  assert.ok(read('assets/home/paired.js').includes('href="#steam-reference"'));
+});
+
+test('Both examples show the same seed on each side and link to that layout', () => {
+  const home = read('assets/home/home.js');
+  const { layouts } = JSON.parse(read('assets/renders/current-v6/manifest.json'));
+  const pairs = [...home.matchAll(/<article class="matched-example[^"]*">([\s\S]*?)<\/article>/g)];
+  assert.equal(pairs.length, 2);
+  for (const [, pair] of pairs) {
+    const views = [...pair.matchAll(/href="catalog.html\?layout=([^#]+)#(t\d\d)-([^"]+)"[\s\S]*?pairs\/([^"]+)"/g)];
+    assert.equal(views.length, 2);
+    const rows = views.map(([, layout, task, variant, path]) => {
+      const row = layouts.find(r => r.task.toLowerCase() === task && r.layout === layout);
+      assert.equal(row.variant, variant);
+      assert.ok(row.views.some(v => v.path === 'assets/renders/current-v6/' + path));
+      assert.ok(existsSync(file('assets/home/pairs/' + path)));
+      return row;
+    });
+    assert.equal(rows[1].variant, rows[0].variant + '_act');
+    assert.equal(rows[1].seed, rows[0].seed);
+    assert.equal(rows[1].task, rows[0].task);
+  }
+});
+
+test('Category links and the 96 matched pairs agree with both test catalogs', () => {
+  const home = read('assets/home/home.js');
+  assert.ok(home.includes('catalog.html?category=${encodeURIComponent(key)}#tasks'));
+  for (const dir of ['', 'zh/']) {
+    const page = read(dir + 'catalog.html');
+    const variants = new Map([...page.matchAll(/data-category="([^"]+)" id="([^"]+)"/g)]
+      .map(([, category, id]) => [id, category]));
+    assert.equal(variants.size, 249);
+    for (const category of new Set(variants.values())) {
+      const count = [...variants.values()].filter(c => c === category).length;
+      assert.ok(home.includes("['" + category + "', " + count + ","));
+      assert.ok(page.includes('<option value="' + category + '">'));
+    }
+    const paired = [...variants].filter(([id, category]) =>
+      category === 'Task-Level' && variants.get(id + '_act') === 'Action + Task');
+    assert.equal(paired.length, 96);
+  }
+});
+
 test('Each catalog page has just its own browser, in both languages', () => {
   for (const dir of ['', 'zh/']) {
     const skills = read(dir + 'skills.html');
@@ -78,10 +127,6 @@ test('Each catalog page has just its own browser, in both languages', () => {
     assert.ok(figure.includes('href="./#scoring"'));
     assert.ok(figure.includes('href="skills.html#contract_025"'));
     assert.ok(skills.includes('id="contract_025"'));
-    for (const key of ['overhang_ready', 'which_book', 'which_book_act']) {
-      assert.ok(read('assets/home/home.js').includes("catalog('t01-" + key + "')"));
-      assert.ok(tasks.includes('id="t01-' + key + '"'));
-    }
   }
 });
 

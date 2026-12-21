@@ -1,7 +1,7 @@
 import { brief, horizon, method, results } from './research.js?v=steaming-1';
-import { mountReruns } from './paired.js?v=steaming-4';
+import { mountReruns, heatingReference } from './paired.js?v=adaptation-1';
 import { mountStage } from './stage.js?v=steaming-1';
-import { mountDecision } from './decision.js?v=steaming-1';
+import { mountDecision } from './decision.js?v=adaptation-1';
 import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=steaming-1';
 import { setupFilms } from './player.js?v=steaming-1';
 
@@ -31,55 +31,80 @@ const group = (name, labels) =>
 const hero = $('.hero');
 const taxonomy = `
       <div class="adaptation-summary" id="substitution">
-        <h3>${t('When should a robot switch plans?', '什么时候需要改变方案？')}</h3>
-        <p>${t('An object can be missing, in use, too small, or easy to confuse with an unusable lookalike. Sometimes the object is right but its destination is occupied. The agent has to recognize the constraint and decide what can change without losing the goal.',
-          '首选物品可能缺失、被占用、尺寸不合适，也可能有外观相似却无法使用的物品。还有些时候，物品选对了，放置位置却被占用。智能体需要识别限制，判断怎样调整方案才能满足用户的要求。')}</p>
+        <h2>${t('When should a robot switch plans?', '什么时候需要改变方案？')}</h2>
+        <p>${t('A user can ask for a pot to be covered or a meal to be served hot without saying how. A missing lid changes what the robot picks up. An occupied microwave changes the sequence of actions it needs to take.',
+          '用户只要求盖好汤锅，或把热饭送上桌，具体做法留给机器人决定。缺了锅盖，机器人要换一件物品。微波炉被占用，机器人得换一整套加热步骤。')}</p>
         <nav aria-label="${t('Substitution types', '替换类型')}">${substitutions.map(([path, , title]) =>
           `<a href="${catalog(path.replace('/', '-'))}">${title} ↗</a>`
         ).join('')}</nav>
       </div>
 `;
 
+const collections = [
+  ['Control', 33, t('Control', '对照组'),
+    t('The preferred option is available.', '首选方案可直接使用。')],
+  ['Task-Level', 112, t('Task-Level Adaptation', '任务级适应'),
+    t('Reconsider the object, destination or procedure.', '根据场景重新选择物品、目的地或操作流程。')],
+  ['Action + Task', 104, t('Action + Task', '动作 + 任务'),
+    t('Make that choice and work around a physical obstacle.', '做出同样的选择，还要解决抓取或放置等操作障碍。')],
+];
+
 const planning = `
     <section id="planning" class="page">
       <div class="research-label">03　/　${t('Paired evaluation of semantic adaptation and physical recovery', '语义适应与物理恢复的配对评估')}</div>
-      <h2>${t('Changing the plan and carrying it out', '从调整计划到完成操作')}</h2>
-      <p class="summary">${t('We pair tasks that require the same decision and add a physical obstacle to one version. This lets us ask two questions separately. Did the agent choose a workable plan? Could it carry out that plan when a grasp or placement became difficult?',
-        '每对任务都要求智能体做出相同的规划决策，其中一个变体额外设置了操作障碍。这样就能分别观察智能体能否选出可行的方案，以及抓取或放置受阻时能否把方案执行下去。')}</p>
-      <div class="matched-example">
-        <div class="matched-layouts">
-          <a href="catalog.html?layout=no_lid#t15-no_lid">
-            <img loading="lazy" alt="" src="${scene('t15/no_lid/2_find_plate_counter_a')}">
-            <strong>${t('Task-Level Adaptation', '任务层适应')} ↗</strong>
-            <p>${t('The plate extends over the edge of the counter. The gripper can reach under the rim.', '盘沿伸出台面，夹爪可以直接从下方夹住盘子。')}</p>
-          </a>
-          <a href="catalog.html?layout=no_lid_act#t15-no_lid_act">
-            <img loading="lazy" alt="" src="${scene('t15/no_lid_act/2_find_plate_counter_a')}">
-            <strong>${t('Action + Task', '动作与任务复合')} ↗</strong>
-            <p>${t('The plate rests entirely on the counter. The robot slides it to the edge first.', '盘子完全放在台面上。机器人得先把它推到边缘，给夹爪留出空间。')}</p>
-          </a>
-        </div>
-        <p class="fine">${t('Both scenes lack a lid. Moving the plate away from the counter edge changes how the robot can grasp it.', '两个场景都没有锅盖。盘子离台沿的距离决定了机器人能否直接抓起它。')}</p>
+      <h2>${t('What changes when a grasp or placement is blocked?', '抓取或放置受阻时，机器人如何应对？')}</h2>
+      <p class="summary">${t('Each of the 96 test pairs keeps the same goal and the same planning decision. Both scenes test task-level adaptation. The second also tests action-level recovery by adding a physical obstacle.',
+        '测试集有 96 对变体，每对的目标和规划决策都相同。两个场景都考查任务级适应，第二个场景还增加一道操作障碍，考查动作层恢复。')}</p>
+      <div class="paired-cases">
+        <article class="matched-example">
+          <div>
+            <h3>${t('Grasping a plate', '抓起盘子')}</h3>
+            <p>${t('The lid is missing in both scenes. A plate can cover the pot.', '两个场景都没有锅盖，机器人都可以用盘子盖锅。')}</p>
+            <div class="pair-clips">
+              <a href="#demo-plate" data-start="${episodes.plate.cues[0][0]}">${t('Watch the choice', '看替换决策')} ↗</a>
+              <a href="#demo-plate" data-start="${steps[1][4]}">${t('Watch the grasp', '看抓取过程')} ↗</a>
+            </div>
+          </div>
+          <div class="matched-layouts">
+            <a href="catalog.html?layout=no_lid#t15-no_lid">
+              <strong>${collections[1][2]} ↗</strong>
+              <span class="pair-view"><img loading="lazy" alt="" src="${home}pairs/t15/no_lid/2_find_plate_counter_a.webp"></span>
+              <p>${t('The rim overhangs the counter. The gripper can reach underneath.', '盘沿伸出台面，夹爪可以直接从下方夹住盘子。')}</p>
+            </a>
+            <a href="catalog.html?layout=no_lid_act#t15-no_lid_act">
+              <strong>${collections[2][2]} ↗</strong>
+              <span class="pair-view"><img loading="lazy" alt="" src="${home}pairs/t15/no_lid_act/2_find_plate_counter_a.webp"></span>
+              <p>${t('The plate lies flat on the counter. Slide it to the edge before grasping it.', '盘子完全在台面上，需要先把它移到边缘才能夹住。')}</p>
+            </a>
+          </div>
+        </article>
+        <article class="matched-example book-placement">
+          <div>
+            <h3>${t('Placing a book', '放下书本')}</h3>
+            <p>${t('The guest remembers reading while watching TV. In both scenes, that clue points to the book on the TV stand.', '两次都要根据客人看电视的线索，找到电视柜上的那本书，放到早餐餐具旁。')}</p>
+          </div>
+          <div class="matched-layouts">
+            <a href="catalog.html?layout=which_book__living#t01-which_book">
+              <strong>${collections[1][2]} ↗</strong>
+              <span class="pair-view"><img loading="lazy" alt="" src="${home}pairs/t01/which_book/living_3_goal_dining_table_2_top.webp"></span>
+              <p>${t('There is room for the book on the breakfast table.', '餐桌上有空位，可以直接放下书。')}</p>
+            </a>
+            <a href="catalog.html?layout=which_book__living_act#t01-which_book_act">
+              <strong>${collections[2][2]} ↗</strong>
+              <span class="pair-view"><img loading="lazy" alt="" src="${home}pairs/t01/which_book_act/living_act_4_goal_dining_table_2_top.webp"></span>
+              <p>${t('A can occupies that spot. Move it aside before putting down the book.', '易拉罐占住了放书的位置，需要先把它挪开。')}</p>
+            </a>
+          </div>
+        </article>
       </div>
-      <h3>${t('From decision to action', '从决策到动作')}</h3>
-      <div class="levels">
-        <a href="#demo-plate" data-start="${episodes.plate.cues[0][0]}">
-          <img loading="lazy" alt="" src="${home}step-132.webp">
-          <div><h3>${t('Task-level Adaptation', '任务层适应')}</h3>
-          <p>${t('After checking the cover skill, the agent chooses a plate to stand in for the missing lid.', '找不到锅盖，智能体查阅了盖锅技能的说明，决定用盘子。')}</p>
-          <span>${t('Watch the choice', '查看替换决策')} ↗</span></div>
-        </a>
-        <a href="#demo-plate" data-start="${steps[1][4]}">
-          <img loading="lazy" alt="" src="${home}step-138.webp">
-          <div><h3>${t('Action-level Recovery', '动作层恢复')}</h3>
-          <p>${t('The robot slides the plate toward the edge until the gripper can fit under the rim.', '机器人把盘子往外推，直到夹爪能伸到盘沿下方。')}</p>
-          <span>${t('Watch the grasp', '查看抓取过程')} ↗</span></div>
-        </a>
-      </div>
-      <p class="adaptation-note">${t(
-        `A <a href="${catalog('t01-overhang_ready')}">control</a> keeps the preferred option available. <a href="${catalog('t01-which_book')}">Task-level adaptation</a> requires the agent to reconsider the object, destination or procedure. An <a href="${catalog('t01-which_book_act')}">action + task</a> variant adds a physical prerequisite while keeping that decision the same.`,
-        `<a href="${catalog('t01-overhang_ready')}">对照组</a>保留可用的首选方案。<a href="${catalog('t01-which_book')}">任务层适应</a>要求智能体重新选择物品、目的地或操作流程。<a href="${catalog('t01-which_book_act')}">动作与任务结合</a>的变体保留同一决策，同时增加一道必须先解决的操作障碍。`
-      )}</p>
+      <nav class="collection-links" aria-label="${t('Browse test variants by category', '按类别浏览测试变体')}">
+        ${collections.map(([key, count, label, description]) => `
+          <a href="catalog.html?category=${encodeURIComponent(key)}#tasks">
+            <strong>${label} ↗</strong>
+            <span>${description}</span>
+            <small>${t('Browse ' + count + ' variants', '查看 ' + count + ' 个变体')}</small>
+          </a>`).join('')}
+      </nav>
     </section>`;
 
 const explore = go(catalog(), t('Task explorer', '任务库'));
@@ -96,7 +121,7 @@ const route = () => {
     location.replace(target + location.search + location.hash);
     return;
   }
-  if (location.hash === '#skills' && $('#skills')) $('#skills').open = true;
+  if (['#skills', '#steam-reference'].includes(location.hash)) $(location.hash).open = true;
   $('.language').href = (zh ? '../' : './zh/') + location.hash;
 };
 hero.insertAdjacentHTML(
@@ -151,10 +176,10 @@ hero.insertAdjacentHTML(
     </section>
     <section id="pipeline" class="page">
       <div class="research-label">01　/　${t('A benchmark for context-dependent functional adaptation', '情境中的功能适应评测基准')}</div>
-      <div class="heading"><h2>${t('“Cover the pot of soup on the stove.”', '“把灶台上的汤锅盖好。”')}</h2>
+      ${taxonomy}
+      <div class="substitution-title">${t('Object Substitution', '物品替换')} <span>${t('Lid → Plate', '锅盖 → 盘子')}</span></div>
+      <div class="heading"><h3>${t('“Cover the pot of soup on the stove.”', '“把灶台上的汤锅盖好。”')}</h3>
       ${go(catalog('task-t15'), t('Explore task variants', '查看任务变体'))}</div>
-      <p class="summary">${t('A household request often specifies the outcome and leaves the means open. Here the goal is to keep the soup covered. When the lid is missing, the agent must find another object wide enough to span the pot.',
-        '日常指令往往只说明想要的结果，具体做法留给机器人决定。这里，用户希望汤锅盖好。找不到锅盖时，智能体需要另找一件足够宽、能盖住锅口的物品。')}</p>
       <div class="pair">${film('lid', true)}${film('plate', true)}</div>
       <div class="note"><span>Isaac Sim · GPT-6.3 Astra + ReAct · ${t('Accelerated replay in Blender Cycles', 'Blender Cycles 加速重演')}</span>
       <a href="#scoring" class="out">${t('Why both score 1.0', '为什么都是满分')} ↓</a></div>
@@ -167,7 +192,13 @@ hero.insertAdjacentHTML(
           <div class="still"><a href="#demo-plate"><img width="864" height="486" loading="lazy" alt=""></a><p></p><div></div></div>
         </div>
       </details>
-      ${taxonomy}
+      <div class="procedure" id="question">
+        <div class="substitution-title">${t('Procedure Substitution', '流程替换')} <span>${t('Microwave → Steamer', '微波炉 → 蒸锅')}</span></div>
+        <div class="heading"><h3>${t('“Please heat up the food in the bowl and bring it to the dining table.”', '“请把碗里的食物加热后送到餐桌上。”')}</h3>
+          ${go(catalog('task-t07'), t('Explore task variants', '查看任务变体'))}</div>
+        <div class="decision" role="group" aria-labelledby="case-title"></div>
+        ${heatingReference}
+      </div>
     </section>
     <section id="scoring" class="page">
       <div class="research-label">02　/　${t('Feasibility-aware evaluation of solution quality', '基于可行性的方案质量评估')}</div>
@@ -189,7 +220,6 @@ hero.insertAdjacentHTML(
       </div>
     </section>
     ${planning}
-    <section id="question" class="page decision" aria-labelledby="case-title"></section>
     <section id="gallery" class="page">
       <div class="research-label">Isaac Sim　/　GPT-6.3 Astra + ReAct</div>
       <span id="demos" class="anchor"></span>
@@ -236,7 +266,7 @@ hero.insertAdjacentHTML(
 $('#showcase-slot').replaceWith(hero);
 route();
 window.addEventListener('hashchange', route);
-mountDecision($('#question'));
+mountDecision($('#question .decision'));
 mountReruns($('#latest'));
 mountStage(hero, $('#skill-library'));
 
@@ -349,7 +379,7 @@ function onScroll() {
   if (id !== active) {
     active = id;
     const navId = {
-      'skill-graph': 'skill-library', question: 'planning',
+      'skill-graph': 'skill-library',
       overview: 'project',
     }[id] || id;
     links.forEach((a) =>
@@ -363,6 +393,7 @@ function onScroll() {
 $('.language').addEventListener('click', () => {
   const link = $('.language');
   link.hash = active === 'gallery' ? '#run-' + $('#latest').dataset.run :
+    active === 'pipeline' && $('#question').getBoundingClientRect().top < innerHeight * .32 ? '#question' :
     active === 'skill-graph' ? '#graph-' + $('.skills-view').dataset.verb : '#' + active;
   const params = new URLSearchParams();
   if (active === 'worlds' && $('#worlds .tabs button:last-child').getAttribute('aria-pressed') === 'true') {

@@ -12,6 +12,41 @@ const labels = {
   fridge: t('Store the leftovers', '冷藏剩饭'),
 };
 
+export const heatingReference = `
+    <div class="heat-paths">
+      <div><strong>${t('Microwave', '微波炉')}</strong><span>${t('Open the door → Put the bowl inside → Close → Heat → Retrieve', '开门 → 放碗 → 关门 → 加热 → 取碗')}</span></div>
+      <div><strong>${t('Steamer', '蒸锅')}</strong><span>${t('Lift the lid → Set the bowl on the rack → Cover → Steam → Uncover → Retrieve', '揭盖 → 放碗上蒸架 → 盖好 → 隔水加热 → 揭盖 → 取碗')}</span></div>
+    </div>
+    <details id="steam-reference">
+      <summary>${t('Compare the two reference runs', '对比两条加热参考轨迹')} <span>Isaac Sim / Cycles</span></summary>
+      <div class="steam-demo">
+        ${[
+          ['microwave', t('Microwave', '微波炉'),
+            t('In this layout the microwave is empty. MALO closes the door, heats the food and takes the bowl to the table.',
+              '这个布局中的微波炉是空的。MALO 关门加热，再把碗取出送到餐桌。')],
+          ['matched', t('Steamer · Same scene as Astra', '蒸锅 · 与 Astra 同一场景'),
+            t('The microwave is occupied. MALO lifts the lid, sets the bowl on the rack and replaces the lid before heating.',
+              '微波炉被占用。MALO 揭盖，把碗放上蒸架，盖好后再加热。')],
+        ].map(([file, title, description]) => `
+          <div>
+            <video controls playsinline muted preload="none" aria-label="${title}" poster="${base}gt/${file}.webp" src="${base}gt/${file}.mp4"></video>
+            <h3>${title} <span>1.0</span></h3>
+            <p>${description}</p>
+            <a href="${base}gt/${file}.json" target="_blank" rel="noopener">${t('Recorded actions and score','实际动作与评分')} ↗</a>
+            ${file === 'matched' ? ` · <a href="${base}gt/steaming.mp4" target="_blank" rel="noopener">${t('Lid starts off', '开局未盖锅')} ↗</a>` : ''}
+          </div>`).join('')}
+        <div style="grid-column:1/-1;border-top:1px solid #decfb9">
+          <h3>${t('Training home', '训练屋')} <span>1.0</span></h3>
+          <p>${t('The steamer starts on the counter. MALO carries it to the cooktop before heating the food.', '蒸锅起初在台面上。MALO 先搬锅上炉，再加热并送餐。')}</p>
+          <a href="${base}gt/transfer.mp4" target="_blank" rel="noopener">${t('Move the steamer', '搬锅片段')} ↗</a> ·
+              <a href="${base}gt/countertop.mp4" target="_blank" rel="noopener">${t('Full run', '完整回放')} ↗</a> ·
+              <a href="${base}gt/countertop.json" target="_blank" rel="noopener">${t('21 actions', '21 步记录')} ↗</a>
+        </div>
+      </div>
+      <p class="steam-caption">${t('The scripted runs all finish with hot food delivered and both appliances off. Astra’s independent run ended with cold food.',
+        '以上参考轨迹均由脚本执行，完成了加热、送达和关机。Astra 在独立实验中送达了冷食。')}</p>
+    </details>`;
+
 export function mountReruns(root) {
   const cases = Object.keys(labels);
   const buttons = cases.map(key => `<button type="button" data-key="${key}">${labels[key]}</button>`).join('');
@@ -40,35 +75,7 @@ export function mountReruns(root) {
       </div>
     </div>
     <p class="rr-info">${t('Cycles replay · Isaac Sim camera inputs · Skill calls include retries and exclude naming.', 'Cycles 跟拍 · Isaac Sim 相机输入 · 技能调用含重试，不计命名。')} <span></span></p>
-    <details id="steam-reference" hidden>
-      <summary>${t('Two ways to serve a hot breakfast', '两种加热送餐方式')} <span>${t('Reference runs', '参考解法')} · Isaac Sim / Cycles</span></summary>
-      <div class="steam-demo">
-        ${[
-          ['matched', t('Steamer · Same scene as Astra', '蒸锅 · 与 Astra 同一场景'),
-            t('The microwave is occupied. MALO lifts the lid, sets the bowl on the rack and replaces the lid before heating.',
-              '微波炉被占用。MALO 揭盖，把碗放上蒸架，盖好后再加热。')],
-          ['microwave', t('Microwave', '微波炉'),
-            t('In this layout the microwave is empty. MALO closes the door, heats the food and takes the bowl to the table.',
-              '这个布局中的微波炉是空的。MALO 关门加热，再把碗取出送到餐桌。')],
-        ].map(([file, title, description]) => `
-          <div>
-            <video controls playsinline muted preload="none" aria-label="${title}" poster="${base}gt/${file}.webp" src="${base}gt/${file}.mp4"></video>
-            <h3>${title} <span>1.0</span></h3>
-            <p>${description}</p>
-            <a href="${base}gt/${file}.json" target="_blank" rel="noopener">${t('Recorded actions and score','实际动作与评分')} ↗</a>
-            ${file === 'matched' ? ` · <a href="${base}gt/steaming.mp4" target="_blank" rel="noopener">${t('Lid starts off', '开局未盖锅')} ↗</a>` : ''}
-          </div>`).join('')}
-        <div style="grid-column:1/-1;border-top:1px solid #decfb9">
-          <h3>${t('Training home', '训练屋')} <span>1.0</span></h3>
-          <p>${t('The steamer starts on the counter. MALO carries it to the cooktop before heating the food.', '蒸锅起初在台面上。MALO 先搬锅上炉，再加热并送餐。')}</p>
-          <a href="${base}gt/transfer.mp4" target="_blank" rel="noopener">${t('Move the steamer', '搬锅片段')} ↗</a> ·
-              <a href="${base}gt/countertop.mp4" target="_blank" rel="noopener">${t('Full run', '完整回放')} ↗</a> ·
-              <a href="${base}gt/countertop.json" target="_blank" rel="noopener">${t('21 actions', '21 步记录')} ↗</a>
-        </div>
-      </div>
-      <p class="steam-caption">${t('The scripted runs all finish with hot food delivered and both appliances off. The Astra run above was recorded independently.',
-        '以上参考轨迹均由脚本执行，完成了加热、送达和关机。上方是 Astra 的独立实验。')}</p>
-    </details>`;
+    <a class="out rr-reference" href="#steam-reference">${t('Compare the two heating procedures', '对比两种加热流程')} ↑</a>`;
   const find = (s) => root.querySelector(s);
   const video = find('video');
   const keys = [...root.querySelectorAll('[data-key]')];
@@ -106,7 +113,11 @@ export function mountReruns(root) {
     video.currentTime = steps[i].time + 0.01;
     show(i);
   }
-  const references = [...root.querySelectorAll('#steam-reference video')];
+  const reference = document.getElementById('steam-reference');
+  const references = [...reference.querySelectorAll('video')];
+  const pauseReferences = () => references.forEach(v => v.pause());
+  reference.ontoggle = () => { if (!reference.open) pauseReferences(); };
+  new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) pauseReferences(); }).observe(reference);
   const players = [video, ...references];
   for (const player of players) player.onplay = () => {
     for (const other of players) if (other !== player) other.pause();
@@ -117,13 +128,7 @@ export function mountReruns(root) {
   prev.onclick = () => seek(turn - 1);
   next.onclick = () => seek(turn + 1);
   async function load(key) {
-    const reference = find('#steam-reference');
-    reference.hidden = key !== 'breakfast';
-    reference.open = false;
-    reference.ontoggle = () => {
-      if (reference.open) video.pause();
-      else references.forEach((v) => v.pause());
-    };
+    find('.rr-reference').hidden = key !== 'breakfast';
     current = root.dataset.run = key;
     find('.rr-case h3').textContent = labels[key];
     find('.rr-info span').textContent = key === 'breakfast' ? episodes[key].body + ' ' + episodes[key].note : episodes[key].task === 'T15'
@@ -228,5 +233,5 @@ export function mountReruns(root) {
   addEventListener('hashchange', selectRun);
   selectRun();
   if (!current) load(cases[0]);
-  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting) { players.forEach((v) => v.pause()); }}).observe(root);
+  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting) { video.pause(); }}).observe(root);
 }

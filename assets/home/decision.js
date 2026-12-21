@@ -16,8 +16,8 @@ export function mountDecision(section) {
       start: 39.33,
       label: t('Close the door', '关上炉门'),
       title: t('An occupied microwave', '微波炉被占用了'),
-      prompt: t('The metal pot blocks the bowl. A steamer is also available, but Astra keeps trying to move the pot.',
-        '金属锅挡住了放碗的位置。厨房里还有蒸锅，Astra 却一直尝试把这口锅移出来。'),
+      prompt: t('A pot blocks the microwave. The robot could put the bowl on the steamer rack, cover the pot and turn on the cooktop.',
+        '锅占住了微波炉。机器人可以把碗放到蒸架上，盖好锅盖，再打开电磁炉。'),
       copy: t('The pot stayed put. Astra served the food cold and earned partial credit for delivery.',
         '锅没能取出。Astra 把冷食送到了餐桌上，获得送达的部分分数。'),
     },
@@ -27,7 +27,7 @@ export function mountDecision(section) {
   <div class="decision-inner">
    <div class="case-copy">
     <div class="eyebrow">${t('Heat breakfast', '热早餐')} <small>${t('Interactive scene · Blender Cycles', '交互场景 · Blender Cycles')}</small></div>
-    <h2 id="case-title"></h2>
+    <h3 id="case-title"></h3>
     <p class="case-prompt"></p>
     <div class="fork">
     <a href="#demo-breakfast" data-start="14.27"><img width="288" height="180" loading="lazy" class="door-thumb" src="${frame(0)}" alt=""><b>/open</b><span>${t('Microwave', '微波炉')}</span></a>
@@ -72,7 +72,7 @@ export function mountDecision(section) {
     active = state;
     const cue = cues[state];
     section.classList.toggle('discovered', !!state);
-    find('h2').textContent = cue.title;
+    find('#case-title').textContent = cue.title;
     find('.case-prompt').textContent = cue.prompt;
     find('.door-thumb').src = frame(state ? 24 : 0);
     find('.voice p').textContent = cue.copy;

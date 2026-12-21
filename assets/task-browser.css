@@ -39,6 +39,7 @@
   text-decoration: none;
 }
 #task-browser .task-index a {justify-items: center; min-height: 56px; padding: 8px 0; font-variant-numeric: tabular-nums}
+#task-browser .collection-count {font-size: 13px; font-weight: 450; color: var(--muted)}
 #task-browser .task-index a:hover, .variant-menu a:hover {background: #f5effa; border-color: #a580bf; color: var(--green)}
 #task-browser :is(a,select,summary):focus-visible {outline: 3px solid #9868b8; outline-offset: 2px}
 .variant-heading {margin: 0 0 18px; gap: 8px 22px}

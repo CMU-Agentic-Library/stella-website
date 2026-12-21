@@ -43,10 +43,12 @@
     const task = {id, link, source, title, number: link.textContent.trim(), variants: []};
     const name = names[Number(task.number.slice(1))-1] || title;
     task.name = name;
-    link.replaceChildren(el('span', name));
+    const count = el('small', '', 'collection-count');
+    count.hidden = true;
+    task.count = count;
+    link.replaceChildren(el('span', name), count);
     task.keywords = [task.number, name, title].join(' ').toLowerCase();
     link.title = title;
-    link.setAttribute('aria-label', name + ' · ' + title);
     tasks.set(id, task);
     for (const jump of source.querySelectorAll('.t01-jump a')) {
       const key = jump.hash.slice(1);
@@ -263,18 +265,37 @@
     slot.append(card);
   }
 
+  function readCategory() {
+    const value = new URL(location.href).searchParams.get('category');
+    filter.value = categories.has(value) ? value : '';
+  }
+
+  function keepCategory() {
+    const url = new URL(location.href);
+    if ((url.searchParams.get('category') ?? '') === filter.value) return;
+    if (filter.value) url.searchParams.set('category', filter.value);
+    else url.searchParams.delete('category');
+    history.replaceState(history.state, '', url);
+  }
+
+  const collectionTitle = () => filter.value ? categories.get(filter.value) : text('All tasks', '全部任务');
   let activeTask;
   let activeVariant;
   function render(task, variant, move = false) {
     const matches = v => !filter.value || v.category === filter.value;
     if (variant && !matches(variant)) filter.value = '';
     if (task && !task.variants.some(matches)) filter.value = '';
+    keepCategory();
     activeTask = task;
     activeVariant = variant;
     const term = query.value.trim().toLowerCase();
     let shown = 0;
     for (const t of tasks.values()) {
-      t.link.hidden = !t.variants.some(matches) || !t.keywords.includes(term);
+      const count = t.variants.filter(matches).length;
+      t.link.hidden = !count || !t.keywords.includes(term);
+      t.count.hidden = !filter.value;
+      t.count.textContent = text(count + (count === 1 ? ' variant' : ' variants'), count + ' 个变体');
+      t.link.setAttribute('aria-label', t.name + ' · ' + (filter.value ? t.count.textContent : t.title));
       if (!t.link.hidden) shown++;
     }
     empty.hidden = !!shown;
@@ -283,7 +304,7 @@
     slot.hidden = !task;
     slot.replaceChildren();
     trail.replaceChildren();
-    crumb(text('All tasks', '全部任务'), task && 'tasks');
+    crumb(collectionTitle(), task && 'tasks');
     if (task) {
       crumb(task.name, variant && task.id);
       if (variant) {
@@ -324,18 +345,22 @@
     const task = activeTask?.variants.some(accepts) ? activeTask : undefined;
     const variant = activeVariant && accepts(activeVariant) ? activeVariant : undefined;
     history.replaceState(null, '', '#' + (variant?.id || task?.id || 'tasks'));
-    if (!variant) render(task);
+    if (variant) {
+      keepCategory();
+      trail.firstElementChild.textContent = collectionTitle();
+    } else render(task);
   });
-  window.addEventListener('hashchange', () => navigate(location.hash.slice(1), true));
-  // Language links carry the selected layout and filter only across this page load.
+  window.addEventListener('hashchange', () => {
+    readCategory();
+    navigate(location.hash.slice(1), true);
+  });
+  // Categories are shareable collections. A layout and seed only initialize the current card.
   const incoming = new URL(location.href);
-  const category = incoming.searchParams.get('category');
-  if (categories.has(category)) filter.value = category;
+  readCategory();
   const layout = initialLayout;
-  if (layout || category || gtSeed) {
+  if (layout || gtSeed) {
     incoming.searchParams.delete('gtSeed');
     incoming.searchParams.delete('layout');
-    incoming.searchParams.delete('category');
     history.replaceState(null, '', incoming);
   }
   render();
