@@ -16,12 +16,25 @@
 .browse-path > * + *::before {content: '/'; margin-inline: 12px; color: #ad9db8; font-weight: 400}
 .browse-path span:focus {outline: none}
 .browse-bar .catalog-tools {align-items: center; margin: 0; color: var(--muted); font-size: 14px}
-.catalog-tools #category {
+.catalog-tools :is(#category, #substitution) {
   appearance: none;
   color: var(--ink);
   cursor: pointer;
   padding: 7px 38px 7px 13px;
   background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='m3 5 4 4 4-4' fill='none' stroke='%23574664' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 12px center no-repeat;
+}
+#task-browser .catalog-tools #substitution {max-width: none}
+@media (max-width: 1040px) {
+  #task-browser .browse-bar:has(#substitution) .browse-path {flex-basis: 100%}
+  #task-browser .catalog-tools:has(#substitution) {width: 100%; display: grid; grid-template-columns: 1fr 1fr 1.2fr}
+  #task-browser .catalog-tools:has(#substitution) :is(.query, input, select) {width: 100%; max-width: none; min-width: 0}
+}
+@media (max-width: 760px) {
+  #task-browser .catalog-tools:has(#substitution) {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  #task-browser #substitution {grid-column: 1 / -1}
+}
+@media (max-width: 485px) {
+  #task-browser .catalog-tools:has(#substitution) {grid-template-columns: 1fr}
 }
 .browse-prompt {color: var(--muted); margin: 0 0 12px; font-size: 15px}
 #task-browser .task-index, .variant-menu {display: grid; gap: 12px; margin: 0}

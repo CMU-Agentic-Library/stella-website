@@ -5,7 +5,10 @@
   const slot = browser.querySelector('#task-selection');
   const trail = browser.querySelector('.browse-path');
   const filter = browser.querySelector('#category');
+  const substitution = browser.querySelector('#substitution');
+  const filters = [filter, substitution].filter(Boolean);
   const query = browser.querySelector('#find-task');
+  const gtIndex = JSON.parse(document.getElementById('gt-routes')?.textContent || '{}');
   const zh = document.documentElement.lang.startsWith('zh');
   const training = library.getElementById('task-n01');
   const home = document.querySelector('.mast .word');
@@ -23,6 +26,7 @@
   const text = (en, cn) => zh ? cn : en;
   const tasks = new Map();
   const variants = new Map();
+  const type = () => substitution?.value || '';
   const categories = new Map([...filter.options].map(option => [option.value, option.text]));
   const el = (tag, label, style) => {
     const node = document.createElement(tag);
@@ -32,9 +36,11 @@
   };
 
   home.setAttribute('aria-label', text('STELLA project overview', 'STELLA 项目概览'));
-  list.prepend(el('p', text(
+  const guide = text(
     'Choose a task, then a variant to see the scene and how it is scored.',
-    '选择任务，再选一个变体，查看场景布置和评分条件。'), 'browse-prompt'));
+    '选择任务，再选一个变体，查看场景布置和评分条件。');
+  const prompt = el('p', guide, 'browse-prompt');
+  list.prepend(prompt);
   // Keep the original articles inert until their variant is selected.
   for (const link of list.querySelectorAll('.task-index a')) {
     const id = link.hash.slice(1);
@@ -55,7 +61,12 @@
       const card = library.getElementById(key);
       const number = jump.querySelector('span').textContent;
       const label = jump.textContent.slice(number.length).trim();
-      const variant = {id: key, task, card, number, label, category: card.dataset.category};
+      const panels = [...card.querySelectorAll('[data-layout-panel]')];
+      const kinds = new Map(panels.map(panel => {
+        const layout = panel.dataset.layoutPanel;
+        return [layout, gtIndex[task.number + '/' + layout]?.substitution];
+      }));
+      const variant = {id: key, task, card, number, label, category: card.dataset.category, panels, kinds};
       task.keywords += ' ' + label.toLowerCase();
       task.variants.push(variant);
       variants.set(key, variant);
@@ -82,7 +93,8 @@
       const category = el('span', categories.get(v.category), 'variant-group');
       category.dataset.category = v.category;
       const preview = el('div', '', 'preview');
-      const photo = v.card.querySelector('img[src*="_find_"]') || v.card.querySelector('img');
+      const source = type() ? v.panels.find(panel => matchesLayout(v, panel.dataset.layoutPanel)) : v.card;
+      const photo = source.querySelector('img[src*="_find_"]') || source.querySelector('img');
       if (photo) {
         const image = photo.cloneNode();
         image.alt = '';
@@ -95,7 +107,6 @@
     slot.append(heading, menu);
   }
 
-  const gtIndex = JSON.parse(document.getElementById('gt-routes')?.textContent || '{}');
   const assetRoot = new URL('.', document.currentScript.src);
   const gtSeed = Number(new URLSearchParams(location.search).get('gtSeed'));
   const initialVariant = location.hash.slice(1);
@@ -254,6 +265,19 @@
 
   function showCard(v) {
     const card = v.card.cloneNode(true);
+    // A single variant can have a different substitution type in each layout.
+    if (type()) {
+      for (const node of card.querySelectorAll('[data-layout-panel], [data-layout]')) {
+        if (!matchesLayout(v, node.dataset.layoutPanel || node.dataset.layout)) node.remove();
+      }
+      const panels = [...card.querySelectorAll('[data-layout-panel]')];
+      const selected = panels.find(panel => !panel.hidden) || panels[0];
+      for (const panel of panels) panel.hidden = panel !== selected;
+      for (const tab of card.querySelectorAll('[data-layout]')) {
+        tab.setAttribute('aria-pressed', String(tab.dataset.layout === selected.dataset.layoutPanel));
+      }
+      if (panels.length === 1) card.querySelector('.t01-layout-tabs')?.remove();
+    }
     // Keep identifiers in the data and downloads. Use descriptive names in the browser.
     for (const label of card.querySelectorAll('.t01-vid,.t01-layout-count,.t01-view-label span,.t01-layout-tabs span,.t01-success-label small,.score-d')) label.remove();
     const strip = value => value.replace(/\s*·\s*(?:Seed|种子)\s*\d+/gi, '');
@@ -265,39 +289,60 @@
     slot.append(card);
   }
 
-  function readCategory() {
-    const value = new URL(location.href).searchParams.get('category');
-    filter.value = categories.has(value) ? value : '';
-  }
+  const matchesLayout = (v, layout) => !type() || v.kinds.get(layout) === type();
+  const matchesType = v => !type() || [...v.kinds.values()].includes(type());
+  const matches = v => (!filter.value || v.category === filter.value) && matchesType(v);
 
-  function keepCategory() {
+  function readFilters() {
+    const params = new URLSearchParams(location.search);
+    for (const control of filters) {
+      control.value = params.get(control.id) || '';
+      if (control.selectedIndex < 0) control.value = '';
+    }
+  }
+  function setFilters(url) {
+    for (const control of filters) {
+      if (control.value) url.searchParams.set(control.id, control.value);
+      else url.searchParams.delete(control.id);
+    }
+  }
+  function keepFilters() {
     const url = new URL(location.href);
-    if ((url.searchParams.get('category') ?? '') === filter.value) return;
-    if (filter.value) url.searchParams.set('category', filter.value);
-    else url.searchParams.delete('category');
-    history.replaceState(history.state, '', url);
+    setFilters(url);
+    if (url.href !== location.href) history.replaceState(history.state, '', url);
   }
-
-  const collectionTitle = () => filter.value ? categories.get(filter.value) : text('All tasks', '全部任务');
+  function collectionTitle() {
+    return filters.filter(control => control.value).map(control => control.selectedOptions[0].text)
+      .join(' · ') || text('All tasks', '全部任务');
+  }
   let activeTask;
   let activeVariant;
   function render(task, variant, move = false) {
-    const matches = v => !filter.value || v.category === filter.value;
-    if (variant && !matches(variant)) filter.value = '';
-    if (task && !task.variants.some(matches)) filter.value = '';
-    keepCategory();
+    if (variant && !matchesType(variant)) substitution.value = '';
+    if (task && !task.variants.some(matchesType)) substitution.value = '';
+    if ((variant && !matches(variant)) || (task && !task.variants.some(matches))) filter.value = '';
+    keepFilters();
+    const filtered = filters.some(control => control.value);
     activeTask = task;
     activeVariant = variant;
     const term = query.value.trim().toLowerCase();
-    let shown = 0;
+    let shown = 0, matchingVariants = 0;
     for (const t of tasks.values()) {
       const count = t.variants.filter(matches).length;
       t.link.hidden = !count || !t.keywords.includes(term);
-      t.count.hidden = !filter.value;
+      t.count.hidden = !filtered;
       t.count.textContent = text(count + (count === 1 ? ' variant' : ' variants'), count + ' 个变体');
-      t.link.setAttribute('aria-label', t.name + ' · ' + (filter.value ? t.count.textContent : t.title));
-      if (!t.link.hidden) shown++;
+      t.link.setAttribute('aria-label', t.name + ' · ' + (filtered ? t.count.textContent : t.title));
+      if (!t.link.hidden) {
+        shown++;
+        matchingVariants += count;
+      }
     }
+    prompt.textContent = type() && shown ? text(
+      shown + (shown === 1 ? ' task' : ' tasks') + ' · ' + matchingVariants +
+        (matchingVariants === 1 ? ' variant' : ' variants') + ' · Only matching layouts are shown.',
+      shown + ' 个任务 · ' + matchingVariants + ' 个变体 · 仅显示符合筛选条件的布局。'
+    ) : guide;
     empty.hidden = !!shown;
     empty.textContent = text('No matching tasks. Try another name or category.', '没有匹配的任务，请更换关键词或类别。');
     list.hidden = !!task;
@@ -340,23 +385,22 @@
     history.replaceState(null,'','#tasks');
     render();
   });
-  filter.addEventListener('change', () => {
-    const accepts = v => !filter.value || filter.value === v.category;
-    const task = activeTask?.variants.some(accepts) ? activeTask : undefined;
-    const variant = activeVariant && accepts(activeVariant) ? activeVariant : undefined;
+  for (const control of filters) control.addEventListener('change', () => {
+    const task = activeTask?.variants.some(matches) ? activeTask : undefined;
+    const variant = activeVariant && matches(activeVariant) ? activeVariant : undefined;
     history.replaceState(null, '', '#' + (variant?.id || task?.id || 'tasks'));
-    if (variant) {
-      keepCategory();
+    if (variant && control === filter) {
+      keepFilters();
       trail.firstElementChild.textContent = collectionTitle();
-    } else render(task);
+    } else render(task, variant);
   });
   window.addEventListener('hashchange', () => {
-    readCategory();
+    readFilters();
     navigate(location.hash.slice(1), true);
   });
   // Categories are shareable collections. A layout and seed only initialize the current card.
   const incoming = new URL(location.href);
-  readCategory();
+  readFilters();
   const layout = initialLayout;
   if (layout || gtSeed) {
     incoming.searchParams.delete('gtSeed');
@@ -405,9 +449,7 @@
       if (seed) next.searchParams.set('gtSeed', seed.value);
       if (selected) next.searchParams.set('layout', selected.dataset.layout);
     }
-    if (filter.value && /^#(tasks$|task-|[tn]\d{2}-)/.test(next.hash)) {
-      next.searchParams.set('category', filter.value);
-    }
+    setFilters(next);
     language.href = next.href;
   }
   language.addEventListener('click', syncLanguageLink);

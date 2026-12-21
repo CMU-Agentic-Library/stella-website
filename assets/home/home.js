@@ -2,7 +2,7 @@ import { brief, horizon, method, results } from './research.js?v=steaming-1';
 import { mountReruns, heatingReference } from './paired.js?v=adaptation-1';
 import { mountStage } from './stage.js?v=steaming-1';
 import { mountDecision } from './decision.js?v=adaptation-1';
-import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=steaming-1';
+import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=types-1';
 import { setupFilms } from './player.js?v=steaming-1';
 
 const $ = (selector) => document.querySelector(selector);
@@ -32,10 +32,14 @@ const hero = $('.hero');
 const taxonomy = `
       <div class="adaptation-summary" id="substitution">
         <h2>${t('When should a robot switch plans?', '什么时候需要改变方案？')}</h2>
-        <p>${t('A user can ask for a pot to be covered or a meal to be served hot without saying how. A missing lid changes what the robot picks up. An occupied microwave changes the sequence of actions it needs to take.',
-          '用户只要求盖好汤锅，或把热饭送上桌，具体做法留给机器人决定。缺了锅盖，机器人要换一件物品。微波炉被占用，机器人得换一整套加热步骤。')}</p>
-        <nav aria-label="${t('Substitution types', '替换类型')}">${substitutions.map(([path, , title]) =>
-          `<a href="${catalog(path.replace('/', '-'))}">${title} ↗</a>`
+        <p>${t('An object can be missing, in use, too small, or easy to confuse with an unusable lookalike. Sometimes the object is right but its destination is occupied. The agent has to recognize the constraint and decide what can change without losing the goal.',
+          '首选物品可能缺失、被占用、尺寸不合适，也可能有外观相似却无法使用的物品。还有些时候，物品选对了，放置位置却被占用。智能体需要识别限制，判断怎样调整方案才能满足用户的要求。')}</p>
+        <nav class="type-gallery" aria-label="${t('Substitution types', '替换类型')}">${substitutions.map(([path, shot, title, example, slug, count]) =>
+          `<a href="catalog.html?substitution=${slug}#tasks">
+            <img loading="lazy" width="320" height="180" alt="${example}" src="${home}pairs/${path}/${shot}.webp">
+            <strong>${title} ${arrow}</strong>
+            <span>${t(count + ' tasks', count + ' 个任务')}</span>
+          </a>`
         ).join('')}</nav>
       </div>
 `;

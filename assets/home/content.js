@@ -397,13 +397,13 @@ export const steps = [
 
 export const substitutions = [
   ['t15/no_lid', '2_find_plate_counter_a', t('Missing Ideal', '首选物品缺失'),
-    t('With no lid in the kitchen, a plate can cover the pot.', '厨房里没有锅盖，可以用盘子盖好汤锅。')],
+    t('With no lid in the kitchen, a plate can cover the pot.', '厨房里没有锅盖，可以用盘子盖好汤锅。'), 'missing-ideal', 20],
   ['t15/lid_in_use', '4_find_stew_pot', t('In Use', '首选物品被占用'),
-    t('The lid covers a second pot. A plate keeps both dishes covered.', '锅盖正盖着另一锅炖菜。用盘子盖汤锅，两口锅就都能盖好。')],
+    t('The lid covers a second pot. A plate keeps both dishes covered.', '锅盖正盖着另一锅炖菜。用盘子盖汤锅，两口锅就都能盖好。'), 'in-use', 25],
   ['t03/small_bin_or_bedroom_bin', 'wide_in_bedroom_9_goal_wide_storage_bin', t('Insufficient Fit or Capacity', '尺寸或容量不足'),
-    t('The rolling pin is too long for the small box. Look for a wider bin.', '小盒子装不下擀面杖，需要找更宽的收纳箱。')],
+    t('The rolling pin is too long for the small box. Look for a wider bin.', '小盒子装不下擀面杖，需要找更宽的收纳箱。'), 'fit-or-capacity', 10],
   ['t19/lookalike_bin', '5_note_kitchen_cabinet_4_top', t('Lookalike Unusable', '外观相似但不适用'),
-    t('Two bins look alike. A used cup and bottle identify the recycling bin.', '两个箱子外观相似。一个装着玩具，另一个装着废杯和水瓶，后者才是回收箱。')],
+    t('Two bins look alike. A used cup and bottle identify the recycling bin.', '两个箱子外观相似。一个装着玩具，另一个装着废杯和水瓶，后者才是回收箱。'), 'lookalike-unusable', 15],
   ['t06/display_spot_or_tv', 'front_taken_5_goal_tv_stand_2_top', t('Alternate Destination', '更换目的地'),
-    t('The display spot is taken. The TV stand offers another place for the blocks.', '原来的展示位置被占用，积木也可以摆在电视柜上。')],
+    t('The display spot is taken. The TV stand offers another place for the blocks.', '原来的展示位置被占用，积木也可以摆在电视柜上。'), 'alternate-destination', 16],
 ];

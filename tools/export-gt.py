@@ -13,6 +13,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# Public filter values stay stable across languages. The benchmark assigns one
+# primary substitution type per layout, even when a variant spans several types.
+SUBSTITUTIONS = {
+    "缺失": ("missing-ideal", "Missing Ideal", "首选物品缺失"),
+    "被占用": ("in-use", "In Use", "首选物品被占用"),
+    "能力不足": ("fit-or-capacity", "Insufficient Fit or Capacity", "尺寸或容量不足"),
+    "看着像但不能用": ("lookalike-unusable", "Lookalike Unusable", "外观相似但不适用"),
+    "去处替换": ("alternate-destination", "Alternate Destination", "更换目的地"),
+}
+
+
 def read_panels(path):
     text = path.read_text(encoding="utf-8")
     panels = {}
@@ -37,6 +48,13 @@ def export(bench, split, page, renders):
     expected = {(task["task_id"][:3], layout) for task in tasks for layout in task["oracle"]}
     if en.keys() != expected or zh != en or examples.keys() != expected:
         raise ValueError(f"{split}: inconsistent catalogs or image manifest")
+    types = {}
+    if split == "test":
+        from benchmark.test.taxonomy import build
+        labels = {(r["task"][:3], r["layout"]): r["substitution_kind"] for r in build()}
+        if labels.keys() != expected:
+            raise ValueError("Substitution labels do not cover the test layouts")
+        types = {k: SUBSTITUTIONS[label][0] for k, label in labels.items() if label}
     recordings = {}
     for name in ("microwave", "matched", "steaming", "countertop"):
         run = json.loads((ROOT / "assets" / "gt" / f"{name}.json").read_text())
@@ -76,6 +94,7 @@ def export(bench, split, page, renders):
                 raise ValueError(f"Refresh example sequence for {key}, seed {sample}")
             variants[f"{code}/{layout}"] = {
                 "sample": sample,
+                **({"substitution": types[key]} if key in types else {}),
                 **({"recordings": clips} if clips else {}),
                 "seeds": sorted(seed for group in routes.values() for seed in group),
                 "alternatives": [{"seeds": sorted(group), "steps": json.loads(calls)}
@@ -93,10 +112,21 @@ def sync(page, data, check):
     old = page.read_text(encoding="utf-8")
     body = re.sub(r'<script id="gt-routes" type="application/json">.*?</script>', "", old)
     body, n = re.subn(r'<script src="([^"]*task-browser.js)(?:\?[^"]*)?"></script>',
-                      lambda m: tag + f'<script src="{m[1]}?v=collections-1"></script>', body)
+                      lambda m: tag + f'<script src="{m[1]}?v=types-1"></script>', body)
     if n != 1:
         raise ValueError(f"Missing browser script in {page}")
-    body = re.sub(r'task-browser.css\?v=[^"]+', 'task-browser.css?v=collections-1', body)
+    body = re.sub(r'task-browser.css\?v=[^"]+', 'task-browser.css?v=types-1', body)
+    if page.name == "catalog.html":
+        zh = page.parent.name == "zh"
+        label = "替换类型" if zh else "Substitution type"
+        options = [("", "All substitution types", "全部替换类型"), *SUBSTITUTIONS.values()]
+        control = f'<select id="substitution" aria-label="{label}">' + "".join(
+            f'<option value="{slug}">{html.escape(cn if zh else en)}</option>'
+            for slug, en, cn in options) + "</select>"
+        body, n = re.subn(r'(<select id="category">.*?</select>)(?:<select id="substitution".*?</select>)?',
+                          lambda m: m[1] + control, body)
+        if n != 1:
+            raise ValueError(f"Missing category selector in {page}")
     if check and old != body:
         raise SystemExit(f"Regenerate the GT index for {page}")
     if body != old:

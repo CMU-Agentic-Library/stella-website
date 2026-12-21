@@ -45,3 +45,31 @@ test('Every substitution and scoring example links to a real image and both cata
     }
   }
 });
+
+test('Each illustrated substitution link opens the corresponding test layout collection', () => {
+  const home = read('assets/home/home.js');
+  assert.ok(home.includes('catalog.html?substitution=${slug}#tasks'));
+  const manifest = JSON.parse(read('assets/renders/current-v6/manifest.json')).layouts;
+  for (const prefix of ['', 'zh/']) {
+    const page = read(prefix + 'catalog.html');
+    const index = JSON.parse(page.match(/id="gt-routes" type="application\/json">([^<]+)/)[1]);
+    const selector = page.split('<select id="substitution"')[1].split('</select>')[0];
+    const types = substitutions.map(row => row[4]);
+    assert.deepEqual([...selector.matchAll(/value="([^"]+)"/g)].map(m => m[1]), types);
+    const labeled = Object.entries(index).filter(([, value]) => value.substitution);
+    assert.equal(labeled.length, 369);
+    assert.ok(labeled.every(([, row]) => types.includes(row.substitution)));
+    for (const [path, shot, , , slug, count] of substitutions) {
+      const subset = labeled.filter(([, row]) => row.substitution === slug);
+      assert.equal(new Set(subset.map(([key]) => key.split('/')[0])).size, count, slug);
+      const view = manifest.find(r => r.views.some(v =>
+        v.path === 'assets/renders/current-v6/' + path + '/' + shot + '.webp'));
+      assert.equal(index[view.task + '/' + view.layout].substitution, slug);
+      assert.ok(existsSync(file('assets/home/pairs/' + path + '/' + shot + '.webp')));
+    }
+    assert.equal(index['T07/microwave_holds_pot'].substitution, 'in-use');
+    assert.equal(index['T07/microwave_works'].substitution, undefined);
+    assert.equal(index['T06/display_spot_or_tv__front_free'].substitution, undefined);
+    assert.equal(index['T06/display_spot_or_tv__front_taken'].substitution, 'alternate-destination');
+  }
+});
