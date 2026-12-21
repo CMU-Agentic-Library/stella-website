@@ -97,7 +97,7 @@ export async function createDinner() {
           <a href="#project">${t('About STELLA','项目介绍')} ↓</a>
         </div>
       </div>
-    <video class="room-wall" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" poster="${home}chapters/rooms.webp?v=steaming-1"></video>
+    <video class="room-wall" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     <div class="chapter-shelf">
       <div class="shelf-heading"><strong>${t('Dinner for everyone','为全家准备晚餐')}</strong>
         <span>${rows.length} ${t('chapters','章')} · ${clock(total)}</span>
@@ -119,12 +119,25 @@ export async function createDinner() {
   const tree = dinnerTree(q('.opening-screen'), rows, still, scene, jump);
   const wall=q('.room-wall');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const portrait=matchMedia('(orientation: portrait)');
+  function wallAsset(ext) {
+    return home + 'chapters/rooms' + (portrait.matches ? '-mobile' : '') + '.' + ext + '?v=wall-64';
+  }
+  wall.poster=wallAsset('webp');
+  portrait.addEventListener('change', () => {
+    wall.poster=wallAsset('webp');
+    if (wall.hasAttribute('src')) {
+      wall.removeAttribute('src');
+      wall.load();
+    }
+    syncWall();
+  });
   function syncWall() {
     if (video.paused || !enabled || paused || dragging || reduced.matches || navigator.connection?.saveData) {
       wall.pause();
       return;
     }
-    if (!wall.src) wall.src=home+'chapters/rooms.mp4?v=steaming-1';
+    if (!wall.src) wall.src=wallAsset('mp4');
     if (wall.paused) wall.play().catch(()=>{}); // Keep the poster if autoplay is blocked.
   }
   reduced.addEventListener('change',syncWall);

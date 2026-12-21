@@ -54,10 +54,28 @@ test('dinner sidebar and background use the published recordings', () => {
   assert.match(player, /class="room-wall" muted loop playsinline/);
   assert.match(player, /tree\(index,step\)/);
   assert.match(tree, /row\.start \+ s\.start/);
-  for (const file of ['rooms.mp4','rooms.webp']) {
+  assert.match(player, /prefers-reduced-motion/);
+  assert.match(player, /portrait.matches/);
+  for (const file of ['rooms.mp4','rooms.webp','rooms-mobile.mp4','rooms-mobile.webp']) {
     assert.ok(statSync(new URL('assets/home/chapters/' + file, root)).size > 0);
   }
   for (const step of chapters.flatMap(row => row.steps)) {
     assert.ok(tree.includes(step.skill + ': t('), 'Missing action label for ' + step.skill);
   }
+});
+
+test('The opening wall uses 64 distinct excerpts and includes all dinner chapters', () => {
+  const list = read('tools/dinner-wall.py').split('CLIPS = [')[1].split(']')[0];
+  const clips = [...list.matchAll(/\('([^']+)', (\d+)\)/g)];
+  assert.equal(clips.length, 64);
+  assert.equal(new Set(clips.map(m => m[0])).size, clips.length);
+  for (const row of chapters) assert.ok(clips.some(m => m[1] === row.task.slice(0, 3)));
+});
+
+test('Paper and code are disabled notices under the bilingual paper title', () => {
+  const row = read('assets/home/home.js').split('class="paper-title"')[1].split('class="actions"')[0];
+  assert.equal(row.match(/<button type="button" disabled>/g).length, 2);
+  assert.ok(row.includes("'Paper', '论文'") && row.includes("'Code', '代码'"));
+  assert.equal(row.match(/Coming soon/g).length, 2);
+  assert.doesNotMatch(row, /href=|onclick=/);
 });

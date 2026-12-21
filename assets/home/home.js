@@ -1,7 +1,7 @@
 import { mountComparisons } from './compare.js?v=clips-1';
 import { brief, horizon, method, results } from './research.js?v=steaming-1';
 import { mountReruns, heatingReference, breakfastComparison, highlights } from './paired.js?v=clips-1';
-import { mountStage } from './stage.js?v=steaming-1';
+import { mountStage } from './stage.js?v=wall-64';
 import { mountDecision } from './decision.js?v=adaptation-1';
 import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=types-1';
 import { setupFilms } from './player.js?v=steaming-1';
@@ -184,6 +184,16 @@ hero.insertAdjacentHTML(
     <section class="page project" id="project">
       <h1><img width="76" height="84" src="${base}stella.svg" alt="">STELLA</h1>
       <p class="paper-title">${t('A Benchmark and Skill Harness for <mark>Adaptive Long‑Horizon Task Planning</mark> and Execution in VLM Agents', '面向视觉语言智能体的长程任务<span><mark>自适应规划与执行</mark>评测基准及技能框架</span>')}</p>
+      <div class="release-links">
+        <button type="button" disabled>
+          ${icon('<path d="M6 3h8l5 5v13H6z M14 3v5h5 M9 12h7 M9 16h5"/>', 19)}
+          ${t('Paper', '论文')} <small>${t('Coming soon', '即将发布')}</small>
+        </button>
+        <button type="button" disabled>
+          ${icon('<path d="M7 7l-5 5 5 5 M17 7l5 5-5 5 M14 4l-4 16"/>', 19)}
+          ${t('Code', '代码')} <small>${t('Coming soon', '即将开源')}</small>
+        </button>
+      </div>
       <div class="actions">
         <a class="watch" href="#pipeline"><span class="play"></span>${t('Compare two runs', '对比两次实验')}</a>
         <a href="#scoring">${t('Try scoring', '交互评分')} ↓</a>

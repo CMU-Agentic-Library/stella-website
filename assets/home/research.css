@@ -6,8 +6,38 @@ main .project {
   max-width: 32em;
   line-height: 1.22;
 }
+.release-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 24px auto 0;
+}
+.release-links button:disabled {
+  gap: 9px;
+  padding: 10px 14px;
+  border: 1px solid #d9d3c7;
+  border-radius: 9px;
+  background: #fffdf7;
+  color: #514b41;
+  font: 550 16px/1.3 var(--ui);
+  cursor: default;
+  opacity: 1;
+}
+.release-links small {
+  color: #79541c;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 8px;
+  background: #faebc8;
+  border-radius: 20px;
+}
+@media (max-width: 480px) {
+  .release-links { gap: 9px; margin-top: 18px; max-width: 375px; }
+  .release-links button:disabled { flex: 1; flex-direction: column; padding: 9px 3px; gap: 4px; font-size: 15px; }
+  .release-links svg { display: none; }
+}
 .project .actions {
-  margin-block: 24px 36px;
+  margin-block: 14px 36px;
 }
 .brief {
   display: grid;
@@ -228,7 +258,7 @@ main .taxonomy {
 }
 @media (max-width: 760px) {
   main .project { padding-top: 85px; }
-  .project .actions { margin-block: 18px 24px; }
+  .project .actions { margin-block: 9px 24px; }
   .brief { padding: 19px 0 23px; gap: 20px; }
   .brief-copy p { margin-top: 12px; }
   .brief-demo span { bottom: 10px; left: 10px; font-size: 14px; padding: 7px 10px; }
