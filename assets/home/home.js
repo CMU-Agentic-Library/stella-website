@@ -347,7 +347,10 @@ select('#worlds .tabs', (i) => {
   const copy = $('#worlds .house-copy');
   if (plan.id === 'office') {
     copy.innerHTML = `<h4>${t('Coming soon', '即将上线')}</h4>
-      <p>${t('The office includes a robot-run shop, a bakery and a parcel sorting station.', '办公室内设机器人零售店、面包房和快递分拣站。')}</p>
+      <p>${t(
+        'We plan to offer over 100&nbsp;tasks, 1,500&nbsp;variants, 6,000&nbsp;layouts, and 180,000&nbsp;episodes across the shop, bakery, and parcel sorting station.',
+        '办公室场景涵盖机器人零售店、面包房和快递分拣站，计划推出 100 多项任务、1,500 个任务变体、6,000 种布局和 180,000 个任务实例。'
+      )}</p>
       ${go(image.src, t('View full floor plan', '查看完整平面图'))}`;
     return;
   }
