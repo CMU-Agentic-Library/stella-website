@@ -8,6 +8,17 @@ import { episodes } from '../assets/home/content.js';
 const file = (path) => new URL('../' + path, import.meta.url);
 const read = (path) => readFileSync(file(path), 'utf8');
 
+test('The VLM decision loop follows the overview and precedes Section 01', () => {
+  const home = read('assets/home/home.js');
+  assert.equal(home.split('${method}').length - 1, 1);
+  assert.match(home, /\$\{brief\}\s*<\/section>\s*\$\{method\}\s*<section id="pipeline"/);
+  const menu = home.split('const sections = [')[1].split('];')[0];
+  assert.deepEqual([...menu.matchAll(/\['([\w-]+)', t\(/g)].slice(0, 3).map(match => match[1]),
+    ['project', 'method', 'pipeline']);
+  const flow = read('assets/pipeline/flow.js');
+  assert.match(flow, /Skill feasible\?[\s\S]+Planned skill[\s\S]+Recovery skill[\s\S]+New observation/);
+});
+
 test('Three contributions lead to the corresponding interactive sections', () => {
   const links = [...brief.matchAll(/href="#([^"]+)"><span>0\d/g)].map(m => m[1]);
   assert.deepEqual(links, ['pipeline', 'scoring', 'planning']);
@@ -30,8 +41,8 @@ test('Both locales use English method figures, including legacy image and PDF li
       assert.ok(existsSync(file('assets/pipeline/' + lang + '-' + key + '.webp')));
     }
     assert.ok(existsSync(file('assets/pipeline/' + lang + '.webp')));
-    assert.ok(page.includes('pipeline/en.webp?'));
-    assert.ok(page.includes('pipeline/STELLA-wide.pdf?'));
+    assert.ok(page.includes('pipeline/overview.webp?'));
+    assert.ok(page.includes('pipeline/STELLA-overview.pdf?'));
   }
   for (const suffix of ['', '-homes', '-skills', '-plan', '-score']) {
     assert.deepEqual(readFileSync(file('assets/pipeline/en'+suffix+'.webp')),
@@ -96,9 +107,19 @@ test('Door-open details are separate links to the same illustrations in both lan
   }
 });
 
-test('Reference plans, recorded examples and forthcoming results stay distinct', () => {
-  assert.match(method, /reference plan/);
-  assert.match(method, /actions chosen by the agent in separate runs/);
+test('Recorded examples, scoring rules and forthcoming results stay distinct', () => {
+  const flow = read('assets/pipeline/flow.js');
+  assert.match(flow, /Action-level recovery/);
+  assert.doesNotMatch(flow, /Only one scene requires|Spot blocked|5,490 episodes vary|home\/pairs\/t01/);
+  assert.match(method, /96 test pairs/);
+  assert.match(method, /<stella-method/);
+  for (const mode of ['loop', 'method']) {
+    const video = readFileSync(file('assets/pipeline/STELLA-' + mode + '.mp4'));
+    assert.equal(video.toString('ascii', 4, 8), 'ftyp');
+  }
+  assert.match(flow, /Full credit for the best feasible outcome/);
+  assert.doesNotMatch(method, /\d+ skill calls/i);
+  assert.match(method, /Camera views show the inputs before each action/);
   assert.doesNotMatch(brief + horizon + method, /\bT\d{2}\b|\bseeds?\b/i);
   assert.equal(Object.keys(episodes).length, 9);
   assert.match(results, /Coming soon/);
@@ -281,5 +302,49 @@ test('Paired clips use the layouts shown in the stills, matching capture modes a
     const hasExtraStep = c => c.recordedCalls.some(s => s.skill === prerequisite &&
       s.args.object === (name === 'plate' ? 'plate_dining_cabinet' : 'act_01_in_the_way') && s.status === 'ok');
     assert.deepEqual(pair.map(hasExtraStep), [false, true]);
+  }
+});
+
+test('Interactive pipeline uses recorded steps and matching camera inputs for both outcomes', () => {
+  for (const page of ['index.html','method.html','zh/index.html','zh/method.html']) {
+    assert.match(read(page), /pipeline\/flow\.js[\s\S]+pipeline\/motion\.js/);
+  }
+  assert.ok(existsSync(file('assets/pipeline/live/actions.mp4')));
+  const diagram=read('assets/pipeline/flow.js');
+  for (const [run,first,skills] of [['plate',39,['expose','pick','cover']],['lid',3,['pick','navigate','cover']]]) {
+    const {current,steps}=JSON.parse(read('assets/paired/'+run+'/run.json'));
+    assert.equal(current.score,1);
+    assert.ok(diagram.includes("run:'"+run+"',first:"+first));
+    skills.forEach((skill,i)=>{
+      const turn=first+i;
+      assert.equal(steps[turn].skill,skill);
+      assert.equal(steps[turn].status,'ok');
+      assert.ok(existsSync(file('assets/pipeline/live/'+run+'-'+turn+'.webp')));
+      assert.deepEqual(steps[turn].views,[0,1,2].map(k=>turn+'-'+k+'.webp'));
+      for (const path of steps[turn].views) assert.ok(existsSync(file('assets/paired/'+run+'/'+path)));
+    });
+  }
+});
+
+test('The benchmark overview uses five real action sequences and a project-wide PDF', () => {
+  const diagram = read('assets/pipeline/flow.js');
+  assert.match(read('assets/pipeline/motion.js'), /<stella-flow overview/);
+  for (const entry of [read('assets/home/home.js'), method, read('method.html'), read('zh/method.html')]) {
+    assert.match(entry, /STELLA-overview\.pdf/);
+  }
+  for (const path of ['STELLA-overview.pdf','overview.webp','live/overview.mp4','environment.svg']) {
+    assert.ok(existsSync(file('assets/pipeline/' + path)));
+  }
+  const runs = [...diagram.matchAll(/run:'(\w+)',goal:.*?first:(\d+),steps:\[([^\]]+)\]/g)];
+  assert.equal(new Set(runs.map(run=>run[1])).size, 5);
+  for (const [, name, first, sequence] of runs) {
+    const {steps} = JSON.parse(read('assets/paired/'+name+'/run.json'));
+    const actions = steps.slice(Number(first),Number(first)+3);
+    assert.deepEqual(actions.map(s=>s.skill), sequence.replaceAll("'",'').split(','));
+    for (const [i,action] of actions.entries()) {
+      assert.equal(action.status,'ok');
+      assert.ok(existsSync(file('assets/pipeline/live/'+name+'-'+(Number(first)+i)+'.webp')));
+      for (const path of action.views) assert.ok(existsSync(file('assets/paired/'+name+'/'+path)));
+    }
   }
 });

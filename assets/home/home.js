@@ -1,5 +1,5 @@
 import { mountComparisons } from './compare.js?v=clips-1';
-import { brief, horizon, method, results } from './research.js?v=en-figures-1';
+import { brief, horizon, method, results } from './research.js?v=decision-1';
 import { mountReruns, heatingReference, breakfastComparison, highlights } from './paired.js?v=detail-1';
 import { mountStage } from './stage.js?v=detail-1';
 import { mountDecision } from './decision.js?v=adaptation-1';
@@ -13,13 +13,13 @@ const arrow = icon('<path d="M4 20 20 4M6 4h14v14"/>', 16);
 const brand = `<a href="#project" class="brand"><img src="${home}star.svg" width="35" height="35" alt="">STELLA</a>`;
 const sections = [
   ['project', t('Overview', '概览')],
+  ['method', t('Method', '方法')],
   ['pipeline', t('Adaptation', '适应能力')],
   ['scoring', t('Scoring', '评分')],
   ['planning', t('Paired tasks', '配对评估')],
   ['gallery', t('Replays', '回放')],
   ['worlds', t('Scenes', '场景')],
   ['skill-library', t('Skills', '技能')],
-  ['method', t('Method', '方法')],
   ['results', t('Results', '结果')],
 ];
 const replay = `<a href="#overview" class="out">${t('Dinner replay', '晚餐演示')} ↑</a>`;
@@ -214,10 +214,11 @@ hero.insertAdjacentHTML(
         <a class="watch" href="#pipeline"><span class="play"></span>${t('Compare two runs', '对比两次实验')}</a>
         <a href="#scoring">${t('Try scoring', '交互评分')} ↓</a>
         ${explore}
-        ${go(base + 'pipeline/STELLA-wide.pdf?v=paper-75', t('Method PDF', '方法图 PDF'))}
+        ${go(base + 'pipeline/STELLA-overview.pdf?v=decision-1', t('Method PDF', '方法图 PDF'))}
       </div>
       ${brief}
     </section>
+    ${method}
     <section id="pipeline" class="page">
       <div class="research-label">01　/　${t('A benchmark for context-dependent functional adaptation', '情境中的功能适应评测基准')}</div>
       ${taxonomy}
@@ -296,7 +297,6 @@ hero.insertAdjacentHTML(
     <section id="skill-library" class="page all-skills" aria-labelledby="skill-collection-title">
       ${go(catalog('contracts'), t('Browse skill definitions', '查阅技能定义'))}
     </section>
-    ${method}
     ${results}
   </main>
   <footer><div class="page">

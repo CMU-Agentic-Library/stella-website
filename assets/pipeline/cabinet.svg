@@ -1,26 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="-146 -110 240 220" stroke-linejoin="round" stroke-linecap="round">
 <g id="articulated-cabinet" transform="translate(0 0)">
-<path d="M-91 -32L-33 -60H80L24-32Z" stroke="#1e2943" stroke-width="2.6" fill="#eef4ff" />
-<path d="M24 -32L80-60V21L24 50Z" stroke="#1e2943" stroke-width="2.6" fill="#b3c8e4" />
-<rect x="-91" y="-32" width="115" height="82" rx="1" fill="#d4e5f5" stroke="#1e2943" stroke-width="2.5"/>
-<rect x="-84" y="-25" width="101" height="67" rx="1" fill="#8ea9c6" stroke="#1e2943" stroke-width="2"/>
-<path d="M-84 35l23-13h78v20H-84Z" stroke="#1e2943" stroke-width="2" fill="#d8e7f3" />
-<path d="M-84 3l24-13H17V5H-84Z" stroke="#1e2943" stroke-width="2" fill="#f7fcff" />
-<path d="M-92-31l-39 44v78l39-41Z" stroke="#1e2943" stroke-width="2.5" fill="#c3def2" />
-<path d="M-122 31v29" stroke="#1e2943" stroke-width="5" fill="none" />
-<path d="M-127 91Q-70 107 0 59" stroke="#2c5d98" stroke-width="2.5" fill="none" stroke-dasharray="6 6"/>
-<path d="M0 0L-15 -7V7Z" fill="#2c5d98" transform="translate(3 57) rotate(-35)"/>
+<path d="M-91 -32L-33 -60H80L24-32Z" stroke="#172f36" stroke-width="2.6" fill="#eff6f4" />
+<path d="M24 -32L80-60V21L24 50Z" stroke="#172f36" stroke-width="2.6" fill="#99c8bc" />
+<rect x="-91" y="-32" width="115" height="82" rx="1" fill="#d2e9e1" stroke="#172f36" stroke-width="2.5"/>
+<rect x="-84" y="-25" width="101" height="67" rx="1" fill="#749d97" stroke="#172f36" stroke-width="2"/>
+<path d="M-84 35l23-13h78v20H-84Z" stroke="#172f36" stroke-width="2" fill="#c7dfd9" />
+<path d="M-84 3l24-13H17V5H-84Z" stroke="#172f36" stroke-width="2" fill="#f7fcff" />
+<path d="M-92-31l-39 44v78l39-41Z" stroke="#172f36" stroke-width="2.5" fill="#bbded6" />
+<path d="M-122 31v29" stroke="#172f36" stroke-width="5" fill="none" />
+<path d="M-127 91Q-70 107 0 59" stroke="#00685f" stroke-width="2.5" fill="none" stroke-dasharray="6 6"/>
+<path d="M0 0L-15 -7V7Z" fill="#00685f" transform="translate(3 57) rotate(-35)"/>
 <ellipse cx="2" cy="-45" rx="30" ry="8" fill="#8e9cb0" stroke="none" stroke-width="2"/>
-<path d="M13-78Q37-85 30-65Q25-54 14-55" stroke="#1e2943" stroke-width="7" fill="none" />
+<path d="M13-78Q37-85 30-65Q25-54 14-55" stroke="#172f36" stroke-width="7" fill="none" />
 <path d="M13-78Q37-85 30-65Q25-54 14-55" stroke="#f9d596" stroke-width="3" fill="none" />
-<path d="M-21-83L-19-50Q0-37 18-50L20-83Z" stroke="#1e2943" stroke-width="2.6" fill="#ffd18d" />
-<ellipse cx="0" cy="-83" rx="20" ry="7" fill="#fdf5df" stroke="#1e2943" stroke-width="2.5"/>
-<path d="M-33 -92l17-9h54l-17 9Z" stroke="#6043ac" stroke-width="1.9" fill="none" stroke-dasharray="5 3"/>
-<path d="M-33 -48l17-9h54l-17 9Z" stroke="#6043ac" stroke-width="1.9" fill="none" stroke-dasharray="5 3"/>
-<path d="M-33 -92v44" stroke="#6043ac" stroke-width="1.9" fill="none" stroke-dasharray="5 3"/>
-<path d="M-16 -101v44" stroke="#6043ac" stroke-width="1.9" fill="none" stroke-dasharray="5 3"/>
-<path d="M38 -101v44" stroke="#6043ac" stroke-width="1.9" fill="none" stroke-dasharray="5 3"/>
-<path d="M21 -92v44" stroke="#6043ac" stroke-width="1.9" fill="none" stroke-dasharray="5 3"/>
+<path d="M-21-83L-19-50Q0-37 18-50L20-83Z" stroke="#172f36" stroke-width="2.6" fill="#ffd18d" />
+<ellipse cx="0" cy="-83" rx="20" ry="7" fill="#fdf5df" stroke="#172f36" stroke-width="2.5"/>
+<path d="M-33 -92l17-9h54l-17 9Z" stroke="#905000" stroke-width="1.9" fill="none" stroke-dasharray="5 3"/>
+<path d="M-33 -48l17-9h54l-17 9Z" stroke="#905000" stroke-width="1.9" fill="none" stroke-dasharray="5 3"/>
+<path d="M-33 -92v44" stroke="#905000" stroke-width="1.9" fill="none" stroke-dasharray="5 3"/>
+<path d="M-16 -101v44" stroke="#905000" stroke-width="1.9" fill="none" stroke-dasharray="5 3"/>
+<path d="M38 -101v44" stroke="#905000" stroke-width="1.9" fill="none" stroke-dasharray="5 3"/>
+<path d="M21 -92v44" stroke="#905000" stroke-width="1.9" fill="none" stroke-dasharray="5 3"/>
 <path d="M-81-36H21L71-61H-27Z" stroke="#087466" stroke-width="2.3" fill="none" stroke-dasharray="5 4"/>
 </g>
 </svg>

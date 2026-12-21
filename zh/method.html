@@ -11,9 +11,11 @@
 <link rel="stylesheet" href="../assets/catalog.css">
 <link rel="stylesheet" href="../assets/paper.css?v=research-2">
 <link rel="stylesheet" href="../assets/task-browser.css?v=layout-2">
-<link rel="stylesheet" href="../assets/pipeline/figure.css?v=pages-1">
+<link rel="stylesheet" href="../assets/pipeline/figure.css?v=motion-1">
 <script src="../assets/pipeline/figure.js?v=pages-1" defer></script>
 <link rel="stylesheet" href="../assets/layout.css?v=layout-2">
+<script src="../assets/pipeline/flow.js?v=decision-1" defer></script>
+<script src="../assets/pipeline/motion.js?v=decision-1" defer></script>
 </head><body id="top" class="catalog-view">
 <header class="mast"><div class="mast-inner">
 <a class="word" href="./#project"><img alt="" src="../assets/home/star.svg" width="32" height="36">STELLA</a>
@@ -25,9 +27,10 @@
 <div class="pipeline-head catalog-heading">
 <h2 id="pipeline-title">STELLA 评测流程</h2>
 <div class="pipeline-actions">
-<a href="../assets/pipeline/STELLA-wide.pdf?v=paper-75" download aria-label="下载 PDF" title="下载 PDF"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>PDF</span></a>
+<a href="../assets/pipeline/STELLA-overview.pdf?v=decision-1" download aria-label="下载 PDF" title="下载 PDF"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>PDF</span></a>
 <button type="button" data-expand aria-haspopup="dialog" aria-label="放大流程图" title="放大流程图"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg><span>完整流程图</span></button>
 </div></div>
+<stella-method steps data-assets="../assets/pipeline/">
 <div class="pipeline-story">
 <div class="pipeline-tabs" role="group" aria-label="评测流程">
 <button type="button" data-panel="homes" aria-pressed="false" aria-controls="figure-homes"><svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 10 12 3l9 7v10H3zm6 10v-7h6v7"/></svg>场景</button>
@@ -41,11 +44,11 @@
 <p class="pipeline-lead">任务目标保持不变，场景变体改变了机器人实现目标的方式。</p>
 <div class="triptych">
 <div class="pipeline-case">
-<img src="../assets/pipeline/homes.svg" alt="" loading="lazy" decoding="async">
+<img src="../assets/pipeline/homes.svg?v=motion-1" alt="" loading="lazy" decoding="async">
 <div><h4>布置两套住宅</h4><p>训练集与测试集采用不同的户型和家具布局。</p><strong>每套住宅 30 个任务</strong></div>
 </div>
 <div class="pipeline-case">
-<img src="../assets/pipeline/cabinet.svg" alt="" loading="lazy" decoding="async">
+<img src="../assets/pipeline/cabinet.svg?v=motion-1" alt="" loading="lazy" decoding="async">
 <div><h4>设置物理交互</h4><p>为物体和家具设置关节、支撑面和碰撞体。</p><strong>USD 资产</strong></div>
 </div>
 <div class="pipeline-case">
@@ -60,15 +63,15 @@
 <p class="pipeline-lead">智能体选择抓取目标。技能框架根据物体形状和位置选择抓法，再检查夹爪是否抓稳。</p>
 <div class="triptych">
 <div class="pipeline-case">
-<img src="../assets/pipeline/edge.svg" alt="" loading="lazy" decoding="async">
+<img src="../assets/pipeline/edge.svg?v=motion-1" alt="" loading="lazy" decoding="async">
 <div><h4>盘子</h4><p>从侧面接近伸出台面的盘沿。</p><strong>夹住盘沿</strong></div>
 </div>
 <div class="pipeline-case">
-<img src="../assets/pipeline/rim.svg" alt="" loading="lazy" decoding="async">
+<img src="../assets/pipeline/rim.svg?v=motion-1" alt="" loading="lazy" decoding="async">
 <div><h4>碗</h4><p>让夹爪两指分处碗沿内外侧。</p><strong>夹住碗沿</strong></div>
 </div>
 <div class="pipeline-case">
-<img src="../assets/pipeline/top.svg" alt="" loading="lazy" decoding="async">
+<img src="../assets/pipeline/top.svg?v=motion-1" alt="" loading="lazy" decoding="async">
 <div><h4>积木</h4><p>从上方靠近积木，夹紧两侧。</p><strong>从上方夹取</strong></div>
 </div>
 </div>
@@ -79,19 +82,19 @@
 <p class="pipeline-lead">每次调用技能后，智能体都会查看相机画面，判断是否需要调整计划。</p>
 <div class="triptych">
 <div class="pipeline-case">
-<img src="../assets/pipeline/lid.svg" alt="" loading="lazy" decoding="async">
-<div><h4>对照组</h4><p>锅盖就在锅旁。拿起锅盖，盖好汤锅。</p><strong>6 次技能调用</strong></div>
+<img src="../assets/pipeline/lid.svg?v=motion-1" alt="" loading="lazy" decoding="async">
+<div><h4>对照组</h4><p>锅盖就在锅旁。智能体握住提钮，盖好汤锅。</p></div>
 </div>
 <div class="pipeline-case">
-<img src="../assets/pipeline/plate.svg" alt="" loading="lazy" decoding="async">
-<div><h4>任务级适应</h4><p>没有锅盖。书和盘子都够大，只有盘子适合接触食物。</p><strong>7 次技能调用</strong></div>
+<img src="../assets/pipeline/plate.svg?v=motion-1" alt="" loading="lazy" decoding="async">
+<div><h4>任务级适应</h4><p>没有锅盖时，智能体选择了一个能盖住锅口的盘子。</p></div>
 </div>
 <div class="pipeline-case">
-<img src="../assets/pipeline/slide.svg" alt="" loading="lazy" decoding="async">
-<div><h4>动作 + 任务</h4><p>盘子平放在台面上。先把盘沿移出台面，再观察并抓取。</p><strong>9 次技能调用</strong></div>
+<img src="../assets/pipeline/slide.svg?v=motion-1" alt="" loading="lazy" decoding="async">
+<div><h4>动作 + 任务</h4><p>盘子平放时很难抓取。智能体先把盘子推到台面边缘，再夹住盘沿。</p></div>
 </div>
 </div>
-<div class="pipeline-foot"><span>调用次数取自参考方案。</span><a href="catalog.html#task-t15">查看这项任务 ↗</a></div>
+<div class="pipeline-foot"><span>三张图来自两次目标相同的实验。</span><a href="catalog.html#task-t15">查看这项任务 ↗</a></div>
 </div>
 <div id="figure-score" class="pipeline-frame" hidden>
 <h3>什么时候用盘子能得满分？</h3>
@@ -101,9 +104,10 @@
 </div>
 </div>
 </div>
+</stella-method>
 <dialog class="pipeline-dialog" aria-label="基准评测流程">
 <div class="pipeline-tools"><b>基准评测流程</b><button type="button" aria-label="缩小">−</button><output>100%</output><button type="button" aria-label="放大">+</button><button type="button" autofocus aria-label="关闭">×</button></div>
-<div class="pipeline-scroll" tabindex="0"><img data-src="../assets/pipeline/en.webp?v=paper-75" width="2480" height="1170" alt="两套仿真住宅各有 30 个任务，每个变体有 10 组初始条件。 43 项技能通过 75 条策略路径调用 57 个底层策略。 没有锅盖时改用盘子。若盘沿没有伸出台面，先把盘子推到边缘。 有锅盖时用盘子盖锅得 0.6 分，没有锅盖时得 1.0 分。效率包括耗时、技能调用与模型请求。" draggable="false"></div>
+<div class="pipeline-scroll" tabindex="0"><img data-src="../assets/pipeline/overview.webp?v=decision-1" width="4320" height="2472" alt="STELLA 评测流程，包含多任务场景、机器人执行与视觉反馈、智能体规划、技能、配对评测及评分。" draggable="false"></div>
 </dialog>
 </section>
 </main>
