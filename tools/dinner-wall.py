@@ -28,13 +28,16 @@ def source(key):
     return HOME / 'paired' / key / 'follow.mp4'
 
 
-def build():
+def build(lite=False):
     assert len(CLIPS) == len(set(CLIPS)) == 64
+    tile = '224:126' if lite else '320:180:flags=lanczos'
+    mobile = '640:1440' if lite else '960:2160:flags=lanczos'
+    preset, crf = ('medium', '27') if lite else ('slow', '24')
     args = ['ffmpeg', '-v', 'error', '-y', '-filter_complex_threads', '4']
     filters = []
     for i, (key, start) in enumerate(CLIPS):
         args.extend(['-threads', '1', '-ss', str(start), '-t', '10', '-i', str(source(key))])
-        filters.append(f'[{i}:v]fps=15,scale=224:126,setsar=1,format=yuv420p[t{i}]')
+        filters.append(f'[{i}:v]fps=15,scale={tile},setsar=1,format=yuv420p[t{i}]')
     inputs = ''.join(f'[t{i}]' for i in range(len(CLIPS)))
     # The final second dissolves into the first. Stack the left and right halves
     # vertically on phones so all 64 shots fit without opening 64 video players.
@@ -45,13 +48,15 @@ def build():
         '[b][a]xfade=transition=fade:duration=1:offset=8,format=yuv420p,split=3[wide][l][r]',
         '[l]crop=iw/2:ih:0:0[left]',
         '[r]crop=iw/2:ih:iw/2:0[right]',
-        '[left][right]vstack,scale=640:1440,setsar=1[tall]',
+        f'[left][right]vstack,scale={mobile},setsar=1[tall]',
     ])
     args.extend(['-filter_complex', ';'.join(filters)])
     outputs = [('wide', 'rooms'), ('tall', 'rooms-mobile')]
+    if lite:
+        outputs = [(stream, name + '-lite') for stream, name in outputs]
     for stream, name in outputs:
         args.extend(['-map', f'[{stream}]', '-an', '-c:v', 'libx264', '-threads', '4',
-                     '-preset', 'medium', '-crf', '27', '-movflags', '+faststart', str(OUT / f'{name}.mp4')])
+                     '-preset', preset, '-crf', crf, '-movflags', '+faststart', str(OUT / f'{name}.mp4')])
     subprocess.run(args, check=True)
     for _, name in outputs:
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', OUT / f'{name}.mp4', '-frames:v', '1',
@@ -60,3 +65,4 @@ def build():
 
 if __name__ == '__main__':
     build()
+    build(lite=True)

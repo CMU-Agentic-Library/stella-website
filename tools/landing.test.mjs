@@ -37,12 +37,13 @@ test('the replay precedes the paper and the only Astra gallery precedes the home
   }
 });
 
+function size(file) {
+  const bytes = readFileSync(new URL('assets/home/chapters/' + file, root));
+  assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8 ');
+  return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+}
+
 test('dinner preview sheets cover every chapter and every logged action', () => {
-  function size(file) {
-    const bytes = readFileSync(new URL('assets/home/chapters/' + file, root));
-    assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8 ');
-    return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
-  }
   const actions = chapters.reduce((count, row) => count + row.steps.length, 0);
   assert.deepEqual(size('stills.webp'), [320 * 4, 180 * chapters.length]);
   assert.deepEqual(size('actions.webp'), [160 * 10, 90 * Math.ceil(actions / 10)]);
@@ -56,11 +57,20 @@ test('dinner sidebar and background use the published recordings', () => {
   assert.match(tree, /row\.start \+ s\.start/);
   assert.match(player, /prefers-reduced-motion/);
   assert.match(player, /portrait.matches/);
-  for (const file of ['rooms.mp4','rooms.webp','rooms-mobile.mp4','rooms-mobile.webp']) {
-    assert.ok(statSync(new URL('assets/home/chapters/' + file, root)).size > 0);
-  }
   for (const step of chapters.flatMap(row => row.steps)) {
     assert.ok(tree.includes(step.skill + ': t('), 'Missing action label for ' + step.skill);
+  }
+});
+
+test('both wall layouts have full detail and smaller low-bandwidth alternatives', () => {
+  for (const [name, full, lite] of [
+    ['rooms', [2560, 1440], [1792, 1008]],
+    ['rooms-mobile', [960, 2160], [640, 1440]],
+  ]) {
+    assert.deepEqual(size(name + '.webp'), full);
+    assert.deepEqual(size(name + '-lite.webp'), lite);
+    const bytes = suffix => statSync(new URL('assets/home/chapters/' + name + suffix + '.mp4', root)).size;
+    assert.ok(bytes('-lite') > 0 && bytes('-lite') < bytes(''));
   }
 });
 

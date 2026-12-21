@@ -127,7 +127,7 @@ export function mountReruns(root, syncRoute) {
       <div role="group" aria-label="${t('Choose a recording', '选择录像')}">${buttons}</div>
     </div>
     <div class="rr-grid">
-      <div><video controls playsinline muted preload="metadata"></video>
+      <div><video controls playsinline muted preload="none"></video>
         <div class="rr-jumps"></div>
         <details class="rr-contact" hidden>
           <summary>${t('Check the wall clearance', '查看机械臂与墙面的间距')}</summary>
@@ -150,6 +150,13 @@ export function mountReruns(root, syncRoute) {
     <a class="out rr-reference" href="#steam-reference">${t('Compare the two heating procedures', '对比两种加热流程')} ↑</a>`;
   const find = (s) => root.querySelector(s);
   const video = find('video');
+  // Let the opening montage and first chapter start before fetching Astra video.
+  const nearby = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    video.preload = 'metadata';
+    nearby.disconnect();
+  }, { rootMargin: '400px' });
+  nearby.observe(video);
   const keys = [...root.querySelectorAll('[data-key]')];
   const [prev, next] = root.querySelectorAll('.rr-nav button');
   let current, steps, path, turn;

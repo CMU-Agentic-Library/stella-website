@@ -132,14 +132,27 @@ export async function createDinner() {
   }
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const portrait=matchMedia('(orientation: portrait)');
+  // Request a single loop. Keep the smaller encodes for constrained networks
+  // and decoders that cannot play the larger H.264 frames.
+  let lite=['slow-2g','2g','3g'].includes(navigator.connection?.effectiveType)
+    || navigator.connection?.saveData;
   function wallAsset(ext) {
-    return home + 'chapters/rooms' + (portrait.matches ? '-mobile' : '') + '.' + ext + '?v=wall-64';
+    const name='rooms'+(portrait.matches ? '-mobile' : '')+(lite ? '-lite' : '');
+    return home + 'chapters/' + name + '.' + ext + '?v=detail-1';
   }
   function setPoster() {
     wall.poster=wallAsset('webp');
     wall.parentElement.style.setProperty('--wall-poster', 'url("' + wall.poster + '")');
   }
   setPoster();
+  wall.addEventListener('error', () => {
+    if (lite || !wall.hasAttribute('src')) return;
+    lite=true;
+    setPoster();
+    wall.removeAttribute('src');
+    wall.load();
+    syncWall();
+  });
   portrait.addEventListener('change', () => {
     setPoster();
     if (wall.hasAttribute('src')) {
@@ -209,7 +222,7 @@ export async function createDinner() {
     if(i!==index) {
       index=i;
       video.poster=src(row)+'.webp?v=audit-5';
-      video.src=src(row)+'.mp4?v=audit-5';
+      video.src=src(row)+'.mp4?v=detail-1';
       video.defaultPlaybackRate=video.playbackRate=Number(rate.value);
       q('.chapter-node').textContent=name(row);
       q('.mt-motion').textContent=pad(i+1)+' / '+rows.length;
