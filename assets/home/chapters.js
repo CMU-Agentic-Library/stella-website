@@ -50,9 +50,6 @@ export async function createDinner() {
     <div class="wall-frame" aria-hidden="true">
       <video class="room-wall" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
     </div>
-    <button type="button" class="enter-dinner" aria-controls="dinner-replay">
-      ${t('Scroll to watch the replay','向下滚动，观看回放')}${svg('M12 4v16m-6-6 6 6 6-6')}
-    </button>
     <div class="dinner" id="dinner-replay" inert>
       <div class="opening-copy">
         <h1>${lead}${zh ? '' : ' '}<span>${goal}</span></h1>
@@ -124,32 +121,15 @@ export async function createDinner() {
   let index=-1, step=-1, enabled=false, paused=false, blocked=false, ended=false, dragging=false;
   const note=q('.mt-toggle');
   const tree = dinnerTree(q('.opening-screen'), rows, still, scene, jump);
-  const wall=q('.room-wall'), replay=q('.dinner'), enter=q('.enter-dinner');
-  let watching=false;
-  // A short sticky section lets a single scroll bring in the full player.
-  // Leave wheel, touch, keyboard scrolling and history restoration to the browser.
-  function reveal(show) {
-    if (watching===show) return;
-    watching=show;
-    replay.inert=!show;
-    enter.inert=show;
-    element.classList.toggle('watching',show);
+  const wall=q('.room-wall'), replay=q('.dinner');
+  let watching=false, introTimer;
+  function showReplay() {
+    clearTimeout(introTimer);
+    watching=true;
+    replay.inert=false;
+    element.classList.add('watching');
     sync(enabled,paused);
   }
-  function onScroll() {
-    if (!element.hidden && !document.fullscreenElement) reveal(scrollY>6);
-  }
-  function showReplay() {
-    const stage=element.parentElement;
-    const distance=stage.offsetHeight-element.offsetHeight;
-    window.scrollTo({top:stage.getBoundingClientRect().top+scrollY+distance,behavior:'instant'});
-    reveal(true);
-  }
-  enter.onclick=event=>{
-    showReplay();
-    if (event.detail===0) menu.focus({preventScroll:true});
-  };
-  addEventListener('scroll',onScroll,{passive:true});
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const portrait=matchMedia('(orientation: portrait)');
   function wallAsset(ext) {
@@ -186,6 +166,15 @@ export async function createDinner() {
   };
   function sync(active,hold) {
     enabled=active; paused=hold;
+    // Count the intro only while the cover is visible. Never restart it after reveal.
+    if (!watching) {
+      if (!enabled) {
+        clearTimeout(introTimer);
+        introTimer=undefined;
+      } else if (introTimer===undefined) {
+        introTimer=setTimeout(showReplay,1000);
+      }
+    }
     if (!watching || !enabled || paused || dragging || ended || blocked) { video.pause(); syncWall(); }
     else if(video.paused) video.play().catch(e=>{
       if(e.name==='NotAllowedError'){blocked=true;label();}
@@ -324,7 +313,6 @@ export async function createDinner() {
     const task=hash.match(/\/(T\d\d)(?:\/|$)/);
     const target=rows.find(r=>id(r)===task?.[1]);
     if (hash.startsWith('#tree-m12') || hash==='#mission-m12') showReplay();
-    else onScroll();
     jump(match?Math.min(total,Number(match[1])):target?.start??0);
     label();
   }

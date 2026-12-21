@@ -1,7 +1,7 @@
 import { mountComparisons } from './compare.js?v=clips-1';
 import { brief, horizon, method, results } from './research.js?v=steaming-1';
 import { mountReruns, heatingReference, breakfastComparison, highlights } from './paired.js?v=clips-1';
-import { mountStage } from './stage.js?v=wall-scroll';
+import { mountStage } from './stage.js?v=wall-auto-1';
 import { mountDecision } from './decision.js?v=adaptation-1';
 import { zh, t, base, home, scene, catalog, episodes, steps, situations, substitutions } from './content.js?v=types-1';
 import { setupFilms } from './player.js?v=steaming-1';

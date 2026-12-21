@@ -6,8 +6,7 @@
   color: #fbfbf8;
   background: #071320;
   height: auto;
-  --reveal-distance:clamp(150px,23svh,280px);
-  min-height:calc(100svh + var(--reveal-distance));
+  min-height:100svh;
   overflow:clip;
 }
 body:not(.reading):has(.hero.is-tree) .top:not(.open) {
@@ -123,15 +122,8 @@ body:not(.reading):has(.hero.is-tree) .top:not(.open) :is(.jump,.language,.resul
   body:not(.paused) .chapter-strip button:hover .scene-preview .chapter-still {animation:scene-flip 3s steps(1) infinite}
   @keyframes scene-flip {25% {background-position-x:33.333%}50% {background-position-x:66.667%}75% {background-position-x:100%}}
 }
-/* Keep the montage pinned during the first scroll, with no scroll trapping. */
-.hero.is-tree::after {
-  content:'';
-  display:block;
-  height:var(--reveal-distance);
-}
 .dinner-stage {
-  position:sticky;
-  top:0;
+  position:relative;
   overflow:clip;
   isolation:isolate;
   background:#071320;
@@ -176,31 +168,12 @@ body:not(.reading):has(.hero.is-tree) .top:not(.open) :is(.jump,.language,.resul
 }
 .dinner-stage.watching .room-wall {width:100%;height:100%;top:50%;filter:saturate(.97)}
 .dinner-stage.watching .wall-frame::after {opacity:1}
-.enter-dinner {
-  position:absolute;
-  top:calc(100svh - 24px - env(safe-area-inset-bottom));
-  left:50%;
-  transform:translate(-50%,-100%);
-  gap:12px;
-  padding:12px 19px;
-  border:1px solid #ffffff70;
-  border-radius:32px;
-  color:white;
-  background:#071829ec;
-  box-shadow:0 5px 24px #06142466;
-  font:500 16px/1.35 var(--ui);
-  white-space:nowrap;
-}
-.enter-dinner svg {color:var(--gold)}
-.enter-dinner:hover {background:#142c42;border-color:var(--gold)}
-.dinner-stage.watching .enter-dinner {opacity:0;pointer-events:none}
 .dinner-stage .dinner {position:relative}
 .dinner-stage:not(.watching) .dinner {transform:translateY(100svh);opacity:0}
 @media(prefers-reduced-motion:no-preference) {
   .dinner-stage .dinner {transition:transform .68s cubic-bezier(.2,.75,.2,1),opacity .42s ease}
   .wall-frame::after {transition:opacity .52s ease}
   .room-wall {transition:width .6s ease,height .6s ease,top .6s ease}
-  .enter-dinner {transition:opacity .2s ease}
 }
 .dinner {
   width:var(--site-width);
