@@ -47,30 +47,19 @@ const panels = [
   ['plan', t('Plan and act', '规划与执行'), t('The VLM selects a skill and its arguments, observes the outcome and revises the plan.', '视觉语言模型选择技能和参数，观察执行结果，再调整计划。')],
   ['score', t('Evaluate', '评估结果'), t('Check the final state against the layout’s scoring tiers. Track time and calls separately.', '根据当前布局的评分条件检查终态，另行统计耗时和调用次数。')],
 ];
-const diagram = base + 'pipeline/en';
 
 export const method = `
   <section class="page" id="method" aria-labelledby="method-title">
     <div class="research-label">${t('Method', '方法')}</div>
-    <div class="heading"><h2 id="method-title">${t('How STELLA works', '评测流程')}</h2>
-      <a class="out" href="${base}pipeline/STELLA-overview.pdf?v=decision-1">${t('Method PDF', '方法图 PDF')} ↗</a></div>
-    <p class="summary">${t('The VLM uses camera views to decide which skill to call next. In 96 test pairs, we add an obstacle to one scene to see whether the agent can identify and resolve it.',
-      'VLM 根据相机画面自主选择下一步技能。在 96 对测试变体中，每对都有一个场景多出一道操作障碍，考查智能体能否发现并解决它。')}</p>
+    <div class="heading"><h2 id="method-title">${t('Benchmark design', '评测设计')}</h2>
+      <a class="out" href="${base}pipeline/STELLA-overview.pdf?v=benchmark-2">${t('Method PDF', '方法图 PDF')} ↗</a></div>
+    <p class="summary">${t('STELLA tests whether a model can adapt its plan and carry it out. Across 96 test pairs, only one scene in each pair adds a physical obstacle.',
+      'STELLA 考查模型能否调整方案并执行到位。96 对测试变体保持规划问题不变，只在每对中的一个场景里增加操作障碍。')}</p>
     <figure class="method-figure">
       <stella-method data-assets="${base}pipeline/">
-      <div class="method-reader">
-        <div class="tabs" role="group" aria-label="${t('Figure panels', '方法图分栏')}">
-          ${panels.map(([key, title], i) => `<button type="button" data-panel="${key}" data-image="${diagram}-${key}.webp?v=motion-1"
-            aria-label="${title}">${[t('Scenes', '场景'), t('Skills', '技能'), t('Plan', '规划'), t('Score', '评分')][i]}</button>`).join('')}
-        </div>
-        <a class="method-panel" target="_blank" rel="noopener">
-          <img loading="lazy" width="1440" height="1608" alt="">
-        </a>
-        <a class="out" href="${base}pipeline/overview.webp?v=decision-1" target="_blank" rel="noopener">${t('Open the full figure', '查看完整方法图')} ↗</a>
-      </div>
-      <a class="method-wide" href="${base}pipeline/overview.webp?v=decision-1" target="_blank" rel="noopener">
-        <img loading="lazy" src="${base}pipeline/overview.webp?v=decision-1" width="4320" height="2472"
-          alt="${t('STELLA overview with robot observations, adaptive planning and evaluation.', 'STELLA 项目总览，包含机器人观察、自适应规划和评估。')}"></a>
+      <a class="method-wide" href="${base}pipeline/overview.webp?v=benchmark-2" target="_blank" rel="noopener">
+        <img loading="lazy" src="${base}pipeline/overview.webp?v=benchmark-2" width="4320" height="2403"
+          alt="${t('STELLA benchmark tasks, task-level adaptation, action-level recovery and recorded skills.', 'STELLA 评测任务、任务层适应、动作层恢复和实测技能序列。')}"></a>
       </stella-method>
       <figcaption>${t('Replays are retimed. Camera views show the inputs before each action.',
         '回放已变速。三路相机展示动作前的输入。')}</figcaption>

@@ -1,5 +1,5 @@
 import { mountComparisons } from './compare.js?v=clips-1';
-import { brief, horizon, method, results } from './research.js?v=decision-1';
+import { brief, horizon, method, results } from './research.js?v=benchmark-2';
 import { mountReruns, heatingReference, breakfastComparison, highlights } from './paired.js?v=detail-1';
 import { mountStage } from './stage.js?v=detail-1';
 import { mountDecision } from './decision.js?v=adaptation-1';
@@ -214,7 +214,7 @@ hero.insertAdjacentHTML(
         <a class="watch" href="#pipeline"><span class="play"></span>${t('Compare two runs', '对比两次实验')}</a>
         <a href="#scoring">${t('Try scoring', '交互评分')} ↓</a>
         ${explore}
-        ${go(base + 'pipeline/STELLA-overview.pdf?v=decision-1', t('Method PDF', '方法图 PDF'))}
+        ${go(base + 'pipeline/STELLA-overview.pdf?v=benchmark-2', t('Method PDF', '方法图 PDF'))}
       </div>
       ${brief}
     </section>
@@ -325,15 +325,6 @@ function select(selector, paint, initial = 0) {
   buttons.forEach((b, i) => (b.onclick = () => set(i)));
   set(initial);
 }
-
-const figureTabs = [...document.querySelectorAll('.method-reader button')];
-const requestedPanel = new URLSearchParams(location.search).get('panel');
-select('.method-reader .tabs', (i) => {
-  const button = figureTabs[i];
-  const image = $('.method-panel img');
-  image.alt = button.getAttribute('aria-label');
-  image.src = $('.method-panel').href = button.dataset.image;
-}, Math.max(0, figureTabs.findIndex((button) => button.dataset.panel === requestedPanel)));
 
 setupFilms();
 mountComparisons();
@@ -454,9 +445,6 @@ $('.language').addEventListener('click', () => {
   if (active === 'worlds' && selectedHouse !== 'test') {
     params.set('house', selectedHouse);
     link.hash = '#floor-plans';
-  }
-  if (active === 'method' && $('.method-reader').offsetWidth) {
-    params.set('panel', $('.method-reader [aria-pressed=true]').dataset.panel);
   }
   if (active === 'scoring') {
     params.set('kitchen', kitchen);

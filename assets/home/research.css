@@ -282,25 +282,6 @@ main .taxonomy {
   .top.open .bar nav { max-height: 78svh; overflow-y: auto; }
 }
 
-.method-reader { display: none; }
-@media (max-width: 760px) {
-  .method-wide { display: none; }
-  .method-reader {
-    display: grid;
-    justify-items: center;
-    gap: 12px;
-  }
-  .method-reader .tabs { width: 100%; justify-content: space-around; gap: 4px; overflow: visible; }
-  .method-panel {
-    max-width: 420px;
-    padding: 10px;
-    border-radius: 12px;
-    border: 1px solid var(--line);
-    background-color: white;
-  }
-  .method-panel img { width: 100%; height: auto; }
-}
-
 .adaptation-summary p {
   line-height: 1.58;
   font-size: clamp(16px, 1.3vw, 19px);

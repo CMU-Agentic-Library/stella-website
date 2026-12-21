@@ -117,7 +117,13 @@ test('Recorded examples, scoring rules and forthcoming results stay distinct', (
     const video = readFileSync(file('assets/pipeline/STELLA-' + mode + '.mp4'));
     assert.equal(video.toString('ascii', 4, 8), 'ftyp');
   }
-  assert.match(flow, /Full credit for the best feasible outcome/);
+  assert.match(flow, /What STELLA tests/);
+  assert.match(flow, /STELLA Benchmark/);
+  assert.match(flow, /Simulated Homes/);
+  assert.match(flow, /Task-level adaptation/);
+  assert.doesNotMatch(flow, /VLM agent|Feasibility-aware scoring|按场景可行性评分|class="tiers"/);
+  assert.doesNotMatch(read('assets/pipeline/motion.js'), /Case study|Video · 24s|Still figure|data-mode=/);
+  assert.match(read('assets/home/home.js'), /section id="scoring"/);
   assert.doesNotMatch(method, /\d+ skill calls/i);
   assert.match(method, /Camera views show the inputs before each action/);
   assert.doesNotMatch(brief + horizon + method, /\bT\d{2}\b|\bseeds?\b/i);
@@ -305,16 +311,16 @@ test('Paired clips use the layouts shown in the stills, matching capture modes a
   }
 });
 
-test('Interactive pipeline uses recorded steps and matching camera inputs for both outcomes', () => {
+test('Archived lid and plate clips match the original recorded steps', () => {
   for (const page of ['index.html','method.html','zh/index.html','zh/method.html']) {
     assert.match(read(page), /pipeline\/flow\.js[\s\S]+pipeline\/motion\.js/);
   }
   assert.ok(existsSync(file('assets/pipeline/live/actions.mp4')));
-  const diagram=read('assets/pipeline/flow.js');
+  const sources=read('tools/build-pipeline.mjs');
   for (const [run,first,skills] of [['plate',39,['expose','pick','cover']],['lid',3,['pick','navigate','cover']]]) {
     const {current,steps}=JSON.parse(read('assets/paired/'+run+'/run.json'));
     assert.equal(current.score,1);
-    assert.ok(diagram.includes("run:'"+run+"',first:"+first));
+    assert.ok(sources.includes("['"+run+"',"+first+","));
     skills.forEach((skill,i)=>{
       const turn=first+i;
       assert.equal(steps[turn].skill,skill);
@@ -328,7 +334,7 @@ test('Interactive pipeline uses recorded steps and matching camera inputs for bo
 
 test('The benchmark overview uses five real action sequences and a project-wide PDF', () => {
   const diagram = read('assets/pipeline/flow.js');
-  assert.match(read('assets/pipeline/motion.js'), /<stella-flow overview/);
+  assert.match(read('assets/pipeline/motion.js'), /<stella-flow data-assets=/);
   for (const entry of [read('assets/home/home.js'), method, read('method.html'), read('zh/method.html')]) {
     assert.match(entry, /STELLA-overview\.pdf/);
   }
