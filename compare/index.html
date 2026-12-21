@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>机位修复对比 · STELLA</title>
+<link rel="icon" href="../assets/home/star.svg">
+<link rel="stylesheet" href="review.css">
+<script defer src="pairs.js"></script><script defer src="review.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<a class="brand" id="home" href="../"><img src="../assets/home/star.svg" alt="" width="23">STELLA</a>
+<div class="row"><a id="catalog" href="../catalog.html#tasks" data-en="Task explorer ↗">任务库 ↗</a>
+<button id="lang">English</button></div>
+</div></header>
+<main class="wrap">
+<section class="lead">
+<div><h1 data-en="Camera views, before and after">机位修复对比</h1>
+<p data-en="Same layouts, new camera angles. Click to enlarge or use the arrow keys to compare.">同一布局，换个角度避开遮挡。点击放大，使用方向键对比。</p></div>
+<div class="tabs" id="split">
+<button data-group="" aria-pressed="true"><span data-en="All">全部</span> 294</button>
+<button data-group="T" aria-pressed="false"><span data-en="Test">测试</span> 207</button>
+<button data-group="N" aria-pressed="false"><span data-en="Train">训练</span> 87</button>
+</div>
+</section>
+<div class="filters">
+<select id="task" aria-label="任务编号"></select>
+<select id="type" aria-label="场景">
+<option value="" data-en="All views">所有画面</option>
+<option value="visible" data-en="Open views">开放场景</option>
+<option value="closed" data-en="Closed storage">关闭的柜门和抽屉</option>
+<option value="detail" data-en="With interior views">有开门示意图</option>
+</select>
+<input id="query" type="search" placeholder="搜索物品、任务或布局" aria-label="搜索">
+<button id="reset" data-en="Reset">重置</button>
+</div>
+<section id="viewer">
+<div class="row heading">
+<div class="row subject"><span id="code"></span><h2 id="object" aria-live="polite"></h2><a id="source" target="_blank" rel="noopener" data-en="View task ↗">查看任务 ↗</a></div>
+<div class="row pager"><button id="prev" aria-label="上一组">←</button><span id="pos"></span><button id="next" aria-label="下一组">→</button></div>
+</div>
+<div class="pair">
+<button class="photo" id="old"><img alt=""><span data-en="Before">修复前</span></button>
+<button class="photo" id="fresh"><img alt=""><span data-en="After">修复后</span></button>
+</div>
+<div class="row info">
+<div><span id="layout"></span> <button id="inside" data-en="Door open · illustration ↗">开门后示意图 ↗</button></div>
+<button id="share" data-en="Copy pair link">复制本组链接</button>
+</div>
+<div class="row browse"><h3 data-en="Browse pairs">浏览对比图</h3><div class="row"><button id="back">‹</button><span id="section"></span><button id="forward">›</button></div></div>
+<div id="grid"></div>
+</section>
+<p id="empty" hidden data-en="No matching views. Try another search or reset the filters.">没有匹配的画面，请换个关键词或重置筛选。</p>
+</main>
+<dialog id="light">
+<div class="row"><div class="tabs" id="modes"><button data-mode="old" data-en="Before">修复前</button><button data-mode="fresh" data-en="After">修复后</button><button data-mode="inside" data-en="Door open · illustration">开门示意图</button></div>
+<a id="full" target="_blank" rel="noopener" data-en="Full size ↗">原尺寸 ↗</a><button id="close" aria-label="关闭">×</button></div>
+<img id="large" alt="">
+</dialog>
+</body></html>
