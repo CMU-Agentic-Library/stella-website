@@ -1,6 +1,8 @@
 // From the site root, run "node tools/english-cards.mjs <render batch> ...".
 // Each batch contains the original *-jobs.json, raw/ PNGs and checks.json.
 // The source checksum selects the exact Cycles export for each annotated view.
+// For a view with camera metadata, STELLA_CAMERA_DIR contains the new
+// uncropped frames, mirroring the gallery paths with .png extensions.
 import {readFileSync, existsSync, statSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {createHash} from 'node:crypto';
@@ -103,11 +105,47 @@ for (const [prefix,page] of [['renders/current-v6','catalog.html'],['training-re
     assert.equal(job?.layout, row.layout, path);
     assert.equal(job.seed, row.seed, path);
     const [tag,,,labels,spots,,detail] = view;
-    const src = join(dir, 'raw', path.replace(/\.webp$/,'.png'));
-    assert(Math.abs(stamp - statSync(src).mtimeMs * 1e6) < 10000, src);
+    const {camera} = image;
+    const raw = camera ? process.env.STELLA_CAMERA_DIR : join(dir, 'raw');
+    assert(raw, 'Set STELLA_CAMERA_DIR to the re-framed Cycles export');
+    const src = join(raw, path.replace(/\.webp$/,'.png'));
+    if (camera) {
+      assert.equal(hash(src), camera.frame_sha256, path);
+      assert.equal(camera.pixels.length, labels.length, path);
+      assert.equal(spots.length, 0, 'Reproject valid placement points before changing this view');
+    } else {
+      assert(Math.abs(stamp - statSync(src).mtimeMs * 1e6) < 10000, src);
+    }
     const {category, note} = notes.get(path);
-    const marks = labels.map(([pt,s]) => [pt, label(s)]);
-    const titleText = title(tag.split('_')[0],detail);
+    const marks = labels.map(([pt,s],i) => [camera?.pixels[i] ?? pt, label(s)]);
+    let titleText = title(tag.split('_')[0],detail);
+    if (camera && !camera.closed && tag === 'find_plate_inside_kitchen_cabinet' && row.task === 'T15') {
+      // The plate in these layouts rests on the cabinet top despite its asset ID.
+      titleText = 'Plate on the sideboard';
+      for (const mark of marks) mark[1] = mark[1].replace('plate inside kitchen cabinet', 'plate');
+    }
+    if (camera?.closed && kind === 'find') {
+      titleText = tag.includes('kitchen_drawer') ? 'Inside the closed kitchen drawer'
+        : 'Inside the closed kitchen cabinet';
+      for (const mark of marks) {
+        mark[1] = mark[1].replace(/ inside kitchen (drawer|cabinet)/, '').replace(/ \(inside\)$/, '');
+      }
+    }
+    if (camera?.closed && kind === 'goal') {
+      titleText = tag.includes('fridge') ? 'Destination · Inside the refrigerator' : 'Destination · Inside the kitchen cabinet';
+      titleText += '  ·  Door closed';
+      if (marks.length === 2 && marks[0][1] === '1 leftover rice' && marks[1][1] === '2 leftover soup') {
+        marks.splice(1);
+        marks[0][1] = 'Rice and soup';
+      }
+      // Hidden contents project onto the same small patch of door.
+      const boxes = marks.filter(([,s]) => /^Related · stored box \d+$/.test(s)).length;
+      const bottles = marks.filter(([,s]) => /^Related · stored juice \d+$/.test(s)).length;
+      if (boxes && bottles && boxes + bottles === marks.length - 1 && marks[0][1].startsWith('Place here')) {
+        marks.splice(1);
+        titleText = `Closed refrigerator  ·  ${boxes} boxes and ${bottles} juice bottles inside`;
+      }
+    }
     const meta = [row.task, category === 'Task-Level' ? 'Task-Level Adaptation' : category, 'Seed ' + row.seed].join('   ·   ');
     assert(!/\p{Script=Han}|undefined|&#/u.test(JSON.stringify([titleText, meta, note, marks])), path);
     console.log(JSON.stringify({path,src,marks,spots,title:titleText,meta,note,kind}));

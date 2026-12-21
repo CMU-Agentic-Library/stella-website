@@ -66,6 +66,36 @@ test('Every gallery image has a matching digest and versioned preview and zoom i
   }
 });
 
+test('Reframed task cameras clear the foreground and keep annotations inside the image', () => {
+  for (const [dir, count] of [['renders/current-v6', 207], ['training-renders', 87]]) {
+    const {layouts} = JSON.parse(read('assets/' + dir + '/manifest.json'));
+    const shots = layouts.flatMap(row => row.views).filter(view => view.camera);
+    assert.ok(shots.length >= count);
+    for (const {path, camera: c} of shots) {
+      assert.ok(c.near_m > 0 && c.near_m <= 0.04, path);
+      assert.ok(c.clearance_lower_bound_m >= 0.12, path);
+      assert.ok(c.min_grid_depth_m > c.near_m + 0.1, path);
+      assert.ok(c.eye_m.length === 3 && c.target_m.length === 3, path);
+      assert.ok(c.eye_m.concat(c.target_m).every(Number.isFinite), path);
+      assert.match(c.frame_sha256, /^[0-9a-f]{64}$/);
+      for (const [x, y] of c.pixels) {
+        assert.ok(x >= 45 && x < 1235 && y >= 76 && y < 672, path);
+      }
+    }
+  }
+});
+
+test('Door-open details are separate links to the same illustrations in both languages', () => {
+  for (const [page, count] of [['catalog.html', 2], ['training/index.html', 4]]) {
+    const details = locale => Array.from(read(locale + page).matchAll(/href="([.\/]+assets\/interiors\/[a-f0-9]+\.webp)"/g),
+      ([, path]) => new URL(path, 'https://example.org/' + locale + page).pathname.slice(1));
+    const paths = details('');
+    assert.equal(new Set(paths).size, count);
+    assert.deepEqual(paths, details('zh/'));
+    for (const path of paths) assert.equal(readFileSync(file(path)).toString('ascii', 8, 12), 'WEBP');
+  }
+});
+
 test('Reference plans, recorded examples and forthcoming results stay distinct', () => {
   assert.match(method, /reference plan/);
   assert.match(method, /actions chosen by the agent in separate runs/);

@@ -1719,8 +1719,33 @@
     {
      "path": "assets/training-renders/N03/T2/a_2_find_small_storage_bin.webp",
      "kind": "find",
-     "sha256": "3b3d35ff0741d70eca865031f82f83873fb16a8875840b3a377fb3099657beb8",
-     "source_sha256": "e86a7bf6a9569829196ad2e990d71f71787666c2e6c1d379e1d44ee55ede607f"
+     "sha256": "481d67baeec03386686c2e9dfcb68787ea65f2f7f66acbebb1b6015ad79c56b7",
+     "source_sha256": "e86a7bf6a9569829196ad2e990d71f71787666c2e6c1d379e1d44ee55ede607f",
+     "camera": {
+      "eye_m": [
+       7.626893,
+       -8.858565,
+       0.601321
+      ],
+      "target_m": [
+       8.0794,
+       -8.0748,
+       0.5062
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.531279,
+      "closed": false,
+      "pixels": [
+       [
+        639.99997,
+        360.000013
+       ]
+      ],
+      "frame_sha256": "15f091ff0081216f0d948f796f738662506dcf0933cea35fe79500617ba486db"
+     }
     },
     {
      "path": "assets/training-renders/N03/T2/a_3_goal_desk_3_top.webp",
@@ -1746,8 +1771,33 @@
     {
      "path": "assets/training-renders/N03/T2/b_2_find_small_bin_blue.webp",
      "kind": "find",
-     "sha256": "458fa60668992dedc52c746696b878dc68337fa5adfbb97fa8e0d7199a97d79a",
-     "source_sha256": "1999de20f608768ab56268da34a5b4f9306b0a8f53f38994bf2197d5948a9536"
+     "sha256": "8f5728442558431d4f251b6f452e1a84c618261be4f93e39c83003403447b2fa",
+     "source_sha256": "1999de20f608768ab56268da34a5b4f9306b0a8f53f38994bf2197d5948a9536",
+     "camera": {
+      "eye_m": [
+       7.748,
+       2.994585,
+       0.599221
+      ],
+      "target_m": [
+       7.748,
+       3.8996,
+       0.5041
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.731713,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        360
+       ]
+      ],
+      "frame_sha256": "e2be5a16040a2eb14f0717c708fc6dbfca0af26d755640854817d63f533fde64"
+     }
     },
     {
      "path": "assets/training-renders/N03/T2/b_3_goal_desk_3_top.webp",
@@ -1773,8 +1823,33 @@
     {
      "path": "assets/training-renders/N03/T2/ab_2_find_small_storage_bin.webp",
      "kind": "find",
-     "sha256": "6381a6ac08df41f54c7f8a437bca545554b76bc90310118fad9dd818e05fd05e",
-     "source_sha256": "ca56efea1051a87d618854a81272c98f5b410dd714e51908176ee50464783f4a"
+     "sha256": "2b49b1b210fd29f1af36568dc8e86bef71eac75534bfbe08fdde2fe74b88a86c",
+     "source_sha256": "ca56efea1051a87d618854a81272c98f5b410dd714e51908176ee50464783f4a",
+     "camera": {
+      "eye_m": [
+       7.196893,
+       -8.858565,
+       0.601321
+      ],
+      "target_m": [
+       7.6494,
+       -8.0748,
+       0.5062
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.546057,
+      "closed": false,
+      "pixels": [
+       [
+        639.99997,
+        360.000013
+       ]
+      ],
+      "frame_sha256": "3845ba7dd15d889407020e69b39325fb43f04061efd4d638c794c3bca8e6425f"
+     }
     },
     {
      "path": "assets/training-renders/N03/T2/ab_3_goal_desk_3_top.webp",
@@ -1800,8 +1875,33 @@
     {
      "path": "assets/training-renders/N03/T2/ba_2_find_small_bin_blue.webp",
      "kind": "find",
-     "sha256": "51cec8e326cc655a3777ca67d968b824f51fadbb6a2741d26ec8a9a7cc7891ae",
-     "source_sha256": "6ac08e6b078dd206ac9229ab7a1ced7e1090abe8cbf9c9b9c6e326be289f9ee9"
+     "sha256": "a52f5c8a2e82d7a2c2af94b544cb7e08ed15ac2958ba356fc250d9bafd003169",
+     "source_sha256": "6ac08e6b078dd206ac9229ab7a1ced7e1090abe8cbf9c9b9c6e326be289f9ee9",
+     "camera": {
+      "eye_m": [
+       7.678,
+       2.994585,
+       0.599221
+      ],
+      "target_m": [
+       7.678,
+       3.8996,
+       0.5041
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.774137,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        360
+       ]
+      ],
+      "frame_sha256": "e455ad42042ea37e7f67d927b5e87d307699d14f11537bd17594dae71c7cdb34"
+     }
     },
     {
      "path": "assets/training-renders/N03/T2/ba_3_goal_desk_3_top.webp",
@@ -1935,8 +2035,33 @@
     {
      "path": "assets/training-renders/N03/T4/a_2_find_small_storage_bin.webp",
      "kind": "find",
-     "sha256": "edfcf7f710e51709faeb475dec761fa0a3d9a64072363568f5731e59cacaa766",
-     "source_sha256": "701e6581e6669032370b3204c112c23d0b793ddcd214a8792f72f844b7aa9fc6"
+     "sha256": "7805988eda3ac7c49c50a13ee41f55c6cef2eb10cb9d7081455ed437266fe2bb",
+     "source_sha256": "701e6581e6669032370b3204c112c23d0b793ddcd214a8792f72f844b7aa9fc6",
+     "camera": {
+      "eye_m": [
+       8.598007,
+       -8.896666,
+       0.601321
+      ],
+      "target_m": [
+       8.1455,
+       -8.1129,
+       0.5062
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.56175,
+      "closed": false,
+      "pixels": [
+       [
+        639.999977,
+        360.000066
+       ]
+      ],
+      "frame_sha256": "57eb9bdfe73f50c4038d0a42496db7c52f47e83ef693cdc9b3824be906c1d1b2"
+     }
     },
     {
      "path": "assets/training-renders/N03/T4/a_3_goal_desk_3_top.webp",
@@ -1962,8 +2087,33 @@
     {
      "path": "assets/training-renders/N03/T4/b_2_find_small_bin_blue.webp",
      "kind": "find",
-     "sha256": "4119419f61182099cc5df513e242a16aed1a6e41d49a7fb73024c9f86818a827",
-     "source_sha256": "62557e10e278a3999d73cbdf9ee0dae60834cc7feb452e712e581da1e9064b10"
+     "sha256": "a7306fda3cfb5d63d3e0d81e402b036624051513b51c1c055f749a0f89f03a3b",
+     "source_sha256": "62557e10e278a3999d73cbdf9ee0dae60834cc7feb452e712e581da1e9064b10",
+     "camera": {
+      "eye_m": [
+       8.628107,
+       -8.858166,
+       0.601221
+      ],
+      "target_m": [
+       8.1756,
+       -8.0744,
+       0.5061
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.530932,
+      "closed": false,
+      "pixels": [
+       [
+        639.999977,
+        360.000066
+       ]
+      ],
+      "frame_sha256": "c50558cd7bb7ce0dbf777511db9c05c7dca3fce0e22752e1794814d95acf2dd2"
+     }
     },
     {
      "path": "assets/training-renders/N03/T4/b_3_goal_desk_3_top.webp",
@@ -2151,8 +2301,33 @@
     {
      "path": "assets/training-renders/N03/A2/a_2_find_small_storage_bin.webp",
      "kind": "find",
-     "sha256": "d79ded689fd7266d34cffe3c022010f8250e3b6eff735df541ac860177051fa1",
-     "source_sha256": "e7dad315d9fcef65e161214498e0b726b41831ad7a5a3fbe664ed9289ae90019"
+     "sha256": "f8abb6b1c8e06cdfe52ea981a90e050566b44a828e735efeacc5e04e9288f45e",
+     "source_sha256": "e7dad315d9fcef65e161214498e0b726b41831ad7a5a3fbe664ed9289ae90019",
+     "camera": {
+      "eye_m": [
+       8.672607,
+       -8.890165,
+       0.601321
+      ],
+      "target_m": [
+       8.2201,
+       -8.1064,
+       0.5062
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.556298,
+      "closed": false,
+      "pixels": [
+       [
+        639.999977,
+        360.000066
+       ]
+      ],
+      "frame_sha256": "5f8db86eaca33c432fefc06612a06d27365f51c69e2f18ee64119b10dfcc4882"
+     }
     },
     {
      "path": "assets/training-renders/N03/A2/a_3_goal_desk_3_top.webp",
@@ -2178,8 +2353,33 @@
     {
      "path": "assets/training-renders/N03/A2/b_2_find_small_bin_blue.webp",
      "kind": "find",
-     "sha256": "014a8096846589c0620a0d903ba2f64787539dcbbe064fa6f42e1bff3094a4b2",
-     "source_sha256": "a469db5741e54fae6e588a1acbe3c7eb95cdaeda77e62f0671097f9f463a8184"
+     "sha256": "6dcdd99ef487f89894af39aec22a5599b542c8fcddb2606a3664c47a2c9f5b9a",
+     "source_sha256": "a469db5741e54fae6e588a1acbe3c7eb95cdaeda77e62f0671097f9f463a8184",
+     "camera": {
+      "eye_m": [
+       7.5135,
+       2.955885,
+       0.599221
+      ],
+      "target_m": [
+       7.5135,
+       3.8609,
+       0.5041
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.769097,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        360
+       ]
+      ],
+      "frame_sha256": "867ace71e1bce107f1cc40e2986d4413ee26dcda7e3e4d388c4b845d2ff5411b"
+     }
     },
     {
      "path": "assets/training-renders/N03/A2/b_3_goal_desk_3_top.webp",
@@ -2205,8 +2405,33 @@
     {
      "path": "assets/training-renders/N03/A2/ab_2_find_small_storage_bin.webp",
      "kind": "find",
-     "sha256": "bb045ea4158d9184e67d92742123bdcc1bf08112b3e0075f31dc5d8b46f287fb",
-     "source_sha256": "3edc6fb1f6364982f7d3d078eb3ca6537c98d0ca3efeb147aab2d132c2091826"
+     "sha256": "bd039e1126f0768ec3bf39b4a31d6767bb3fd9234040021afaba1d61a6d9e604",
+     "source_sha256": "3edc6fb1f6364982f7d3d078eb3ca6537c98d0ca3efeb147aab2d132c2091826",
+     "camera": {
+      "eye_m": [
+       8.112608,
+       -8.890165,
+       0.601321
+      ],
+      "target_m": [
+       7.6601,
+       -8.1064,
+       0.5062
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.5563,
+      "closed": false,
+      "pixels": [
+       [
+        639.999992,
+        360.000042
+       ]
+      ],
+      "frame_sha256": "8f9f60ba43647491c95261341a1a4ac2e1373b9d48130cc5a00542001de3c264"
+     }
     },
     {
      "path": "assets/training-renders/N03/A2/ab_3_goal_desk_3_top.webp",
@@ -2232,8 +2457,33 @@
     {
      "path": "assets/training-renders/N03/A2/ba_2_find_small_bin_blue.webp",
      "kind": "find",
-     "sha256": "bb2543da195a919121e7a08209e727db7d73c0bffa49bd346b5709b987bd5488",
-     "source_sha256": "b65c98ec7efdcf4a12c2f6452c6f94f20dd7fa42f538421070a6c0455c3f929d"
+     "sha256": "a1cb76dafe8f217bea62029e8b5254fb4d23b2f38be2f7ca6a81288dd6256537",
+     "source_sha256": "b65c98ec7efdcf4a12c2f6452c6f94f20dd7fa42f538421070a6c0455c3f929d",
+     "camera": {
+      "eye_m": [
+       7.5835,
+       2.955885,
+       0.599221
+      ],
+      "target_m": [
+       7.5835,
+       3.8609,
+       0.5041
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.769326,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        360
+       ]
+      ],
+      "frame_sha256": "c62a03e9aa9c8dcb9426d49b1841ef840ec5dc081fc77cb0176d5adbe42ee9c0"
+     }
     },
     {
      "path": "assets/training-renders/N03/A2/ba_3_goal_desk_3_top.webp",
@@ -2628,8 +2878,28 @@
     {
      "path": "assets/training-renders/N04/T1/b_5_goal_stationery_box.webp",
      "kind": "goal",
-     "sha256": "11f149e2f8895f171bc6beca3ed2519ed6daa849b4f8c22a0fa5b1cc59896125",
-     "source_sha256": "ba7e0e53a5b0a7a5600b043459788ff102ce52570abe2b2f1ee94cc40ec90532"
+     "sha256": "02ddd7679b1cff73d8372daac7a33e677aabc5c116b1b73f615867b2aa97a9d4",
+     "source_sha256": "ba7e0e53a5b0a7a5600b043459788ff102ce52570abe2b2f1ee94cc40ec90532",
+     "camera": {
+      "eye_m": [
+       -0.970969,
+       -2.608385,
+       1.135558
+      ],
+      "target_m": [
+       -1.3604,
+       -2.1109,
+       0.1627
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.591009,
+      "closed": false,
+      "pixels": [],
+      "frame_sha256": "9db9f2b1d5d8a2eb3e80e965bb352f7b4b65a7e587af6c8ad4242576c9ea0b7c"
+     }
     },
     {
      "path": "assets/training-renders/N04/T1/b_6_goal_toy_basket.webp",
@@ -2961,8 +3231,28 @@
     {
      "path": "assets/training-renders/N04/T5/a_5_goal_stationery_box.webp",
      "kind": "goal",
-     "sha256": "848feb22444f68fccf5f9a69cf8ac256779d0ff540ae099435292c846c3673b0",
-     "source_sha256": "142a7b6c66f6a11bca4bb6410e8a6bfbfc1d6cf8571a205a0d4a92c306a1b51e"
+     "sha256": "d2fe1d359f1ba669125bd4ce695e8851f1f32cf8aced21150f38505619fd74d0",
+     "source_sha256": "142a7b6c66f6a11bca4bb6410e8a6bfbfc1d6cf8571a205a0d4a92c306a1b51e",
+     "camera": {
+      "eye_m": [
+       -2.536084,
+       -4.868387,
+       1.226733
+      ],
+      "target_m": [
+       -2.955,
+       -4.7529,
+       0.1512
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.409603,
+      "min_grid_depth_m": 0.887592,
+      "closed": false,
+      "pixels": [],
+      "frame_sha256": "90e1acb1069fb9688ebb7a8a25c714dce3153f17f0bd74691d9d0e95fc7ca1d8"
+     }
     },
     {
      "path": "assets/training-renders/N04/T5/a_6_goal_toy_basket.webp",
@@ -3012,8 +3302,28 @@
     {
      "path": "assets/training-renders/N04/T5/b_5_goal_stationery_box.webp",
      "kind": "goal",
-     "sha256": "5cb5792980f8bc568cb5b8de546bf45fc01158bb777c6bda7a679d35f854c74d",
-     "source_sha256": "74fbe144f2b5930360cb7ac557e6f979d34237c284125338b2240972cb3ea8e1"
+     "sha256": "85448aff4d40f85aa3ae37c936f4a0ec7440660ebc3954c0674240c45a43e689",
+     "source_sha256": "74fbe144f2b5930360cb7ac557e6f979d34237c284125338b2240972cb3ea8e1",
+     "camera": {
+      "eye_m": [
+       -2.555254,
+       -4.928121,
+       1.226733
+      ],
+      "target_m": [
+       -2.956,
+       -4.7601,
+       0.1512
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.427923,
+      "min_grid_depth_m": 0.911229,
+      "closed": false,
+      "pixels": [],
+      "frame_sha256": "4ea04ff79ee90539585a8cf1a62a33184c3f26dde77faa66dac6661e6fd9d350"
+     }
     },
     {
      "path": "assets/training-renders/N04/T5/b_6_goal_toy_basket.webp",
@@ -3318,8 +3628,28 @@
     {
      "path": "assets/training-renders/N04/A3/b_7_goal_toy_basket.webp",
      "kind": "goal",
-     "sha256": "ca0df236defe14de55adc2395e5414be83fe1bdaa1d45decb0220cd8cd269742",
-     "source_sha256": "7e03b819aabf7185a5b342fed068dfc624a4117fe9253f4d72ee9c4ba71fa589"
+     "sha256": "a795f5c15b8430e1aad565df4829f728adf6f105676d76c8efb8e1a079b3187e",
+     "source_sha256": "7e03b819aabf7185a5b342fed068dfc624a4117fe9253f4d72ee9c4ba71fa589",
+     "camera": {
+      "eye_m": [
+       -1.43317,
+       -2.599632,
+       1.318843
+      ],
+      "target_m": [
+       -1.1864,
+       -2.466,
+       0.1933
+      ],
+      "lens_mm": 28,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.565552,
+      "closed": false,
+      "pixels": [],
+      "frame_sha256": "0ee14c0513395c67e9df28c3117e7b585c4dff6e06631e395f5a9da27ec24ee3"
+     }
     }
    ]
   },
@@ -3420,8 +3750,28 @@
     {
      "path": "assets/training-renders/N04/A4/b_6_goal_stationery_box.webp",
      "kind": "goal",
-     "sha256": "4b1d01cecfab786641f0cd7be60a718cb055326ef11f41a1e6e47133c20b67e9",
-     "source_sha256": "3f7f7a9a2568fcc0aaf250a5249af770674e26add54fff399f7fe47c7d11a140"
+     "sha256": "f38cc17dff587cc55df8e16259848b79cc8f5eff693465bbf3c142191cca3e34",
+     "source_sha256": "3f7f7a9a2568fcc0aaf250a5249af770674e26add54fff399f7fe47c7d11a140",
+     "camera": {
+      "eye_m": [
+       -2.593246,
+       -5.203027,
+       1.124058
+      ],
+      "target_m": [
+       -2.8934,
+       -4.6471,
+       0.1512
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.470593,
+      "min_grid_depth_m": 0.730632,
+      "closed": false,
+      "pixels": [],
+      "frame_sha256": "fabb357812b6b51c7b228575e91542a77e4e6ac395875b63088934b2cd9203e5"
+     }
     },
     {
      "path": "assets/training-renders/N04/A4/b_7_goal_toy_basket.webp",
@@ -3894,8 +4244,33 @@
     {
      "path": "assets/training-renders/N05/T4/b_2_find_small_bin_pink.webp",
      "kind": "find",
-     "sha256": "0d605e5e41749ea6124cd8bbd06ffda07caa0b4ddadf6b61281fb22114aaf237",
-     "source_sha256": "f4487c107cf3499e11a0863579adf9e8f188d84e53b3abb5a138716dbf25b8cf"
+     "sha256": "393c433e88b672ba80e280b90265addfdd6a53cbd2e4cdacbcf52e41513de840",
+     "source_sha256": "f4487c107cf3499e11a0863579adf9e8f188d84e53b3abb5a138716dbf25b8cf",
+     "camera": {
+      "eye_m": [
+       -1.13925,
+       0.830347,
+       0.916425
+      ],
+      "target_m": [
+       -0.2645,
+       0.9166,
+       0.6809
+      ],
+      "lens_mm": 28,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.41186,
+      "min_grid_depth_m": 0.619066,
+      "closed": false,
+      "pixels": [
+       [
+        639.999967,
+        359.99987
+       ]
+      ],
+      "frame_sha256": "25ea8fbe7bf8adcf665c44c862558eb0ecb840f4f6e494155b99b393c26ee2d4"
+     }
     },
     {
      "path": "assets/training-renders/N05/T4/b_3_find_toy_block_1.webp",
@@ -4737,8 +5112,33 @@
     {
      "path": "assets/training-renders/N06/T4/a_3_goal_cell_shelf_5_top.webp",
      "kind": "goal",
-     "sha256": "ac6c839a685719f74de12e2999028182ce31f1427cf689b226f66bd24300de91",
-     "source_sha256": "85931533b412a6c97202d26c1134f93a077e8c4d7819f614df14c9449fe07d3d"
+     "sha256": "25fd2f9571e24ce7ad711a066f300a219886afc2976838a5d0af38ec1900a97f",
+     "source_sha256": "85931533b412a6c97202d26c1134f93a077e8c4d7819f614df14c9449fe07d3d",
+     "camera": {
+      "eye_m": [
+       -3.565197,
+       -3.805974,
+       1.409047
+      ],
+      "target_m": [
+       -2.683,
+       -3.2235,
+       0.522
+      ],
+      "lens_mm": 28,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.84355,
+      "closed": false,
+      "pixels": [
+       [
+        539.722861,
+        524.563967
+       ]
+      ],
+      "frame_sha256": "1630e38f5f6b0b6856d581bada782f54519e1f9082e7841e860ae9ffc30e352e"
+     }
     }
    ]
   },
@@ -4920,8 +5320,33 @@
     {
      "path": "assets/training-renders/N06/A2/a_2_find_bowl_on_top.webp",
      "kind": "find",
-     "sha256": "776df22bd7e6a6db6b7a0804841aca93b7e6c1c2aed7e21c311cd45a259d1644",
-     "source_sha256": "782bc1764113dc25aa8bcbf42af6b741d7bd958a8d6eaff632bfe8289ab1e5d1"
+     "sha256": "6ac4b8ee237a134beefb148c6d8ce5c9fde42d03f573ea328c0abfcdc7a5c06a",
+     "source_sha256": "782bc1764113dc25aa8bcbf42af6b741d7bd958a8d6eaff632bfe8289ab1e5d1",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        594.953285,
+        317.467246
+       ]
+      ],
+      "frame_sha256": "5a23b24dff413552b4636a053f8f0d637498c2a80023cf77686ac3097935d9e8"
+     }
     },
     {
      "path": "assets/training-renders/N06/A2/a_3_find_plate.webp",
@@ -4953,8 +5378,33 @@
     {
      "path": "assets/training-renders/N06/A2/b_2_find_bowl_on_top.webp",
      "kind": "find",
-     "sha256": "cdfc680ad2bb47d95278d46a0d00ff43e7ad307717fc065bba8fef6292a0e1b1",
-     "source_sha256": "26846a24dcbd3a37147e7e02584ef189eeac26e9e64fea72abfdd1a3d9b3a358"
+     "sha256": "d55f4584ef2554de88a7c68a1b9bb8bb71b4c3792606a03c408fcc33f5aa5e7f",
+     "source_sha256": "26846a24dcbd3a37147e7e02584ef189eeac26e9e64fea72abfdd1a3d9b3a358",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        682.665921,
+        317.467246
+       ]
+      ],
+      "frame_sha256": "8040cba5b04a64dc72a4a1a878762f280a0dcc6ee14c618a0bb9a1f29bd0e889"
+     }
     },
     {
      "path": "assets/training-renders/N06/A2/b_3_find_plate_blue.webp",
@@ -5358,8 +5808,33 @@
     {
      "path": "assets/training-renders/N07/T2/a_6_note_breakfast_fridge.webp",
      "kind": "note",
-     "sha256": "ad5f15bd1b9fe0677f33d3b258813251fb71b74f32b079e6cf13cdecd937d264",
-     "source_sha256": "43efaa98a91152afa235adaf03fb949cf26744715b3a8cbbfe9ec5466cf8a347"
+     "sha256": "25f309c1d8075857c56758c163f0ab166a8db50e6888eabb0466ff9eb7bf5a43",
+     "source_sha256": "43efaa98a91152afa235adaf03fb949cf26744715b3a8cbbfe9ec5466cf8a347",
+     "camera": {
+      "eye_m": [
+       -0.813154,
+       9.283694,
+       1.125428
+      ],
+      "target_m": [
+       -2.465,
+       8.33,
+       0.72
+      ],
+      "lens_mm": 20.2,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.372177,
+      "min_grid_depth_m": 1.07663,
+      "closed": true,
+      "pixels": [
+       [
+        640.000044,
+        359.99989
+       ]
+      ],
+      "frame_sha256": "dc1544e6679449000572e148a7e350dc180efd37c40ed57fc166c00766bee652"
+     }
     }
    ]
   },
@@ -5403,8 +5878,33 @@
     {
      "path": "assets/training-renders/N07/T2/b_6_note_breakfast_fridge.webp",
      "kind": "note",
-     "sha256": "bfb45befe4169fd77d214a0212423ce9ef86b614c1680fba1d13bdc52e3ac27c",
-     "source_sha256": "51df33a66e972ea769e9eb77aea7630ca6aae59d5ad952dccab8724224a6d19e"
+     "sha256": "73c612e60713d298b32a0db34eeb6013108355977f0498476e85a4aff5a33234",
+     "source_sha256": "51df33a66e972ea769e9eb77aea7630ca6aae59d5ad952dccab8724224a6d19e",
+     "camera": {
+      "eye_m": [
+       -0.813154,
+       9.283694,
+       1.125428
+      ],
+      "target_m": [
+       -2.465,
+       8.33,
+       0.72
+      ],
+      "lens_mm": 20.2,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.372177,
+      "min_grid_depth_m": 1.07663,
+      "closed": true,
+      "pixels": [
+       [
+        640.000044,
+        359.99989
+       ]
+      ],
+      "frame_sha256": "09eeb43bd7bde09f15d07f78d717ecaadf1fb0b311bfd73b6d9ab4a85c385f96"
+     }
     }
    ]
   },
@@ -5766,8 +6266,33 @@
     {
      "path": "assets/training-renders/N07/A2/a_7_note_breakfast_fridge.webp",
      "kind": "note",
-     "sha256": "b77efd2e70aebe4020eba4cfe98e6b9cbbe61156a9d269343dfdb29d8f60b0f7",
-     "source_sha256": "5b6c67abe50266b2f2c66b7eb3514152acfcf9234e10e9043c56235121598091"
+     "sha256": "7f3c039485c38009bfe518fb550a1cccccd8d1e010042d8ea7a1770f1f64a6b6",
+     "source_sha256": "5b6c67abe50266b2f2c66b7eb3514152acfcf9234e10e9043c56235121598091",
+     "camera": {
+      "eye_m": [
+       -0.813154,
+       9.283694,
+       1.125428
+      ],
+      "target_m": [
+       -2.465,
+       8.33,
+       0.72
+      ],
+      "lens_mm": 20.2,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.372177,
+      "min_grid_depth_m": 1.07663,
+      "closed": true,
+      "pixels": [
+       [
+        640.000044,
+        359.99989
+       ]
+      ],
+      "frame_sha256": "790e97b40b84c91168203c846c6317e97202dcf42382ab8cfcf696c30bcdd7f2"
+     }
     }
    ]
   },
@@ -5817,8 +6342,33 @@
     {
      "path": "assets/training-renders/N07/A2/b_7_note_breakfast_fridge.webp",
      "kind": "note",
-     "sha256": "78eb64fe0a4f715e3444a70e3a74846ecd2aaef59d5db023adeeb3c93a459587",
-     "source_sha256": "193f92cf4075757daf489e0f6ebcdedd8acf28e19f31bb9bbbf63061bba6c9e4"
+     "sha256": "273f3e2548cac2c6fdc3ed12c7bff5c47ce6bee790f6b26e994cb6433d517d10",
+     "source_sha256": "193f92cf4075757daf489e0f6ebcdedd8acf28e19f31bb9bbbf63061bba6c9e4",
+     "camera": {
+      "eye_m": [
+       -0.813154,
+       9.283694,
+       1.125428
+      ],
+      "target_m": [
+       -2.465,
+       8.33,
+       0.72
+      ],
+      "lens_mm": 20.2,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.372177,
+      "min_grid_depth_m": 1.07663,
+      "closed": true,
+      "pixels": [
+       [
+        640.000044,
+        359.99989
+       ]
+      ],
+      "frame_sha256": "b1d9653566ebfffa61f532ac562d7dd2047bb7a0da80f1b4289f745359406d3b"
+     }
     }
    ]
   },
@@ -7620,8 +8170,33 @@
     {
      "path": "assets/training-renders/N09/A3/a_2_find_granola_box_in_storage_basket.webp",
      "kind": "find",
-     "sha256": "a174fbd19d120b765bfe8d154c9651a6e0bc9b0b66da8088afd65d83233fa1e8",
-     "source_sha256": "056f3c008a31304101cc1ee5fbbf44a9ef1ee89277e4c6a6faba2b785232a3a0"
+     "sha256": "60bd7b1072a68c2f903fde77bee5c9ad5627cd37a6bb12b242c6c2b8c0fd5db0",
+     "source_sha256": "056f3c008a31304101cc1ee5fbbf44a9ef1ee89277e4c6a6faba2b785232a3a0",
+     "camera": {
+      "eye_m": [
+       5.385274,
+       -0.041313,
+       0.970122
+      ],
+      "target_m": [
+       5.85,
+       -0.1021,
+       0.1901
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.660538,
+      "closed": false,
+      "pixels": [
+       [
+        640.000059,
+        370.862679
+       ]
+      ],
+      "frame_sha256": "d4c415065ca92757edd6782b2ac5c1aa8a42778d3d929ee39417347b71bc7841"
+     }
     },
     {
      "path": "assets/training-renders/N09/A3/a_3_find_book_blue.webp",
@@ -7665,8 +8240,33 @@
     {
      "path": "assets/training-renders/N09/A3/b_2_find_granola_box_in_fabric_basket.webp",
      "kind": "find",
-     "sha256": "d3e3c13a88aa4e4ef4c7f671926b329bfc2251833917a0d3864ecf9f64e891cc",
-     "source_sha256": "f053abd5ad4a56e643357b04973dc1fdf3be5a466aedf6fc720591285ab21a27"
+     "sha256": "2f5775722737f6691158a2858cea5bccecaffff42c3eb5a686c373731f8fff65",
+     "source_sha256": "f053abd5ad4a56e643357b04973dc1fdf3be5a466aedf6fc720591285ab21a27",
+     "camera": {
+      "eye_m": [
+       7.510233,
+       2.25129,
+       0.970122
+      ],
+      "target_m": [
+       7.7495,
+       2.6543,
+       0.1901
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.636829,
+      "closed": false,
+      "pixels": [
+       [
+        640.000049,
+        370.862638
+       ]
+      ],
+      "frame_sha256": "264d43ce05fb96e39cb55e0e7edefd62cd29889cc1bada0af1bb52692a2f2a50"
+     }
     },
     {
      "path": "assets/training-renders/N09/A3/b_3_find_book_blue.webp",
@@ -7710,8 +8310,33 @@
     {
      "path": "assets/training-renders/N09/A3/ab_2_find_granola_box_in_storage_basket.webp",
      "kind": "find",
-     "sha256": "03bccf411301a883748c3cbcc45e3094ee0ac1e3b6f9c32773fe68bf45a5d67a",
-     "source_sha256": "143d6136e4acd547d2d9dbf9ef0c05a9502140cd954c0a36736f98ddcc764b99"
+     "sha256": "5280a7a9e38db9fa03441d03b2be6d6ce53a086c4a24060229a833373144e35d",
+     "source_sha256": "143d6136e4acd547d2d9dbf9ef0c05a9502140cd954c0a36736f98ddcc764b99",
+     "camera": {
+      "eye_m": [
+       6.40931,
+       0.185446,
+       0.970122
+      ],
+      "target_m": [
+       6.59,
+       0.6179,
+       0.1901
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.432737,
+      "min_grid_depth_m": 0.636829,
+      "closed": false,
+      "pixels": [
+       [
+        640.000029,
+        370.862628
+       ]
+      ],
+      "frame_sha256": "f73e4266e3836842c0c8b70b79962782af44c1a3ae381ee4d3f582ce86b66c41"
+     }
     },
     {
      "path": "assets/training-renders/N09/A3/ab_3_find_book_blue.webp",
@@ -7755,8 +8380,33 @@
     {
      "path": "assets/training-renders/N09/A3/ba_2_find_granola_box_in_fabric_basket.webp",
      "kind": "find",
-     "sha256": "b40c86ba658b1d54a497682daa9a0b15c6e472b07a81a08db065523c1cab7d2f",
-     "source_sha256": "f9308e34147a81bc82518134e1ab6430f84c735df30dea1fb55bf010db39c170"
+     "sha256": "ad07978f7ad63f481a62af46bcbba40520bcaf1df17ed3e23761e4ecc224d311",
+     "source_sha256": "f9308e34147a81bc82518134e1ab6430f84c735df30dea1fb55bf010db39c170",
+     "camera": {
+      "eye_m": [
+       7.871794,
+       1.920636,
+       0.970122
+      ],
+      "target_m": [
+       7.9895,
+       2.3743,
+       0.1901
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.486076,
+      "min_grid_depth_m": 0.538407,
+      "closed": false,
+      "pixels": [
+       [
+        640.000002,
+        370.862676
+       ]
+      ],
+      "frame_sha256": "5e184ec753770c42b6474afa4ccb0a3f83a4c8ffb01ce756be18b8dbdd0ee1ab"
+     }
     },
     {
      "path": "assets/training-renders/N09/A3/ba_3_find_book_blue.webp",
@@ -7845,8 +8495,33 @@
     {
      "path": "assets/training-renders/N09/A4/b_2_find_granola_box_in_fabric_basket.webp",
      "kind": "find",
-     "sha256": "bf206f0fcd474487dbb7fc77ad81bdbaf8983a60f40935e6307d9436175f8cde",
-     "source_sha256": "120498714c26f38e5aa15cff0a516f9cb53cd0d33281b0d0bf79b373a66e68f7"
+     "sha256": "f5e8484b3ed81d20a8e10ab15d5eb0a81d1a476c4c1bf30370d43411776a0b41",
+     "source_sha256": "120498714c26f38e5aa15cff0a516f9cb53cd0d33281b0d0bf79b373a66e68f7",
+     "camera": {
+      "eye_m": [
+       7.540205,
+       2.117043,
+       0.970122
+      ],
+      "target_m": [
+       7.6073,
+       2.5809,
+       0.1901
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.660564,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        370.862603
+       ]
+      ],
+      "frame_sha256": "c5d03e427598f03c9e5c7577b5f2ade0c4f493fd7a21da4e527d8a6984a23cdd"
+     }
     },
     {
      "path": "assets/training-renders/N09/A4/b_3_find_book_blue.webp",
@@ -8220,8 +8895,33 @@
     {
      "path": "assets/training-renders/N10/T5/a_2_find_small_storage_bin.webp",
      "kind": "find",
-     "sha256": "69969176471d9c4ade4bc5c0356d2ad27ca288d82b8bf7e7edd8a2de633a60af",
-     "source_sha256": "52e5edb6760ba9602adab94085784f6ae0e5169a9e46049df4e8a8ef0ceb5821"
+     "sha256": "7277864f003d7a308b4aeb9fa9fb804f813b96a175a249a1dc5b201987bc2bb3",
+     "source_sha256": "52e5edb6760ba9602adab94085784f6ae0e5169a9e46049df4e8a8ef0ceb5821",
+     "camera": {
+      "eye_m": [
+       8.112807,
+       -8.900866,
+       0.601321
+      ],
+      "target_m": [
+       7.6603,
+       -8.1171,
+       0.5062
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.565275,
+      "closed": false,
+      "pixels": [
+       [
+        640.00003,
+        360.000013
+       ]
+      ],
+      "frame_sha256": "bdccbab1576dcaca734045f06564616c1ff66e1915713c07177d34be345cffb5"
+     }
     },
     {
      "path": "assets/training-renders/N10/T5/a_3_find_teddy_bear.webp",
@@ -8232,8 +8932,33 @@
     {
      "path": "assets/training-renders/N10/T5/a_4_goal_cell_shelf_5_top.webp",
      "kind": "goal",
-     "sha256": "601903beedd88dc3a1f04b50fbf15795829a5184be15641d818e4e585dc73265",
-     "source_sha256": "c3cb649afdaf9cf39f39fa3bb23ca506f900ad8731d4b69cb52d60e21dace5dd"
+     "sha256": "bdc12e3dc1da6c1c8982a928d055a828245f11aef0d74f9188bcb2c67b1352b0",
+     "source_sha256": "c3cb649afdaf9cf39f39fa3bb23ca506f900ad8731d4b69cb52d60e21dace5dd",
+     "camera": {
+      "eye_m": [
+       -3.565197,
+       -3.805974,
+       1.409047
+      ],
+      "target_m": [
+       -2.683,
+       -3.2235,
+       0.522
+      ],
+      "lens_mm": 28,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.668696,
+      "closed": false,
+      "pixels": [
+       [
+        693.743729,
+        360.124811
+       ]
+      ],
+      "frame_sha256": "68e18918f300b3f880c21a29c16fe8819095d68d3490ae4d4a712a3c322699a6"
+     }
     }
    ]
   },
@@ -9183,8 +9908,33 @@
     {
      "path": "assets/training-renders/N11/A4/b_2_find_toy_block_in_bowl.webp",
      "kind": "find",
-     "sha256": "5dd9a4e90cd5a27504cda62d8421e61c077b148db6283c2f06f8f69da80ede9f",
-     "source_sha256": "bb66dbf24950114e4a064b629f5008f053df714be7585ebe2a3e8dc5364e9760"
+     "sha256": "31b4f4ed75e4a491b5cfba5f6bfd4aef1b934deb4bbca2f967fa28d1a9541ca2",
+     "source_sha256": "bb66dbf24950114e4a064b629f5008f053df714be7585ebe2a3e8dc5364e9760",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        707.812134,
+        350.879808
+       ]
+      ],
+      "frame_sha256": "26555a8d875af2a3f92f584ef8fda148dabd4c68ecf198f4722ee484f8346cde"
+     }
     },
     {
      "path": "assets/training-renders/N11/A4/b_3_find_bowl.webp",
@@ -12432,8 +13182,33 @@
     {
      "path": "assets/training-renders/N15/A4/a_2_find_granola_box_in_storage_basket.webp",
      "kind": "find",
-     "sha256": "c9c71e46b13ba0ea542594fa89172dc5e501faee0d12ef458cf4e51d8f6d10af",
-     "source_sha256": "cfd2376074bbf0dc0db8e5e489a492cccdb70cb321c0f0901c0a808176aaf137"
+     "sha256": "0382af6ef28180d9d1663b32f09fadceeac5e82dfe395b8c059f1c8133824c98",
+     "source_sha256": "cfd2376074bbf0dc0db8e5e489a492cccdb70cb321c0f0901c0a808176aaf137",
+     "camera": {
+      "eye_m": [
+       5.698862,
+       -2.168995,
+       0.970122
+      ],
+      "target_m": [
+       5.6859,
+       -2.6375,
+       0.1901
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.271198,
+      "min_grid_depth_m": 0.660016,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        370.862733
+       ]
+      ],
+      "frame_sha256": "bd647c644bb4d97464ef3fbb7b9fb3c04f4ca492e9802a911482d0ff24de15e9"
+     }
     },
     {
      "path": "assets/training-renders/N15/A4/a_3_find_apple_1.webp",
@@ -13911,8 +14686,33 @@
     {
      "path": "assets/training-renders/N18/T1/a_2_find_small_storage_bin.webp",
      "kind": "find",
-     "sha256": "2cb0098cc1030153a4dcf8a8e8b38993031df8a1d73a73ed044a6c8b68525c0c",
-     "source_sha256": "efb5f409b12f04944c46a7f2964ca3ba219fe2ce5c80564f681b504c8a0ca6af"
+     "sha256": "5e288e3d2619cf6698d929d7293aed14ecf8850da180e2c3a3e8cbfa2db1dcc6",
+     "source_sha256": "efb5f409b12f04944c46a7f2964ca3ba219fe2ce5c80564f681b504c8a0ca6af",
+     "camera": {
+      "eye_m": [
+       8.7269,
+       -9.291935,
+       0.629544
+      ],
+      "target_m": [
+       8.7269,
+       -8.1184,
+       0.5062
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.026939,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        359.999907
+       ]
+      ],
+      "frame_sha256": "3baea0c4089e3ea97fc510c705156c30290837bb16b23863e6bb26bc6fd3e427"
+     }
     },
     {
      "path": "assets/training-renders/N18/T1/a_3_goal_school_bag.webp",
@@ -13965,8 +14765,33 @@
     {
      "path": "assets/training-renders/N18/T2/a_2_find_small_storage_bin.webp",
      "kind": "find",
-     "sha256": "cb5f315f0806eabdfd780f3b5936cfcf20e4c0255357f0c08060b7bb7879c56a",
-     "source_sha256": "104b61d483980d224837b76a58772d2c9d587a051161bee5aa554350fee7d3dd"
+     "sha256": "3cf836aaf31b92f11cfadd2f82aafb6fce531d558fa27860c6bb02699a1df27e",
+     "source_sha256": "104b61d483980d224837b76a58772d2c9d587a051161bee5aa554350fee7d3dd",
+     "camera": {
+      "eye_m": [
+       8.628807,
+       -8.889766,
+       0.601321
+      ],
+      "target_m": [
+       8.1763,
+       -8.106,
+       0.5062
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.555963,
+      "closed": false,
+      "pixels": [
+       [
+        639.999977,
+        360.000066
+       ]
+      ],
+      "frame_sha256": "acff8a3bdba468f6c5a2b0193890007a8a584f51727fb4fdd1a32fc5b1ad8347"
+     }
     },
     {
      "path": "assets/training-renders/N18/T2/a_3_goal_school_bag.webp",
@@ -14187,14 +15012,64 @@
     {
      "path": "assets/training-renders/N18/A1/a_2_find_granola_box_in_school_bag.webp",
      "kind": "find",
-     "sha256": "4b79d8c0e66b2332148193b199098ddcc025dbb536b39279ec221195a5396d30",
-     "source_sha256": "5cb39328c4b3260d4869a9b6b7b6af9f8fe8ec8c20ee94158b4d2baa206c1475"
+     "sha256": "3517088c2ef200af5e3f01169128a3b6ad366c4f291be67c78e07f210f42475d",
+     "source_sha256": "5cb39328c4b3260d4869a9b6b7b6af9f8fe8ec8c20ee94158b4d2baa206c1475",
+     "camera": {
+      "eye_m": [
+       -2.595792,
+       -5.012754,
+       0.970122
+      ],
+      "target_m": [
+       -2.989,
+       -4.7577,
+       0.1901
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.449791,
+      "min_grid_depth_m": 0.636829,
+      "closed": false,
+      "pixels": [
+       [
+        640.051215,
+        370.863742
+       ]
+      ],
+      "frame_sha256": "aab6eebd35c55d0e7eaaafd6626770c7b91e9004bce463ce00044bbaccd66eca"
+     }
     },
     {
      "path": "assets/training-renders/N18/A1/a_3_find_small_storage_bin.webp",
      "kind": "find",
-     "sha256": "365f5f12497d0af8685cbb5d1b1c00ef84d4ced792150d483a6b3d14508e544c",
-     "source_sha256": "d9f3ee35a17cd6cc08c0cb0440ee420ef634b9d895be242bc8569223a8ee03d1"
+     "sha256": "5d4b6c94e4415c3f75339def9280d46c85c0ef6c3dcb16275efbe4c6b9e9a141",
+     "source_sha256": "d9f3ee35a17cd6cc08c0cb0440ee420ef634b9d895be242bc8569223a8ee03d1",
+     "camera": {
+      "eye_m": [
+       9.082907,
+       -8.896466,
+       0.601321
+      ],
+      "target_m": [
+       8.6304,
+       -8.1127,
+       0.5062
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.592201,
+      "closed": false,
+      "pixels": [
+       [
+        639.999977,
+        360.000066
+       ]
+      ],
+      "frame_sha256": "df92c4dfe03ab91dad3b659d6626fc4fe06a228f5203332385e30cf2f6317177"
+     }
     },
     {
      "path": "assets/training-renders/N18/A1/a_4_goal_desk_3_top.webp",
@@ -14226,8 +15101,33 @@
     {
      "path": "assets/training-renders/N18/A1/b_2_find_granola_box_in_school_bag.webp",
      "kind": "find",
-     "sha256": "a1c430504e87e024526b3eafe79703928d99ee41f469bac64775b1d256a88e95",
-     "source_sha256": "1aff79ce22fc95ea42cf76fd86d1d0f781e282aab54d71a18c322845f7c6edd7"
+     "sha256": "93de12e649311f98b57ed69641f8407730cdcd567099217a2867c2981653e953",
+     "source_sha256": "1aff79ce22fc95ea42cf76fd86d1d0f781e282aab54d71a18c322845f7c6edd7",
+     "camera": {
+      "eye_m": [
+       -2.509663,
+       -4.990163,
+       0.970122
+      ],
+      "target_m": [
+       -2.9217,
+       -4.7668,
+       0.1901
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.363662,
+      "min_grid_depth_m": 0.6459,
+      "closed": false,
+      "pixels": [
+       [
+        640.05094,
+        370.867171
+       ]
+      ],
+      "frame_sha256": "efa1cbed870bc01691cd7c84ec447785622bc7313f71efe5cbc54149a7798856"
+     }
     },
     {
      "path": "assets/training-renders/N18/A1/b_3_find_tissue_box.webp",
@@ -14265,8 +15165,33 @@
     {
      "path": "assets/training-renders/N18/A2/a_2_find_small_storage_bin.webp",
      "kind": "find",
-     "sha256": "c8ffe4da18fa0adae42cb68f05433f844ad906df9e454b843a1e53880fa27080",
-     "source_sha256": "f82f5728ffa0be9c694d4c066cd1e5ce84c7ed69724d4a6d414fd0727db9ffb9"
+     "sha256": "18f104bf492f04ea229216acf21f1860e898c8ba9fee93e8e0242fe4a01c07ee",
+     "source_sha256": "f82f5728ffa0be9c694d4c066cd1e5ce84c7ed69724d4a6d414fd0727db9ffb9",
+     "camera": {
+      "eye_m": [
+       8.561108,
+       -8.900566,
+       0.601321
+      ],
+      "target_m": [
+       8.1086,
+       -8.1168,
+       0.5062
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.565021,
+      "closed": false,
+      "pixels": [
+       [
+        639.999992,
+        360.000042
+       ]
+      ],
+      "frame_sha256": "1fa6c7b80502277f25e63f4f1caabab4af1b99f26a4e410456d418f75a8dfa62"
+     }
     },
     {
      "path": "assets/training-renders/N18/A2/a_3_goal_school_bag.webp",
@@ -14622,8 +15547,28 @@
     {
      "path": "assets/training-renders/N19/T2/b_4_goal_spare_box.webp",
      "kind": "goal",
-     "sha256": "e445d1bb52c10554ab40202bec5d0d9f8c23c8adb3cba2fbe235c4bbcef0eebd",
-     "source_sha256": "78d3ca2563f03cd107fba2ad7dcfe48ced3689df2ad82c73df0bc4e5126f878e"
+     "sha256": "116d58a4eba76bdedcb92802e9b7d5c9e1705f7a5774499478b2509e59bf3d35",
+     "source_sha256": "78d3ca2563f03cd107fba2ad7dcfe48ced3689df2ad82c73df0bc4e5126f878e",
+     "camera": {
+      "eye_m": [
+       -2.504606,
+       -4.089024,
+       1.216458
+      ],
+      "target_m": [
+       -3.1355,
+       -4.1225,
+       0.2436
+      ],
+      "lens_mm": 28,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.376493,
+      "min_grid_depth_m": 0.862685,
+      "closed": false,
+      "pixels": [],
+      "frame_sha256": "0cb8363d8e4258b00b3e5930eecc61ecba5ea61ca4979814c9a54a367e224976"
+     }
     }
    ]
   },
@@ -16145,7 +17090,27 @@
     {
      "path": "assets/training-renders/N21/T1/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "f3473983e2b91cd595898416eb287bdf4e69fea33d53684e11044515598512e3"
+     "sha256": "2a6c275401d5fe7ef9185acbd98c9fcafa667b52ea389a10d516d0cc6d6c6a2e",
+     "camera": {
+      "eye_m": [
+       -0.403843,
+       10.636211,
+       1.633037
+      ],
+      "target_m": [
+       -0.993195,
+       10.263905,
+       1.0481
+      ],
+      "lens_mm": 28,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.587194,
+      "closed": false,
+      "pixels": [],
+      "frame_sha256": "a7d6a5437d05714362de0ed2014d2cd8ac6abf3864e87fabc1a065bc4de20ea3"
+     }
     },
     {
      "path": "assets/training-renders/N21/T1/b_3_note_cooktop.webp",
@@ -16250,7 +17215,27 @@
     {
      "path": "assets/training-renders/N21/T3/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "b54aaf9c2ec3ab9883f8f842e77f99808d5ed19d81faddea09cb997e017b7802"
+     "sha256": "6e2a16f05c03ebed833a70d6bd32a4bf3cbb5526011ea10f57275fabd6d1bb6c",
+     "camera": {
+      "eye_m": [
+       -1.853842,
+       10.636211,
+       1.633037
+      ],
+      "target_m": [
+       -2.443195,
+       10.263905,
+       1.0481
+      ],
+      "lens_mm": 28,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.587194,
+      "closed": false,
+      "pixels": [],
+      "frame_sha256": "abed6e0b9c2b9da04f4af0b1c0b2fb6a0987cc4f471e7ef196a28d8b9ab8da1d"
+     }
     },
     {
      "path": "assets/training-renders/N21/T3/a_3_note_cooktop.webp",
@@ -16320,7 +17305,27 @@
     {
      "path": "assets/training-renders/N21/T4/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "21e0ea007e22ad3907040471baca5ff2fd0445917747e52988576badb48a2656"
+     "sha256": "376f3e6693c7270bec4d653ae448b8244ce7502ace114b041eff66ec2709a603",
+     "camera": {
+      "eye_m": [
+       -0.813154,
+       9.283694,
+       1.125428
+      ],
+      "target_m": [
+       -2.465,
+       8.33,
+       0.72
+      ],
+      "lens_mm": 20.2,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.372177,
+      "min_grid_depth_m": 1.07663,
+      "closed": true,
+      "pixels": [],
+      "frame_sha256": "1d19cd1a3c7c0780f6ec94d137948137777d2b565afc71aa50c9f9ffd13da2b0"
+     }
     },
     {
      "path": "assets/training-renders/N21/T4/a_3_note_cooktop.webp",
@@ -16355,7 +17360,27 @@
     {
      "path": "assets/training-renders/N21/T4/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "61bd3df32e2c8c6c1a3d3595d5dd89916760db752647ace552b0a529ae9041c6"
+     "sha256": "c8a00535a0d0970bb881674886893f44221a928109e711d996cb752ccd4d4c4d",
+     "camera": {
+      "eye_m": [
+       -0.813154,
+       9.283694,
+       1.125428
+      ],
+      "target_m": [
+       -2.465,
+       8.33,
+       0.72
+      ],
+      "lens_mm": 20.2,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.372177,
+      "min_grid_depth_m": 1.07663,
+      "closed": true,
+      "pixels": [],
+      "frame_sha256": "378c5fa3f98d5c6e6f7d40eddcdcc2a291aee2745b1698033f01034487490439"
+     }
     },
     {
      "path": "assets/training-renders/N21/T4/b_3_note_cooktop.webp",
@@ -16495,7 +17520,27 @@
     {
      "path": "assets/training-renders/N21/A1/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "a4c3a0e935bd67e473af0859fad00e68cb1337343e74bdc7b82c34d01657086c"
+     "sha256": "920477338918af24bb542bdc837f6de198ecf05193ffd7726c6b23133709b4ea",
+     "camera": {
+      "eye_m": [
+       -0.427983,
+       10.633266,
+       1.633037
+      ],
+      "target_m": [
+       -1.017335,
+       10.260959,
+       1.0481
+      ],
+      "lens_mm": 28,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.584459,
+      "closed": false,
+      "pixels": [],
+      "frame_sha256": "e5730fe2c8f2978e98c8bea1bc76272d1962517c4c1934fe1775b5c9afcd98c4"
+     }
     },
     {
      "path": "assets/training-renders/N21/A1/b_3_note_cooktop.webp",
@@ -16600,7 +17645,27 @@
     {
      "path": "assets/training-renders/N21/A3/a_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "d26cd565dc3800f86a5e081a272917c276fd49c7858a076a49b6bab39bf311c0"
+     "sha256": "870e458a7c2aaf24c6f09381315cf6811c04c50d72087cbcc5d214ce7cf86be8",
+     "camera": {
+      "eye_m": [
+       -0.813154,
+       9.283694,
+       1.125428
+      ],
+      "target_m": [
+       -2.465,
+       8.33,
+       0.72
+      ],
+      "lens_mm": 20.2,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.372177,
+      "min_grid_depth_m": 1.07663,
+      "closed": true,
+      "pixels": [],
+      "frame_sha256": "1b5137ac5fe545a4c7e0e5e3c6ab1d731de4e1380fcc903f76e90c98d5cedbcd"
+     }
     },
     {
      "path": "assets/training-renders/N21/A3/a_3_note_cooktop.webp",
@@ -16635,7 +17700,27 @@
     {
      "path": "assets/training-renders/N21/A3/b_2_find_oatmeal.webp",
      "kind": "find",
-     "sha256": "545f7ebe0ad2ee4386e4d0d171b774fc4a44c06c5cd47576aa8726521c689114"
+     "sha256": "8b6c6ef40cbbd7a5afac1ad2cb82dc49dae281772e63f626e5b2ea39a8bd5e4d",
+     "camera": {
+      "eye_m": [
+       -0.813154,
+       9.283694,
+       1.125428
+      ],
+      "target_m": [
+       -2.465,
+       8.33,
+       0.72
+      ],
+      "lens_mm": 20.2,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.372177,
+      "min_grid_depth_m": 1.07663,
+      "closed": true,
+      "pixels": [],
+      "frame_sha256": "eeb710dc0ec04b404c09a53a92c9dbdd50e6164c8bcadca08c191989eb785fbc"
+     }
     },
     {
      "path": "assets/training-renders/N21/A3/b_3_note_cooktop.webp",
@@ -16741,8 +17826,33 @@
     {
      "path": "assets/training-renders/N22/C0/a_2_find_hand_soap.webp",
      "kind": "find",
-     "sha256": "78029870e5f4978e551e909fcacc70a754dece3b706ebf7c01511c3705ef3e8c",
-     "source_sha256": "ab1a12fbfa1606846c9988b56101ee18f38133dcd0b4876506a87aa5203057d6"
+     "sha256": "95fa27be8396daee3955ef8b4eb60a1ea66b0e10b688dd5e826379a5b4fd7ff4",
+     "source_sha256": "ab1a12fbfa1606846c9988b56101ee18f38133dcd0b4876506a87aa5203057d6",
+     "camera": {
+      "eye_m": [
+       7.729192,
+       -8.892166,
+       0.646121
+      ],
+      "target_m": [
+       8.1817,
+       -8.1084,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.535368,
+      "closed": false,
+      "pixels": [
+       [
+        639.99997,
+        360.000013
+       ]
+      ],
+      "frame_sha256": "e12ddc11a26c7d2fcd71bf756b9d5eadfbf8cab25f54baf3a5e9106cdd6f4b2d"
+     }
     },
     {
      "path": "assets/training-renders/N22/C0/a_3_goal_cell_shelf_2_top.webp",
@@ -16768,8 +17878,33 @@
     {
      "path": "assets/training-renders/N22/C0/b_2_find_hand_soap.webp",
      "kind": "find",
-     "sha256": "4bbf828bf0c5b9ffe8478ff630d4557fbe0f92f41715b128f0130483bb98d050",
-     "source_sha256": "ce586a6065d33f2428f5f49cde15cfd9eb3237c7c9823159da30d54acab03c74"
+     "sha256": "c9a59e7f3bc510a7c46f69b1ab0cf439931c8a711edaee26fa0484b95439e103",
+     "source_sha256": "ce586a6065d33f2428f5f49cde15cfd9eb3237c7c9823159da30d54acab03c74",
+     "camera": {
+      "eye_m": [
+       6.814234,
+       -8.611607,
+       0.646121
+      ],
+      "target_m": [
+       7.598,
+       -8.1591,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.413865,
+      "min_grid_depth_m": 0.537072,
+      "closed": false,
+      "pixels": [
+       [
+        639.999985,
+        360.00003
+       ]
+      ],
+      "frame_sha256": "8d137f23b9ef9526fae1e50010712244bb2d3675806bf5b4d258dbbc8eba7592"
+     }
     },
     {
      "path": "assets/training-renders/N22/C0/b_3_goal_cell_shelf_2_top.webp",
@@ -16795,8 +17930,33 @@
     {
      "path": "assets/training-renders/N22/T1/a_2_find_dish_soap.webp",
      "kind": "find",
-     "sha256": "399515c8f46a1ba5836de5bb2a6350d3a3568326c08d459aac5eb728fceaacac",
-     "source_sha256": "b7538dab54c093a848780acda77fa0008065167bd54bf076e7f97d52be2a43d4"
+     "sha256": "d723692646439c0da02c0f0aab5cbf907b4c29906f353822870cb0b103897ec5",
+     "source_sha256": "b7538dab54c093a848780acda77fa0008065167bd54bf076e7f97d52be2a43d4",
+     "camera": {
+      "eye_m": [
+       7.506793,
+       -8.898966,
+       0.646121
+      ],
+      "target_m": [
+       7.9593,
+       -8.1152,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.540839,
+      "closed": false,
+      "pixels": [
+       [
+        639.99997,
+        360.000013
+       ]
+      ],
+      "frame_sha256": "eafee373630d37274d2930f791c89205a34c960eb7e06b1d4c7e057d13a2e6e1"
+     }
     },
     {
      "path": "assets/training-renders/N22/T1/a_3_goal_cell_shelf_2_top.webp",
@@ -16849,8 +18009,33 @@
     {
      "path": "assets/training-renders/N22/T2/a_2_find_shampoo_bottle.webp",
      "kind": "find",
-     "sha256": "7dc44874742b5d839c45df16fb5127f06fd519903e1ef876696e35d727e73fac",
-     "source_sha256": "38c821dd8a5e17dccf69ccf6e77d68e2e11bc0a5561a97f9c0b5380364751ec9"
+     "sha256": "d506ac4da21e61e5456ca66b1949319510710913e3524d329c06283050b460b6",
+     "source_sha256": "38c821dd8a5e17dccf69ccf6e77d68e2e11bc0a5561a97f9c0b5380364751ec9",
+     "camera": {
+      "eye_m": [
+       7.9156,
+       -9.139842,
+       0.624244
+      ],
+      "target_m": [
+       7.9156,
+       -8.0924,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.888987,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        360
+       ]
+      ],
+      "frame_sha256": "6bb83c2ee3c8f21bf3572ffa6baf8bbfd34485d9117205589709ea63e9c3bc1d"
+     }
     },
     {
      "path": "assets/training-renders/N22/T2/a_3_goal_cell_shelf_2_top.webp",
@@ -16876,8 +18061,33 @@
     {
      "path": "assets/training-renders/N22/T2/b_2_find_shampoo_bottle.webp",
      "kind": "find",
-     "sha256": "33f11a10eb94b754a539db9a771c59ff67fcd16bdec09840f8545aa8a6ed3871",
-     "source_sha256": "414d08911445fe24046adbc334cbcc374368d4664b1ed04698f20b79d2d7a504"
+     "sha256": "ebcc30936bf4a0eae94406c872bb901d820b6e4f5e57d0eebcef7a07d2f0cdb8",
+     "source_sha256": "414d08911445fe24046adbc334cbcc374368d4664b1ed04698f20b79d2d7a504",
+     "camera": {
+      "eye_m": [
+       8.705,
+       -9.122043,
+       0.624244
+      ],
+      "target_m": [
+       8.705,
+       -8.0746,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.871732,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        360
+       ]
+      ],
+      "frame_sha256": "061cdd6271c24d57095535a8cd214e9f1342ef46197edd0b8a88e3649523ea7b"
+     }
     },
     {
      "path": "assets/training-renders/N22/T2/b_3_goal_cell_shelf_2_top.webp",
@@ -16903,8 +18113,33 @@
     {
      "path": "assets/training-renders/N22/T3/a_2_find_hand_soap.webp",
      "kind": "find",
-     "sha256": "453c0b090f8aa893f1352e20923bc5110340031afd9fb98b5b2725cc195225b4",
-     "source_sha256": "e2be095c27cd183ca34a7ebf743dc5fd5a6af645870f5e530e18caabb36b4902"
+     "sha256": "f9a6527fafbf742be941b6600785dd01556b6529609fd5afeee97158564b85a9",
+     "source_sha256": "e2be095c27cd183ca34a7ebf743dc5fd5a6af645870f5e530e18caabb36b4902",
+     "camera": {
+      "eye_m": [
+       7.515193,
+       -8.911866,
+       0.646121
+      ],
+      "target_m": [
+       7.9677,
+       -8.1281,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.55122,
+      "closed": false,
+      "pixels": [
+       [
+        639.99997,
+        360.000013
+       ]
+      ],
+      "frame_sha256": "8c1afacd3cdfc7ab64ab30b24a920614acc6ced7086aff8727fad631b66ae51b"
+     }
     },
     {
      "path": "assets/training-renders/N22/T3/a_3_goal_cell_shelf_2_top.webp",
@@ -16930,8 +18165,33 @@
     {
      "path": "assets/training-renders/N22/T3/b_2_find_dish_soap.webp",
      "kind": "find",
-     "sha256": "9eb45b5211a2061c27e7696f23100a631d3b9c1578b003f4388ecb10e624b4e9",
-     "source_sha256": "67991669805debfd52902b82e6f85ee7604f434ab5ced3425196e0450a2372e0"
+     "sha256": "7afb50798465a387f6ed8b2443ff756be71c2ec7b754a414d69e9a3c1090632b",
+     "source_sha256": "67991669805debfd52902b82e6f85ee7604f434ab5ced3425196e0450a2372e0",
+     "camera": {
+      "eye_m": [
+       6.860534,
+       -8.614607,
+       0.646121
+      ],
+      "target_m": [
+       7.6443,
+       -8.1621,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.459922,
+      "min_grid_depth_m": 0.502636,
+      "closed": false,
+      "pixels": [
+       [
+        639.999985,
+        360.00003
+       ]
+      ],
+      "frame_sha256": "c9a2119fa248deddf2a7fa073947959722a446bda9bd9bd39112147ae1e33c1b"
+     }
     },
     {
      "path": "assets/training-renders/N22/T3/b_3_goal_cell_shelf_2_top.webp",
@@ -16957,8 +18217,33 @@
     {
      "path": "assets/training-renders/N22/T4/a_2_find_hand_soap.webp",
      "kind": "find",
-     "sha256": "90dbda5c90bcddf454b5de2aa8ecaaa18f589f30a40ecc606fa8d973a571b0b8",
-     "source_sha256": "653d64b7417310c160f794fd9238205ed63e05d987b4bb272968a3649b3006a9"
+     "sha256": "3892f9e9e7bbade59b17c2c77248dbc5db612cc5a4d202824fb9b92e1055e77a",
+     "source_sha256": "653d64b7417310c160f794fd9238205ed63e05d987b4bb272968a3649b3006a9",
+     "camera": {
+      "eye_m": [
+       7.205993,
+       -8.952466,
+       0.646121
+      ],
+      "target_m": [
+       7.6585,
+       -8.1687,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.625868,
+      "closed": false,
+      "pixels": [
+       [
+        639.99997,
+        360.000013
+       ]
+      ],
+      "frame_sha256": "31a64cc0ad7410adc011550c4cd779bb43cf138db12ba3b25f4e8aa30f384018"
+     }
     },
     {
      "path": "assets/training-renders/N22/T4/a_3_goal_cabinet_2_top.webp",
@@ -16984,8 +18269,33 @@
     {
      "path": "assets/training-renders/N22/T4/b_2_find_hand_soap.webp",
      "kind": "find",
-     "sha256": "e203bbeebdfac0307f323ab114db545b931a9b218a02d418be29c22104f4d77c",
-     "source_sha256": "3d08eff6ffc83737601b2e4ab7b7cfed30a228c4152d8af0758248210c8c16b8"
+     "sha256": "98d73cf3637e568c2021c017ea493a474c11cfe68eaec6f7165c9038bbc81187",
+     "source_sha256": "3d08eff6ffc83737601b2e4ab7b7cfed30a228c4152d8af0758248210c8c16b8",
+     "camera": {
+      "eye_m": [
+       9.038208,
+       -8.953365,
+       0.646121
+      ],
+      "target_m": [
+       8.5857,
+       -8.1696,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.640937,
+      "closed": false,
+      "pixels": [
+       [
+        639.999992,
+        360.000042
+       ]
+      ],
+      "frame_sha256": "74741c387fd63faa7b52a4fbc2dfd03657ca5ad37837b7367dbf6c5e94ddeecf"
+     }
     },
     {
      "path": "assets/training-renders/N22/T4/b_3_goal_cabinet_2_top.webp",
@@ -17011,8 +18321,33 @@
     {
      "path": "assets/training-renders/N22/T5/a_2_find_hand_soap.webp",
      "kind": "find",
-     "sha256": "9db17c6689c94670294cc021aa40849b1d791c81ed90359641ffc99939848236",
-     "source_sha256": "1486e37c71e0478551a6464320d63a919ba1857e0c39dc415780839812b65ca4"
+     "sha256": "0167719488a5cfe4936de11e2a07634a948509525102dc83f70f46cf931093c3",
+     "source_sha256": "1486e37c71e0478551a6464320d63a919ba1857e0c39dc415780839812b65ca4",
+     "camera": {
+      "eye_m": [
+       -1.146,
+       -0.236658,
+       0.658244
+      ],
+      "target_m": [
+       -1.146,
+       -1.2841,
+       0.585
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.338658,
+      "min_grid_depth_m": 0.863844,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        359.999948
+       ]
+      ],
+      "frame_sha256": "26bef6b9c17a9745586992a7f120b1dcd23ed892ad982e2eafc4c6c0eda3a1b7"
+     }
     },
     {
      "path": "assets/training-renders/N22/T5/a_3_goal_cell_shelf_2_top.webp",
@@ -17038,8 +18373,33 @@
     {
      "path": "assets/training-renders/N22/T5/b_2_find_dish_soap.webp",
      "kind": "find",
-     "sha256": "32a08f0cd03ad71d2624207032715ed00d02c527fa542a22330e0ef8144c792b",
-     "source_sha256": "1871b3f855b82e83ddb32310bd12296e4ef1f51a876cbf7df0ad059c1af04669"
+     "sha256": "15b7901ca93a8b5359068d72f393da5a7b25903829eb2a15b739e310460661b7",
+     "source_sha256": "1871b3f855b82e83ddb32310bd12296e4ef1f51a876cbf7df0ad059c1af04669",
+     "camera": {
+      "eye_m": [
+       6.828734,
+       -8.626608,
+       0.646121
+      ],
+      "target_m": [
+       7.6125,
+       -8.1741,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.430734,
+      "min_grid_depth_m": 0.538362,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        360.000114
+       ]
+      ],
+      "frame_sha256": "ee9e7b44afb35d349551fcca9544110b7ab5809b8714313df0d9cace0c0e579d"
+     }
     },
     {
      "path": "assets/training-renders/N22/T5/b_3_goal_cell_shelf_2_top.webp",
@@ -17065,8 +18425,33 @@
     {
      "path": "assets/training-renders/N22/T5/c_2_find_shampoo_bottle.webp",
      "kind": "find",
-     "sha256": "285987c90ef881ac087cbc2f9b96206971dea0002d44aac7014992296409bb3a",
-     "source_sha256": "32bef879020c933f0355b5d044551254c23142c173a563377e166ca1abb57a34"
+     "sha256": "4453a2dcf1f9bc1b1f0ebfd67081a5d0b033dccfc2514a4b76aa2832dc47a76f",
+     "source_sha256": "32bef879020c933f0355b5d044551254c23142c173a563377e166ca1abb57a34",
+     "camera": {
+      "eye_m": [
+       7.951822,
+       -9.051559,
+       0.624244
+      ],
+      "target_m": [
+       8.5223,
+       -8.1731,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.668729,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        359.999951
+       ]
+      ],
+      "frame_sha256": "cf86f240e7500dd7b3c53414bfb5a0dad7de4e991a855822289d27bf152c8b13"
+     }
     },
     {
      "path": "assets/training-renders/N22/T5/c_3_goal_cell_shelf_2_top.webp",
@@ -17158,8 +18543,33 @@
     {
      "path": "assets/training-renders/N22/A2/a_2_find_hand_soap.webp",
      "kind": "find",
-     "sha256": "a2d657c515ce33a4a6493b743ae62be054340e00197b6567a7016ddd36c1ce13",
-     "source_sha256": "2d76fcc7455ce06c18c82077556ebbcf554ab03204d0d2e5aa335f16d4f4a063"
+     "sha256": "b5abff06a1a3440b999bb30db07fd98a38f0f067c1f63654558b760554c4077a",
+     "source_sha256": "2d76fcc7455ce06c18c82077556ebbcf554ab03204d0d2e5aa335f16d4f4a063",
+     "camera": {
+      "eye_m": [
+       8.5025,
+       -9.219643,
+       0.624244
+      ],
+      "target_m": [
+       8.5025,
+       -8.1722,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.966859,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        360
+       ]
+      ],
+      "frame_sha256": "3d6b8abc3d15329a062c9f5878b9540ca8b0527d7ff38ac3712b96d99ebd8494"
+     }
     },
     {
      "path": "assets/training-renders/N22/A2/a_3_goal_cell_shelf_2_top.webp",
@@ -17185,8 +18595,33 @@
     {
      "path": "assets/training-renders/N22/A2/b_2_find_dish_soap.webp",
      "kind": "find",
-     "sha256": "50725da44d8f8e30b6e9073453d7aa60048495d755cc7b67504344ae8a6c3a42",
-     "source_sha256": "e4a0c13547ccd0736dfa3171c10a4fde4f651476b22fa04921769682c4db983e"
+     "sha256": "25ef4a5b4d864a2c79b997ebbb5fdceaa2e7a2e52cc197f7748f6e827f0a11d0",
+     "source_sha256": "e4a0c13547ccd0736dfa3171c10a4fde4f651476b22fa04921769682c4db983e",
+     "camera": {
+      "eye_m": [
+       8.518007,
+       -8.971266,
+       0.646121
+      ],
+      "target_m": [
+       8.0655,
+       -8.1875,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.425314,
+      "min_grid_depth_m": 0.626965,
+      "closed": false,
+      "pixels": [
+       [
+        639.999977,
+        360.000066
+       ]
+      ],
+      "frame_sha256": "f80fdcb1e909df0f6d3afd3f82f41fa5b02bceac4a7e35a50daea395af63ca67"
+     }
     },
     {
      "path": "assets/training-renders/N22/A2/b_3_goal_cell_shelf_2_top.webp",
@@ -17284,8 +18719,33 @@
     {
      "path": "assets/training-renders/N22/A4/a_3_find_shampoo_bottle.webp",
      "kind": "find",
-     "sha256": "d8bedbb950a275df0d3dd5b90351aa550e6e17804c0451c8e08ade5e2e06a2d8",
-     "source_sha256": "772d87563e25a573e77d2373b72c5f1c0e5b20b59ae876b3c04d046f3c8025ad"
+     "sha256": "1a7f7c47ad13dd9383e0fd72dba42201365f441a9d671a76055df130ad27c1fa",
+     "source_sha256": "772d87563e25a573e77d2373b72c5f1c0e5b20b59ae876b3c04d046f3c8025ad",
+     "camera": {
+      "eye_m": [
+       9.026007,
+       -8.931566,
+       0.646121
+      ],
+      "target_m": [
+       8.5735,
+       -8.1478,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.59299,
+      "closed": false,
+      "pixels": [
+       [
+        639.999977,
+        360.000066
+       ]
+      ],
+      "frame_sha256": "8ab2324420e9db19b442c755c4208d335170dd874737f37dfb3bd340d2154bcf"
+     }
     },
     {
      "path": "assets/training-renders/N22/A4/a_4_goal_cell_shelf_2_top.webp",
@@ -17317,8 +18777,33 @@
     {
      "path": "assets/training-renders/N22/A4/b_3_find_shampoo_bottle.webp",
      "kind": "find",
-     "sha256": "0e0beced7d7f434a220ce5ac0b4a9fd322524fb8a3d75e47ed2e9767d4d808bf",
-     "source_sha256": "c47689e3173d80b02fa7dda06c0cf9909dc5ce84715e20c3572bf52f01fca0ee"
+     "sha256": "76de2845a7f2ba8055aad2b9550f4de9561712b4df32684a16cb747a972e336e",
+     "source_sha256": "c47689e3173d80b02fa7dda06c0cf9909dc5ce84715e20c3572bf52f01fca0ee",
+     "camera": {
+      "eye_m": [
+       7.8859,
+       -9.198543,
+       0.624244
+      ],
+      "target_m": [
+       7.8859,
+       -8.1511,
+       0.551
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 0.946268,
+      "closed": false,
+      "pixels": [
+       [
+        640,
+        360
+       ]
+      ],
+      "frame_sha256": "085e7b357785cf2ad897d9344551ffcfb0fcae8d0ffd2627bed91f66c4a0b8aa"
+     }
     },
     {
      "path": "assets/training-renders/N22/A4/b_4_goal_cell_shelf_2_top.webp",
@@ -17536,8 +19021,33 @@
     {
      "path": "assets/training-renders/N23/T4/a_2_find_kitchen_sponge.webp",
      "kind": "find",
-     "sha256": "88d2da9929097a6e4f4233575942dbc8b7ffaa82c3a84e210f0fbeafb7de3936",
-     "source_sha256": "3d79bc1ddcc70df41ca99533866e1370a5d514f9a1374cee1a36074ee6d5e4c3"
+     "sha256": "6765de6a299fc353d9672c2e4a6df0ddb74f25eba6b80a9a3fd6d2b35bf8ac18",
+     "source_sha256": "3d79bc1ddcc70df41ca99533866e1370a5d514f9a1374cee1a36074ee6d5e4c3",
+     "camera": {
+      "eye_m": [
+       8.538548,
+       -8.713808,
+       1.075637
+      ],
+      "target_m": [
+       8.19,
+       -8.1101,
+       0.4907
+      ],
+      "lens_mm": 28,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.492401,
+      "min_grid_depth_m": 0.468456,
+      "closed": false,
+      "pixels": [
+       [
+        640.000008,
+        360.000061
+       ]
+      ],
+      "frame_sha256": "967c214674bbbb009df03755fb084e789d37e093fa1ed747ec86e8b28fc8ad6c"
+     }
     },
     {
      "path": "assets/training-renders/N23/T4/a_3_goal_kitchen_counter_2_top.webp",
@@ -17569,8 +19079,33 @@
     {
      "path": "assets/training-renders/N23/T4/b_2_find_kitchen_sponge.webp",
      "kind": "find",
-     "sha256": "327bfb517524b96f63a02da6874f5e09623971fc93628647cd63bd47e4c768db",
-     "source_sha256": "d24d2310f2e2dae2839e5eca2cfbc59158671e5b64f84e616bb3853b8cff34b9"
+     "sha256": "0b59a230570a9c5cf7a5d6642064b1e624663a4f745bb2d901f49bdd9f660968",
+     "source_sha256": "d24d2310f2e2dae2839e5eca2cfbc59158671e5b64f84e616bb3853b8cff34b9",
+     "camera": {
+      "eye_m": [
+       8.428548,
+       -8.713808,
+       1.075637
+      ],
+      "target_m": [
+       8.08,
+       -8.1101,
+       0.4907
+      ],
+      "lens_mm": 28,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.484944,
+      "min_grid_depth_m": 0.41828,
+      "closed": false,
+      "pixels": [
+       [
+        640.000008,
+        360.000061
+       ]
+      ],
+      "frame_sha256": "7609238e48855341009922aa60b0e27b2f114eeeeaca85e1b258fcdcedb50d00"
+     }
     },
     {
      "path": "assets/training-renders/N23/T4/b_3_goal_kitchen_counter_2_top.webp",
@@ -18415,8 +19950,33 @@
     {
      "path": "assets/training-renders/N24/A3/b_3_goal_trinket_box.webp",
      "kind": "goal",
-     "sha256": "b45402a10c39745d31ad12011841696193d4228e9b37a145ea14e3edce5275c4",
-     "source_sha256": "b3934d0fd803765b1394a778b6a5f5b8b4c387d1817eefd0792e0211b834111b"
+     "sha256": "7707283a5c545ab0d8eec57a6ed838a27034953817fa535fb6cbc8e37b5369c9",
+     "source_sha256": "b3934d0fd803765b1394a778b6a5f5b8b4c387d1817eefd0792e0211b834111b",
+     "camera": {
+      "eye_m": [
+       -2.168249,
+       -3.287524,
+       1.645733
+      ],
+      "target_m": [
+       -2.6026,
+       -3.2746,
+       0.5702
+      ],
+      "lens_mm": 28,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.398166,
+      "min_grid_depth_m": 0.599931,
+      "closed": false,
+      "pixels": [
+       [
+        653.304237,
+        371.39787
+       ]
+      ],
+      "frame_sha256": "12d9682b2e72aac55b46aa9e2e639ebd6fd37c6141478c9325a37edf50e767da"
+     }
     },
     {
      "path": "assets/training-renders/N24/A3/b_4_find_pot_lid_on_trinket_box.webp",
@@ -20110,8 +21670,33 @@
     {
      "path": "assets/training-renders/N27/T3/a_2_find_winter_sweaters.webp",
      "kind": "find",
-     "sha256": "57ff739c39ddbfbfe75ff4ba9556ebbd25a0dafd89a11ecb61475db6f39a8a1e",
-     "source_sha256": "e862c4362f4112f258a99177bc4bd2379aea6b70ffe1d52a9574d56313ef0bcb"
+     "sha256": "ff4c84cd5bb76551e7aea1c2f13e06fb6bedb7b179d215d610b610eee62ef844",
+     "source_sha256": "e862c4362f4112f258a99177bc4bd2379aea6b70ffe1d52a9574d56313ef0bcb",
+     "camera": {
+      "eye_m": [
+       -0.450121,
+       -0.226028,
+       0.593344
+      ],
+      "target_m": [
+       -0.8425,
+       -1.1972,
+       0.5201
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.328028,
+      "min_grid_depth_m": 0.883953,
+      "closed": false,
+      "pixels": [
+       [
+        640.000026,
+        360.000052
+       ]
+      ],
+      "frame_sha256": "0e5edc3f61120f2e560ab7c4d95cce2a39ac8f1997214b72b3719097c30eca55"
+     }
     },
     {
      "path": "assets/training-renders/N27/T3/a_3_goal_sweater_box.webp",
@@ -20137,8 +21722,33 @@
     {
      "path": "assets/training-renders/N27/T3/b_2_find_winter_sweaters.webp",
      "kind": "find",
-     "sha256": "4eb181ec0bd49438886e5c9aa7198463da3365b4e41f49ebcd25a0a609a215b6",
-     "source_sha256": "dec6e1d0fe2f0929a52ddc237ceaf4e5f9081abcae05f64744ad793f0737eff0"
+     "sha256": "deeaa4c6dd7fcd5017a11d45a328dd28c5f4390041f815bae877854f4b9189d6",
+     "source_sha256": "dec6e1d0fe2f0929a52ddc237ceaf4e5f9081abcae05f64744ad793f0737eff0",
+     "camera": {
+      "eye_m": [
+       -0.886921,
+       -0.226028,
+       0.593344
+      ],
+      "target_m": [
+       -1.2793,
+       -1.1972,
+       0.5201
+      ],
+      "lens_mm": 26,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.32662,
+      "min_grid_depth_m": 0.80513,
+      "closed": false,
+      "pixels": [
+       [
+        640.000026,
+        360.000052
+       ]
+      ],
+      "frame_sha256": "882cd8024df930b4f3b872a88a401d5d3fe14e1919db6754547bd4e400dc8095"
+     }
     },
     {
      "path": "assets/training-renders/N27/T3/b_3_goal_spare_box.webp",
@@ -20536,8 +22146,33 @@
     {
      "path": "assets/training-renders/N28/C0/a_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "9fa0ee32f525c0983c5578998eae4c210e96cae0bc7bb106e83fe9c2a0fe87eb",
-     "source_sha256": "b51d8d55e59e2292e35ebfed95268ffd515c7c0561f8d799c674799e7e8eb33c"
+     "sha256": "9f588fe41a2172c7602f12c3e3d72586d34787e69cad9cbd9d68ba00758f919c",
+     "source_sha256": "b51d8d55e59e2292e35ebfed95268ffd515c7c0561f8d799c674799e7e8eb33c",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        690.850882,
+        363.105588
+       ]
+      ],
+      "frame_sha256": "09c55f087b2cd23ecb073259389aabc5e0b45c55b306eeca89c3bd2859137243"
+     }
     },
     {
      "path": "assets/training-renders/N28/C0/a_7_goal_bookcase_1_top.webp",
@@ -20587,8 +22222,33 @@
     {
      "path": "assets/training-renders/N28/C0/b_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "cf3879cc73d590939524167bf5dafa54dac0163af627f28b8d3536ac15f0023f",
-     "source_sha256": "e4097aa70b59cb2548902cd52121639db48fe6e32df612ec1d3f506fa61bf6f1"
+     "sha256": "df73d54cfe29cf24cb4c75a0c3ea4d26e8a505305e8027de6b29cc7c0e8842fd",
+     "source_sha256": "e4097aa70b59cb2548902cd52121639db48fe6e32df612ec1d3f506fa61bf6f1",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        743.005468,
+        363.105588
+       ]
+      ],
+      "frame_sha256": "8bc17787a1c6f6bd8908056deb27b7fe993387491df338680f5363d3269be9d6"
+     }
     },
     {
      "path": "assets/training-renders/N28/C0/b_7_goal_bookcase_1_top.webp",
@@ -20638,8 +22298,33 @@
     {
      "path": "assets/training-renders/N28/T1/a_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "cbf80e0c8676aec885f1c9e77041c2961d373eafc16437bdc8be605b18651315",
-     "source_sha256": "8a8a8a4ff979b2f6508c746eea1db794d46986a07ce15c970657492f1e9c3b50"
+     "sha256": "1383973f72a547664ae91f9587c436dbe4a9b3d1f504c536a48bd8b59944b887",
+     "source_sha256": "8a8a8a4ff979b2f6508c746eea1db794d46986a07ce15c970657492f1e9c3b50",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        527.86784,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "7032afc0177ae51eccfcd61ac404c18d61ab2e0945f07e111f43cf41fd9a7f81"
+     }
     },
     {
      "path": "assets/training-renders/N28/T1/a_7_goal_bookcase_1_top.webp",
@@ -20689,8 +22374,33 @@
     {
      "path": "assets/training-renders/N28/T1/b_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "b86e337125dcfb5f30ace137a4629261b801465bf917c72d0d977e5740410061",
-     "source_sha256": "daf2ec62af2e46f65c5dbd072c0bfb95e109a0e8187523ffb76f8f1666c3695f"
+     "sha256": "8dd02800cd4a51ec9e126d2040ab3d78f017c4fb6d9ddb214584b8ff54bd7b29",
+     "source_sha256": "daf2ec62af2e46f65c5dbd072c0bfb95e109a0e8187523ffb76f8f1666c3695f",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        580.022372,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "6a0441008e9337c8fd45b56e2f7893d0009fdff5e2da3e92feeefc72037819a6"
+     }
     },
     {
      "path": "assets/training-renders/N28/T1/b_7_goal_bookcase_1_top.webp",
@@ -20740,8 +22450,33 @@
     {
      "path": "assets/training-renders/N28/T2/a_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "1fb880d29984b27ad033dc3ab8eedbbe2125d2a5e6f63072884a5b42792ff402",
-     "source_sha256": "be88546d49fe5f83befde027c3f0d621d736b3d8c5ad1b05da5e23d4a0656996"
+     "sha256": "29cd757d7236da789677212de14f342aa8efba3edf25c21bb647fa75519ee6eb",
+     "source_sha256": "be88546d49fe5f83befde027c3f0d621d736b3d8c5ad1b05da5e23d4a0656996",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        527.86784,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "be15350e50669e729fe80163cf8ce61df15a327a8d4a6ef2ec707e95c8ac151e"
+     }
     },
     {
      "path": "assets/training-renders/N28/T2/a_7_goal_bookcase_1_top.webp",
@@ -20791,8 +22526,33 @@
     {
      "path": "assets/training-renders/N28/T2/b_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "fe631c4c44462a9b2df9abbf8cbe6fe52021031e6c204a14d167b27cf2962beb",
-     "source_sha256": "620d323132c9ac7ed6cfcbfd370ae932268f4cc00309289fbf010dc0d19e355c"
+     "sha256": "4a33f286a173323930fe86814c96d8fb44f468078bd18a6f641107348a6d28a0",
+     "source_sha256": "620d323132c9ac7ed6cfcbfd370ae932268f4cc00309289fbf010dc0d19e355c",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        580.022372,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "ba59da958b32e3628c7d7173f8d1f946478da45db25fb6c6ff8e177e9443e176"
+     }
     },
     {
      "path": "assets/training-renders/N28/T2/b_7_goal_bookcase_1_top.webp",
@@ -20842,8 +22602,33 @@
     {
      "path": "assets/training-renders/N28/T3/a_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "b0891d4f519fb3ab3fa65244f6de4910866a57f15a3c498b135171ab48ea480b",
-     "source_sha256": "0f6959bfd97905bf144cb59d43888e0b376c1591baa936862417e39e9c3d4758"
+     "sha256": "f45ac87da6393ee0dfc3a87e561bde3e7f88834cfa7c4612d38c592bef36856a",
+     "source_sha256": "0f6959bfd97905bf144cb59d43888e0b376c1591baa936862417e39e9c3d4758",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        743.005468,
+        363.105588
+       ]
+      ],
+      "frame_sha256": "585364a7567261c6d44592f62f3d020fb6e5109454fdca7035a7860da51b2fba"
+     }
     },
     {
      "path": "assets/training-renders/N28/T3/a_7_goal_bookcase_1_top.webp",
@@ -20893,8 +22678,33 @@
     {
      "path": "assets/training-renders/N28/T3/b_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "f2e3cb3f7785ad163ad14de28e58484cb1740c225aa1ec233f2d80815abcb3e6",
-     "source_sha256": "74299e795ce77ff1143aa5c3bf3eb4cf0cca03b7b7bed030e0198ceff4abbdac"
+     "sha256": "75fd7307f1593074a9c3b5fa39c6c8b0f9e8c96f350f1018c59a5e16a9b05e18",
+     "source_sha256": "74299e795ce77ff1143aa5c3bf3eb4cf0cca03b7b7bed030e0198ceff4abbdac",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        527.86784,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "44b2b77b21c5e33dd24d3c66e932d602f2a23731a9e3babd6ecd0c72cbaec71f"
+     }
     },
     {
      "path": "assets/training-renders/N28/T3/b_7_goal_bookcase_1_top.webp",
@@ -20944,8 +22754,33 @@
     {
      "path": "assets/training-renders/N28/T4/a_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "e1c47b92be1a2ae95f34e189e1a2881fd6cd5a60fccacd4b8971fc7d1eefc87d",
-     "source_sha256": "818d21931226d852a24b1b75894b7f61742e5bdf35fde022ffeb7549e6e2f876"
+     "sha256": "fa58671771c61f499b36d9911c45c7ea359945803198463dff1421fbb50df9a1",
+     "source_sha256": "818d21931226d852a24b1b75894b7f61742e5bdf35fde022ffeb7549e6e2f876",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        743.005468,
+        363.105588
+       ]
+      ],
+      "frame_sha256": "dc41d2b1aac2b8e7397e002236abe1223c57e0a370c6d7708616082ed7d54634"
+     }
     },
     {
      "path": "assets/training-renders/N28/T4/a_7_goal_bookcase_2_top.webp",
@@ -20995,8 +22830,33 @@
     {
      "path": "assets/training-renders/N28/T4/b_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "b8246eaa20f9e5e47cfffae3d21386c66ab715703415a1ac3248806d4d81324d",
-     "source_sha256": "95df33a0556dac5d5b669016bca75149950f42dfb8fe557d347c8e0e195e2c22"
+     "sha256": "02041208eb85ac50b6df693e9abde762b9def504b2ac488e7a2884a22059a4ee",
+     "source_sha256": "95df33a0556dac5d5b669016bca75149950f42dfb8fe557d347c8e0e195e2c22",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        527.86784,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "b0c36b01a85deeb3db2e18883712a906d93c468cbe9bdadfa9414ce5717bced2"
+     }
     },
     {
      "path": "assets/training-renders/N28/T4/b_7_goal_bookcase_2_top.webp",
@@ -21046,8 +22906,33 @@
     {
      "path": "assets/training-renders/N28/T5/a_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "768138113f6c008d6ccdc49977e4125d3696275878e8cf3905dd781645fe385f",
-     "source_sha256": "8e7872d2e11a05c45b31f9c4fb02a9ca60ce491fdfbf0d58893814d7aec94add"
+     "sha256": "95e8ace2ff7e1ed8665b4fe8d399c7628e2047ae065aabbfcf4258a570b23d80",
+     "source_sha256": "8e7872d2e11a05c45b31f9c4fb02a9ca60ce491fdfbf0d58893814d7aec94add",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        527.86784,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "32ed2b3aaafb5ced6a794b00357cc1e602be5c0cad267022e99d64b68da5c3d8"
+     }
     },
     {
      "path": "assets/training-renders/N28/T5/a_7_goal_bookcase_1_top.webp",
@@ -21097,8 +22982,33 @@
     {
      "path": "assets/training-renders/N28/T5/b_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "173aa94b6cbb38b6f557147af9f8e3e75086569884ce7f7481644e9118ae83f5",
-     "source_sha256": "ab466db07ac49a774485d76b8cb9140b7f25d881f048a1e1a7b991b667bd4b0e"
+     "sha256": "44263cde2aef4deb6f178f0ef19bcc2b3738ae95f0421e5c234b7aa9d71ef579",
+     "source_sha256": "ab466db07ac49a774485d76b8cb9140b7f25d881f048a1e1a7b991b667bd4b0e",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        690.850882,
+        363.105588
+       ]
+      ],
+      "frame_sha256": "6860868cbed9b001ce5c835cdbc28e6bb565171a52889343191b46cf822c8046"
+     }
     },
     {
      "path": "assets/training-renders/N28/T5/b_7_goal_bookcase_1_top.webp",
@@ -21148,8 +23058,33 @@
     {
      "path": "assets/training-renders/N28/A1/a_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "0519a1db96620129979898ccdafdc20f92d5b2d8a4161ddfecfb1a134d59f88b",
-     "source_sha256": "1206402b812acfd3d2e7e986eca35695b8244ea92e951f84616892bffce49608"
+     "sha256": "2714e8103fe506da0d80c79ee3f4cb3a4a1ccc88ae3a69a4e3a5b6f79180cf22",
+     "source_sha256": "1206402b812acfd3d2e7e986eca35695b8244ea92e951f84616892bffce49608",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        743.005468,
+        363.105588
+       ]
+      ],
+      "frame_sha256": "522211c328cb4a698fa26aab2e12bd37c0740bb4358eb56e5e0770aa92bb73fe"
+     }
     },
     {
      "path": "assets/training-renders/N28/A1/a_7_goal_bookcase_1_top.webp",
@@ -21199,8 +23134,33 @@
     {
      "path": "assets/training-renders/N28/A1/b_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "92e0f02cdfc81dbbf5acd513d75458ba2d9a874bf029817fefff04cf481ff7ef",
-     "source_sha256": "7aa3ed927d71526747f1f07237f4c86719a62dad3448bc5daae3cbdce5949da0"
+     "sha256": "028fbc959f95bea120637d85597bcc2bde0f0ed17960e5fb95680c169743fba2",
+     "source_sha256": "7aa3ed927d71526747f1f07237f4c86719a62dad3448bc5daae3cbdce5949da0",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        527.86784,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "9cd61871e06c0ca08461121796e4e00e1a40bcd3555eaa34687b50c149d7a251"
+     }
     },
     {
      "path": "assets/training-renders/N28/A1/b_7_goal_bookcase_1_top.webp",
@@ -21250,8 +23210,33 @@
     {
      "path": "assets/training-renders/N28/A2/a_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "396091a3d2f6944b3b376a8fae9d2bc9a3a68839e3fb3c362d9032be6eac8c3c",
-     "source_sha256": "6f97777accd5b6f58fb93574b8476f087eab6a9b59491dc3e3243536b7fe3581"
+     "sha256": "c6c4db09b6d7742bf9194012d73ebf3a16bd966f95903d4449a111d1a2ba02a6",
+     "source_sha256": "6f97777accd5b6f58fb93574b8476f087eab6a9b59491dc3e3243536b7fe3581",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        527.86784,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "1d7232ee137577b82d0c2e525d28a79b8517561e2b13244c0fd991962a827414"
+     }
     },
     {
      "path": "assets/training-renders/N28/A2/a_7_goal_bookcase_1_top.webp",
@@ -21301,8 +23286,33 @@
     {
      "path": "assets/training-renders/N28/A2/b_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "dbfea9eec3050d83002ac9390fd137f90f0b9635975846d82cbb24bd253ecea2",
-     "source_sha256": "8fab37cdd6ba304a7180e59cd85e91e56ab52e83ecd75656e701a706f64eb5ad"
+     "sha256": "93876015088ba1c3acf54fceede9adfa1f11e78d34fc97c01bb712c784814ea6",
+     "source_sha256": "8fab37cdd6ba304a7180e59cd85e91e56ab52e83ecd75656e701a706f64eb5ad",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        580.022372,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "82b4134bf12a0a2aae149bd9fb0ececfef7ab51d59f7c6163334a6774c719291"
+     }
     },
     {
      "path": "assets/training-renders/N28/A2/b_7_goal_bookcase_1_top.webp",
@@ -21352,8 +23362,33 @@
     {
      "path": "assets/training-renders/N28/A3/a_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "5de04f1ec9f0472652263c825037980eebf3f4a72a5e2e3ba8b70feaf5fa3f7c",
-     "source_sha256": "68681ade889743d1632b7f875e725afd84cd41aaf4ab13b7a17495d57df642cf"
+     "sha256": "dc92c585e6f3b2e10fbba570dd265bd733e497571707ac286bf22a71d70b7409",
+     "source_sha256": "68681ade889743d1632b7f875e725afd84cd41aaf4ab13b7a17495d57df642cf",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        580.022372,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "c9135ef16be7bef0bcf8c69de7e037351e2cb70ad05df60ca08dd738a1e488be"
+     }
     },
     {
      "path": "assets/training-renders/N28/A3/a_7_goal_bookcase_2_top.webp",
@@ -21403,8 +23438,33 @@
     {
      "path": "assets/training-renders/N28/A3/b_6_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "0596229cddf443e30204451034282e4b268f2130646370f12cea78f223d0ea19",
-     "source_sha256": "7231b5539e0cbd00800c9040c973e0b62cf87af5bdff8edfbcba982dc4c4f959"
+     "sha256": "001aff5d56cc1f8e52cb6eb941d2c88c1f36afe72ed8870e223a5f70708ab37b",
+     "source_sha256": "7231b5539e0cbd00800c9040c973e0b62cf87af5bdff8edfbcba982dc4c4f959",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        527.86784,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "4f0a8dfae9741e217a0f4589f924f7f3ec4329738a3577109b6a8266475b9933"
+     }
     },
     {
      "path": "assets/training-renders/N28/A3/b_7_goal_bookcase_2_top.webp",
@@ -21460,8 +23520,33 @@
     {
      "path": "assets/training-renders/N28/A4/a_7_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "d535a3f204951e903c5868848724e0ebf2ceab0f75207d4475082567c03afadb",
-     "source_sha256": "e057dfedc18e6c03dd9f021534ab2b654c91118d6be0d6938884971e1c7878ff"
+     "sha256": "96dfefc2c6dc20c25d5aed22d949670953bab1d6aab5b288cde1b8dd5ba71acb",
+     "source_sha256": "e057dfedc18e6c03dd9f021534ab2b654c91118d6be0d6938884971e1c7878ff",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        690.850882,
+        363.105588
+       ]
+      ],
+      "frame_sha256": "70ac87acd11d20277eb18826ec0a25513b9cbdb7902ccddd4cdd697b03e8a1fb"
+     }
     },
     {
      "path": "assets/training-renders/N28/A4/a_8_goal_bookcase_1_top.webp",
@@ -21517,8 +23602,33 @@
     {
      "path": "assets/training-renders/N28/A4/b_7_goal_kitchen_cabinet_6_inside_shelf.webp",
      "kind": "goal",
-     "sha256": "a5f66c208b4430f57f7bb0d8ce781f47663d34b0b86b8295b5df7034d4639b50",
-     "source_sha256": "5d3a6e921d9cf8c6796d6d94f84076de46011019228acf06d63d01475526e66b"
+     "sha256": "577fff34dd9db12d821b07a8ffffcd1430c0dc4be85db2added1d9f76d14c9fc",
+     "source_sha256": "5d3a6e921d9cf8c6796d6d94f84076de46011019228acf06d63d01475526e66b",
+     "camera": {
+      "eye_m": [
+       -1.47,
+       11.608813,
+       0.813304
+      ],
+      "target_m": [
+       -1.47,
+       12.699,
+       0.48
+      ],
+      "lens_mm": 23,
+      "sensor_mm": 36,
+      "near_m": 0.015,
+      "clearance_lower_bound_m": 0.5,
+      "min_grid_depth_m": 1.066559,
+      "closed": true,
+      "pixels": [
+       [
+        580.022372,
+        363.10543
+       ]
+      ],
+      "frame_sha256": "3a311bf3bbfe92a086202ddd45a1e3a0da41266962383873fea641a8ae77314d"
+     }
     },
     {
      "path": "assets/training-renders/N28/A4/b_8_goal_bookcase_1_top.webp",
