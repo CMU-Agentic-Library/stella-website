@@ -12,20 +12,22 @@ const pot=[
   ['plate',39,'expose',253.6,264.98], ['plate',40,'pick',265,268.93], ['plate',41,'cover',268.94,273.6],
   ['lid',3,'pick',13.07,19.86], ['lid',4,'navigate',19.87,22.46], ['lid',5,'cover',27.6,34.94]
 ];
+// Three 4s excerpts per example. The plate overview skips intervening turns;
+// the separate regrasp shows what changed after the unsuccessful cover attempts.
 const benchmark=[
-  ['snack',13,'pick',188.5,194.18], ['snack',14,'navigate',198,211], ['snack',15,'place',224.41,231.55],
-  ['fridge',36,'navigate',143.5,148.89], ['fridge',37,'place',148.94,157.5], ['fridge',38,'close',157.54,168.8],
-  ['stack',5,'pick',13.21,19.1], ['stack',6,'navigate',19.14,22.45], ['stack',7,'stack',22.47,32.8],
-  ['wipe',3,'pick',13.47,22], ['wipe',4,'wipe',22.07,30.03], ['wipe',5,'place',30.07,36.6],
-  ...pot.slice(0,3)
+  ['plate',19,'pick',164.6,167.93], ['plate',33,'navigate',211,225.9], ['plate',41,'cover',268.94,273.6],
+  ['can',3,'navigate',160.2,170.5], ['can',4,'pick',189.8,198.9], ['can',5,'navigate',198.94,207.65],
+  ['plate',38,'place',237,247.7], ['plate',39,'expose',253.6,264.98], ['plate',40,'pick',265,268.93],
+  ['fridge',30,'bend',110.94,113.06], ['fridge',31,'pull',113.07,120.72], ['fridge',32,'pick',120.74,127.65],
+  ['can',6,'drop',207.67,209.79,'failed'], ['can',7,'place',209.8,217.86], ['can',8,'look',217.87,221.26]
 ];
 function encode(selected,filename){
 const args=['-v','error','-y'], filters=[];
-for(const [i,[name,turn,skill,start,end]] of selected.entries()){
+for(const [i,[name,turn,skill,start,end,status='ok']] of selected.entries()){
   const {steps}=JSON.parse(readFileSync(src+name+'/run.json'));
   const step=steps[turn];
   assert.equal(step.skill,skill);
-  assert.equal(step.status,'ok');
+  assert.equal(step.status,status);
   assert(start>=step.time && end<=steps[turn+1].time);
   for(let j=0;j<3;j++)assert.equal(step.views[j],turn+'-'+j+'.webp');
   args.push('-threads','2','-ss',String(start),'-t',String(end-start),'-i',src+name+'/follow.mp4');

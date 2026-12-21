@@ -109,7 +109,7 @@ test('Door-open details are separate links to the same illustrations in both lan
 
 test('Recorded examples, scoring rules and forthcoming results stay distinct', () => {
   const flow = read('assets/pipeline/flow.js');
-  assert.match(flow, /Action-level recovery/);
+  assert.match(flow, /Action-level adaptation/);
   assert.doesNotMatch(flow, /Only one scene requires|Spot blocked|5,490 episodes vary|home\/pairs\/t01/);
   assert.match(method, /96 test pairs/);
   assert.match(method, /<stella-method/);
@@ -120,6 +120,7 @@ test('Recorded examples, scoring rules and forthcoming results stay distinct', (
   assert.match(flow, /What STELLA tests/);
   assert.match(flow, /STELLA Benchmark/);
   assert.match(flow, /Simulated Homes/);
+  assert.ok(flow.includes("t('Simulated tasks','仿真任务')"));
   assert.match(flow, /Task-level adaptation/);
   assert.doesNotMatch(flow, /VLM agent|Feasibility-aware scoring|按场景可行性评分|class="tiers"/);
   assert.doesNotMatch(read('assets/pipeline/motion.js'), /Case study|Video · 24s|Still figure|data-mode=/);
@@ -332,7 +333,14 @@ test('Archived lid and plate clips match the original recorded steps', () => {
   }
 });
 
-test('The benchmark overview uses five real action sequences and a project-wide PDF', () => {
+test('The paper title matches the homepage and website README', () => {
+  const title = 'STELLA: A Skill-Based Testbed for Evaluating Long-Horizon Adaptation in Vision-Language Agents';
+  assert.ok(read('index.html').includes('<title>' + title + '</title>'));
+  assert.ok(read('README.md').startsWith('# ' + title));
+  assert.ok(read('assets/home/home.js').replace(/<[^>]+>/g,'').includes(title.slice(8)));
+});
+
+test('The overview shows two task and three action excerpts with their actual camera inputs', () => {
   const diagram = read('assets/pipeline/flow.js');
   assert.match(read('assets/pipeline/motion.js'), /<stella-flow data-assets=/);
   for (const entry of [read('assets/home/home.js'), method, read('method.html'), read('zh/method.html')]) {
@@ -341,15 +349,24 @@ test('The benchmark overview uses five real action sequences and a project-wide 
   for (const path of ['STELLA-overview.pdf','overview.webp','live/overview.mp4','environment.svg']) {
     assert.ok(existsSync(file('assets/pipeline/' + path)));
   }
-  const runs = [...diagram.matchAll(/run:'(\w+)',goal:.*?first:(\d+),steps:\[([^\]]+)\]/g)];
-  assert.equal(new Set(runs.map(run=>run[1])).size, 5);
-  for (const [, name, first, sequence] of runs) {
+  const clips = [...diagram.matchAll(/level:'(task|action)',run:'(\w+)',goal:.*?turns:\[([\d,]+)\],steps:\[([^\]]+)\],(?:failed:(\d),)?notes:/g)];
+  assert.deepEqual(clips.map(([,level,run]) => level + '/' + run),
+    ['task/plate','task/can','action/plate','action/fridge','action/can']);
+  const build = read('tools/build-pipeline.mjs').split('const benchmark=[')[1].split('];')[0];
+  const encoded = [...build.matchAll(/\['(\w+)',(\d+),'(\w+)',([\d.]+),([\d.]+)(?:,'(failed)')?\]/g)];
+  assert.equal(encoded.length, clips.length * 3);
+  for (const [, , name, turns, sequence, failed] of clips) {
     const {steps} = JSON.parse(read('assets/paired/'+name+'/run.json'));
-    const actions = steps.slice(Number(first),Number(first)+3);
-    assert.deepEqual(actions.map(s=>s.skill), sequence.replaceAll("'",'').split(','));
-    for (const [i,action] of actions.entries()) {
-      assert.equal(action.status,'ok');
-      assert.ok(existsSync(file('assets/pipeline/live/'+name+'-'+(Number(first)+i)+'.webp')));
+    const skills = sequence.replaceAll("'",'').split(',');
+    assert.equal(skills.length,3);
+    for (const [i,turn] of turns.split(',').map(Number).entries()) {
+      const action = steps[turn];
+      const [,source,index,skill,start,end,status='ok'] = encoded.shift();
+      assert.deepEqual([source,Number(index),skill,status],[name,turn,skills[i],i===Number(failed)?'failed':'ok']);
+      assert.deepEqual([action.skill,action.status],[skill,status]);
+      assert.ok(Number(start)>=action.time && Number(end)<=steps[turn+1].time && Number(start)<Number(end));
+      assert.ok(existsSync(file('assets/pipeline/live/'+name+'-'+turn+'.webp')));
+      assert.deepEqual(action.views, [0,1,2].map(camera=>turn+'-'+camera+'.webp'));
       for (const path of action.views) assert.ok(existsSync(file('assets/paired/'+name+'/'+path)));
     }
   }

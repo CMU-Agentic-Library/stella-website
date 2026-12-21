@@ -52,17 +52,17 @@ export const method = `
   <section class="page" id="method" aria-labelledby="method-title">
     <div class="research-label">${t('Method', '方法')}</div>
     <div class="heading"><h2 id="method-title">${t('Benchmark design', '评测设计')}</h2>
-      <a class="out" href="${base}pipeline/STELLA-overview.pdf?v=benchmark-2">${t('Method PDF', '方法图 PDF')} ↗</a></div>
-    <p class="summary">${t('STELLA tests whether a model can adapt its plan and carry it out. Across 96 test pairs, only one scene in each pair adds a physical obstacle.',
-      'STELLA 考查模型能否调整方案并执行到位。96 对测试变体保持规划问题不变，只在每对中的一个场景里增加操作障碍。')}</p>
+      <a class="out" href="${base}pipeline/STELLA-overview.pdf?v=adapt-3">${t('Method PDF', '方法图 PDF')} ↗</a></div>
+    <p class="summary">${t('Choosing a plate to replace a missing lid changes the plan. Sliding the plate to the edge makes it graspable. Across 96 test pairs, we keep the planning decision fixed and add a physical obstacle to one variant.',
+      '缺少锅盖时，选择盘子代替锅盖是任务层适应。盘子不好抓时，先把盘沿滑出台面再夹取是动作层适应。96 对测试变体中，每对的规划决策相同，只有一个变体增加了操作障碍。')}</p>
     <figure class="method-figure">
       <stella-method data-assets="${base}pipeline/">
-      <a class="method-wide" href="${base}pipeline/overview.webp?v=benchmark-2" target="_blank" rel="noopener">
-        <img loading="lazy" src="${base}pipeline/overview.webp?v=benchmark-2" width="4320" height="2403"
-          alt="${t('STELLA benchmark tasks, task-level adaptation, action-level recovery and recorded skills.', 'STELLA 评测任务、任务层适应、动作层恢复和实测技能序列。')}"></a>
+      <a class="method-wide" href="${base}pipeline/overview.webp?v=adapt-3" target="_blank" rel="noopener">
+        <img loading="lazy" src="${base}pipeline/overview.webp?v=adapt-3" width="4320" height="2370"
+          alt="${t('STELLA benchmark tasks, task-level and action-level adaptation, and selected skill calls.', 'STELLA 评测任务、任务层适应、动作层适应和实测技能片段。')}"></a>
       </stella-method>
-      <figcaption>${t('Replays are retimed. Camera views show the inputs before each action.',
-        '回放已变速。三路相机展示动作前的输入。')}</figcaption>
+      <figcaption>${t('Select an adaptation level to switch excerpts. Clips from Isaac Sim are rendered in Cycles and retimed. Camera views show the inputs before each action.',
+        '点击适应层级切换片段。Isaac Sim 任务片段经 Cycles 渲染和变速处理。三路相机展示动作前的输入。')}</figcaption>
     </figure>
     <div class="method-steps">${panels.map(([key, title, body], i) => `
       <a href="method.html?panel=${key}">

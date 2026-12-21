@@ -1,4 +1,4 @@
-# STELLA
+# STELLA: A Skill-Based Testbed for Evaluating Long-Horizon Adaptation in Vision-Language Agents
 
 **[Open the website](https://cmu-agentic-library.github.io/stella-website/)** · **[中文官网](https://cmu-agentic-library.github.io/stella-website/zh/)** · [Benchmark code](https://github.com/CMU-Agentic-Library/ZenoBench)
 
@@ -31,7 +31,7 @@ The [Skill Sequence](https://cmu-agentic-library.github.io/stella-website/#skill
 
 [Task explorer](https://cmu-agentic-library.github.io/stella-website/catalog.html) · [Robot skills](https://cmu-agentic-library.github.io/stella-website/skills.html)
 
-[Explore the method figure](https://cmu-agentic-library.github.io/stella-website/method.html) to see how scene construction, skill contracts, adaptive planning and evaluation fit together. The T15 reference plans in the figure use seed 10. The two recorded runs above use seed 18.
+[Explore the method figure](https://cmu-agentic-library.github.io/stella-website/method.html) to see how scene construction, skill contracts, adaptive planning and evaluation fit together. Switch between task-level and action-level adaptation to compare decisions from the same pot-covering or can-disposal run. The five excerpts show selected calls from three recorded episodes.
 
 [Episode replays](https://cmu-agentic-library.github.io/stella-website/#gallery) show individual outcomes. [Full benchmark results and more real-world evaluation](https://cmu-agentic-library.github.io/stella-website/#results) are coming soon.
 

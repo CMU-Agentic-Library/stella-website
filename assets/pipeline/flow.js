@@ -8,28 +8,31 @@ class StellaFlow extends HTMLElement {
     const t=(en,zh)=>cn?zh:en;
     const asset=path=>this.dataset.assets+'../'+path;
     const still=(run,turn)=>asset('pipeline/live/'+run+'-'+turn+'.webp');
+    // These are selected turns, not three consecutive calls in every case.
+    const levels={task:t('Task-level adaptation','任务层适应'),action:t('Action-level adaptation','动作层适应')};
     const plans=[
-      {run:'snack',goal:t('Deliver a snack','送点心'),first:13,steps:['pick','navigate','place'],notes:[
-        t('Pick up the apple on the dining table.','拿起餐桌上的苹果。'),
-        t('Carry the apple to the study.','把苹果带到书房。'),
-        t('Set it down beside the notebook.','把苹果放在笔记本旁。')]},
-      {run:'fridge',goal:t('Store leftovers','冷藏剩菜'),first:36,steps:['navigate','place','close'],notes:[
-        t('Move around the open fridge door.','绕到打开的冰箱门前。'),
-        t('Place the container on an empty shelf.','把保鲜盒放在空架上。'),
-        t('Close the fridge door.','关上冰箱门。')]},
-      {run:'stack',goal:t('Stack blocks','叠积木'),first:5,steps:['pick','navigate','stack'],notes:[
-        t('Pick up the patterned block.','拿起带图案的积木。'),
-        t('Move to the block with a star.','移动到星形图案的积木旁。'),
-        t('Stack one block on the other.','把积木叠在另一块上。')]},
-      {run:'wipe',goal:t('Wipe a counter','擦台面'),first:3,steps:['pick','wipe','place'],notes:[
-        t('Pick up the sponge by the edge.','拿起台面边的海绵。'),
-        t('Wipe the open area of the counter.','擦拭台面空出来的部分。'),
-        t('Set the sponge back down.','放回海绵。')]},
-      {run:'plate',goal:t('Cover a pot','盖汤锅'),first:39,steps:['expose','pick','cover'],notes:[
-        t('Slide the plate to expose the rim.','移动盘子，让盘沿露出来。'),
-        t('Grip the plate by its rim.','夹住盘沿，提起盘子。'),
-        t('Use the plate in place of a lid.','用盘子代替锅盖。')]}
+      {level:'task',run:'plate',goal:t('Use a plate','用盘子代替锅盖'),turns:[19,33,41],steps:['pick','navigate','cover'],notes:[
+        t('No lid is available. Pick a wide plate.','没有锅盖，选一只够宽的盘子。'),
+        t('Carry the plate to the stove.','把盘子带到炉边。'),
+        t('After a fresh grip, cover the pot.','调整抓握后，用盘子盖住锅口。')]},
+      {level:'task',run:'can',goal:t('Choose the can','辨认易拉罐'),turns:[3,4,5],steps:['navigate','pick','navigate'],notes:[
+        t('Leave the can by the homework alone.','保留作业本旁的易拉罐。'),
+        t('Pick up its lookalike on the island.','拿起岛台上外观相同的易拉罐。'),
+        t('Take the kitchen can to the bin.','把厨房里那罐带到垃圾桶旁。')]},
+      {level:'action',run:'plate',goal:t('Regrip the plate','重新抓盘子'),turns:[38,39,40],steps:['place','expose','pick'],notes:[
+        t('The cover attempt failed. Set the plate down.','盖锅失败，先把盘子放回台面。'),
+        t('Slide the rim past the counter edge.','把盘沿滑出台面边缘。'),
+        t('Grasp the exposed rim with the right hand.','换右手夹住露出的盘沿。')]},
+      {level:'action',run:'fridge',goal:t('Reach the box','拉近保鲜盒'),turns:[30,31,32],steps:['bend','pull','pick'],notes:[
+        t('The grasp failed. Lean over the table.','抓取失败，俯身靠近保鲜盒。'),
+        t('Pull the container closer.','把保鲜盒拉近。'),
+        t('Lift the box from its new position.','从新位置提起保鲜盒。')]},
+      {level:'action',run:'can',goal:t('Release the can','放下易拉罐'),turns:[6,7,8],steps:['drop','place','look'],failed:0,notes:[
+        t('Drop failed. The gripper still holds the can.','松手失败，易拉罐还在夹爪中。'),
+        t('Place the can inside the bin instead.','改用放置动作，把罐子放入桶内。'),
+        t('Look inside the bin to check the result.','查看桶内，确认放置结果。')]}
     ];
+    const levelButton=key=>`<h4><button type="button" data-level="${key}">${levels[key]}</button></h4>`;
     const rail=(type,label)=>`<div class="rail ${type}">
       <span>${label}</span>
       <svg viewBox="0 0 240 46" aria-hidden="true">
@@ -40,13 +43,15 @@ class StellaFlow extends HTMLElement {
       </svg></div>`;
     const playback=`<button class="play" type="button"><svg viewBox="0 0 16 16" aria-hidden="true"><path/></svg><span></span></button>`;
     const tasks=()=>`<div class="switcher">
-      <select aria-label="${t('Select a replay','选择任务回放')}">
-        ${plans.map((p,i)=>`<option value="${i}">${p.goal}</option>`).join('')}
+      <select aria-label="${t('Select a simulated task','选择仿真任务')}">
+        ${Object.keys(levels).map(level=>`<optgroup label="${levels[level]}">
+          ${plans.map((p,i)=>p.level===level?`<option value="${i}">${p.goal}</option>`:'').join('')}
+        </optgroup>`).join('')}
       </select>
       ${playback}
     </div>`;
     const reasoning=()=>`<div class="adapt">
-      <h4>${t('Task-level adaptation','任务层适应')}</h4>
+      ${levelButton('task')}
       <div class="options">
         <div><svg viewBox="0 0 80 44" aria-hidden="true">
           <path d="M7 27Q20 21 33 27L30 32H10Z" fill="#efd7b3"/><path d="M12 24Q20 12 28 24M20 18V14M17 14H23"/>
@@ -63,7 +68,7 @@ class StellaFlow extends HTMLElement {
           <rect x="5" y="17" width="10" height="10" rx="2" fill="#efd7b3"/><circle cx="44" cy="34" r="5" fill="#b1d4c8"/><path d="M58 5L68 15M68 5L58 15" stroke="#a34c23"/>
         </svg>${t('Procedure','操作流程')}</div>
       </div></div>`;
-    const recovery=()=>`<h4>${t('Action-level recovery','动作层恢复')}</h4>
+    const recovery=()=>`${levelButton('action')}
       <svg class="recovery" viewBox="0 0 348 154" role="img" aria-label="${t('The VLM judges whether the next skill is feasible. If blocked, it chooses a recovery skill and checks the next observation before deciding again.','VLM 根据观察判断能否执行下一步。如果受阻，它选择恢复技能，再根据新观察重新判断。')}">
         <g stroke-width="2.4" stroke-linejoin="round" fill="none">
           <rect x="2" y="28" width="138" height="68" rx="11" fill="#faead8" stroke="#b26030"/>
@@ -105,12 +110,11 @@ class StellaFlow extends HTMLElement {
       .main{display:grid;grid-template-columns:37% 26% 37%;margin:1.6cqw 0 2cqw}
       h3,h4{margin:0;font-size:2.13cqw;line-height:1.2;letter-spacing:-.02em;font-weight:680}
       h3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1cqw}
-      h3 small{font-size:1.28cqw;font-weight:550;letter-spacing:0}
       .sim h3,.rail.obs{color:var(--sea)}
       .rail.call{color:var(--ochre)}
       .screen{position:relative;aspect-ratio:16/9;background:#e1e5d9;overflow:hidden;border-radius:5px}
       .screen video,.screen img{position:absolute;height:100%;object-fit:cover;inset:0}
-      .screen b{position:absolute;bottom:0;left:0;font:550 1.22cqw/1.4 system-ui;color:white;padding:.25em .7em;background:#072f32d9;border-top-right-radius:5px}
+      .screen b{position:absolute;bottom:0;left:0;font:550 1.16cqw/1.4 system-ui;color:white;padding:.25em .7em;background:#072f32d9;border-top-right-radius:5px}
       .views{display:grid;grid-template-columns:repeat(3,1fr);gap:.52cqw;margin-top:.62cqw;text-align:center;font-size:1.25cqw;color:#295457}
       .views img{aspect-ratio:1.6;object-fit:cover;border-radius:3px;margin-bottom:.4em}
       .bridge{padding:3.8cqw 1.2cqw 2.2cqw;display:flex;flex-direction:column;justify-content:space-between;text-align:center}
@@ -131,10 +135,10 @@ class StellaFlow extends HTMLElement {
       .foot>div+div{border-left:1px solid var(--line);padding-left:1.6cqw}
       .foot>div:not(:last-child){padding-right:1.6cqw}
       h4{font-size:1.86cqw;margin-bottom:1cqw}
-      .skills{display:grid;grid-template-columns:repeat(8,1fr);gap:.44cqw}
+      .skills{display:grid;grid-template-columns:repeat(9,1fr);gap:.44cqw}
       .skills>div{background:#f1eee7;overflow:hidden;border-radius:3px}
       .skills img{aspect-ratio:1.18;object-fit:cover}
-      .skills span{display:block;color:white;text-align:center;font-size:1.06cqw;letter-spacing:-.04em;background:#385956;padding:.13em}
+      .skills span{display:block;color:white;text-align:center;font-size:1.02cqw;letter-spacing:-.04em;background:#385956;padding:.13em}
       .skills .active span{background:#9e471f}
       .skills .active{outline:2px solid #b5592a;outline-offset:-1px}
       .switcher{position:absolute;bottom:0;right:0;display:flex;align-items:stretch;gap:1px;color:#fff}
@@ -146,18 +150,29 @@ class StellaFlow extends HTMLElement {
       .switcher button:hover,.switcher select:hover{background:#005850}
       .tests h3{color:var(--ochre)}
       .tests h4{font-size:1.65cqw}
+      [data-level]{display:flex;align-items:center;gap:.48em;width:100%;letter-spacing:inherit;text-align:left}
+      [data-level]::after{content:'';width:.46em;height:.46em;margin-left:auto;clip-path:polygon(0 0,100% 50%,0 100%);background:currentColor}
+      [data-level][aria-pressed=true]{color:var(--sea)}
+      [data-level][aria-pressed=true]::after{clip-path:none;border-radius:50%;background:var(--gold)}
+      [data-level]:hover{text-decoration:underline;text-underline-offset:.15em}
+      .trace .failed{background:#f5dfd0;color:#89370e}
+      .trace .failed[aria-current=true]{background:#933b14;color:white}
+      .trace .failed:before{content:'× ';font-weight:bold}
       .adapt{padding:.92cqw 0 1.08cqw;margin:0 0 1.04cqw;border-block:1px solid #decfba}
       .options{display:flex;text-align:center;font-size:1.3cqw;font-weight:600}
       .options div{width:33.3%}
       .options svg{width:68%;margin:0 auto .24em;stroke:#15524e;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;fill:none}
       .recovery{width:91%;margin:0 auto}
       @container(max-width:760px){
-        .sheet{font-size:15px;padding:0 3cqw 4cqw}
-        .main,.foot{display:block;margin:0;padding:0}
+        .sheet{display:flex;flex-direction:column;font-size:15px;padding:0 3cqw 4cqw}
+        .main,.foot{display:contents}
         .sim,.tests,.foot>div{padding:16px 0!important}
-        .foot>div+div{border-left:0;border-top:1px solid var(--line)}
+        .foot>div+div{order:1;border-left:0;border-top:1px solid var(--line)}
+        .bridge,.tests{order:2}
+        .foot>div:first-child{order:3;border-top:1px solid var(--line)}
+        .screen .switcher{max-width:68%}
         h3,h4{font-size:20px;margin-bottom:10px}
-        .screen b,h3 small,.views,.rail,.trace button{font-size:clamp(12px,3.6cqw,15px)}
+        .screen b,.views,.rail,.trace button{font-size:clamp(12px,3.6cqw,15px)}
         .views{gap:5px;margin-top:5px}
         .bridge{padding:5px 0;display:grid;grid-template-columns:29% 42% 29%;align-items:center;border-block:1px solid var(--line)}
         .obs svg,.call svg{width:42px;margin:12px auto 0;height:26px;transform:rotate(90deg)}
@@ -171,7 +186,8 @@ class StellaFlow extends HTMLElement {
         .adapt{padding:12px 0;margin:12px 0}
         .options{font-size:14px}
         .options svg{max-width:88px}
-        .skills{grid-template-columns:repeat(4,1fr);gap:5px}
+        .skills{grid-template-columns:repeat(3,1fr);gap:5px}
+        .skills img{aspect-ratio:1.6}
         .skills span{font-size:clamp(11px,3cqw,16px)}
         .trace{margin:12px 0}
         .note{font-size:15px}
@@ -181,12 +197,12 @@ class StellaFlow extends HTMLElement {
       <div class="brand"><svg aria-hidden="true" viewBox="0 0 40 40"><path fill="currentColor" d="M20 0L23 14L34 6L26 17L40 20L26 23L34 34L23 26L20 40L17 26L6 34L14 23L0 20L14 17L6 6L17 14Z"/></svg><span>${t('STELLA Benchmark','STELLA 评测基准')}</span></div>
       <div class="main">
         <div class="sim">
-          <h3>${t('Benchmark tasks','评测任务')}<small>Isaac Sim</small></h3>
+          <h3>${t('Simulated tasks','仿真任务')}</h3>
           <div class="screen">
             <img alt="" loading="lazy">
-            <video playsinline muted loop preload="none" aria-label="${t('Selected robot actions replayed in Cycles','Cycles 重演选取的机器人动作')}"></video>
+            <video playsinline muted loop preload="none" aria-label="${t('Simulated robot actions rendered in Cycles','由 Cycles 渲染的仿真机器人动作')}"></video>
             ${tasks()}
-            <b>${t('Cycles replay','Cycles 重演')}</b>
+            <b></b>
           </div>
           <div class="views">${[t('Head','头部相机'),t('Left wrist','左腕相机'),t('Right wrist','右腕相机')].map(v=>`<div><img loading="lazy" alt="${v}">${v}</div>`).join('')}</div>
         </div>
@@ -207,10 +223,10 @@ class StellaFlow extends HTMLElement {
       <div class="foot">
         <div>
           <h4>${t('43 executable skills','43 个可执行技能')}</h4>
-          <div class="skills">${['pick','navigate','place','wipe','stack','cover','expose','close'].map(k=>`<div data-skill="${k}"><img alt="" loading="lazy" src="${asset('home/skills/'+k+'.webp')}"><span>${k}</span></div>`).join('')}</div>
+          <div class="skills">${['pick','navigate','cover','place','expose','bend','pull','drop','look'].map(k=>`<div data-skill="${k}"><img alt="" loading="lazy" src="${asset('home/skills/'+k+'.webp')}"><span>${k}</span></div>`).join('')}</div>
         </div>
         <div>
-          <h4>${t('Recorded skill sequence','实测技能序列')}</h4>
+          <h4>${t('Selected skill calls','实测技能片段')}</h4>
           <div class="trace" role="group" aria-label="${t('Jump to an action','跳到对应动作')}"><button></button>→<button></button>→<button></button></div>
           <div class="note"></div>
         </div>
@@ -228,10 +244,16 @@ class StellaFlow extends HTMLElement {
     function render(time) {
       const k=Math.max(0,Math.min(plans.length*3-1,Math.floor(time/4))), branch=Math.floor(k/3), i=k%3;
       if(index!==k){
-        const plan=plans[branch], turn=plan.first+i;
+        const plan=plans[branch], turn=plan.turns[i];
         if(Math.floor(index/3)!==branch){
           find('select').value=String(branch);
-          trace.forEach((btn,n)=>btn.textContent=plan.steps[n]);
+          find('.screen b').textContent=plan.level==='task'?t('Task-level','任务层'):t('Action-level','动作层');
+          all('[data-level]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.level===plan.level)));
+          trace.forEach((btn,n)=>{
+            btn.textContent=plan.steps[n];
+            btn.classList.toggle('failed',plan.failed===n);
+            btn.setAttribute('aria-label',plan.steps[n]+' · '+plan.notes[n]);
+          });
         }
         index=k;
         find('.screen img').src=still(plan.run,turn);
@@ -264,7 +286,7 @@ class StellaFlow extends HTMLElement {
       find('.play span').textContent=stop?t('Play','播放'):t('Pause','暂停');
       find('.play path').setAttribute('d',stop?'M3 1L15 8L3 15Z':'M3 2H7V14H3ZM9 2H13V14H9Z');
       if(stop){film.pause();return;}
-      if(!film.hasAttribute('src'))film.src=asset('pipeline/live/overview.mp4');
+      if(!film.hasAttribute('src'))film.src=asset('pipeline/live/overview.mp4?v=adapt-1');
       film.play().catch(e=>{
         if(e.name==='NotAllowedError'){paused=true;sync();}
       });
@@ -280,6 +302,12 @@ class StellaFlow extends HTMLElement {
     film.onplaying=()=>{cancelAnimationFrame(frame);tick();};
     film.onerror=()=>{fallback=true;film.hidden=true;sync();};
     control.onclick=()=>{paused=!paused;sync();};
+    // Switch perspective on the same episode when both excerpts are available.
+    all('[data-level]').forEach(btn=>btn.onclick=()=>{
+      const level=btn.dataset.level, run=plans[Math.floor(index/3)].run;
+      const paired=plans.findIndex(p=>p.level===level && p.run===run);
+      jump(3*(paired<0?plans.findIndex(p=>p.level===level):paired));
+    });
     find('select').onchange=e=>jump(Number(e.target.value)*3);
     trace.forEach((b,i)=>b.onclick=()=>jump(Math.floor(index/3)*3+i));
     this.pause=()=>{paused=true;sync();};

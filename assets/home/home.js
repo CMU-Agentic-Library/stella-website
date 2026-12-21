@@ -1,5 +1,5 @@
 import { mountComparisons } from './compare.js?v=clips-1';
-import { brief, horizon, method, results } from './research.js?v=benchmark-2';
+import { brief, horizon, method, results } from './research.js?v=adapt-3';
 import { mountReruns, heatingReference, breakfastComparison, highlights } from './paired.js?v=detail-1';
 import { mountStage } from './stage.js?v=detail-1';
 import { mountDecision } from './decision.js?v=adaptation-1';
@@ -197,7 +197,7 @@ hero.insertAdjacentHTML(
     <div id="showcase-slot"></div>
     <section class="page project" id="project">
       <h1><img width="76" height="84" src="${base}stella.svg" alt="">STELLA</h1>
-      <p class="paper-title">${t('A Benchmark and Skill Harness for <mark>Adaptive Long‑Horizon Task Planning</mark> and Execution in VLM Agents', '面向视觉语言智能体的长程任务<span><mark>自适应规划与执行</mark>评测基准及技能框架</span>')}</p>
+      <p class="paper-title">${t('A Skill-Based Testbed for Evaluating <span><mark>Long-Horizon Adaptation</mark></span> in Vision-Language Agents', '基于技能的视觉语言智能体<span><mark>长程适应能力</mark>评测平台</span>')}</p>
       <div class="release-links">
         <button type="button" disabled>
           ${icon('<path d="M6 3h8l5 5v13H6z M14 3v5h5 M9 12h7 M9 16h5"/>', 19)}
@@ -212,7 +212,7 @@ hero.insertAdjacentHTML(
         <a class="watch" href="#pipeline"><span class="play"></span>${t('Compare two runs', '对比两次实验')}</a>
         <a href="#scoring">${t('Try scoring', '交互评分')} ↓</a>
         ${explore}
-        ${go(base + 'pipeline/STELLA-overview.pdf?v=benchmark-2', t('Method PDF', '方法图 PDF'))}
+        ${go(base + 'pipeline/STELLA-overview.pdf?v=adapt-3', t('Method PDF', '方法图 PDF'))}
       </div>
       ${brief}
     </section>
