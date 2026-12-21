@@ -37,8 +37,6 @@ const floorPlans = [
   {
     id: 'office', label: t('Office', '办公室'),
     alt: t('Zeno AI office cutaway with workspaces and robot demonstration stations', '芝诺机器人办公室剖视图，含办公区和机器人展示区'),
-    // Illustrative only. Keep these figures separate from the two benchmark homes.
-    counts: [128, '1,536', '6,144', '184,320'],
   },
 ];
 const group = (name, labels) =>
@@ -346,21 +344,23 @@ select('#worlds .tabs', (i) => {
   const image = $('#worlds .model img');
   image.src = home + plan.id + '.webp';
   image.alt = plan.alt;
+  const copy = $('#worlds .house-copy');
+  if (plan.id === 'office') {
+    copy.innerHTML = `<h4>${t('Coming soon', '即将上线')}</h4>
+      <p>${t('The office includes a robot-run shop, a bakery and a parcel sorting station.', '办公室内设机器人零售店、面包房和快递分拣站。')}</p>
+      ${go(image.src, t('View full floor plan', '查看完整平面图'))}`;
+    return;
+  }
   const labels = [
     t('Tasks', '任务'),
     t('Variants', '变体'),
     t('Layouts', '预设布局'),
     t('Episodes', '任务实例'),
   ];
-  const office = plan.id === 'office';
-  const description = office
-    ? t('This office combines a robot-run shop, bakery and parcel sorting station. The figures below are illustrative and excluded from the benchmark.',
-        '办公室内设机器人零售店、面包房和快递分拣站。下方数据仅作示例，不计入住宅评测。')
-    : t('Object locations and robot starting positions vary across episodes.', '不同任务实例中，物品的位置和机器人的起点会发生变化。');
-  $('.house-copy').innerHTML =
-    `<p>${description}</p>
+  copy.innerHTML =
+    `<p>${t('Object locations and robot starting positions vary across episodes.', '不同任务实例中，物品的位置和机器人的起点会发生变化。')}</p>
     <dl>${plan.counts.map((v, j) => `<div><dt>${labels[j]}</dt><dd>${v}</dd></div>`).join('')}</dl>
-    ${office ? go(image.src, t('View full floor plan', '查看完整平面图')) : plan.link}`;
+    ${plan.link}`;
 }, Math.max(0, floorPlans.findIndex((plan) => plan.id === requestedHouse)));
 
 // Preserve the reader's hypothetical choice when switching languages.
