@@ -468,6 +468,14 @@ article p {
   gap: clamp(12px, 2vw, 34px);
   border-color: #cccac6;
 }
+.house-copy h4 {
+  margin: 34px 0 0;
+  font: 620 clamp(32px, 3.5vw, 60px)/1.1 var(--ui);
+  letter-spacing: -0.03em;
+}
+.house-copy h4 + p {
+  margin: 16px 0 28px;
+}
 .house-copy p {
   margin-top: 22px;
 }
